@@ -51,7 +51,7 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 .stage .combat-tag { position: absolute; right: 8px; top: 8px; font: 600 12px var(--body); color: #ff6b6b; display: none; }
 .stage.combat .combat-tag { display: block; }
 
-/* The add-on's own window (Style Guide → WINDOWS). 1 CSS px stands for 1 game point: 16 in on all four sides, one type size, spacers and no lines, 20-point icons, at least 200 wide. */
+/* The add-on's own window (Style Guide → WINDOWS). 1 CSS px stands for 1 game point: 16 in on all four sides, one type size, no lines and no gaps between groups, 20-point icons, at least 200 wide. */
 .win { position: absolute; left: 32px; top: 32px; width: max-content; min-width: 200px; box-sizing: border-box; padding: 16px; display: grid; gap: 16px; background: rgba(0, 0, 0, .8); border: 1px solid #5a5040; border-radius: 4px; box-shadow: 0 0 0 1px #000, 0 8px 16px rgba(0, 0, 0, .6); font: 12px/16px var(--gg-font); color: #fff; }
 .win[hidden] { display: none; }
 .win .title { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 16px; cursor: grab; user-select: none; touch-action: none; }
@@ -59,10 +59,11 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 .win .close { flex: none; width: 16px; height: 16px; border: 1px solid #6a4a2a; border-radius: 4px; background: radial-gradient(circle at 50% 40%, #7a1a10, #3a0806); color: #ffd8a0; font: 700 12px/14px var(--body); text-align: center; cursor: pointer; padding: 0; }
 .win .close:hover { filter: brightness(1.3); }
 .win .close:focus-visible { outline: 1px solid var(--gg-title); }
-.win .groups { display: grid; gap: 16px; }
+.win .groups { display: grid; gap: 0; }
 .win .group { display: grid; gap: 0; }
 .win .sec { color: var(--gg-title); }
 .win .row { display: flex; justify-content: space-between; gap: 16px; min-height: 28px; align-items: center; }
+.win .group .row { padding-left: 4px; }
 .win .row .l { display: inline-flex; align-items: center; gap: 4px; }
 .win .row .gg-icon { width: 20px; height: 20px; margin: 0; }
 .win .muted { color: var(--gg-muted); }
@@ -118,12 +119,12 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 					</div>
 					<button class="reopen" type="button" id="reopen" hidden>Open window</button>
 				</div>
-				<div class="mlegend"><span><i style="--c:rgba(63,167,255,.5)"></i>16 in on all four sides</span><span><i style="--c:rgba(255,154,60,.8)"></i>16 title, 32 buttons 8 apart</span><span><i style="--c:rgba(139,212,80,.8)"></i>20 icons, 8 between rows, 16 between groups</span><span>200 wide at least</span></div>
+				<div class="mlegend"><span><i style="--c:rgba(63,167,255,.5)"></i>16 in on all four sides</span><span><i style="--c:rgba(255,154,60,.8)"></i>16 title, 32 buttons 8 apart</span><span><i style="--c:rgba(139,212,80,.8)"></i>20 icons, 8 between rows, no gap between groups, lines 4 in under a heading</span><span>200 wide at least</span></div>
 				<div class="log" id="log"></div>
 			</div>
 			<ul class="rules">
 				<li><b>Title: <code>Title // Short Name</code>,</b> at the left of the title bar: the title white, the slashes gray, the Short Name blue, with the game's close button at its right end. Title Case; <code>Kit.WindowTitle</code> builds it.<span class="src">Style Guide → WINDOWS; ADD-ON NAMES</span></li>
-				<li><b>Spacers, not lines.</b> Groups sit apart by a 16-point spacer; no divider under the title or between groups.<span class="src">Style Guide → WINDOWS</span></li>
+				<li><b>No lines, no gaps.</b> Groups sit edge to edge, with no divider under the title or between groups; every line under a gold heading sits 4 in from it.<span class="src">Style Guide → WINDOWS</span></li>
 				<li><b>One type size.</b> Title, headings, rows and notes differ by color only.<span class="src">Style Guide → WINDOWS</span></li>
 				<li><b>16 in on all four sides, 20-point icons, at least 200 wide.</b> 20 and 200 are the maintainer's numbers and never move onto the scale; every other gap is on it.<span class="src">Style Guide → WINDOWS; SPACING SCALE</span></li>
 				<li><b>Section heads gold, values white, quiet notes gray.</b><span class="src">Style Guide → COLORS</span></li>
