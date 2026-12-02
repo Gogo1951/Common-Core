@@ -40,9 +40,11 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 .chat-tabs span { font: 12px var(--gg-font); color: #ffd100; padding: 4px 16px 2px; background: rgba(0, 0, 0, .55); border-radius: 4px 4px 0 0; text-shadow: 1px -1px 0 #000; }
 .chat-tabs span + span { color: #c0b080; background: rgba(0, 0, 0, .3); }
 .chat { position: relative; padding: 8px; background: rgba(0, 0, 0, .45); border-radius: 0 4px 4px 4px; font: 14px/17px var(--chat); color: #fff; text-shadow: 1px -1px 0 #000; }
-.chat .ln { position: relative; padding: 2px 4px 2px 32px; border-radius: 2px; cursor: pointer; overflow-wrap: anywhere; }
-.chat .ln:hover, .chat .ln.lit { background: rgba(255, 209, 0, .12); }
-.chat .ln::before { content: attr(data-n); position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 8px; background: #3a342a; color: var(--gold); font: 600 10px/16px var(--body); text-align: center; text-shadow: none; }
+/* UIErrorsFrame: the game's center-screen lines, large and centered, one color each. */
+.screen { display: grid; gap: 4px; justify-items: center; max-width: 640px; padding: 16px 8px; background: rgba(0, 0, 0, .25); border-radius: 4px; font: 18px/22px var(--gg-font); text-shadow: 1px -1px 0 #000; }
+.chat .ln, .screen .ln { position: relative; padding: 2px 4px 2px 32px; border-radius: 2px; cursor: pointer; overflow-wrap: anywhere; }
+.chat .ln:hover, .chat .ln.lit, .screen .ln:hover, .screen .ln.lit { background: rgba(255, 209, 0, .12); }
+.chat .ln::before, .screen .ln::before { content: attr(data-n); position: absolute; left: 4px; top: 3px; width: 16px; height: 16px; border-radius: 8px; background: #3a342a; color: var(--gold); font: 600 10px/16px var(--body); text-align: center; text-shadow: none; }
 .editbox { margin-top: 8px; padding: 4px 8px; border: 1px solid #6a6050; border-radius: 4px; background: rgba(0, 0, 0, .7); font: 14px/17px var(--chat); text-shadow: 1px -1px 0 #000; display: flex; gap: 4px; align-items: baseline; position: relative; padding-left: 32px; cursor: pointer; }
 .editbox::before { content: attr(data-n); position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 8px; background: #3a342a; color: var(--gold); font: 600 10px/16px var(--body); text-align: center; text-shadow: none; }
 .editbox.lit { border-color: var(--gold); }
@@ -98,6 +100,12 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 			<div class="chat" id="chat"></div>
 			<div class="editbox" id="editbox" data-n="9"></div>
 		</div>
+	</section>
+
+	<section class="band" id="center">
+		<h2>Center Screen</h2>
+		<p>Only to answer a click or key press right where the player is looking, when the press did nothing (Style Guide → MESSAGES → Center Screen).</p>
+		<div class="screen" id="screen"></div>
 	</section>
 
 	<section class="band" id="lines">
@@ -212,7 +220,25 @@ var DRAFT = {
 	colors: [sw("PARTY", "Edit box header")],
 };
 
+var CENTER = [
+	{
+		title: "Center Screen: Refusal",
+		rule: "MESSAGES → Center Screen",
+		html: p("Short Name // That macro is on 3 bars. Remove it from your bars first.", "OFF"),
+		note: "<code>Chat.Notice</code>: a press the add-on refuses, where the game says it can't. The whole line is C_OFF. A refusal in combat is an ordinary print instead (line 6).",
+		colors: [sw("OFF", "Whole line")],
+	},
+	{
+		title: "Center Screen: Status",
+		rule: "MESSAGES → Center Screen",
+		html: p("Short Name // Everyone's buffed. Good to go!", "TITLE"),
+		note: "<code>Chat.NoticeStatus</code>: a press that did nothing, answered with why (all done, waiting on range), as the game says \"Out of range\". The whole line is C_TITLE, and a repeated press repeats it here, never in chat.",
+		colors: [sw("TITLE", "Whole line")],
+	},
+];
+
 var chat = document.getElementById("chat");
+var screen = document.getElementById("screen");
 var cards = document.getElementById("cards");
 var editbox = document.getElementById("editbox");
 
@@ -240,8 +266,7 @@ function light(n, from) {
 	if (from === "chat" && c) c.scrollIntoView({ block: "nearest" });
 }
 
-LINES.forEach(function (line, i) {
-	var n = i + 1;
+function addLine(parent, line, n) {
 	var row = document.createElement("div");
 	row.className = "ln";
 	row.dataset.n = n;
@@ -249,12 +274,15 @@ LINES.forEach(function (line, i) {
 	row.innerHTML = line.html;
 	row.addEventListener("click", function () { light(n, "chat"); });
 	row.addEventListener("keydown", function (e) { if (e.key === "Enter") light(n, "chat"); });
-	chat.appendChild(row);
+	parent.appendChild(row);
 	card(line, n).addEventListener("click", function () { light(n, "card"); });
-});
+}
+
+LINES.forEach(function (line, i) { addLine(chat, line, i + 1); });
 editbox.innerHTML = DRAFT.html;
 editbox.addEventListener("click", function () { light(9, "chat"); });
 card(DRAFT, 9).addEventListener("click", function () { light(9, "card"); });
+CENTER.forEach(function (line, i) { addLine(screen, line, 10 + i); });
 
 // Example lines: Kit.Example under the control it shows, following its dropdown.
 var MODES = {

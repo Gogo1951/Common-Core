@@ -34,7 +34,8 @@ local Chat = ns.ChatKit
 | `Chat.PrintOnce(key, body)` | once a session per key | Returns true when it printed. |
 | `Chat.PrintQuiet(key, seconds, body)` | not again within `seconds` per key | GogoLoot's repeat window and `AnnounceItemOnce`. Returns true when it printed. |
 | `Chat.Welcome()` | `L.CHAT_LOADED` with `ns.Version` | Gated **only** by `showWelcome` (below). No once-per-session flag: it prints at every login while the switch is on. |
-| `Chat.Notice(body)` | center screen: `Short Name // Body`, `OFF` red | `UIErrorsFrame`, only to refuse a click right where the player is looking (a macro that can't be deleted). A refusal in combat is an ordinary `Chat.Print`, never center screen. |
+| `Chat.Notice(body)` | center screen: `Short Name // Body`, `OFF` red | `UIErrorsFrame`, only to refuse a press that did nothing, right where the player is looking (a macro that can't be deleted). A refusal in combat is an ordinary `Chat.Print`, never center screen. |
+| `Chat.NoticeStatus(body)` | center screen: `Short Name // Body`, `TITLE` gold | `UIErrorsFrame`, only to answer a press that did nothing with a status rather than a refusal (Cast Next Buff with everyone buffed). |
 
 ```lua
 Chat.Print(L["CHAT_LIST_ADDED"]:format(link))
@@ -43,6 +44,7 @@ Chat.PrintAlert(L["ALERT_TAUNT"]:format(icon, Chat.Player(name, class), spellLin
 Chat.PrintQuiet("paused", ns.STATUS_REPEAT_COOLDOWN, L["CHAT_OPENING_PAUSED"])
 Chat.PrintWarning(L["CHAT_CONFLICT_QUESTIE"])
 Chat.Notice(L["ERROR_MACRO_ON_BARS"]) -- refusing a click: the macro can't be deleted while it's on your bars
+Chat.NoticeStatus(L["NOTICE_ALL_BUFFED"]) -- a press that cast nothing: everyone's buffed
 ```
 
 **Where `showWelcome` lives.** The key is presentation, scoped per Style Guide → SAVED VARIABLES → The Two Models: `ns.db.profile.showWelcome` under Simple, `ns.db.global.showWelcome` under Per-Character. The kit reads only the scope the add-on's `ns.DATABASE_DEFAULTS` puts it in, so a value an older version saved in the other scope never overrides the current switch, and the kit needs no setting to know the model. Without `ns.DATABASE_DEFAULTS` it reads global first, then the profile. Before `ns.db` exists, or with neither scope holding the key, it reads as on, its default.
@@ -148,7 +150,7 @@ And from `Data/Data.lua`: `ns.PALETTE` (`INFO`, `SEPARATOR`, `TEXT`, `OFF`, `TIT
 
 | Add-on | Replaces | With the kit |
 |---|---|---|
-| **Good to Go** | `Features/Announcements.lua`: `GetPrintPrefix`, `ns.BuildPrintLine`, `ns:PrintMessage`, `ns.WarnOnce`, `TrimSentBody`/`SignOff`/`BuildSent`, `ns:BuildAnnounceMessage`, `Send`, the whisper queue (`QueueWhisper`, `Deliver`), `ns:Announce`, `FillTokens`, `ns:GetGroupChatChannel`, `ns:QueueAutomatedWhisper`. `Features/Utilities.lua:67`: `ns.ShowUIError`, `ns.ShowUINotice`. | `Chat.Print`, `Chat.PrintLine`, `Chat.PrintWarning`/`PrintOnce`, `Chat.Build({ text = ... })`, `Chat.Whisper`, `Chat.Send`, `Chat.FillTokens`, `Chat.Notice(body)`. `BuildEditable` (the too-long fallback to the default text) and the whisper builders stay: they know the add-on's fields. |
+| **Good to Go** | `Features/Announcements.lua`: `GetPrintPrefix`, `ns.BuildPrintLine`, `ns:PrintMessage`, `ns.WarnOnce`, `TrimSentBody`/`SignOff`/`BuildSent`, `ns:BuildAnnounceMessage`, `Send`, the whisper queue (`QueueWhisper`, `Deliver`), `ns:Announce`, `FillTokens`, `ns:GetGroupChatChannel`, `ns:QueueAutomatedWhisper`. `Features/Utilities.lua:67`: `ns.ShowUIError`, `ns.ShowUINotice`. | `Chat.Print`, `Chat.PrintLine`, `Chat.PrintWarning`/`PrintOnce`, `Chat.Build({ text = ... })`, `Chat.Whisper`, `Chat.Send`, `Chat.FillTokens`, `Chat.Notice(body)` for `ShowUIError`, `Chat.NoticeStatus(body)` for `ShowUINotice`. `BuildEditable` (the too-long fallback to the default text) and the whisper builders stay: they know the add-on's fields. |
 | **Thanks for the Buff** | Its own `TrimSentBody`/`SignOff`, `ns:BuildAnnounceMessage`, `ns:Announce`, `ns:Whisper` (unbranded), the Good News whisper queue with its lockdown drop. Prints brand with the **Short Name** today. | The kit's calls; `ns:Whisper` becomes `Chat.Whisper` (queued now too). Prints move to the Full Name. |
 | **GogoLoot** | `ns.BuildPrintMessage`, `ns:PrintMessage`, `ns:BuildAnnounceMessage`, `ns:Announce`, `ns:AnnounceParts` (packing with `formatArguments`), `ns:GetGroupChatChannel`, `StatusPrint`'s repeat check, `AnnounceItemOnce`, the welcome reading `ns.db.global.showWelcome`. | `Chat.SendParts(channel, target, key, parts, formatArguments)`, `Chat.PrintQuiet` (keyed by the text, or the item ID), `Chat.Welcome()`. The `lootNotifications` master switch stays GogoLoot's: it checks it before calling `Chat.Send`. The loading-screen quiet window (`SetQuiet`) stays GogoLoot's. |
 | **Pretty Wide Quest Log** | `BuildSent` with the WoW Forever marker rule, `ns:BuildAnnounceMessage` (group), `ns:BuildWhisperMessage`, `ns:Announce`, `ns:GetGroupChatChannel`. Prints brand with the **Short Name** today. | `Chat.Build(key, ...)` and `Chat.Build({ key = key, channel = "WHISPER" }, ...)`; the quest-reference fitting stays. Prints move to the Full Name. |
@@ -164,7 +166,7 @@ And from `Data/Data.lua`: `ns.PALETTE` (`INFO`, `SEPARATOR`, `TEXT`, `OFF`, `TIT
 4. On WoW Forever: the party line and a whisper both carry the marker; a line sent to a numbered channel has none.
 5. Hand out or trade a dozen items with long names: several lines, each complete, none rejected.
 6. Trigger three whispers at once: they arrive about a third of a second apart. In a newer client's boss fight, a whisper waits until the encounter ends (up to 30 seconds), else is dropped.
-7. Click something the add-on refuses: `Short Name // Message` in red, center screen.
+7. Click something the add-on refuses: `Short Name // Message` in red, center screen. Press a key that has nothing to do (Cast Next Buff with everyone buffed): the same line in gold.
 8. Draft a line into the chat box: no marker, no name; with a draft already being typed, nothing happens.
 
 ## Done When

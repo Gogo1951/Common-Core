@@ -223,9 +223,13 @@ check(Chat.Notice("That macro is on 3 bars.") == true, "Notice adds to UIErrorsF
 local notice = Last(notices)
 check(notice.text == "GtG // That macro is on 3 bars.", "Short Name // Message")
 check(math.abs(notice.r - 0xCC / 255) < 1e-9 and math.abs(notice.g - 0x33 / 255) < 1e-9, "red (OFF) for a refusal")
-Chat.Notice("Queued.", "notice")
+check(Chat.NoticeStatus("Everyone's buffed. Good to go!") == true, "NoticeStatus adds to UIErrorsFrame")
 notice = Last(notices)
-check(math.abs(notice.r - 0xCC / 255) < 1e-9, "always red: there is no gold notice")
+check(notice.text == "GtG // Everyone's buffed. Good to go!", "the same Short Name // Message")
+check(
+	math.abs(notice.r - 0xFF / 255) < 1e-9 and math.abs(notice.g - 0xD1 / 255) < 1e-9 and notice.b == 0,
+	"gold (TITLE) for a status"
+)
 
 -- Values inside a print
 check(Chat.Player("Katz", "DRUID") == "|cffFF7C0AKatz|r|cffFFFFFF", "Player: class color, then TEXT again")

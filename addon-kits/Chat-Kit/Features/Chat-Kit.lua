@@ -31,7 +31,8 @@ local _, ns = ...
       Chat.Welcome()                      L.CHAT_LOADED with ns.Version, while showWelcome is on
       Chat.PrintLine(body)                Print's line, unprinted, for an Example line
       Chat.AlertLine(body)                PrintAlert's line, unprinted
-      Chat.Notice(body)                   Short Name // Body, red, center screen: refusing a click
+      Chat.Notice(body)                   Short Name // Body, red, center screen: refusing a press
+      Chat.NoticeStatus(body)             Short Name // Body, gold, center screen: why a press did nothing
       Chat.Player(name, classFile)        A name in its class color, inside a print
       Chat.Money(copper)                  12g 05s 00c, colored, inside a print
       Chat.Slash(text)                    A slash command in INFO, inside a print
@@ -288,20 +289,31 @@ function Chat.Welcome()
 end
 
 --[[
-    Center screen, where the game says "can't do that": only to refuse a click
-    right where the player is looking, in red. Short Name // Body. Refusing in
-    combat is an ordinary print (Chat.Print), never this.
+    Center screen, where the game says "can't do that" or "Out of range": only
+    to answer a click or key press right where the player is looking, when the
+    press did nothing. Short Name // Body, the whole line in one color. Refusing
+    in combat is an ordinary print (Chat.Print), never this.
 ]]
-function Chat.Notice(body)
+local function CenterLine(key, body)
 	if body == nil or not UIErrorsFrame then
 		return false
 	end
-	local hex = Hex("OFF")
+	local hex = Hex(key)
 	local red = tonumber(hex:sub(1, 2), 16) / 255
 	local green = tonumber(hex:sub(3, 4), 16) / 255
 	local blue = tonumber(hex:sub(5, 6), 16) / 255
 	UIErrorsFrame:AddMessage(ShortName() .. " " .. SEPARATOR .. " " .. tostring(body), red, green, blue)
 	return true
+end
+
+-- A refusal, in red: the macro can't be deleted while it's on your bars.
+function Chat.Notice(body)
+	return CenterLine("OFF", body)
+end
+
+-- Why a press did nothing, in gold: everyone's buffed, or waiting on range.
+function Chat.NoticeStatus(body)
+	return CenterLine("TITLE", body)
 end
 
 --------------------------------------------------------------------------------
