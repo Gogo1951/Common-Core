@@ -90,7 +90,7 @@ Widths are AceConfig units (170 points each), so they sit outside the Spacing Sc
 | `Kit.SubLabel(text)` | string | Silver caption text |
 | `Kit.Row(order, hidden, cells)` | inline group | Cells left to right on one pinned line |
 | `Kit.SubRow(order, hidden, cells)` | inline group | The same, indented: a sub-option |
-| `Kit.LabelRow(order, hidden, caption, control, desc, helper)` | inline group | A caption beside its dropdown, slider or box; `helper` adds a silver line under the field |
+| `Kit.LabelRow(order, hidden, caption, control, desc, helper, title)` | inline group | A caption beside its dropdown, slider or box; `helper` adds a silver line under the field; `title` is the control's gold tooltip title, for a row whose caption is blank (`" "`) |
 | `Kit.LinkRow(order, caption, url)` | inline group | A copyable link, never `Kit.LabelRow`: a TITLE-colored caption 0.6 wide beside a read-only URL box filling the rest of `ROW_WIDTH` |
 | `Kit.Helper(order, hidden, text)` | inline group | A silver helper line under a field, in the control column |
 | `Kit.FieldSets(order, hidden, sets)` | inline group | A section's field sets, a spacer between each |

@@ -2,6 +2,21 @@
 -- then builds every kind of piece and checks its shape. Run from Common-Core: lua5.1 scripts/test-options-kit.lua
 local notified, timers, registered, added = {}, {}, {}, {}
 local items = { [6948] = { "Hearthstone", "|cffffffff|Hitem:6948|h[Hearthstone]|h|r", icon = 134414 } }
+local tooltip = {
+	SetText = function(self, text)
+		self.text = text
+	end,
+	GetOwner = function(self)
+		return self.owner
+	end,
+}
+function hooksecurefunc(object, method, hook)
+	local original = object[method]
+	object[method] = function(...)
+		original(...)
+		hook(...)
+	end
+end
 function LibStub(name)
 	if name == "AceConfigRegistry-3.0" then
 		return {
@@ -24,6 +39,7 @@ function LibStub(name)
 				},
 					#added
 			end,
+			tooltip = tooltip,
 			GetStatusTable = function()
 				return {}
 			end,
@@ -249,6 +265,25 @@ local lr = Kit.LabelRow(5, nil, "Output", { type = "select" }, nil, "Reaches onl
 check(
 	lr.args.row and lr.args.helper.args.cell2.width == Kit.CONTROL_WIDTH,
 	"LabelRow puts its helper line under the control"
+)
+local titled = Kit.LabelRow(6, nil, " ", { type = "select", desc = "Gold to keep." }, nil, nil, "Gold Reserve")
+local function Hover(option)
+	tooltip.owner = {
+		obj = {
+			GetUserData = function(_, key)
+				return key == "option" and option or nil
+			end,
+		},
+	}
+	tooltip:SetText("")
+	return tooltip.text
+end
+check(
+	Hover(titled.args.cell2) == "Gold Reserve"
+		and Hover(titled.args.cell1) == "Gold Reserve"
+		and titled.args.cell2.name == ""
+		and Hover(lr.args.row.args.cell2) == "",
+	"LabelRow's title names the control on hover only, and an untitled row keeps its blank title"
 )
 local link = Kit.LinkRow(7, "Discord", "https://example.com")
 check(
