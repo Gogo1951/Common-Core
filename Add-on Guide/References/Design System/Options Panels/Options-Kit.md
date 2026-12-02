@@ -91,6 +91,7 @@ Widths are AceConfig units (170 points each), so they sit outside the Spacing Sc
 | `Kit.Row(order, hidden, cells)` | inline group | Cells left to right on one pinned line |
 | `Kit.SubRow(order, hidden, cells)` | inline group | The same, indented: a sub-option |
 | `Kit.LabelRow(order, hidden, caption, control, desc, helper, title)` | inline group | A caption beside its dropdown, slider or box; `helper` adds a silver line under the field; `title` is the control's gold tooltip title, for a row whose caption is blank (`" "`) |
+| `Kit.SetTooltipTitle(control, title)` | the control | A gold tooltip title on hover for a control with no caption of its own (a dropdown beside its switch) |
 | `Kit.LinkRow(order, caption, url)` | inline group | A copyable link, never `Kit.LabelRow`: a TITLE-colored caption 0.6 wide beside a read-only URL box filling the rest of `ROW_WIDTH` |
 | `Kit.Helper(order, hidden, text)` | inline group | A silver helper line under a field, in the control column |
 | `Kit.FieldSets(order, hidden, sets)` | inline group | A section's field sets, a spacer between each |
@@ -98,7 +99,7 @@ Widths are AceConfig units (170 points each), so they sit outside the Spacing Sc
 | `Kit.ButtonRow(order, hidden, button, caption)` | inline group | A lone button in the control column, its name kept on it; `caption` goes in the label column |
 | `Kit.SubToggleRow(order, hidden, toggle, preview)` | inline group | An on/off choice under the control it belongs to; `preview` (a `Kit.SoundPreview`) sits past the row's end and stays while the switch is off |
 | `Kit.Pairs(order, hidden, toggles)` | inline group | Toggles two to a line |
-| `Kit.ToggleRow(order, toggle, { control, preview, helper, hidden })` | inline group | A switch with its one setting beside it, a sound's speaker past the end and a helper line under the setting; all leave while it's off; a caption too long for the label column (measured) sends them to the line below |
+| `Kit.ToggleRow(order, toggle, { control, preview, helper, title, hidden })` | inline group | A switch with its one setting beside it, a sound's speaker past the end and a helper line under the setting; all leave while it's off; a caption too long for the label column (measured) sends them to the line below; `title` is the setting's gold tooltip title |
 | `Kit.SoundPreview(play)` | execute | The speaker for `ToggleRow` |
 | `Kit.HideAllExcept(args, isHidden, keep)` | — | Hides a page behind its switch, keeping the named args, composed with each arg's own `hidden` |
 | `Kit.Color(key, text)`, `Kit.Tint(key, text)` | string | Palette key or hex; `Tint` reopens the color only where a `\|r` closes more than the text opened, so the color stack never grows |

@@ -362,6 +362,16 @@ hooksecurefunc(AceConfigDialog.tooltip, "SetText", function(tooltip)
 end)
 
 --[[
+    Gives a control that draws no caption of its own a gold title on hover, the
+    way a captioned dropdown's tooltip opens with its caption: a dropdown beside
+    its switch on a ToggleRow, say. Returns the control.
+]]
+function Kit.SetTooltipTitle(control, title)
+	tooltipTitles[control] = title
+	return control
+end
+
+--[[
     A caption and its dropdown, slider or box on one line, at the panel's own
     level, with an optional helper line. title, when given, is the control's
     tooltip title, for a row whose caption is blank (" ") so the control still
@@ -372,8 +382,8 @@ function Kit.LabelRow(order, hidden, caption, control, desc, helper, title)
 	control.width = Kit.CONTROL_WIDTH
 	local label = Kit.Label(caption, nil, Kit.LABEL_WIDTH, desc or control.desc)
 	if title then
-		tooltipTitles[control] = title
-		tooltipTitles[label] = title
+		Kit.SetTooltipTitle(control, title)
+		Kit.SetTooltipTitle(label, title)
 	end
 	local row = Kit.Row(nil, nil, { label, control })
 	return WithHelper(order, hidden, row, helper)
@@ -511,7 +521,9 @@ end
     every speaker on a panel lines up. When the caption won't fit the label
     column, the switch takes the whole line and its setting drops to the line
     below, still in its column. extras.helper puts a silver helper line under
-    the setting, leaving with it. toggle.get is called with no info.
+    the setting, leaving with it. extras.title is the setting's gold tooltip
+    title, since it sits beside the switch with no caption of its own.
+    toggle.get is called with no info.
 ]]
 function Kit.ToggleRow(order, toggle, extras)
 	extras = extras or {}
@@ -529,6 +541,9 @@ function Kit.ToggleRow(order, toggle, extras)
 		control.width = Kit.CONTROL_WIDTH
 		control.order = 2
 		rest.control = control
+		if extras.title then
+			Kit.SetTooltipTitle(control, extras.title)
+		end
 	elseif preview then
 		rest.controlSpace = { type = "description", name = " ", width = Kit.CONTROL_WIDTH, order = 2 }
 	end

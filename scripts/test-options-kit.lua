@@ -285,6 +285,18 @@ check(
 		and Hover(lr.args.row.args.cell2) == "",
 	"LabelRow's title names the control on hover only, and an untitled row keeps its blank title"
 )
+local reserve = Kit.ToggleRow(8, {
+	type = "toggle",
+	name = "Keep a Reserve",
+	get = function()
+		return true
+	end,
+}, { control = { type = "select", desc = "Gold to keep." }, title = "Gold Reserve" })
+local loose = Kit.SetTooltipTitle({ type = "select" }, "Amount")
+check(
+	Hover(reserve.args.control) == "Gold Reserve" and reserve.args.control.name == "" and Hover(loose) == "Amount",
+	"ToggleRow's title and SetTooltipTitle name a captionless control on hover"
+)
 local link = Kit.LinkRow(7, "Discord", "https://example.com")
 check(
 	link.args.cell1.width == 0.6
