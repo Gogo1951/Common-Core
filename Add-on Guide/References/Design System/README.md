@@ -68,7 +68,7 @@ On the Spacing Scale (Style Guide → SPACING SCALE). Menu-Kit's constants:
 | `ROW_INSET` | 8 | The plate's edge to a row |
 | `OPTION_INDENT` | 4 | Choice, toggle, item and value rows sit this much further in |
 | `FLYOUT_OVERLAP` | 8 | `ROW_INSET`: the flyout's edge sits this far inside its menu's, where a row's highlight ends, clear of the arrow, as the game's own sub-menus do (Style Guide → MENUS); it rises 8 (`FLYOUT_RISE`) so its first row meets the row that opened it |
-| `WINDOW_BODY_TOP` | 64 | A window's body starts here: the title's room, then two spacers' room. A window's text sits `EDGE` in on all four sides, the title's included (Style Guide → WINDOWS) |
+| `WINDOW_BODY_TOP` | 36 | A window's body starts here: right under the title's line and the 8 a row holds under its text. A window's text sits `EDGE` in on all four sides, the title's included (Style Guide → WINDOWS) |
 | `MIN_WIDTH` | 128 | |
 | Wrap caps | 320 / 256 | A description / a note, before it would widen the menu |
 

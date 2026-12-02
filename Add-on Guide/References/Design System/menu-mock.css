@@ -284,7 +284,7 @@
 	padding-top: 0;
 	padding-bottom: 0;
 	margin-top: 8px; /* With the panel's 8: the title's text 16 from the plate's top, as on every side */
-	margin-bottom: 36px; /* The body starts 64 from the top (Kit.WINDOW_BODY_TOP) */
+	margin-bottom: 8px; /* The body starts 36 from the top (Kit.WINDOW_BODY_TOP) */
 	align-items: center;
 }
 .gg-close {

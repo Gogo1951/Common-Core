@@ -15,10 +15,10 @@
   A window drawn on the plate (Style Guide → MENUS → Window-Menus) opens with
     { kind: "window", left: "Buff Duty", shortName: "GtG", onClose }
   (Kit.AddWindowHeader: "Title // Short Name" and the game's close button),
-  and ends with GG.optionsLine("Options", "flyoutKey"), a spacer, a separator
-  and the blue Options line with the arrow (Kit.AddOptionsLine). Laid out as
+  and ends with GG.optionsLine("Options", "flyoutKey"), the blue Options line
+  with the arrow right under the body (Kit.AddOptionsLine). Laid out as
   Menu-Kit lays out a window (Style Guide → WINDOWS): the title bar 16 down,
-  the body 64 down, 16 from the plate's edge to the text on every side.
+  the body 36 down, 16 from the plate's edge to the text on every side.
   plus the two kinds the Design System proposes, `item` and `value`
   (README → Proposed Kit Changes). Colors are ns.PALETTE keys (TITLE, INFO,
   BODY, HELP, TEXT, ON, OFF, SEPARATOR, MUTED, VALUE), a quality (q:poor … q:epic),
@@ -388,10 +388,10 @@
 		tip = null;
 	}
 
-	// A window's foot (Kit.AddOptionsLine, Kit.PlaceOptionsLine): a spacer, the separator, then the blue line with
-	// the arrow, opening flyouts[key], as a menu's Options row sits.
+	// A window's foot (Kit.AddOptionsLine, Kit.PlaceOptionsLine): the blue line with the arrow right under the
+	// body, no spacer or separator, opening flyouts[key].
 	function optionsLine(label, key) {
-		return [{ kind: "spacer" }, { kind: "separator" }, { kind: "action", left: label, submenu: key }];
+		return [{ kind: "action", left: label, submenu: key }];
 	}
 
 	window.GG = {

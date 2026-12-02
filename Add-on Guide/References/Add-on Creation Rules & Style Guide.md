@@ -919,9 +919,9 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 
 - **Laid out by the menus' numbers,** so every window spaces alike. Menu-Kit lays it out (below); a window never picks its own row height, gaps or margins.
 - **16 points from the plate's edge to the text on all four sides,** as in a menu. The title's text starts 16 down and 16 in, with the close button 16 from the right, centered on the title's line. A row holds 8 above and below its text, so rows sit 8 in from the plate, and the window ends 8 under its last row: 16 under that row's text, or 16 under bare text when that comes last. The bottom margin never changes with what the window shows.
-- **The body starts 64 points down:** the title's room, then two spacers' room.
+- **The body starts 36 points down,** right under the title's line and the 8 every row holds under its text, so the title reads as the window's first row.
 - **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 4 in from it (`Kit.WINDOW_LINE_INDENT`), so the window stays short.
-- **One line closes:** the foot is a menu's (MENUS → Groups), a spacer, the separator, then the Options line.
+- **The Options line follows the body directly,** with no spacer or separator above it.
 - **One type size.** Title, headings, rows and notes are the same size; they differ by color only.
 - **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
 - **Height is never rounded; width is a multiple of 16** (SPACING SCALE).
@@ -937,7 +937,7 @@ Drawn: `References/Design System/Windows and Tooltips.html`. Built: Menu-Kit's `
 A table of rows in a window (a list of characters, items or amounts in columns) reads the same in every add-on.
 
 - **Every line is a 28-point row:** the setting lines above the table, the column heads, each row and the Options line alike. No row is shorter or taller than the rest.
-- **The table follows the window's body rules:** it starts 64 down when it opens the body, and the table sits right under any setting lines above it.
+- **The table follows the window's body rules:** it starts 36 down when it opens the body, and the table sits right under any setting lines above it.
 - **Columns sit 32 points apart.**
 - **The name column opens with a check column:** 16 points for the check, then 4 points of room. The check marks the player's own row; every other row keeps the same room empty, so the names line up. The column's head starts where the names start, not at the check. The column is at least 208 points wide and grows to fit the longest name.
 - **Names are in class color, sorted A to Z,** with no row pinned to the top. A picker listing the same characters uses the same order.
@@ -1010,7 +1010,7 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 
 ### Window-Menus
 
-A small window drawn on the plate that stays open (Good to Go's Buff Duty) is one of the menus. Its header is the window title with the close button (WINDOWS, `Kit.AddWindowHeader`), then its body of window rows (`Kit.AddWindowRow`), then a spacer, a separator and a blue Options line in the rows' own font with the sub-menu arrow (`Kit.AddOptionsLine`, placed by `Kit.PlaceOptionsLine`), laid out as WINDOWS sets out. Hovering or clicking the line opens its flyout, overlapping the window by 8 points as any sub-menu does. Nothing on it is in a smaller font.
+A small window drawn on the plate that stays open (Good to Go's Buff Duty) is one of the menus. Its header is the window title with the close button (WINDOWS, `Kit.AddWindowHeader`), then its body of window rows (`Kit.AddWindowRow`), then, right under them, a blue Options line in the rows' own font with the sub-menu arrow (`Kit.AddOptionsLine`, placed by `Kit.PlaceOptionsLine`), laid out as WINDOWS sets out. Hovering or clicking the line opens its flyout, overlapping the window by 8 points as any sub-menu does. Nothing on it is in a smaller font.
 
 **Menu-Kit v2 draws all of these**; its calls are in `References/Design System/Mini-map Menus/Menu-Kit.md` → API.
 
