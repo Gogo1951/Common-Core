@@ -131,11 +131,7 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 **Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
 
-**Offer each next pass as a card with a Start button, never as a copy box.** Just before the final reply, call `mcp__ccd_session__start_session` once per next pass (if it isn't loaded, load it with `ToolSearch`): initiation `own_initiative`, context `fresh`, use_worktree `false`, title `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), a `background` of at least 80 characters saying which pass just finished in this folder and which pass this session runs next, and the prompt exactly the line below. `own_initiative` waits as a card and Start opens a new session with the prompt running in it. `user_asked` would start the session at once, so never use it here. Print the line as text only if calling the tool fails.
-
-```
-Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.
-```
+**Offer each next pass as a card with a Start button. A prompt for the maintainer to copy and paste is forbidden:** no fenced block, no "start it in a new session" with a link, no prompt text in the reply at all. Just before the final reply, call `mcp__ccd_session__start_session` once per next pass (if it isn't loaded, load it with `ToolSearch`): initiation `own_initiative`, context `fresh`, use_worktree `false`, title `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), a `background` of at least 80 characters saying which pass just finished in this folder and which pass this session runs next, and as the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.` `own_initiative` waits as a card and Start opens a new session with the prompt running in it. `user_asked` would start the session at once, so never use it here. If `start_session` can't be loaded or fails, make the card with `mcp__ccd_session__spawn_task` (same title and prompt, a one-sentence `tldr`). If both fail, the reply says in one line which pass is next and that the card couldn't be made — still no prompt to copy.
 
 ## Guide Feedback
 
