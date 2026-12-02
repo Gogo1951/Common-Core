@@ -13,11 +13,7 @@ Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any setting
 **A pass never edits the guide or a shared kit copy** (anything Common-Core's `addon-kits/` holds), not even to fix a defect in one, because the next sync puts Common-Core's version back and the fix is lost. When the add-on needs one changed:
 
 1. Say in one plain line what's wrong, e.g. *Two-line Examples run together; they need a blank line between them.*
-2. Give a block the maintainer pastes into a session launched in `~/Common-Core`, saying exactly what to change and why:
-
-```
-In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.
-```
+2. Offer a Common-Core card (Cards, below), titled `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
 
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
@@ -74,10 +70,10 @@ The items themselves follow in the pass's own order.
 
 ## Report format — fix prompts
 
-Each issue's fix prompt is copy-and-run ready: a fenced code block (no language tag) containing **only** the prompt text, beginning with `Issue N: short title` on its own line.
+Each issue's fix prompt follows its description as plain text, beginning with `Issue N: short title` on its own line. **Never put it in a fenced block:** it runs in this session through Batch apply, so there is nothing to copy.
 
 - Write it as direct instructions. It runs in this same session and can rely on the Style Guide and prior findings being in context.
-- Reference symbols, files, and APIs with inline backticks. **No fenced code blocks inside the prompt** — that breaks the outer block. Describe the change precisely enough to run rather than pasting a listing.
+- Reference symbols, files, and APIs with inline backticks. No code listings: describe the change precisely enough to run.
 - Every fix leaves the files it edits in StyLua-default formatting, and leaves every comment it touches true to the changed code — update or delete any comment the change makes stale, in the same edit.
 - Don't add explanatory comments the change doesn't require, and never edit a README (Standing scope); step 10 writes the durable *why* up from the code.
 
@@ -89,7 +85,7 @@ Each issue's fix prompt is copy-and-run ready: a fenced code block (no language 
 
 - `Apply all (Recommended)` — *every Issue and Feature above runs now, one at a time*
 - `Pick which ones` — *type the numbers, e.g. "1, 3, 4"*
-- `None for now` — *nothing changes; the prompts stay above to paste later*
+- `None for now` — *nothing changes; ask for any of them later by number*
 
 Drop `(Recommended)` from Apply all, and recommend Pick which ones, when any item is flagged as weak or as a UX change you'd rather the maintainer choose. Pasting prompts back, edited or not, works the same as picking them.
 
@@ -131,7 +127,17 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 **Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
 
-**Offer each next pass as a card with a Start button. A prompt for the maintainer to copy and paste is forbidden:** no fenced block, no "start it in a new session" with a link, no prompt text in the reply at all. Just before the final reply, call `mcp__ccd_session__start_session` once per next pass (if it isn't loaded, load it with `ToolSearch`): initiation `own_initiative`, context `fresh`, use_worktree `false`, title `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), a `background` of at least 80 characters saying which pass just finished in this folder and which pass this session runs next, and as the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.` `own_initiative` waits as a card and Start opens a new session with the prompt running in it. `user_asked` would start the session at once, so never use it here. If `start_session` can't be loaded or fails, make the card with `mcp__ccd_session__spawn_task` (same title and prompt, a one-sentence `tldr`). If both fail, the reply says in one line which pass is next and that the card couldn't be made — still no prompt to copy.
+**Offer each next pass as a card** (Cards, below), titled `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), with a `background` saying which pass just finished in this folder and which pass the card runs next, and the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
+
+## Cards
+
+**Anything meant for another session is a card with a Start button, never a block to copy and paste.** That covers the next pass, a kit or guide change, and Guide Feedback. No fenced prompt, no "paste this into a new session", no "start it in a new session" with a link or a file name: a reply that shows prompt text for the maintainer to carry over is wrong, however short. (Run-button `bash` blocks such as Copy to Other Flavors are commands, not prompts, and stay.)
+
+**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. A card for the next pass leaves `repository` out, so it opens in this folder. A **Common-Core card** (a kit or guide change, Guide Feedback) passes `repository` `Gogo1951/Common-Core`, and its prompt opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
+
+**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Both fail: say in one line what the card was for and that it couldn't be made, and still print no prompt.
+
+**The reply then says only what the cards are**, one line each (*Step 04 and Step 06 are ready to start, side by side.*), never their prompts.
 
 ## Guide Feedback
 
