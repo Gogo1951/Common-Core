@@ -1,6 +1,6 @@
 # Pass Preamble — Read This First
 
-Governs every pass prompt in this guide — numbered and optional alike. Feedback Triage, which maintains the guide, runs by its own rules. Each prompt opens by pointing here and then states only what is specific to it: its Pass Name, its write scope, and its own work. It sits on top of `CLAUDE.local.md`, the add-on rules (`References/Add-on CLAUDE.md`) every session in the folder already loads; what those say isn't repeated here.
+Governs every pass prompt in this guide — numbered and optional alike. Feedback Triage and Guide Alignment, which maintain the guide, run by their own rules. Each prompt opens by pointing here and then states only what is specific to it: its Pass Name, its write scope, and its own work. It sits on top of `CLAUDE.local.md`, the add-on rules (`References/Add-on CLAUDE.md`) every session in the folder already loads; what those say isn't repeated here.
 
 **Guide paths.** The guide is the Common-Core repo's `Add-on Guide/` folder on GitHub `main`. Every guide file a prompt names (`References/…`, `01 - Local Setup.md`) is relative to it, fetched as `CLAUDE.local.md` says, never read from a local copy; every other path is relative to the add-on folder.
 
