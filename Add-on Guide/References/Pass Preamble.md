@@ -13,7 +13,7 @@ Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any setting
 **A pass never edits the guide or a shared kit copy** (anything Common-Core's `addon-kits/` holds), not even to fix a defect in one, because the next sync puts Common-Core's version back and the fix is lost. When the add-on needs one changed:
 
 1. Say in one plain line what's wrong, e.g. *Two-line Examples run together; they need a blank line between them.*
-2. Offer a Common-Core card (Cards, below), titled `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
+2. Give a Common-Core block (Cards, below) holding: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
 
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
@@ -121,7 +121,7 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 | `Optional - Fix a Defect.md` | the pass its report names to re-run, or `08 - Prelaunch Review.md` |
 | `08 - Prelaunch Review.md`, verdict **Ready to tag** | `09 - Optional Create README.md`, `10 - Optional Create README-Technical.md` and `11 - Optional Create README-Testing.md`, then `12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
 | `12 - Create Release Notes & PR.md` | `13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
-| `13 - Post Merge Sanity Check.md`, something left out | `12 - Create Release Notes & PR.md`, for a follow-up PR; otherwise nothing |
+| `13 - Post Merge Sanity Check.md` | Nothing, ever: the cycle is done |
 
 **After step 3 the work runs in two branches, side by side:** 4 then 5, and 6 then 7, meeting at 8. `05 - Data Review.md` reads each client's tables from wago.tools and QuestieDB, so it needs no in-game test first; step 4 says whether it is worth running (`04 - Diagnostics Review.md` → phase 4).
 
@@ -131,13 +131,13 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 ## Cards
 
-**Anything meant for another session is a card with a Start button, never a block to copy and paste.** That covers the next pass, a kit or guide change, and Guide Feedback. No fenced prompt, no "paste this into a new session", no "start it in a new session" with a link or a file name: a reply that shows prompt text for the maintainer to carry over is wrong, however short. (Run-button `bash` blocks such as Copy to Other Flavors are commands, not prompts, and stay.)
+**The next pass is a card with a Start button.** **Anything for Common-Core (a kit or guide change, Guide Feedback) is one fenced block to copy**, opening with `Run this in a bare session launched in ~/Common-Core.` and holding everything that session needs, since it sees nothing from this one: the app won't start a Common-Core session from an add-on folder, so never try a card for it.
 
-**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. A card for the next pass leaves `repository` out, so it opens in this folder. A **Common-Core card** (a kit or guide change, Guide Feedback) passes `repository` `Gogo1951/Common-Core`, and its prompt opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
+**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out, so it opens in this folder.
 
-**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Both fail: say in one line what the card was for and that it couldn't be made, and still print no prompt.
+**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Both fail: give its prompt in a fenced block instead.
 
-**The reply then says only what the cards are**, one line each (*Step 04 and Step 06 are ready to start, side by side.*), never their prompts.
+**The reply then says only what the cards are**, one line each (*Step 04 and Step 06 are ready to start, side by side.*).
 
 ## Guide Feedback
 

@@ -51,7 +51,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 - **`10 - Optional Create README-Technical.md`** — Writes the code map every later pass reads first: where things live, how they connect, the traps. Then cleans up the code's comments, never its behavior. *Changes:* `README-Technical.md`, plus Lua comments outside `Includes/` and `Data/{Game}/`.
 - **`11 - Optional Create README-Testing.md`** — Writes a short, plain-English test plan for volunteer testers. A Ready-to-tag step 8 gives its prompt; run it again whenever testers need one. *Changes:* `README-Testing.md`.
 - **`12 - Create Release Notes & PR.md`** — Drafts player-facing notes for everything since the last release, plus the PR title, for one approval. Then checks the GitHub identity, branches from the freshest upstream `main`, commits, pushes and opens the PR with the notes as its body. Tagging stays manual. *Changes:* git and GitHub only, as `Gogo1951`, and nothing is pushed before you approve.
-- **`13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged. Checks that the folder and `main` now match, so nothing was left out of the release, and closes the release's Fixed issues. Offers whatever is still open (unsettled defects and questions, skipped data work, anything for the next run) as GitHub issues, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve.
+- **`13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged. Checks that the folder and `main` now match, so nothing was left out of the release, and closes the release's Fixed issues. Offers whatever is still open (unsettled defects and questions, skipped data work, anything for the next run) as GitHub issues, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. It ends the cycle: no next pass. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve.
 
 **Optional, whenever wanted:**
 
@@ -68,7 +68,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
 
-**A pass that spots a problem in the guide adds a Guide Feedback section** (Style Guide → GUIDE FEEDBACK); most have none. One that proposes a change ends with a card that starts a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies what you approve — **never the code session**, whose template denies guide writes.
+**A pass that spots a problem in the guide adds a Guide Feedback section** (Style Guide → GUIDE FEEDBACK); most have none. One that proposes a change ends with a block to copy into a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies what you approve — **never the code session**, whose template denies guide writes.
 
 ## Ground rules
 

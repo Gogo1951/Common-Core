@@ -46,7 +46,7 @@ The release workflow deliberately has no GitHub token; the comment in `package.y
 
 ## Changing something
 
-- **The Add-on Guide:** a pass that proposes a guide change ends with a card that starts a triage session in `~/Common-Core`, where `Add-on Guide/References/Guide Feedback Triage Prompt.md` applies what you approve and pushes it to `main`. The guide is public, so no real names, personal emails or user-named local paths go in it.
+- **The Add-on Guide:** a pass that proposes a guide change ends with a block to copy into a triage session in `~/Common-Core`, where `Add-on Guide/References/Guide Feedback Triage Prompt.md` applies what you approve and pushes it to `main`. The guide is public, so no real names, personal emails or user-named local paths go in it.
 - **Release or CI logic:** edit `.github/workflows/` here. Every add-on picks it up on its next run, so try a dry run (and a CI run on any add-on) afterwards.
 - **A shared file** (`addon-files/`): edit it here, then copy it into every add-on and commit there. `scripts/sync-addon-files.sh ../Magic-Eraser ../GogoLoot ...` does the copy. Until an add-on has the new copy, its CI fails the "Shared files match" check, which is the reminder.
 - **Issue forms:** edit them in `addon-files/.github/ISSUE_TEMPLATE/`, copy them into this repo's own `.github/ISSUE_TEMPLATE/` (which runs Common-Core's own "New issue" page), then sync the add-ons as above.
