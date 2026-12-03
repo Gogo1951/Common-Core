@@ -11,3 +11,8 @@
 
 - Edit only what the maintainer asked for. No unrequested trims, rewrites, drafts or new pages pushed to `main`.
 - A complaint about a session is fixed by deleting or loosening the rule that caused it, not by adding another rule.
+
+## Keep replies short
+
+- A few short lines: what changed, done. No walls of text, no recap of every edit.
+- A clear ask gets done, not followed up. No closing questions or "want me to also…".
