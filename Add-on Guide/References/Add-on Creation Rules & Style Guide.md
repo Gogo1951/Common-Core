@@ -1645,7 +1645,7 @@ On every PR and every push to `main`, Common-Core's CI checks that:
 
 ### Releases
 
-Push a tag. Common-Core's workflow refreshes `Includes/Libraries/` from `.pkgmeta`, commits that to `main`, moves the tag onto the commit, then uploads to CurseForge and Wago with the `CF_API_KEY` and `WAGO_API_TOKEN` secrets. Never add `GITHUB_OAUTH` or `GITHUB_API_TOKEN`; Common-Core's `package.yml` explains why. The GitHub release's notes are the draft release `12 - Create Release Notes & PR.md` saved, published by the maintainer when tagging. A manual **Run workflow** on "Package and release" in the Actions tab is always a dry run: it builds the zip and uploads nothing.
+Push a tag. Common-Core's workflow refreshes `Includes/Libraries/` from `.pkgmeta`, commits that to `main`, moves the tag onto the commit, then uploads to CurseForge and Wago with the `CF_API_KEY` and `WAGO_API_TOKEN` secrets. Never add `GITHUB_OAUTH` or `GITHUB_API_TOKEN`; Common-Core's `package.yml` explains why. The GitHub release's notes are the ones `12 - Create Release Notes & PR.md` drafted, pasted in by hand when tagging. A manual **Run workflow** on "Package and release" in the Actions tab is always a dry run: it builds the zip and uploads nothing.
 
 ### Line Endings
 
