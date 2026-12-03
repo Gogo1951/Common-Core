@@ -49,7 +49,7 @@ Exact skeleton. Include only sections that have items — an empty section is dr
 
 ## YYYY.MM.DD.A
 
-1-2 sentences on what changed, total.
+What changed, as a player would notice it.
 
 ### New Features
 

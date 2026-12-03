@@ -31,7 +31,7 @@ Bring every other locale into line with `enUS.lua`, which `06 - Copy Review.md` 
     - **Parse** — every touched file still parses and registers the correct locale code.
     If anything fails, fix it before finishing.
 
-4. **Report.** Open with a 2–3 sentence summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself. Keep prose lean.
+4. **Report.** Open with a summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself. Keep prose lean.
 
 ## When a value may stay English
 

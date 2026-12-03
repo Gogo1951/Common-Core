@@ -39,6 +39,6 @@ Do not touch code before Phase 3, and do not begin Phase 3 until the Phase 2 ans
 
 ## Report format
 
-Open with a 2–3 sentence summary: what was cleaned, what was consolidated or split, and the Phase 4 result. Keep prose lean.
+Open with a summary: what was cleaned, what was consolidated or split, and the Phase 4 result. Keep prose lean.
 
 Then the **before-and-after table**, the part that matters most: columns **Key | English Before | English After**, one row for **every `enUS.lua` key this pass changed**. Step 7 finds every other changed key itself. A new key shows `none` as Before; a removed key shows `none` as After; a renamed key shows `old → new` in the Key column. Quote both values exactly as they appear in the file, placeholders included. If this pass changed nothing, say so in one line.

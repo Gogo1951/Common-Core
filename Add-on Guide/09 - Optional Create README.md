@@ -59,13 +59,13 @@ One to three sentences, **255 characters max**, written to be found in CurseForg
 
 ### 3. Features
 
-No `## Features` header and no emoji list. Directly under the TL;DR, before Setup, one block per core feature, **five blocks at most**; a single-feature add-on has one. A core feature is a distinct reason to install. Anything smaller goes in Tips & Tricks, or nowhere.
+No `## Features` header and no emoji list. Directly under the TL;DR, before Setup, one block per core feature; a single-feature add-on has one. A core feature is a distinct reason to install. Anything smaller goes in Tips & Tricks, or nowhere.
 
 Each block, in this order:
 
 1. **`### Feature Name`** — the name the player sees in the add-on, in Title Case.
 2. **One image** — a screenshot (Image Handling) or an infographic (below).
-3. **Up to five bullets, a hard cap.** Fewer is better; don't make five when three would do. `* **Bullet Title** // ` and a benefit of one short sentence, two at most, never a run-on. Bullet titles in Title Case, no emojis, **250 characters at most per line** as written (`wc -m`). Every bullet is a reason to install, in the player's words, never how it works.
+3. **Bullets, one per real reason to install.** No filler to pad the count, and nothing real dropped to shrink it. `* **Bullet Title** // ` and the benefit, never a run-on. Bullet titles in Title Case, no emojis. Every bullet is a reason to install, in the player's words, never how it works.
 4. **A table**, only when it says something faster than bullets can (Good to Go's list of consumable macros).
 5. **`> Sample Messages`**, optional and usually left out: only when a line helps the pitch (below).
 
