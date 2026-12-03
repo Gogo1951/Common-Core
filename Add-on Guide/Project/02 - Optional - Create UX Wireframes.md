@@ -12,4 +12,4 @@ Run it whenever testers need a link. Nothing keeps the wireframe current between
 
 1. **Map every surface** per `Development/02 - UX Review.md` → phase 1, and find the last wireframe titled `{Add-on Name} UX Wireframes` per its phase 3. A rebuild replaces any Proposed view a UX Review left there; if that view still has changes with no choice made, say so in one line before publishing.
 
-2. **Draw and publish** per `Development/02 - UX Review.md` → Wireframe Build: **Current** only, plus the per-state views and the **Try this** lists. No change cards and no approvals. Give the maintainer the link, and tell them it stays private until they share it from the page's Share menu.
+2. **Draw and publish** per `Development/02 - UX Review.md` → Wireframe Build: **Current** only, plus the per-state views and the **Try this** lists. No change cards and no approvals. Running this pass is the maintainer's ask to update the testers' page, so publish once to `{Add-on Name} UX Wireframes` (Wireframe Build → Two pages), after checking the page in the scratchpad. Give the maintainer the link, and tell them it stays private until they share it from the page's Share menu.
