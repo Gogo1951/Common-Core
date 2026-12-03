@@ -104,8 +104,9 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
      | `_Vanilla.toc` | `11509` | Classic Era 1.15.9 |
      | `_Camelot.toc` | `16001` | WoW Forever 1.60.1 |
      | `_TBC.toc` | `20506` | TBC Anniversary 2.5.6 |
+     | `_Mainline.toc` | `120107` | Retail 12.1.7 |
 
-     **This table is the single home for the current target numbers**, all three on every add-on (Style Guide → TOC FILE FORMAT → Interface Versions). Session Prep sets numbers only and never creates, renames, or deletes a TOC — a missing target TOC is a Blocker for the pass to report — so an unsuffixed TOC gets the version token and nothing else, and a TOC for any other flavor keeps the number it declares. When targets change, the maintainer updates them here **and every flavor line of the Testing & Localization template in `Development/09 - Optional Create README.md`**, their one other live copy.
+     **This table is the single home for the current target numbers**, the first three on every add-on, and the Mainline row only where the add-on's master-list entry lists Mainline under **Extra TOCs** (Style Guide → TOC FILE FORMAT → Interface Versions). Session Prep sets numbers only and never creates, renames, or deletes a TOC — a missing target TOC is a Blocker for the pass to report — so an unsuffixed TOC gets the version token and nothing else, and a TOC for any other flavor keeps the number it declares. When targets change, the maintainer updates them here **and every flavor line of the Testing & Localization template in `Development/09 - Optional Create README.md`**, their one other live copy.
 
    Just make the edits; don't do them one prompt at a time across the session.
 

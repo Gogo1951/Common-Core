@@ -160,7 +160,7 @@ Per-add-on, change **only** the colored status emoji. The template's emojis are 
 
 **Section template (paste this, change only the emojis):**
 
-> 🔴 World of Warcraft // 12.1.0
+> 🔴 World of Warcraft // 12.1.7
 >
 > 🔴 Mists of Pandaria Classic // 5.5.4
 >
