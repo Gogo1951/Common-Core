@@ -1,4 +1,7 @@
 {
+  "permissions": {
+    "disableAutoMode": "disable"
+  },
   "hooks": {
     "SessionStart": [
       {
