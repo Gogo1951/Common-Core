@@ -1,11 +1,17 @@
 # Add-on Guide — Start Here
 
-This folder is the guide for building and maintaining Gogo1951's WoW add-ons: the prompts Claude runs, and the rules they enforce. It lives in [Common-Core](https://github.com/Gogo1951/Common-Core) under `Add-on Guide/`, beside the shared CI and release logic every add-on is built on. Four folders:
+This folder is the guide for building and maintaining Gogo1951's WoW add-ons: the prompts Claude runs, and the rules they enforce. It lives in [Common-Core](https://github.com/Gogo1951/Common-Core) under `Add-on Guide/`, beside the shared CI and release logic every add-on is built on.
 
-- **`Development/`** — the release pipeline, steps 01 to 13; run them in Claude, in the order below.
-- **`Project/`** — jobs for one add-on, run whenever wanted: setting up or checking its GitHub repo, drawing its windows for testers, fixing a defect.
+## The big picture
+
+**One release of one add-on is one cycle through `Development/`, steps 01 to 13, in order.** Step 1 sets the folder up; you then ask for the cycle's work in plain words and test it in game; steps 2 to 8 review and polish it; steps 9 to 11 write the READMEs; step 12 opens the release PR; step 13 closes the cycle out. `Project/` prompts are jobs you run on an add-on whenever you want them, and `Guide/` prompts keep this guide itself in order.
+
+- **`Development/`** — the release cycle, steps 01 to 13, run in the add-on's installed folder in the order the diagram shows.
+- **`Project/`** — jobs for one add-on, run in its installed folder whenever wanted: setting up or checking its GitHub repo, drawing its windows for testers, fixing a defect.
 - **`Guide/`** — the two prompts that maintain this guide, run in `~/Common-Core`: the monthly Guide Alignment and Guide Feedback Triage.
-- **`References/`** — what the steps consult or invoke: the **Pass Preamble** (the shared contract every pass prompt opens with), the Style Guide and its Build Reference (the rules), the master list (per-add-on facts), the permission template, the canonical files (`Data/Flavor.lua`, the other-client prune for `Features/Core.lua`, and a `LICENSE` template), `Add-on CLAUDE.md` (the rules every session in an add-on folder loads, which Session Prep copies in).
+- **`References/`** — what the steps consult or invoke: the **Pass Preamble** (the shared contract every pass prompt opens with), the Style Guide and its Build Reference (the rules), the master list (per-add-on facts), the permission template, the canonical files (`Data/Flavor.lua`, the other-client prune for `Features/Core.lua`, and a `LICENSE` template), `Add-on CLAUDE.md` (the rules every session in an add-on folder loads, which Session Prep copies in), and the Design System (the menus, options panels, chat lines and tooltips every add-on is built from, drawn and specced).
+
+**"Step N" always means a Development step.** Anywhere in this guide, a step number on its own (step 8, steps 4–7) is the `Development/` prompt with that number. `Project/` and `Guide/` prompts reuse those numbers but are never called steps: they are named with their folder (Project 02, Guide 01).
 
 Every pass prompt, in `Development/` and `Project/` alike, starts by reading `References/Pass Preamble.md` and then states only what is specific to it. Feedback Triage and Guide Alignment, which maintain the guide, run by their own rules. Rules shared by all passes live there, in `References/Add-on CLAUDE.md` or in the Style Guide, each in one place, never restated in a prompt.
 
@@ -21,23 +27,42 @@ Every guide path in these files (`References/…`, `Development/01 - Local Setup
 
 To run a pass, launch Claude Code in the add-on's installed folder and paste the prompt's contents, or point the session at the file: `Run the pass in Common-Core's Add-on Guide/Development/03 - Code Review.md on GitHub main: fetch it and treat it as the request.`
 
+A `Guide/` prompt runs in a session launched in `~/Common-Core` instead, read from the clone: `Run the Guide Alignment in Add-on Guide/Guide/01 - Monthly Guide Alignment.md: read it and treat it as the request.`
+
 ## Supported clients
 
-**Every add-on ships one TOC per client below.** Each TOC loads only its own flavor's complete data folder (Style Guide → DATA → Flavor Folders). Exact versions and interface numbers live in `Development/01 - Local Setup.md` → Session Prep.
+**Every add-on ships one TOC for each of the first three clients below.** MoP Classic is an optional extra: an add-on ships that TOC only when its master-list entry lists `Mists` under Extra TOCs (Style Guide → TOC FILE FORMAT → Flavor TOCs). Each TOC loads only its own flavor's complete data folder (Style Guide → DATA → Flavor Folders). Exact versions and interface numbers for the first three live in `Development/01 - Local Setup.md` → Session Prep.
 
 | Client | Install folder | TOC | What it is |
 |---|---|---|---|
 | Classic Era (1.15.x) | `_classic_era_` | `_Vanilla.toc` | Classic engine, Classic data. Season of Discovery runs on this client too, so its `Data/Discovery/` folder rides this TOC |
 | TBC Anniversary (2.5.x) | `_anniversary_` | `_TBC.toc` | Classic engine, TBC data |
 | WoW Forever (1.60.x) | `_forever_` | `_Camelot.toc` | **Retail engine, Classic Era data**, plus new content still being datamined: Retail for API behavior, Classic for items and spells (Style Guide → COMPATIBILITY) |
+| MoP Classic (5.5.x) | `_classic_` | `_Mists.toc` | **Optional extra.** The Mists of Pandaria Classic client, loading `Data/Mists/` |
 
-## The pipeline
+## Development — the release cycle
 
-Each step is one laser-focused job. Run them as the diagram shows, and skip an optional one when it has nothing to do. Each entry says what the step is for, then what it changes.
+Each step is one laser-focused job. Run them as the diagram shows, and skip an optional one when it has nothing to do.
+
+![The pass workflow: the optional GitHub Alignment & Cleanup (Project 01), then 01, then three optional jobs side by side (Paste In GitHub Issues, Address Reported Defects, Create New Features), then Preliminary Manual Testing with its iterate loop, then 02 and 03, then 04 → the optional 05 beside 06 → 07, meeting at Final Manual Testing with its iterate loop, then 08, then 09–11, 12 and 13](References/Pass%20Workflow.svg)
+
+### How the steps run
+
+**The steps run in the diagram's order, forward only.** Once step 12 opens the release PR and its checks pass, the release is closed: anything found after is a GitHub issue for the next cycle.
 
 **Reviews that only report: steps 2, 3 and 8** (and `Project/02 - Optional - Create UX Wireframes.md`). They never edit code; you get findings or feature prompts, each a self-contained prompt in a copy box, then a Batch prompt that runs them one at a time, checking each is clean before the next. Code changes only when you paste them or say go. **Reviews that fix their own area: steps 4–7**, each inside the files its entry names, and nowhere else.
 
-![The pass workflow: 01, then three optional jobs side by side (Paste In GitHub Issues, Address Reported Defects, Create New Features), then Preliminary Manual Testing with its iterate loop, then 02 and 03, then 04 → the optional 05 beside 06 → 07, meeting at Final Manual Testing with its iterate loop, then 08, then 09–11, 12 and 13](References/Pass%20Workflow.svg)
+**Steps 2–8 end with a copy-to-other-flavors Run button once the work is done** (Pass Preamble → Copy to Other Flavors): you mirror the working folder into the add-on's other installed clients, then test.
+
+**Each finished pass offers the next pass's prompt**, in the order the diagram shows (Pass Preamble → Next Pass): a prompt in a copy block you paste into a new session when you're ready. No pass ever starts the next one for you. Step 5 needs no in-game test first. Start step 8 once step 7, and step 5 if it ran, are done and you've tested in game.
+
+**After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
+
+**Every step ends with Guide Feedback** (Style Guide → GUIDE FEEDBACK): anything you asked for that the guide disagrees with, in a copy box you paste into a **session in `~/Common-Core`**, where `Guide/02 - Feedback Triage.md` applies it — **never the code session**, whose template denies guide writes.
+
+### The steps
+
+Each entry says what the step is for, then what it changes.
 
 - **`Development/01 - Local Setup.md`** — **Run in full in the cycle's first code session, before anything else.** Every other session (a Next Pass prompt, a plain request, Fix a Defect, steps 12 and 13) runs only its Prep 0, since the full prep would overwrite the cycle's changes; `Project/01 - GitHub Alignment & Cleanup.md` needs only Prep 0 too. Sets the session's permissions, pulls the latest `main` and libraries down, and opens the folder in Sublime Text. *Changes:* the add-on's `.claude/settings.local.json`, its TOCs' version and interface lines, its READMEs and scaffolding files, its libraries, and its git wiring (no commits).
 - **Paste In GitHub Issues · Address Reported Defects · Create New Features** — Optional, side by side, no prompt files: the cycle's work, asked for in plain words in a session after step 1. Paste in GitHub issues, describe a defect, or ask for a new feature. Once it's done, step 2 onward checks it was all done right. *Changes:* whatever the work needs.
@@ -54,26 +79,20 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 - **`Development/12 - Create Release Notes & PR.md`** — Drafts player-facing notes for everything since the last release, plus the PR title, for one approval. Then checks the GitHub identity, branches from the freshest upstream `main`, commits, pushes and opens the PR with the notes as its body. Tagging stays manual. *Changes:* git and GitHub only, as `Gogo1951`, and nothing is pushed before you approve.
 - **`Development/13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged: clean up, document, close out. Closes the release's Fixed issues and offers whatever is still open (unsettled defects and questions) as GitHub issues for the next cycle, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. It ends the cycle: no next pass. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve. Never code.
 
-**In `Project/`, whenever wanted:**
+## Project — whenever wanted
+
+Jobs for one add-on, run in its installed folder, outside the cycle's order. The diagram shows Project 01 first because a new add-on starts there.
 
 - **`Project/01 - GitHub Alignment & Cleanup.md`** — Starts a new add-on, or checks an existing one. For a new add-on it builds a complete, loadable skeleton on Common-Core. For an existing one it checks GitHub for every scaffolding file and repo setting. *Changes:* the new add-on's folder; for an existing add-on nothing local, with missing settings given as Run-button commands and corrected files as blocks to paste into GitHub.
 - **`Project/02 - Optional - Create UX Wireframes.md`** — Draws every window exactly as it is now, as a clickable private page to share with testers, at step 2's link. Nothing is proposed. *Changes:* nothing.
 - **`Project/03 - Optional - Fix a Defect.md`** — Testing found something broken? Describe it in plain words (or paste the error) and it fixes it, then tells you which passes to re-run, usually none. *Changes:* whatever the fix needs, never the READMEs.
 
-**In `Guide/`, maintaining this guide:**
+## Guide — maintaining this guide
+
+Run in a session launched in `~/Common-Core`, never in an add-on folder.
 
 - **`Guide/01 - Monthly Guide Alignment.md`** — The guide's monthly retro, in a session launched in `~/Common-Core`. Asks what's working and what isn't, checks every file for rules that contradict or repeat each other or point at text that's gone, and reports each finding as a prompt, then a Batch. *Changes:* nothing until you say go; then the guide docs, committed and pushed to Common-Core `main`.
 - **`Guide/02 - Feedback Triage.md`** — Folds pasted Guide Feedback into these docs without asking, in a session launched in `~/Common-Core`. *Changes:* the guide docs, committed and pushed to Common-Core `main`.
-
-**Steps 2–8 end with a copy-to-other-flavors Run button once the work is done** (Pass Preamble → Copy to Other Flavors): you mirror the working folder into the add-on's other installed clients, then test.
-
-**Each finished pass offers the next pass's prompt**, in the order the diagram shows (Pass Preamble → Next Pass): a prompt in a copy block you paste into a new session when you're ready. No pass ever starts the next one for you. Step 5 needs no in-game test first. Start step 8 once step 7, and step 5 if it ran, are done and you've tested in game.
-
-**After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
-
-**Every step ends with Guide Feedback** (Style Guide → GUIDE FEEDBACK): anything you asked for that the guide disagrees with, in a copy box you paste into a **session in `~/Common-Core`**, where `Guide/02 - Feedback Triage.md` applies it — **never the code session**, whose template denies guide writes.
-
-**The steps run in the diagram's order, forward only.** Once step 12 opens the release PR and its checks pass, the release is closed: anything found after is a GitHub issue for the next cycle.
 
 ## Ground rules
 
