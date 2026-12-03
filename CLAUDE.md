@@ -14,5 +14,6 @@
 
 ## Keep replies short
 
-- A few short lines: what changed, done. No walls of text, no recap of every edit.
+- Did exactly what was asked, nothing to add? Reply 👍 and nothing else.
+- Otherwise a few short lines. No walls of text, no recap of every edit.
 - A clear ask gets done, not followed up. No closing questions or "want me to also…".
