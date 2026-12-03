@@ -1,8 +1,8 @@
 # WoW Add-on README-Technical Generation (Editing, `README-Technical.md`)
 
-**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `README-Technical generation`. Write scope: **`README-Technical.md` only.** The code and its comments are never touched.
+**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `README-Technical generation`. Write scope: **`README-Technical.md` only**, plus the comments Restore Cut Documentation puts back. Code is never touched.
 
-**This prompt is the request.** Pasted on its own, it means: run the whole pass now and bring the launch folder's `README-Technical.md` up to date by the rules below. Never ask whether to run it.
+**This prompt is the request.** Pasted on its own, it means: run the whole pass now and run Restore Cut Documentation, then bring the launch folder's `README-Technical.md` up to date by the rules below. Never ask whether to run it.
 
 **The reader is Claude.** Every pass reads this doc first as its map of the code (Pass Preamble → Read first), so write what saves the next session a cold read: where things live, how they connect, and what the code can't say for itself — the reasons behind a design and the traps a change would walk into. That *why* is drawn from the code's comments, which stay where they are (Style Guide → COMMENTS). Nothing here is for human contributors or players.
 
@@ -11,6 +11,15 @@
 **Style Guide sections, only these** (the Preamble allows it): REPOSITORY LAYOUT, DATA → Default-Settings.lua, SAVED VARIABLES, COMMENTS, LUA 5.1 → Offline Tests, OPTIONS PANEL → Combat Guard, COMMON-CORE, README-NOTES.
 
 **Code:** the files the update below needs. In `Diagnostics/`, only `Manifests.lua`; the rest is the copied framework.
+
+## Restore Cut Documentation (remove after 2027-01-03)
+
+Run first, every time until the date above. Earlier passes cut real documentation; put it back:
+
+1. `git log --since=2026-11-20 -p` over `README-Technical.md` and every Lua file outside `Includes/` finds every removed or shortened comment and every removed doc line.
+2. **Comments.** Each removed or shortened comment that explains why (a trap, a coupling, a constraint, a design reason, a maintainer's choice) and still matches today's code goes back at that code as it was. Comments only, never code.
+3. **The doc.** Take the longest `README-Technical.md` from that window as the starting point for the update below, keeping every section, Pitfall and line that still holds against today's code.
+4. **Verify.** `stylua --syntax lua51`, `luac -p` and luacheck on every touched Lua file, and each file's code unchanged: the `luac5.1 -l -l -p` listing of its `luac5.1 -s` output (written to `${TMPDIR:-/tmp}`, never the add-on folder) is identical before and after once `<?:N,M>` line pairs and `0x…` addresses are masked (`sed -E 's/<\?:[0-9]+,[0-9]+>/<?>/; s/0x[0-9a-f]+/0x/g'`).
 
 ## Update From the Diff
 
@@ -83,4 +92,4 @@ Bullets. Each is a trap someone has hit, or plausibly could, in *this* codebase,
 
 ## Report
 
-Briefly: which doc sections changed, or that the doc was rebuilt.
+Briefly: how many comments and doc lines Restore Cut Documentation brought back, then which doc sections changed, or that the doc was rebuilt.
