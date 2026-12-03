@@ -40,10 +40,10 @@ The roles are `ns.PALETTE` (Style Guide → COLORS). In a menu:
 | TITLE | `FFD100` | Every heading: the header, feature titles, sections. The row highlight, at 16%. |
 | INFO | `00BBFF` | Everything you click that isn't a setting: Toggle, Open, Erase, Clear, the Options row. |
 | BODY | `FFFFFF` | Descriptions, setting names, read-out labels, choices not picked. |
-| TEXT | `FFFFFF` | A toggle that's on; the comma in More Features' count. |
-| VALUE | `FFFF99` | What a setting is set to: the value beside a picker's arrow, the picked choice inside it, counts, numbers and read-backs. |
+| TEXT | `FFFFFF` | A toggle's name, On or Off; the comma in More Features' count. |
+| VALUE | `FFFF99` | What a setting is set to: the value beside a picker's arrow, the picked choice inside it, counts, numbers and read-backs. Never on anything the game colors: qualities, classes, player names and items keep their own colors. |
 | ON | `33CC33` | On, Active, and a success line. |
-| MUTED | `808080` | Off, Paused, any state that isn't acting, even when it's a picked value; a toggle that's off; notes; the version. |
+| MUTED | `808080` | Off, Paused, any state that isn't acting, even when it's a picked value; a toggle's Off (never its name); notes; the version. |
 | SEPARATOR | `AAAAAA` | The separator line, at 35%. Never a state word. |
 | OFF | `CC3333` | Not used in menus. Off is gray: an off feature sits back, it isn't an error. |
 | HELP | `CCCCCC` | Not in menu rows; notes are MUTED. |
@@ -91,7 +91,7 @@ Menu-Kit's row kinds (Style Guide → MINIMAP MENU → Row Kinds) plus the two M
 | `description` | BODY, wraps at 320 | — | What a feature does. With `leftColor = "ON"`, a success line. |
 | `note` | MUTED, wraps at 256 | — | A reason, an empty list, *N more* |
 | `action` | Label, INFO | Nothing, what it touches in VALUE, or the button's kept click in MUTED | Toggle, Open, Erase, Clear, Options: one click, one job |
-| `toggle` | Name; MUTED while off | On ON / Off MUTED | A setting's switch |
+| `toggle` | Name, TEXT whether On or Off | On ON / Off MUTED | A setting's switch |
 | `choice` | Check when picked, its empty room otherwise; then the name, VALUE when picked, BODY otherwise; an Off choice MUTED | Nothing, or the value in a list of values (same colors) | One of a set |
 | `separator`, `spacer` | — | — | A line; a line's room |
 | `item` *(Menu-Kit v2)* | Icon, name in its quality color, `x4` count | A value, count, ratio or slot | An item the add-on acts on or lists. Hover shows the item. Option indent. |
@@ -119,7 +119,7 @@ Built from the components, in the order a menu runs top to bottom. **See them li
 
 ## Wave 1: The Six Mini-map Buttons
 
-Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mini-map Menus/` saying every row, click and string, and a GitHub issue in its repo tracking the work. **They are the maintainer's work orders** (Style Guide → MINIMAP MENU): the UX Review draws one as the add-on's Proposed menu, and no other pass acts on one. The maintainer's order of work: the kit, then Tracking Eye (which proves it), then smallest to largest.
+Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mini-map Menus/` saying every row, click and string, and a GitHub issue in its repo tracking the work. **They are the maintainer's work orders** (Style Guide → MINIMAP MENU): the UX Review draws one as the add-on's Proposed menu, and no other pass acts on one. A spec never outranks the maintainer: what they changed or took out stays that way, and the spec line that disagrees is proposed for change in Guide Feedback. The maintainer's order of work: the kit, then Tracking Eye (which proves it), then smallest to largest.
 
 **Tracking Eye's menu** is the one every conversion follows row for row, read on GitHub: its clicks on their rows, More Features, the Features section and one refresh. The kit itself comes from Common-Core's `addon-kits/Menu-Kit/` (Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu).
 
