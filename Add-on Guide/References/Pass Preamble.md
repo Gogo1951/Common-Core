@@ -1,12 +1,12 @@
 # Pass Preamble — Read This First
 
-Governs every pass prompt in this guide — numbered and optional alike. Feedback Triage and Guide Alignment, which maintain the guide, run by their own rules. Each prompt opens by pointing here and then states only what is specific to it: its Pass Name, its write scope, and its own work. It sits on top of `CLAUDE.local.md`, the add-on rules (`References/Add-on CLAUDE.md`) every session in the folder already loads; what those say isn't repeated here.
+Governs every pass prompt in this guide, in `Development/` and `Project/` alike. Feedback Triage and Guide Alignment, which maintain the guide, run by their own rules. Each prompt opens by pointing here and then states only what is specific to it: its Pass Name, its write scope, and its own work. It sits on top of `CLAUDE.local.md`, the add-on rules (`References/Add-on CLAUDE.md`) every session in the folder already loads; what those say isn't repeated here.
 
-**Guide paths.** The guide is the Common-Core repo's `Add-on Guide/` folder on GitHub `main`. Every guide file a prompt names (`References/…`, `01 - Local Setup.md`) is relative to it, fetched as `CLAUDE.local.md` says, never read from a local copy; every other path is relative to the add-on folder.
+**Guide paths.** The guide is the Common-Core repo's `Add-on Guide/` folder on GitHub `main`. Every guide file a prompt names (`References/…`, `Development/01 - Local Setup.md`) is relative to it, fetched as `CLAUDE.local.md` says, never read from a local copy; every other path is relative to the add-on folder.
 
 ## Permissions
 
-**Start with Prep 0** (`01 - Local Setup.md` → Session Prep), however the pass was started; the cycle's first code session runs the whole prep instead. It brings this folder's permissions, session rules and kits up to date. Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any settings file, and never write anything to `~/Common-Core`. Whatever its write scope, a pass may write the add-on's `README-Notes.md` as Style Guide → README-NOTES directs: to record an exception the maintainer keeps or a feature they took out or tabled, or to move a legacy `## Decisions` entry to its new home; whatever writes it then says in one line what it added or changed, and never prints the file. The local copy keeps it across the cycle's sessions (only the cycle's first, full Session Prep replaces it with `main`'s), and step 12 commits it with the release like any other change. Never set the Bash tool's `dangerouslyDisableSandbox`: the template runs the sandbox in strict mode, which ignores it. Reads and `git diff`/`status`/`log` work inside the sandbox, and a call made only of `git`, `gh` or `open` commands runs outside it on its own — but a `cd`, a pipe, a redirect, or a `$(...)` or heredoc anywhere in the call keeps all of it sandboxed, where `git config` can't write and `gh` fails TLS. Run those as bare calls. A command the sandbox blocks gets reported, never worked around. If an approval prompt appears mid-pass, stop and follow `01 - Local Setup.md` → What a prompt means now. A pass whose write scope is "nothing" denies any write prompt outright.
+**Start with Prep 0** (`Development/01 - Local Setup.md` → Session Prep), however the pass was started; the cycle's first code session runs the whole prep instead. It brings this folder's permissions, session rules and kits up to date. Beyond Prep 0's render (`Development/01 - Local Setup.md`), never create or edit any settings file, and never write anything to `~/Common-Core`. Whatever its write scope, a pass may write the add-on's `README-Notes.md` as Style Guide → README-NOTES directs: to record an exception the maintainer keeps or a feature they took out or tabled, or to move a legacy `## Decisions` entry to its new home; whatever writes it then says in one line what it added or changed, and never prints the file. The local copy keeps it across the cycle's sessions (only the cycle's first, full Session Prep replaces it with `main`'s), and step 12 commits it with the release like any other change. Never set the Bash tool's `dangerouslyDisableSandbox`: the template runs the sandbox in strict mode, which ignores it. Reads and `git diff`/`status`/`log` work inside the sandbox, and a call made only of `git`, `gh` or `open` commands runs outside it on its own — but a `cd`, a pipe, a redirect, or a `$(...)` or heredoc anywhere in the call keeps all of it sandboxed, where `git config` can't write and `gh` fails TLS. Run those as bare calls. A command the sandbox blocks gets reported, never worked around. If an approval prompt appears mid-pass, stop and follow `Development/01 - Local Setup.md` → What a prompt means now. A pass whose write scope is "nothing" denies any write prompt outright.
 
 ## Kits and the guide change only in Common-Core
 
@@ -16,7 +16,7 @@ Governs every pass prompt in this guide — numbered and optional alike. Feedbac
 2. Add it as an item in this step's Guide Feedback (below), naming the file under `addon-kits/` or `Add-on Guide/`.
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
-**Session Prep's Prep 0 copies Common-Core's kits over the add-on's at the start of every session** (`01 - Local Setup.md`), so a pass always works on the current kits and never asks the maintainer to sync one.
+**Session Prep's Prep 0 copies Common-Core's kits over the add-on's at the start of every session** (`Development/01 - Local Setup.md`), so a pass always works on the current kits and never asks the maintainer to sync one.
 
 ## Read first
 
@@ -24,7 +24,7 @@ Governs every pass prompt in this guide — numbered and optional alike. Feedbac
 - `References/Style Guide - Build Reference.md` — the same rules for building options rows and diagnostics; read it when your prompt names it.
 - `References/Gogo Add-ons Complete List.md` — per-add-on facts (status, names, IDs, links, categories, markers, slash commands). Note the add-on's row. If its Status is Retired, stop and ask the maintainer before any work, unless they already named this add-on for this pass (Complete List → Active and retired).
 - The add-on's `README-Notes.md` — where it departs from the guide; Style Guide → README-NOTES says how it binds the pass. An add-on without one has no exceptions.
-- The add-on's `README-Technical.md`, when it has more than the step-00 stub — the map of the code that step 10 writes for Claude: where things live, how they connect, the traps. Read it before the code, and let it tell you where to look. It never stands in for reading the code a finding rests on, and where the two disagree the code wins (Standing scope).
+- The add-on's `README-Technical.md`, when it has more than the scaffold's stub — the map of the code that step 10 writes for Claude: where things live, how they connect, the traps. Read it before the code, and let it tell you where to look. It never stands in for reading the code a finding rests on, and where the two disagree the code wins (Standing scope).
 
 **Do not reconstruct any of these from memory.** If one can't be read, say so and stop rather than working from what you remember of it.
 
@@ -54,10 +54,10 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 - **What the maintainer asked for this cycle is settled.** Before any finding, question or prompt, read what this session did and the cycle's record: the working tree, the commits since the last release tag, `README-Notes.md`. No finding, question, fix or feature prompt undoes, re-asks or "restores" any of it, even where a guide rule or a design spec says otherwise; that rule or spec is what's wrong, and Guide Feedback proposes changing it. **A feature the maintainer took out stays out:** no pass proposes, builds or ships it again, and the pass that saw it taken out records it under `## Rejected Ideas` (Style Guide → README-NOTES). **A feature the maintainer tabled, or asked to make a ticket for, stays out until they ask for it by name:** the session that hears it takes out whatever of it was built, writes its line under `## Tabled` at once (Style Guide → README-NOTES), and no pass proposes, draws, builds or ships it, in this cycle or any later one.
 - **Only the launch folder exists.** A pass works in the add-on folder Claude Code was launched in (the scaffold: the folder it creates), reading only this guide and the web beside it. Every other folder on disk — this add-on's copies in the other game clients, every `WTF` folder, every other add-on — doesn't exist for it: never list, read, compare, sync, or mention one, and never spend a thought, finding, question, or fix prompt on one. The Copy to Other Flavors block below is the one exception, and the maintainer runs it. Whether those copies are current is the maintainer's business. The other exception is what the maintainer hands over or asks for in so many words, in this session (an uploaded report, a look at saved variables): the template can read the other copies and `WTF` for exactly that, so do what was asked, nothing more.
 - **READMEs are frozen until steps 9–11.** Until those steps run, the code is the only record of what the add-on does. No pass or fix prompt writes `README.md`, `README-Technical.md` or `README-Testing.md` except the step that owns it, and none flags, asks about, or reconciles anything because a README says otherwise: one that disagrees with the code is out of date, and its own step rewrites it from the code. A pass that reads `README.md` reads it for what players are told, never as a record of how the code works. Every pass reads `README-Technical.md` as its map (Read first), and a stale line in it is ignored, never reported. `README-Notes.md` is the exceptions record, not a README here.
-- **Every current target has its own flavor TOC, declaring the number `01 - Local Setup.md` Session Prep's Prep 2 gives it.** Every pass that reads the TOCs checks this. A missing TOC is a **Blocker**, since that client never sees the add-on, and so is an unsuffixed one, since the rule is one TOC per flavor (Style Guide → TOC FILE FORMAT → Flavor TOCs). Never look the numbers up externally.
+- **Every current target has its own flavor TOC, declaring the number `Development/01 - Local Setup.md` Session Prep's Prep 2 gives it.** Every pass that reads the TOCs checks this. A missing TOC is a **Blocker**, since that client never sees the add-on, and so is an unsuffixed one, since the rule is one TOC per flavor (Style Guide → TOC FILE FORMAT → Flavor TOCs). Never look the numbers up externally.
 - **The flavor set is every current target** (Classic Era with Season of Discovery, WoW Forever, TBC Anniversary) **plus any other flavor the add-on ships a TOC for.** Fewer TOCs is the Blocker above, not a narrower scope. When a finding is client-specific, say which flavor.
 - **Line endings are a closed subject** — never inspected, measured, restored, or reported, in any form. Common-Core's CI owns them (Style Guide → COMMON-CORE → Line Endings).
-- **Optional passes (steps 0, 5, 9, 10, 11 and the `Optional - …` prompts) are never launch gates.**
+- **Optional passes (steps 5, 9, 10 and 11, and everything in `Project/`) are never launch gates.**
 
 ## Report format — skim list
 
@@ -95,7 +95,7 @@ No Apply question follows it; "go" in this session runs every prompt by the same
 
 ## Copy to Other Flavors
 
-In steps 2–8 and `Optional - Fix a Defect.md` this command means "the work is done, go test." It comes once the edits are finished, never beside prompts still to run:
+In steps 2–8 and `Project/03 - Optional - Fix a Defect.md` this command means "the work is done, go test." It comes once the edits are finished, never beside prompts still to run:
 
 - **A report with fix or feature prompts carries no copy command.** Once the prompts have run, the reply gives the one-line statuses, says the prompts are done, and ends with the command.
 - **A report with none** ends with the command, just before Guide Feedback, when the pass itself edited files (Diagnostics, Data, Copy and Localization Reviews), and leaves it out when nothing changed.
@@ -114,22 +114,22 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 | Pass done | Prompt for |
 |---|---|
-| `02 - UX Review.md` | `03 - Code Review.md` |
-| `03 - Code Review.md` | `04 - Diagnostics Review.md` and `06 - Copy Review.md`, side by side |
-| `04 - Diagnostics Review.md` | `05 - Data Review.md` when phase 4 says yes, else nothing |
-| `06 - Copy Review.md` | `07 - Localization Review.md` |
-| `07 - Localization Review.md` | `08 - Prelaunch Review.md`, with one line: start it once any Data Review session has finished too |
-| `08 - Prelaunch Review.md`, verdict **Not ready** | Nothing: once its chosen fixes have run, it checks again **in this same session** and gives its new verdict |
-| `Optional - Fix a Defect.md` | the pass its report names to re-run, else nothing: the cycle carries on from the step it was on |
-| `08 - Prelaunch Review.md`, verdict **Ready to tag** | `09 - Optional Create README.md`, `10 - Optional Create README-Technical.md` and `11 - Optional Create README-Testing.md`, then `12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
-| `12 - Create Release Notes & PR.md` | `13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
-| `13 - Post Merge Sanity Check.md` | Nothing, ever: the cycle is done |
+| `Development/02 - UX Review.md` | `Development/03 - Code Review.md` |
+| `Development/03 - Code Review.md` | `Development/04 - Diagnostics Review.md` and `Development/06 - Copy Review.md`, side by side |
+| `Development/04 - Diagnostics Review.md` | `Development/05 - Data Review.md` when phase 4 says yes, else nothing |
+| `Development/06 - Copy Review.md` | `Development/07 - Localization Review.md` |
+| `Development/07 - Localization Review.md` | `Development/08 - Prelaunch Review.md`, with one line: start it once any Data Review session has finished too |
+| `Development/08 - Prelaunch Review.md`, verdict **Not ready** | Nothing: once its chosen fixes have run, it checks again **in this same session** and gives its new verdict |
+| `Project/03 - Optional - Fix a Defect.md` | the pass its report names to re-run, else nothing: the cycle carries on from the step it was on |
+| `Development/08 - Prelaunch Review.md`, verdict **Ready to tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, then `Development/12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
+| `Development/12 - Create Release Notes & PR.md` | `Development/13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
+| `Development/13 - Post Merge Sanity Check.md` | Nothing, ever: the cycle is done |
 
-**After step 3 the work runs in two branches, side by side:** 4 then 5, and 6 then 7, meeting at 8. `05 - Data Review.md` reads each client's tables from wago.tools and QuestieDB, so it needs no in-game test first; step 4 says whether it is worth running (`04 - Diagnostics Review.md` → phase 4).
+**After step 3 the work runs in two branches, side by side:** 4 then 5, and 6 then 7, meeting at 8. `Development/05 - Data Review.md` reads each client's tables from wago.tools and QuestieDB, so it needs no in-game test first; step 4 says whether it is worth running (`Development/04 - Diagnostics Review.md` → phase 4).
 
 **Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
 
-**Offer each next pass as a copy block** (Copy blocks, below), headed `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
+**Offer each next pass as a copy block** (Copy blocks, below), headed `Step {NN} - {Prompt Name}` from the prompt file's name without its folder or `.md` (`Development/06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt exactly: `Run the pass in Common-Core's Add-on Guide/Development/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
 
 ## Copy blocks
 

@@ -10,7 +10,7 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
 
 ## Which app runs what — read this first
 
-- **Claude Code** (Terminal, or the desktop app's Claude Code) is where **code sessions** run — every numbered step and the `Optional - …` passes, each launched **in the add-on's installed folder** (e.g. `/Applications/World of Warcraft/_classic_era_/Interface/AddOns/MagicEraser`). Claude Code is the only app that reads the permission template. With the template loaded (either path below), these sessions never prompt for a read, and prompt for a write only outside the add-on folder.
+- **Claude Code** (Terminal, or the desktop app's Claude Code) is where **code sessions** run — every prompt in `Development/` and `Project/`, each launched **in the add-on's installed folder** (e.g. `/Applications/World of Warcraft/_classic_era_/Interface/AddOns/MagicEraser`). Claude Code is the only app that reads the permission template. With the template loaded (either path below), these sessions never prompt for a read, and prompt for a write only outside the add-on folder.
 - **Guide maintenance** — the Feedback Triage and Guide Alignment passes — runs in a session launched in `~/Common-Core`, the guide's local clone: Claude Code started there with no template, or Cowork with the folder connected. **Neither reads the add-on permission template; the clone's own checked-in `.claude/settings.json` pre-approves guide work** (Cowork's Allow dialogs are the app's own layer, which no settings file suppresses), so never run permission setup there, and never judge the template by prompts seen there.
 
 ## How the template loads — two scoped paths
@@ -55,7 +55,7 @@ The single source for the actual JSON is `References/Permission Template.json` �
 
 ## Session Prep — Claude runs this at the start of every code session
 
-Its steps are Prep 0 to Prep 5, the names used across the guide, so they never mix with the pipeline's step numbers. **Run all of it only in the cycle's first code session** (the first since the last release merged). **Every other session runs only Prep 0**: one started from a Next Pass prompt (Pass Preamble → Next Pass), a plain request, `Optional - Fix a Defect.md`, steps 12 and 13, and any pass started by hand mid-cycle. The rest already ran in this folder this cycle, and Prep 1 would overwrite everything the cycle changed. Prep 0 always runs.
+Its steps are Prep 0 to Prep 5, the names used across the guide, so they never mix with the pipeline's step numbers. **Run all of it only in the cycle's first code session** (the first since the last release merged). **Every other session runs only Prep 0**: one started from a Next Pass prompt (Pass Preamble → Next Pass), a plain request, `Project/03 - Optional - Fix a Defect.md`, steps 12 and 13, and any pass started by hand mid-cycle. The rest already ran in this folder this cycle, and Prep 1 would overwrite everything the cycle changed. Prep 0 always runs.
 
 0. **Render / heal the permission file and the session rules, and refresh the shared kits and files, from GitHub `main`.** From the add-on folder, run these exactly, as two separate calls:
 
@@ -85,7 +85,7 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
    rm -f CHANGELOG.md
    ```
 
-   A folder without `.git` first runs `git init -q -b main && git remote add origin https://github.com/Gogo1951/Repo-Name.git` as its own call. The first two lines stay all `git`, with no loop, `if`, `cd` or redirect, because only an all-`git` call runs outside the sandbox, and git must write `.git/`. `git checkout-index -a -q` writes back only the files missing from disk, never overwriting one. **No commits here, ever**: authorship is configured and verified only inside step 12's identity gate (`12 - Create Release Notes & PR.md`). The checkout puts `main`'s kit and shared-file copies back, so run Prep 0's kit line again after it.
+   A folder without `.git` first runs `git init -q -b main && git remote add origin https://github.com/Gogo1951/Repo-Name.git` as its own call. The first two lines stay all `git`, with no loop, `if`, `cd` or redirect, because only an all-`git` call runs outside the sandbox, and git must write `.git/`. `git checkout-index -a -q` writes back only the files missing from disk, never overwriting one. **No commits here, ever**: authorship is configured and verified only inside step 12's identity gate (`Development/12 - Create Release Notes & PR.md`). The checkout puts `main`'s kit and shared-file copies back, so run Prep 0's kit line again after it.
 
 2. **Normalize the add-on's TOCs** in this working copy — every `.toc` in the folder — directly and without asking for confirmation:
 
@@ -105,7 +105,7 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
      | `_Camelot.toc` | `16001` | WoW Forever 1.60.1 |
      | `_TBC.toc` | `20506` | TBC Anniversary 2.5.6 |
 
-     **This table is the single home for the current target numbers**, all three on every add-on (Style Guide → TOC FILE FORMAT → Interface Versions). Session Prep sets numbers only and never creates, renames, or deletes a TOC — a missing target TOC is a Blocker for the pass to report — so an unsuffixed TOC gets the version token and nothing else, and a TOC for any other flavor keeps the number it declares. When targets change, the maintainer updates them here **and every flavor line of the Testing & Localization template in `09 - Optional Create README.md`**, their one other live copy.
+     **This table is the single home for the current target numbers**, all three on every add-on (Style Guide → TOC FILE FORMAT → Interface Versions). Session Prep sets numbers only and never creates, renames, or deletes a TOC — a missing target TOC is a Blocker for the pass to report — so an unsuffixed TOC gets the version token and nothing else, and a TOC for any other flavor keeps the number it declares. When targets change, the maintainer updates them here **and every flavor line of the Testing & Localization template in `Development/09 - Optional Create README.md`**, their one other live copy.
 
    Just make the edits; don't do them one prompt at a time across the session.
 
@@ -122,7 +122,7 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
    done
    ```
 
-   If a library isn't updated (or `svn` isn't installed), mention it in one line and move on. The refreshed files usually differ from `main`; that's expected, and step 12 never commits them (`12 - Create Release Notes & PR.md` → Rules).
+   If a library isn't updated (or `svn` isn't installed), mention it in one line and move on. The refreshed files usually differ from `main`; that's expected, and step 12 never commits them (`Development/12 - Create Release Notes & PR.md` → Rules).
 
 4. **Open the add-on folder in Sublime Text.** From the add-on folder, run exactly:
 

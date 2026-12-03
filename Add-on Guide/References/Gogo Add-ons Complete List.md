@@ -2,7 +2,7 @@
 
 The single source of truth for per-add-on **facts** — status, names, links, IDs, installed folder, category, target marker, and slash command — across all Gogo1951 add-ons, active and retired. Other docs in this guide reference this file instead of restating these values, so a change lands in one place.
 
-**Keep it accurate.** The Prelaunch Review reconciles the add-on under review against this file and proposes the updates in its Guide Feedback (applied via triage) before any launch (see `08 - Prelaunch Review.md`). When a value here disagrees with a live source, which side wins depends on the field:
+**Keep it accurate.** The Prelaunch Review reconciles the add-on under review against this file and proposes the updates in its Guide Feedback (applied via triage) before any launch (see `Development/08 - Prelaunch Review.md`). When a value here disagrees with a live source, which side wins depends on the field:
 
 - **Release-wired identifiers** — Repo, Folder (`package-as`), `X-Curse-Project-ID`, `X-Wago-ID`, CurseForge/Wago slugs and links: the live source (TOC, `.pkgmeta`, CurseForge, Wago, GitHub) wins — fix this file and note it.
 - **Editorial fields** — Status, Category, target markers and slash commands: **this file wins** — fix the live TOC or listing to match.
@@ -28,7 +28,7 @@ Every add-on is **Active** or **Retired**, shown in the Status column below. Che
 
 Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. CurseForge and Wago slugs are irregular for several add-ons (some carry `-revisited` / `-classic` suffixes, and Wago and CurseForge sometimes differ), so treat the detail links as authoritative rather than deriving a slug from the name.
 
-**Folder** is the installed folder name in `Interface/AddOns` — identical to `.pkgmeta`'s `package-as` and the Lua `ADDON_NAME` vararg, and the folder Claude Code sessions launch in for that add-on (see `01 - Local Setup.md`). It differs from the repo name for several add-ons (taken-over add-ons keep their original folder), so never derive folder from repo or vice versa.
+**Folder** is the installed folder name in `Interface/AddOns` — identical to `.pkgmeta`'s `package-as` and the Lua `ADDON_NAME` vararg, and the folder Claude Code sessions launch in for that add-on (see `Development/01 - Local Setup.md`). It differs from the repo name for several add-ons (taken-over add-ons keep their original folder), so never derive folder from repo or vice versa.
 
 | Add-on | Status | Short Name | Repo | Folder | X-Curse-Project-ID | X-Wago-ID | Category (enUS) | Target marker | Slash command |
 |---|---|---|---|---|---|---|---|---|---|

@@ -6,7 +6,7 @@
 
 **Style Guide sections:** read only GLOSSARY, ADD-ON NAMES, SPACING SCALE, TONE AND COPY, MESSAGES, MINIMAP BUTTON, WINDOWS, MENUS, MINIMAP MENU, TOOLTIPS, OPTIONS PANEL, ASKING THE MAINTAINER and GUIDE FEEDBACK, not the whole file.
 
-The first review of the cycle: how the add-on looks and reads to a player, and what it could do next. Map every surface, research what similar add-ons offer, then **show it rather than describe it**: a clickable wireframe of every window, **Current** beside **Proposed**, with each change asked on the page as a multiple-choice question whose every option is drawn as its own example (Wireframe Build → Change cards). The maintainer picks from the wireframe or in chat, each pick becomes a self-contained feature prompt, followed by the Batch prompt, and `03 - Code Review.md` then reviews the code with them in.
+The first review of the cycle: how the add-on looks and reads to a player, and what it could do next. Map every surface, research what similar add-ons offer, then **show it rather than describe it**: a clickable wireframe of every window, **Current** beside **Proposed**, with each change asked on the page as a multiple-choice question whose every option is drawn as its own example (Wireframe Build → Change cards). The maintainer picks from the wireframe or in chat, each pick becomes a self-contained feature prompt, followed by the Batch prompt, and `Development/03 - Code Review.md` then reviews the code with them in.
 
 **A rule the Style Guide already sets is the Code Review's, never a change here** — except the Spacing Scale, Menus, Not Tooltips, Every Other Menu and Options Panels (below), which move only through this pass's picks.
 
@@ -83,7 +83,7 @@ Profiles (inherited), Feedback & Support (templated) and Diagnostic Tools (its o
 
 ## Wireframe Build
 
-Shared by this pass and `Optional - Create UX Wireframes.md`. Load the artifact-design skill first, then write one self-contained HTML page in the session's scratchpad directory, never in the add-on folder:
+Shared by this pass and `Project/02 - Optional - Create UX Wireframes.md`. Load the artifact-design skill first, then write one self-contained HTML page in the session's scratchpad directory, never in the add-on folder:
 
 - **Title** as the calling pass names it, written for the testers, who are players: plain language, with no file paths, symbols or code. Material only the maintainer needs stays in chat.
 - **Views.** **Current** is what the code does today, and nothing else. **Proposed**, when the pass has changes, is Current plus every change in its recommended option, each numbered on the mock, and a change carried over as Try first wears an *idea* badge. Add a view for each state worth testing on its own, such as an empty list or a first login.
@@ -97,7 +97,7 @@ Shared by this pass and `Optional - Create UX Wireframes.md`. Load the artifact-
 - **Try this.** Per view, a short list of tasks for testers.
 - **Approvals.** Load the artifact-capabilities skill, and publish with `capabilities: { db: { rules: [{ path: "approvals", read: "view", write: "owner" }] }, user: {} }`, so only the owner writes the `approvals` collection. Clicking an option always selects it on the page, and the save is tried whenever the db is there; the status line shows the result, or why it didn't save, and points to Copy choices. The **Try first** switch and note box are shown only to the owner, and everyone sees every option's example on hover. A choice writes `approvals/{change-id}` as `{ pick, tryFirst, note }`: `pick` is the picked option's slug, so `Keep as is` saves as `keep`; a change with no choice has no document. The id is a short stable slug for the change, never its number, so a rerun shows a carried-over change's earlier choice. The Wireframe Starter has all of this built. Read them back with the `ArtifactData` tool (`list` on `approvals`), taking only the ids on the current page.
 
-Publish to the existing link if the calling pass found one, otherwise as a new private artifact. Only this pass and `Optional - Create UX Wireframes.md` publish to the `{Add-on Name} UX Wireframes` link. Any other design round publishes its own page titled `{Add-on Name} {Window} Design`.
+Publish to the existing link if the calling pass found one, otherwise as a new private artifact. Only this pass and `Project/02 - Optional - Create UX Wireframes.md` publish to the `{Add-on Name} UX Wireframes` link. Any other design round publishes its own page titled `{Add-on Name} {Window} Design`.
 
 ## Feature prompts
 

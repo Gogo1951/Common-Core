@@ -2,7 +2,7 @@
 
 **Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Localization Review`. Write scope: **every `Locales/*.lua`, and every non-English row of `Data.MESSAGE_LANGUAGES` in `Data/Message-Languages.lua`.**
 
-Bring every other locale into line with `enUS.lua`, which `06 - Copy Review.md` has just made right. When this pass finishes, every locale carries a correct, idiomatic translation of every `enUS.lua` key. This pass does the translating: it never defers the work to a later human pass or leaves `TODO` markers behind. **It asks nothing.** Every wording, register, loanword and stay-English call is its own to make, so it makes it and moves on.
+Bring every other locale into line with `enUS.lua`, which `Development/06 - Copy Review.md` has just made right. When this pass finishes, every locale carries a correct, idiomatic translation of every `enUS.lua` key. This pass does the translating: it never defers the work to a later human pass or leaves `TODO` markers behind. **It asks nothing.** Every wording, register, loanword and stay-English call is its own to make, so it makes it and moves on.
 
 **Fix a plain English mistake here, don't send it back.** A translation that disagrees with `enUS.lua` is evidence about *either* file. When it shows the English has a typo or says something the code doesn't do, fix the English in place, translate the fixed version, and list each English change in the report as before → after. Rewording English for style stays the Copy Review's.
 

@@ -2,7 +2,7 @@
 
 The guide's monthly retro. Feedback Triage folds feedback into the guide after every add-on; this pass checks what that left behind: rules that now contradict or repeat each other, references to text that is gone, and anything that lets a known failure happen again. It asks the maintainer what's working and what isn't, reviews every file, and reports each finding as a prompt. **It edits nothing until the maintainer says go.**
 
-**Run it about once a month, between cycles and right after a Feedback Triage, on the most capable model available.** Sessions read the guide live from `main`, so a change mid-cycle moves the rules under running work. Launch the session in `~/Common-Core` as `References/Guide Feedback Triage Prompt.md` describes, on the computer the add-on sessions run on, never a cloud session: only there does it see the real tool names and the clone's own settings.
+**Run it about once a month, between cycles and right after a Feedback Triage, on the most capable model available.** Sessions read the guide live from `main`, so a change mid-cycle moves the rules under running work. Launch the session in `~/Common-Core` as `Guide/02 - Feedback Triage.md` describes, on the computer the add-on sessions run on, never a cloud session: only there does it see the real tool names and the clone's own settings.
 
 **Stability beats polish** (`Start Here.md` → Ground rules). A finding comes from one of the checks below and nothing else. Never propose rewording, reorganizing or shortening what works, never a length cap, and never a trim for size. `No findings.` is a good month.
 
@@ -26,16 +26,16 @@ The guide's monthly retro. Feedback Triage folds feedback into the guide after e
     - **Contradictions.** Every pair of rules that disagree, wherever they sit.
     - **Drift.** A rule stated in more than one place whose copies now differ. Each rule lives in one place (`Start Here.md`), so the fix deletes the copy.
     - **Dead references.** Every `→ Section`, file name, step, phase or Prep number that points at something renamed or gone.
-    - **The guide against the real thing.** What `01 - Local Setup.md` says the template grants against `References/Permission Template.json`; what the guide says the clone pre-approves against `.claude/settings.json`; the commands and check names the guide quotes against `scripts/` and the workflow files; the order `Start Here.md` describes against `References/Pass Workflow.svg`; what `README.md` says about the guide against the guide.
+    - **The guide against the real thing.** What `Development/01 - Local Setup.md` says the template grants against `References/Permission Template.json`; what the guide says the clone pre-approves against `.claude/settings.json`; the commands and check names the guide quotes against `scripts/` and the workflow files; the order `Start Here.md` describes against `References/Pass Workflow.svg`; what `README.md` says about the guide against the guide.
     - **Expired.** A heading or rule with a date that has passed, such as a `remove after` date.
     - **Personal information** (`Start Here.md` → Ground rules).
-    - **Fresh eyes.** For each numbered step and each `Optional - …` prompt, give a separate reader only what that pass's session loads (`References/Add-on CLAUDE.md`, `References/Pass Preamble.md`, the prompt itself and the Style Guide sections it names) and one question: where do two instructions compete, and where would you have to guess? Use one subagent per prompt when the session has them; otherwise read each in that order yourself. Check everything a reader reports against the files before it becomes a finding.
+    - **Fresh eyes.** For each prompt in `Development/` and `Project/`, give a separate reader only what that pass's session loads (`References/Add-on CLAUDE.md`, `References/Pass Preamble.md`, the prompt itself and the Style Guide sections it names) and one question: where do two instructions compete, and where would you have to guess? Use one subagent per prompt when the session has them; otherwise read each in that order yourself. Check everything a reader reports against the files before it becomes a finding.
 
     **What the maintainer said is working is protected.** No finding changes it; where it collides with another rule, the other rule gives.
 
 4. **Report** (Report format, below), then stop.
 
-5. **On go, fix.** `go` runs every prompt, issue numbers run only those, and a pasted Batch runs what was pasted with it. Follow the Batch, verify as `References/Guide Feedback Triage Prompt.md` → Workflow step 4 says, and commit and push as its step 5 says, with a message that starts `Guide Alignment:` so next month's run finds it.
+5. **On go, fix.** `go` runs every prompt, issue numbers run only those, and a pasted Batch runs what was pasted with it. Follow the Batch, verify as `Guide/02 - Feedback Triage.md` → Workflow step 4 says, and commit and push as its step 5 says, with a message that starts `Guide Alignment:` so next month's run finds it.
 
 ## Report format
 
@@ -43,7 +43,7 @@ Outside its copy boxes the report is 15 lines at most: what was checked, how man
 
 - **One finding per issue:** one plain sentence on what goes wrong for the maintainer, then its fix prompt in its own fenced `markdown` copy box, beginning `Issue N: short title` on its own line.
 - **Each prompt stands alone,** pasted into a fresh session in `~/Common-Core`: it opens `In ~/Common-Core. Edit only the files named; don't commit.`, gives the why in one line, names each file, quotes the exact text to change and the exact text to put there, and ends with a `Check:` line. No fenced code blocks inside a prompt.
-- **Delete or loosen before adding** (`References/Guide Feedback Triage Prompt.md` → Rules): the fix takes away the rule that caused the problem, and adds one only when nothing can be taken away.
+- **Delete or loosen before adding** (`Guide/02 - Feedback Triage.md` → Rules): the fix takes away the rule that caused the problem, and adds one only when nothing can be taken away.
 - **A change to `.claude/settings.json` is never a prompt.** A session doesn't write its own permissions: give the whole file in a `json` copy box for the maintainer to paste into GitHub.
 - **A real `What isn't` joins Never Again:** when the guide did cause or allow something the maintainer named, the last issue adds it below as one line saying what must hold, with no add-on named and no date.
 - **Last, the Batch prompt,** in its own `markdown` copy box under a bold `Batch` heading:

@@ -4,7 +4,7 @@
 
 Run once step 12's PR is merged into `main`: clean up, document, close out for the day. It closes the release's Fixed issues, writes down what's still open as issues for the next cycle, and hands over the Guide Feedback block. Nothing it finds is fixed here: whatever it finds is an issue for the next cycle.
 
-**Identity.** `12 - Create Release Notes & PR.md` → Identity binds this pass: `gh auth status`, run bare, must show `Gogo1951` before any GitHub write, and its PII sweep covers every issue title, body, label and comment this pass writes. Nothing from a session transcript is quoted into an issue: issues are written fresh, in plain words.
+**Identity.** `Development/12 - Create Release Notes & PR.md` → Identity binds this pass: `gh auth status`, run bare, must show `Gogo1951` before any GitHub write, and its PII sweep covers every issue title, body, label and comment this pass writes. Nothing from a session transcript is quoted into an issue: issues are written fresh, in plain words.
 
 ## Workflow — four phases (0–3), all required
 

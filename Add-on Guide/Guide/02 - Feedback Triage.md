@@ -15,7 +15,7 @@ For everything else, drop what fails:
 **Four things never go into these docs, no matter how an item is worded.** Drop any item proposing one, and say so in one line:
 
 - **Date stamps.** Nothing records when something was ruled, verified, or true: no `(maintainer ruling, YYYY-MM)`, no "verified on", no "as of".
-- **The current state of an add-on.** No compliance status, no "conversion pending", no "still uses X", no "not yet adopted". These documents set the rules; they don't track who follows them. A Design System spec's State line is the one exception (`02 - UX Review.md` → phase 1).
+- **The current state of an add-on.** No compliance status, no "conversion pending", no "still uses X", no "not yet adopted". These documents set the rules; they don't track who follows them. A Design System spec's State line is the one exception (`Development/02 - UX Review.md` → phase 1).
 - **Bad examples.** No "don't do it like add-on X". Every example in these docs shows how something *should* be done. If the only way to illustrate a rule is a counter-example, state the rule without an example.
 - **Personal information.** The guide is public. No real names, no email address other than the Gogo1951 noreply, no machine or host names, no other account handles, and no local path that names a user: a home folder is always `~` or `$HOME`.
 

@@ -464,7 +464,7 @@ Every TOC ends with the feedback block, same format and link order. CurseForge a
 
 ### Interface Versions
 
-**Each TOC declares its own client's current number, and the numbers live in `01 - Local Setup.md` (Session Prep's Prep 2).** One number per TOC: the packager fails the build when a TOC's number doesn't belong to its suffix's client. Numbers in this guide's examples are illustrative snapshots. No pass looks the numbers up externally or asks whether they're stale, and automated interface-version tooling is never added.
+**Each TOC declares its own client's current number, and the numbers live in `Development/01 - Local Setup.md` (Session Prep's Prep 2).** One number per TOC: the packager fails the build when a TOC's number doesn't belong to its suffix's client. Numbers in this guide's examples are illustrative snapshots. No pass looks the numbers up externally or asks whether they're stale, and automated interface-version tooling is never added.
 
 -----
 
@@ -660,14 +660,14 @@ Existing add-ons move onto the scale through the UX Review's picks, never in a s
 
 ## LOCALIZATION
 
-- **Locale files other than `enUS.lua` are written only by the Localization Review (`07 - Localization Review.md`), the new-add-on scaffold (`00 - Optional GitHub Cleanup.md`), and a pitch change in `09 - Optional Create README.md`, which retranslates `OPTIONS_DESCRIPTION` alone, and read only by the Prelaunch Review for its own checks.** Every other pass edits and flags `enUS.lua` alone.
+- **Locale files other than `enUS.lua` are written only by the Localization Review (`Development/07 - Localization Review.md`), the new-add-on scaffold (`Project/01 - GitHub Alignment & Cleanup.md`), and a pitch change in `Development/09 - Optional Create README.md`, which retranslates `OPTIONS_DESCRIPTION` alone, and read only by the Prelaunch Review for its own checks.** Every other pass edits and flags `enUS.lua` alone.
 - Always localize, even when the only language is English. All user-facing strings go through `L["KEY"]`, never hardcoded.
 - **Only our own words are localized.** A game name (a spell, item, skill, zone, class or Blizzard UI label) comes from the client by ID and never enters `Locales/` — see GAME NAMES.
 - **An editable message's default text lives in `Data/Message-Languages.lua`, not `Locales/`.** The player picks the language they send in, and AceLocale loads only the client's own file, so every language's default has to load everywhere (MESSAGES → Editable Messages).
 - **Every add-on ships the full supported locale set**, one file per locale code — `esES.lua` and `esMX.lua` are separate files even though the strings are usually identical. The set and order are the master list's Shared constants (`References/Gogo Add-ons Complete List.md`).
 - **Keep `enUS.lua` perfect:** every key it defines is referenced by code (except `ADDON_SHORT_NAME`, which ADD-ON NAMES requires even when no code reads it), every key code references is defined. Rename enUS and every call site together.
 - **Never reuse a retired key name.** Other locales keep the old key until the next Localization Review, and AceLocale falls back to enUS only for keys a locale does not define, so the stale translation would silently win.
-- Which values may stay English: `07 - Localization Review.md` → When a value may stay English.
+- Which values may stay English: `Development/07 - Localization Review.md` → When a value may stay English.
 
 ### Locale File Pattern
 
@@ -1645,7 +1645,7 @@ On every PR and every push to `main`, Common-Core's CI checks that:
 
 ### Releases
 
-Push a tag. Common-Core's workflow refreshes `Includes/Libraries/` from `.pkgmeta`, commits that to `main`, moves the tag onto the commit, then uploads to CurseForge and Wago with the `CF_API_KEY` and `WAGO_API_TOKEN` secrets. Never add `GITHUB_OAUTH` or `GITHUB_API_TOKEN`; Common-Core's `package.yml` explains why. The GitHub release's notes are the ones `12 - Create Release Notes & PR.md` drafted, pasted in by hand when tagging. A manual **Run workflow** on "Package and release" in the Actions tab is always a dry run: it builds the zip and uploads nothing.
+Push a tag. Common-Core's workflow refreshes `Includes/Libraries/` from `.pkgmeta`, commits that to `main`, moves the tag onto the commit, then uploads to CurseForge and Wago with the `CF_API_KEY` and `WAGO_API_TOKEN` secrets. Never add `GITHUB_OAUTH` or `GITHUB_API_TOKEN`; Common-Core's `package.yml` explains why. The GitHub release's notes are the ones `Development/12 - Create Release Notes & PR.md` drafted, pasted in by hand when tagging. A manual **Run workflow** on "Package and release" in the Actions tab is always a dry run: it builds the zip and uploads nothing.
 
 ### Line Endings
 
@@ -1662,7 +1662,7 @@ Each add-on's `README-Notes.md` lists its **exceptions**: the places it departs 
 - **Layout.** H1 `# Add-on Name // Notes`, then this line with the name substituted: `> Where Add-on Name departs from the Gogo1951 add-on Style Guide, kept so no review raises it again.` Then `## Exceptions`, holding `None.` until its first entry.
 - **Only what matters.** A departure matters when a player would notice the difference, or when following the rule would break something or fight a game constraint. One that doesn't (a name, an order, a helper's shape, a comment's form) is never asked about and never recorded: the Code Review's fix prompt brings it in line with the guide, unless the maintainer made it (above).
 - **An exception** is `### Short label`, then three one-sentence bullets. **Departs from:** the guide section plus the fewest words that pick out the rule, never a paraphrase of it. **Instead:** what the add-on does, scoped by the reason rather than by the symptoms seen. **Why:** the reason, stated categorically. It names nothing the add-on's code could rename.
-- **Nothing else goes here.** A choice the guide leaves open is not an exception: one about code is a comment at that code (COMMENTS), and any other isn't recorded. A feature the maintainer took out or turned down goes under `## Rejected Ideas` (the idea, the answer, why), written by the pass that saw it, without asking; every pass reads it, and no pass raises, proposes, builds, trims or deletes what it lists. A feature the maintainer tabled or asked a ticket for goes under `## Tabled`, one line each: the idea, plus its GitHub issue link once it has one, written at once by the session that heard it, without asking. That session files the ticket when `gh auth status` shows `Gogo1951` (`12 - Create Release Notes & PR.md` → Identity binds it); otherwise step 13 files it. No pass raises, proposes, draws, builds, ships, trims or deletes what `## Tabled` lists, in any cycle; the session that builds it later, when the maintainer asks for it by name, deletes its line.
+- **Nothing else goes here.** A choice the guide leaves open is not an exception: one about code is a comment at that code (COMMENTS), and any other isn't recorded. A feature the maintainer took out or turned down goes under `## Rejected Ideas` (the idea, the answer, why), written by the pass that saw it, without asking; every pass reads it, and no pass raises, proposes, builds, trims or deletes what it lists. A feature the maintainer tabled or asked a ticket for goes under `## Tabled`, one line each: the idea, plus its GitHub issue link once it has one, written at once by the session that heard it, without asking. That session files the ticket when `gh auth status` shows `Gogo1951` (`Development/12 - Create Release Notes & PR.md` → Identity binds it); otherwise step 13 files it. No pass raises, proposes, draws, builds, ships, trims or deletes what `## Tabled` lists, in any cycle; the session that builds it later, when the maintainer asks for it by name, deletes its line.
 - **Legacy `## Decisions`.** A file may still end with a `## Decisions` section from before this rule. Passes treat its entries as settled, and nothing is ever added to it. It empties as each entry finds its home: the Code Review's last fix prompt moves each choice about code into a comment at that code, and the Data Review moves every row left out of a table on purpose into that data file's How We Got the Data Notes. An entry is deleted only once its comment is confirmed in place; A `Declined:` entry moves under `## Rejected Ideas`; UI copy and layout entries stay until the maintainer says to drop them. The heading goes when the section is empty.
 - **Every entry stays true.** No status, no removal steps, and no date except an exception's remove-after date in its heading, after which the entry no longer applies. An edit that renames or removes something an entry names updates the entry in the same edit. An entry leaves by deletion, with no tombstone; one the guide has since adopted is no longer a departure and is deleted the same way.
 
@@ -1681,7 +1681,7 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
     - `Print after each vendor visit (Recommended)` — *Example: "Good to Go // Sold 3 items for 12g."*
     - `Stay quiet` — *Example: nothing in chat; the sale still happens.*
 - **Short and plain.** The question itself is at most two sentences: what a player notices if it's left alone. No code, function, file, path or line names, and no quoted code, even when a Live reference disagrees with a rule: describe both behaviors in player words instead. Don't explain how you checked.
-- **Show visual choices, don't describe them.** A choice about layout, colors, menus, tooltips, windows or chat lines is asked on a page where every option is drawn as the player would see it: the options on the left, and beside them the example of whichever option is hovered or clicked, the recommended one shown first (`02 - UX Review.md` → Wireframe Build → Change cards). A single rendered line in chat is enough only when the choice is about that one line.
+- **Show visual choices, don't describe them.** A choice about layout, colors, menus, tooltips, windows or chat lines is asked on a page where every option is drawn as the player would see it: the options on the left, and beside them the example of whichever option is hovered or clicked, the recommended one shown first (`Development/02 - UX Review.md` → Wireframe Build → Change cards). A single rendered line in chat is enough only when the choice is about that one line.
 - **Never ask the maintainer anything they already answered this cycle, in any session.** Read the cycle's record first. A ruling given in plain words is final: never ask to confirm it, re-scope it, or say whether it holds for every add-on.
 - **Every question box stands on its own:** each option names the item and what the player sees.
 - **A modification is an approval.** When the maintainer answers with a modification instead of picking an option, use their version; in a report-only pass, it goes into the prompt.
@@ -1692,7 +1692,7 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
 
 ## GUIDE FEEDBACK
 
-How a pass proposes a change to these documents. Step 13's Guide & Kit Changes gathers the cycle's items into one list under the same bar; the cap counts only the items step 13 adds itself (`13 - Post Merge Sanity Check.md`).
+How a pass proposes a change to these documents. Step 13's Guide & Kit Changes gathers the cycle's items into one list under the same bar; the cap counts only the items step 13 adds itself (`Development/13 - Post Merge Sanity Check.md`).
 
 **Every pass ends with this section, and so does a plain request the guide disagrees with.** When a pass has nothing that clears the bar, the box says `No changes proposed.` under the stamp.
 
@@ -1705,6 +1705,6 @@ How a pass proposes a change to these documents. Step 13's Guide & Kit Changes g
 
 **Never report the current state of an add-on as a doc change** — not partially converted, mid-migration, or pending anything. An add-on behind a rule is a code fix in the pass's own report.
 
-**Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
+**Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`Development/01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
 
-**Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md.`, then the stamp `Generated on [Date] after performing [Pass Name] on [Add-on Name].`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.
+**Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the line `Triage this Guide Feedback using Add-on Guide/Guide/02 - Feedback Triage.md.`, then the stamp `Generated on [Date] after performing [Pass Name] on [Add-on Name].`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.

@@ -2,7 +2,7 @@
 
 This folder is one of Gogo1951's WoW add-ons. Its guide is Common-Core's `Add-on Guide/` on GitHub `main`, read-only here. These rules hold in every session in this folder: a guide pass or a plain request. A pass adds `References/Pass Preamble.md` on top.
 
-- **Start every session with Prep 0** (`01 - Local Setup.md` → Session Prep, fetched as the next bullet says), a plain request included, before anything else. Run it without asking, and say nothing about it unless a step fails.
+- **Start every session with Prep 0** (`Development/01 - Local Setup.md` → Session Prep, fetched as the next bullet says), a plain request included, before anything else. Run it without asking, and say nothing about it unless a step fails.
 - **Read the guide from GitHub.** Fetch each guide file from `main` with `curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/{path}"` (spaces as `%20`). Never read, pull or update a local copy of it.
 - **Talk plainly.** Did exactly what was asked, nothing to add, and the guide agrees with it? Reply 👍 and nothing else. Otherwise a few short lines in player words: what a player sees, what now works. No file, function or variable names unless asked. Outside copy boxes, a reply fits on one screen, about 15 lines at most; a report adds only one sentence per finding above its box.
 - **Questions are multiple choice**, with the tool's buttons: best option first, each with an example of what a player would see. Ask only what you can't look up, and never ask permission to do what was asked: no closing "want me to commit?" or "shall I go on?".

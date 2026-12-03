@@ -29,7 +29,7 @@ No pass before this one updates this doc (Pass Preamble → Standing scope), so 
 2. `git diff --stat <that commit> -- . ':!README*'` plus `git ls-files --others --exclude-standard` give every code file changed or added since: the diff compares the working tree, so this release's uncommitted work is included.
 3. Read the changed files, and rewrite only the sections they touch: the File Map for added, removed or renamed paths; any section describing a changed system; Pitfalls & Why when a change creates or removes a trap. Every other section stays as written. Add any section below the doc lacks. Never drop or shorten a section or a line that still holds.
 
-**Rebuild in full from a whole code read** only when the doc has nothing past the title and cross-link (the step-00 stub), or the maintainer asks. A rebuild starts from the existing doc and carries over every section, Pitfall and line that still holds: what the code can't say for itself isn't visible from a code read.
+**Rebuild in full from a whole code read** only when the doc has nothing past the title and cross-link (the scaffold's stub), or the maintainer asks. A rebuild starts from the existing doc and carries over every section, Pitfall and line that still holds: what the code can't say for itself isn't visible from a code read.
 
 ## How to Write It
 
@@ -89,7 +89,7 @@ This governs what the pass writes new. A line already in the doc that still hold
 - Anything for players or human contributors — `README.md`, `README-Testing.md` and GitHub cover those.
 - Values, lists and logic the code states; name where they live instead.
 - Rules the Style Guide already states, and generic Lua or WoW advice.
-- How the static data is chosen and sourced. That lives only in each `Data/{Game}/` file's `How We Got the Data` block, owned by `05 - Data Review.md`; the File Map just lists the folders.
+- How the static data is chosen and sourced. That lives only in each `Data/{Game}/` file's `How We Got the Data` block, owned by `Development/05 - Data Review.md`; the File Map just lists the folders.
 - Code blocks beyond a line or two of a payload's shape.
 
 ## Report
