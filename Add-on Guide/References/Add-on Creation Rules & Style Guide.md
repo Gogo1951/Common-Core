@@ -486,13 +486,13 @@ local EVENT_LOG_SIZE = 500
 
 ## COMMENTS
 
-The house style is **few, sharp comments**. Most code carries none. A comment is a liability — it rots out of sync — so every one has to earn its maintenance cost. When in doubt about one that restates the code, delete it; when in doubt about a trap, a coupling or a maintainer's choice, keep it.
+Comments are documentation for the next session. **Never delete or shorten a comment that explains why**: a trap, a coupling, a constraint, a design or a maintainer's choice. Cut only what restates the code, commented-out code, and comments the code has made untrue.
 
 **What earns a comment:** something the code cannot say for itself — a constraint (combat lockdown, the 255-byte chat limit, a `C_Item.GetItemInfo` cold-call nil), a trap that would otherwise be reintroduced, a hidden coupling (a value, key or string another file depends on that a search for its name won't find; name the other file), the reason a surprising line is correct, or a maintainer's choice about that code that a review would otherwise undo.
 
 - **Never restate the code.** `-- increment i`, `-- loop over items` — cut them.
 - **Never leave commented-out code** or decorative banners. (The dashed dividers under SECTION HEADERS are a sanctioned structural format.)
-- **The durable *why*** — a comment explaining the system rather than the line (architecture, data flow, subsystem pitfalls) — stays where it is as one short comment that keeps the constraint or consequence (what breaks, and when) and drops the explanation around it. Step 10 writes it up in full in `README-Technical.md`, from the code; no earlier pass moves it (Pass Preamble → Standing scope). The one exception is a data file's `How We Got the Data` block (DATA → Data File Layout), which explains its table in place.
+- **The durable *why*** — a comment explaining the system rather than the line (architecture, data flow, subsystem pitfalls) — stays where it is, as written. Step 10 also writes it up in `README-Technical.md`; no pass moves or trims it. The one exception is a data file's `How We Got the Data` block (DATA → Data File Layout), which explains its table in place.
 
 **Multi-line comments use `--[[ ... ]]`, never a `--` prefix on each line** (it breaks copy/paste, SQL especially). One-liners keep `--`, row legends and trailing notes included.
 
@@ -1694,17 +1694,17 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
 
 How a pass proposes a change to these documents. Step 13's Guide & Kit Changes gathers the cycle's items into one list under the same bar; the cap counts only the items step 13 adds itself (`13 - Post Merge Sanity Check.md`).
 
-**Every pass ends with this section, at the end of every step.** When nothing clears the bar, the block says `No changes proposed.` under the stamp.
+**Every step ends with this section**, the plain-request work between steps 1 and 2 included. When nothing clears the bar, the box says `No changes proposed.` under the stamp.
 
-**Report only what will break.** An item clears the bar only if leaving it unfixed will break the add-on, break the build or release, or make a future pass produce a genuinely wrong result, or if the maintainer changed an add-on away from the guide (README-NOTES), or if a copy line or reference the guide quotes has gone stale (a moved link, a renamed file, copy the maintainer changed). That is the entire bar. Cuts, wording tweaks, clarity improvements, style preferences, and nice-to-have gaps do not clear it. No pass is rewarded for volume.
+**What clears the bar.** First and always: **anything the maintainer asked for or changed this session that the guide or a kit disagrees with.** Spot it and propose the guide change, so it gets locked in and the next session doesn't undo it. Beyond that, an item clears the bar only if leaving it unfixed will break the add-on, break the build or release, or make a future pass produce a genuinely wrong result, or if a copy line or reference the guide quotes has gone stale (a moved link, a renamed file). That is the entire bar. Cuts, wording tweaks, clarity improvements, style preferences, and nice-to-have gaps do not clear it. No pass is rewarded for volume.
 
 **Keep the guide simple.**
 
 - **Prefer the simpler fix.** Rewriting a closed list as a principle beats appending a member to it. Deleting a rule that keeps getting misread beats adding a clause explaining it. An addition is fine when it is the simplest fix; never move or trim other text just to offset it.
-- **Two items, maximum**, counting doc feedback only. If a pass believes it has more, it ranks them and reports the top two. The rest are dropped — not deferred, not listed as "also noted."
+- **Two items, maximum**, counting doc feedback only and never the maintainer's changes, which always all go in. If a pass believes it has more, it ranks them and reports the top two. The rest are dropped — not deferred, not listed as "also noted."
 
 **Never report the current state of an add-on as a doc change** — not partially converted, mid-migration, or pending anything. An add-on behind a rule is a code fix in the pass's own report.
 
 **Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
 
-**Format.** Title the section **Guide Feedback**, with one context-stamp line directly under it: `Generated on [Date] after performing [Pass Name] on [Add-on Name].` Per item: what the doc currently says, what reality is, and the suggested edit. **The whole section goes in one Common-Core copy block** (Pass Preamble → Copy blocks), headed `Guide Feedback - {Add-on Name}`, whose prompt is the triage line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md.`, then the stamp and every item, word for word.
+**Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md.`, then the stamp `Generated on [Date] after performing [Pass Name] on [Add-on Name].`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.

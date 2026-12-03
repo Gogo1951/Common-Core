@@ -100,7 +100,7 @@ Use this block per issue:
 **What's wrong:** Plain-language user story for a non-developer (see above) — what the player experiences and why it matters.
 **Dependencies:** Other issues/prompts that must be run first, or "None."
 **Fix prompt:**
-```
+```markdown
 Issue N: short title
-A complete, runnable fix prompt following the rules above.
+A complete, self-contained, runnable fix prompt following the rules above.
 ```

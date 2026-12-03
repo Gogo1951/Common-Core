@@ -33,7 +33,7 @@ To run a pass, launch Claude Code in the add-on's installed folder and paste the
 
 Each step is one laser-focused job. Run them as the diagram shows, and skip an optional one when it has nothing to do. Each entry says what the step is for, then what it changes.
 
-**Reviews that only report: steps 2, 3 and 8** (and `Optional - Create UX Wireframes.md`). They never edit code; you get findings or feature prompts, then one question: *Apply all / Pick which ones / None for now*. Code changes only when you answer it. **Reviews that fix their own area: steps 4–7**, each inside the files its entry names, and nowhere else.
+**Reviews that only report: steps 2, 3 and 8** (and `Optional - Create UX Wireframes.md`). They never edit code; you get findings or feature prompts, each a self-contained prompt in a copy box, then a Batch prompt that runs them one at a time, checking each is clean before the next. Code changes only when you paste them or say go. **Reviews that fix their own area: steps 4–7**, each inside the files its entry names, and nowhere else.
 
 ![The pass workflow: 01, then three optional jobs side by side (Paste In GitHub Issues, Address Reported Defects, Create New Features), then Preliminary Manual Testing with its iterate loop, then 02 and 03, then 04 → the optional 05 beside 06 → 07, meeting at Final Manual Testing with its iterate loop, then 08, then 09–11, 12 and 13](References/Pass%20Workflow.svg)
 
@@ -48,7 +48,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 - **`07 - Localization Review.md`** — Translates every other language to match the current English, without asking. *Changes:* every locale file, `enUS.lua` only to fix a plain English mistake it finds.
 - **`08 - Prelaunch Review.md`** — The last gate before tagging a release, run once manual testing is done. Checks release metadata, packaging, translations and leftovers, and gives a Ready to tag or Not ready verdict. *Changes:* nothing; master-list updates are proposed in Guide Feedback.
 - **`09 - Optional Create README.md`** — Writes the marketing README players read before installing. A pitch change also rewrites the pitch in every TOC and every language. *Changes:* `README.md`, plus every copy of the pitch when it changes.
-- **`10 - Optional Create README-Technical.md`** — Writes the code map every later pass reads first: where things live, how they connect, the traps. Then cleans up the code's comments, never its behavior. *Changes:* `README-Technical.md`, plus Lua comments outside `Includes/` and `Data/{Game}/`.
+- **`10 - Optional Create README-Technical.md`** — Writes the code map every later pass reads first: where things live, how they connect, the traps. Adds to it; never cuts what still holds. *Changes:* `README-Technical.md` only.
 - **`11 - Optional Create README-Testing.md`** — Writes a short, plain-English test plan for volunteer testers. A Ready-to-tag step 8 gives its prompt; run it again whenever testers need one. *Changes:* `README-Testing.md`.
 - **`12 - Create Release Notes & PR.md`** — Drafts player-facing notes for everything since the last release, plus the PR title, for one approval. Then checks the GitHub identity, branches from the freshest upstream `main`, commits, pushes and opens the PR with the notes as its body. Tagging stays manual. *Changes:* git and GitHub only, as `Gogo1951`, and nothing is pushed before you approve.
 - **`13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged: clean up, document, close out. Closes the release's Fixed issues and offers whatever is still open (unsettled defects and questions) as GitHub issues for the next cycle, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. It ends the cycle: no next pass. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve. Never code.
@@ -68,7 +68,9 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
 
-**Every pass ends with a Guide Feedback section** (Style Guide → GUIDE FEEDBACK), in a copy block you paste into a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies it — **never the code session**, whose template denies guide writes.
+**Every step ends with Guide Feedback** (Style Guide → GUIDE FEEDBACK): anything you asked for that the guide disagrees with, in a copy box you paste into a **session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies it — **never the code session**, whose template denies guide writes.
+
+**The steps run in the diagram's order, forward only.** Once step 12 opens the release PR, the release has shipped: anything found after is a GitHub issue for the next cycle.
 
 ## Ground rules
 
@@ -77,4 +79,4 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 - **These documents set the rules; they never track how well any add-on follows them.** No file here records compliance, conversion progress, or pending work; that goes in a pass's report. Examples show only how things *should* be, never "don't do it like add-on X."
 - **One folder per session.** A session works only in the folder **Claude Code was launched in**, reading this guide and the web beside it. Every other folder, this add-on's copies in the other clients and the `WTF` folders included, stays unread and unmentioned unless the maintainer asks (Pass Preamble → Standing scope). Switching flavors means a new session in that flavor's copy.
 - **READMEs wait for steps 9–11.** Until then the code is the only record: no pass edits a README, or flags or asks about one that disagrees with the code (Pass Preamble → Standing scope). Passes still read `README-Technical.md` as their map; the code wins.
-- **Stability beats polish.** The guide changes when something breaks, or when copy or a reference goes stale, and not otherwise. A departure that's right for one add-on is recorded in its `README-Notes.md` and needs no guide change. A pass with no Guide Feedback is a pass that went well.
+- **Stability beats polish.** The guide changes when the maintainer's work disagrees with it, when something breaks, or when copy or a reference goes stale, and not otherwise.

@@ -2,7 +2,7 @@
 
 **Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `Fix a Defect`. Write scope: **any add-on file the fix needs, except the READMEs** (Pass Preamble → Standing scope).
 
-Run this whenever testing turns up something broken, at any point in the pipeline. The maintainer describes the defect in plain words, and may paste a Lua error, a Diagnostic Tools report, or a tester's comment. You find the cause, fix it, and say exactly which passes, if any, need to run again.
+Run this whenever testing turns up something broken, up to step 12 opening the release PR. After that the release has shipped: the defect is a GitHub issue for the next cycle, not a fix (Pass Preamble → Standing scope). The maintainer describes the defect in plain words, and may paste a Lua error, a Diagnostic Tools report, or a tester's comment. You find the cause, fix it, and say exactly which passes, if any, need to run again.
 
 ## Workflow
 

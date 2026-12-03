@@ -13,8 +13,7 @@ Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any setting
 **A pass never edits the guide or a shared kit copy** (anything Common-Core's `addon-kits/` holds), not even to fix a defect in one, because the next sync puts Common-Core's version back and the fix is lost. When the add-on needs one changed:
 
 1. Say in one plain line what's wrong, e.g. *Two-line Examples run together; they need a blank line between them.*
-2. Give a Common-Core copy block (Copy blocks, below), headed `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
-
+2. Add it as an item in this step's Guide Feedback (below), naming the file under `addon-kits/` or `Add-on Guide/`.
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
 **Session Prep's Prep 0 copies Common-Core's kits over the add-on's at the start of every session** (`01 - Local Setup.md`), so a pass always works on the current kits and never asks the maintainer to sync one.
@@ -47,11 +46,12 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 
 ## Report-only passes
 
-**A pass whose write scope is "nothing" edits no code until the maintainer says go** (the preamble's `README-Notes.md` record aside). It writes its report and its fix or feature prompts, then asks the one Apply question (Batch apply, below). **"Build it", "do it", "yes", "apply" or "go" is the answer to that question:** run the prompts it covers in this session right away, without asking again.
+**A pass whose write scope is "nothing" edits no code until the maintainer says go** (the preamble's `README-Notes.md` record aside). It writes its report, its fix or feature prompts and the Batch prompt (below). **"Build it", "do it", "yes", "apply" or "go" means run every prompt in this session right away, by the Batch prompt's rules, without asking again.**
 
 ## Standing scope — true in every pass
 
-- **What the maintainer asked for this cycle is settled.** Before any finding, question or prompt, read what this session did and the cycle's record: the working tree, the commits since the last release tag, `README-Notes.md`. No finding, question, fix or feature prompt undoes, re-asks or "restores" any of it, even where a guide rule or a design spec says otherwise; that rule or spec is what's wrong, and Guide Feedback proposes changing it. **A feature the maintainer took out stays out:** no pass proposes, builds or ships it again, and the pass that saw it taken out records it under `## Rejected Ideas` (Style Guide → README-NOTES).
+- **The steps run in the diagram's order, forward only.** Never jump back to an earlier step, offer one, or re-run one the Next Pass table doesn't name. Once step 12 has opened the release PR, the release has shipped to players: whatever turns up after goes in a GitHub issue for the next cycle, never a fix, a re-review or a second release, unless the maintainer asks for one in so many words.
+- **What the maintainer asked for this cycle is settled.** Before any finding, question or prompt, read what this session did and the cycle's record: the working tree, the commits since the last release tag, `README-Notes.md`. No finding, question, fix or feature prompt undoes, re-asks or "restores" any of it, even where a guide rule or a design spec says otherwise; that rule or spec is what's wrong, and Guide Feedback proposes changing it. **A feature the maintainer took out stays out:** no pass proposes, builds or ships it again, and the pass that saw it taken out records it under `## Rejected Ideas` (Style Guide → README-NOTES). **A feature the maintainer tabled, or asked to make a ticket for, leaves this cycle:** it is a GitHub issue for a later cycle, and no pass this cycle proposes, builds or ships it.
 - **Only the launch folder exists.** A pass works in the add-on folder Claude Code was launched in (the scaffold: the folder it creates), reading only this guide and the web beside it. Every other folder on disk — this add-on's copies in the other game clients, every `WTF` folder, every other add-on — doesn't exist for it: never list, read, compare, sync, or mention one, and never spend a thought, finding, question, or fix prompt on one. The Copy to Other Flavors block below is the one exception, and the maintainer runs it. Whether those copies are current is the maintainer's business. The other exception is what the maintainer hands over or asks for in so many words, in this session (an uploaded report, a look at saved variables): the template can read the other copies and `WTF` for exactly that, so do what was asked, nothing more.
 - **READMEs are frozen until steps 9–11.** Until those steps run, the code is the only record of what the add-on does. No pass or fix prompt writes `README.md`, `README-Technical.md` or `README-Testing.md` except the step that owns it, and none flags, asks about, or reconciles anything because a README says otherwise: one that disagrees with the code is out of date, and its own step rewrites it from the code. A pass that reads `README.md` reads it for what players are told, never as a record of how the code works. Every pass reads `README-Technical.md` as its map (Read first), and a stale line in it is ignored, never reported. `README-Notes.md` is the exceptions record, not a README here.
 - **Every current target has its own flavor TOC, declaring the number `01 - Local Setup.md` Session Prep's Prep 2 gives it.** Every pass that reads the TOCs checks this. A missing TOC is a **Blocker**, since that client never sees the add-on, and so is an unsuffixed one, since the rule is one TOC per flavor (Style Guide → TOC FILE FORMAT → Flavor TOCs). Never look the numbers up externally.
@@ -71,9 +71,10 @@ The items themselves follow in the pass's own order.
 
 ## Report format — fix prompts
 
-Each issue's fix prompt follows its description in a fenced code block (no language tag) holding **only** the prompt text, beginning with `Issue N: short title` on its own line, so the maintainer can copy it.
+Each issue's fix prompt follows its description in its own fenced `markdown` copy box holding **only** the prompt text, beginning with `Issue N: short title` on its own line, so the maintainer can copy it.
 
-- Write it as direct instructions. It runs in this same session and can rely on the Style Guide and prior findings being in context.
+- **Self-contained.** The maintainer runs prompts on other accounts and hands them to helpers, so each one works pasted alone into a fresh session in the add-on folder: it names the add-on, the files and symbols it changes, exactly what to change and why, and the checks to run after (`CLAUDE.local.md`'s list). It never leans on this session's findings or another prompt's text.
+- Write it as direct instructions.
 - Reference symbols, files, and APIs with inline backticks. **No fenced code blocks inside the prompt**, which would break the outer block: describe the change precisely enough to run.
 - Every fix leaves the files it edits in StyLua-default formatting, and leaves every comment it touches true to the changed code — update or delete any comment the change makes stale, in the same edit.
 - Don't add explanatory comments the change doesn't require, and never edit a README (Standing scope); step 10 writes the durable *why* up from the code.
@@ -82,21 +83,19 @@ Each issue's fix prompt follows its description in a fenced code block (no langu
 
 ## Batch apply
 
-**The maintainer never has to copy and paste prompts back.** When a report contains at least one fix or feature prompt (`Issue N` or `Feature N`), it ends with one multiple-choice question (Style Guide → ASKING THE MAINTAINER), after Guide Feedback:
+When a report contains at least one fix or feature prompt (`Issue N` or `Feature N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
 
-- `Apply all (Recommended)` — *every Issue and Feature above runs now, one at a time*
-- `Pick which ones` — *type the numbers, e.g. "1, 3, 4"*
-- `None for now` — *nothing changes; ask for any of them later by number*
+```markdown
+Batch: run each prompt below by itself, in the order given. After each one, run stylua, luac, luacheck and the offline tests when the add-on has them, and make sure it's clean before moving on to the next. If one fails, stop and tell me which and why. Give me one line per prompt, then say they're done, that none of it has been tried in game, and give me the Copy to Other Flavors command (Pass Preamble in Common-Core's Add-on Guide).
+```
 
-Drop `(Recommended)` from Apply all, and recommend Pick which ones, when any item is flagged as weak or as a UX change you'd rather the maintainer choose. Pasting prompts back, edited or not, works the same as picking them.
-
-**How chosen prompts run.** Apply them in dependency order, one at a time; after each, run the checks `CLAUDE.local.md` lists, and stop and report if anything fails. Give a one-line status per item, then say they're done, say plainly that none of it has been tried in game, and give the Copy to Other Flavors command.
+No Apply question follows it; "go" in this session runs every prompt by the same rules (Report-only passes).
 
 ## Copy to Other Flavors
 
 In steps 2–8 and `Optional - Fix a Defect.md` this command means "the work is done, go test." It comes once the edits are finished, never beside prompts still to run:
 
-- **A report with fix or feature prompts carries no copy command.** Once the prompts the maintainer chose have run, the reply gives the one-line statuses, says the prompts are done, and ends with the command.
+- **A report with fix or feature prompts carries no copy command.** Once the prompts have run, the reply gives the one-line statuses, says the prompts are done, and ends with the command.
 - **A report with none** ends with the command, just before Guide Feedback, when the pass itself edited files (Diagnostics, Data, Copy and Localization Reviews), and leaves it out when nothing changed.
 
 Give it in a fenced block tagged `bash`, so the app shows a Run button. Fill in the launch folder's client folder for `{Client}` and the add-on's folder for `{Folder}`:
@@ -132,8 +131,8 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 ## Copy blocks
 
-**Every hand-off to another session is a prompt in its own fenced `markdown` block, for the maintainer to copy and paste:** the next pass, a kit or guide change, and Guide Feedback. One block per prompt, with a bold heading line above it naming it. Never make a card, `start_session` or `spawn_task`, for anything. A **Common-Core block** (a kit or guide change, Guide Feedback) opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
+**Everything the maintainer copies is in its own fenced `markdown` copy box**, with a bold heading line above it naming it: every fix and feature prompt, the Batch prompt, the next pass, and Guide Feedback. Never make a card, `start_session` or `spawn_task`, for anything.
 
 ## Guide Feedback
 
-Follow Style Guide → GUIDE FEEDBACK. **Every pass and every Fix a Defect ends with that section in its copy block, at the end of every step, whatever its own report format lists**, whether or not it has anything to propose. The reply ends in this order: the Copy to Other Flavors command when there is one, the Guide Feedback block, then the Next Pass block when there is one; the Apply question, when the report has prompts, comes after Guide Feedback. Each prompt supplies only its own Pass Name for the context stamp.
+Follow Style Guide → GUIDE FEEDBACK. **Every step ends with its Guide Feedback copy box, whatever its own report format lists**, whether or not it has anything to propose. The reply ends in this order: the Batch prompt when the report has prompts, the Copy to Other Flavors command when there is one, the Guide Feedback box, then the Next Pass box when there is one. Each prompt supplies only its own Pass Name for the context stamp.
