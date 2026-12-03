@@ -20,12 +20,13 @@ No pass before this one updates this doc (Pass Preamble → Standing scope), so 
 2. `git diff --stat <that commit> -- . ':!README*'` plus `git ls-files --others --exclude-standard` give every code file changed or added since: the diff compares the working tree, so this release's uncommitted work is included.
 3. Read the changed files, and rewrite only the sections they touch: the File Map for added, removed or renamed paths; any section describing a changed system; Pitfalls & Why when a change creates or removes a trap. Every other section stays as written. Add any section below the doc lacks, and drop any section it has that isn't below.
 
-**Rebuild in full from a whole code read** only when the doc has nothing past the title and cross-link (the step-00 stub), the diff touches more than about a third of the code files (not counting files under `Data/` or `Locales/`), or the maintainer asks.
+**Rebuild in full from a whole code read** only when the doc has nothing past the title and cross-link (the step-00 stub), the diff touches more than about a third of the code files (not counting files under `Data/` or `Locales/`), or the maintainer asks. A rebuild carries over every existing Pitfall that still holds: a trap isn't always visible from a code read.
 
 ## How to Write It
 
 - **Terse notes, not prose.** Short bullets and fragments; file paths and symbols in backticks.
 - **Point at the code, never copy it.** Name the constant or function that holds a value, threshold or list (`ns.MAX_VALUE` in `Data/Data.lua`) instead of writing the value, so the doc can't go stale when it changes. Locate code by file and symbol, never by line number.
+- **Usefulness sets the length, not a line count.** Keep every line that saves the next session a cold read or a mistake; cut only what the code already says plainly.
 - **Point at the Style Guide, never restate it.** Record only what this add-on does on top of the rules, or where it is unusual.
 - **Only what exists.** No plans, no TODOs, and no section for something the add-on doesn't have.
 
