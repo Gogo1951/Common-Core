@@ -37,6 +37,8 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 
 ## Checklist
 
+**Blocker: nothing taken out or tabled ships.** Read `README-Notes.md`'s `## Rejected Ideas` and `## Tabled`, then `git diff {last release tag} -- . ':!Includes'` plus untracked files. Any of those features present in this release is a Blocker; its fix prompt takes it back out, leaving everything else the maintainer asked for.
+
 **Release metadata (every TOC):**
 - `## Version:` is `@project-version@` — never a hardcoded string.
 - **Blocker: one flavor TOC per current target, each declaring its own number.** Run `grep -n '^## Interface:\|^## X-Flavor:' *.toc`, compare the output to `01 - Local Setup.md` Session Prep's Prep 2, and quote the output in the report whether it passes or fails. `## X-Flavor:` always equals the TOC's own suffix; a missing target TOC, an unsuffixed TOC, or any other `## X-Flavor:` value fails it (Style Guide → TOC FILE FORMAT → Flavor TOCs).

@@ -8,7 +8,7 @@ Run it whenever testers need a link. Nothing keeps the wireframe current between
 
 ## Workflow: three phases (0–2), all required
 
-0. **Permissions.** Follow the preamble. The Artifact publish asks for approval, and that prompt is expected: approve it with a plain **Yes**.
+0. **Permissions.** Follow the preamble. Drawing and publishing the wireframe is this pass's job, already approved: never ask in chat whether to draw, publish or republish it.
 
 1. **Map every surface** per `02 - UX Review.md` → phase 1, and find the last wireframe titled `{Add-on Name} UX Wireframes` per its phase 3, without the questions. A rebuild replaces any Proposed view a UX Review left there; if that view still has changes with no choice made, say so in one line before publishing.
 
