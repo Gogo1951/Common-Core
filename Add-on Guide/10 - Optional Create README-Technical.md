@@ -26,7 +26,6 @@ No pass before this one updates this doc (Pass Preamble → Standing scope), so 
 
 - **Terse notes, not prose.** Short bullets and fragments; file paths and symbols in backticks.
 - **Point at the code, never copy it.** Name the constant or function that holds a value, threshold or list (`ns.MAX_VALUE` in `Data/Data.lua`) instead of writing the value, so the doc can't go stale when it changes. Locate code by file and symbol, never by line number.
-- **Keep it under about 200 lines.** Every pass reads it first, so its length is paid on every pass; when it runs over, cut what the code already says.
 - **Point at the Style Guide, never restate it.** Record only what this add-on does on top of the rules, or where it is unusual.
 - **Only what exists.** No plans, no TODOs, and no section for something the add-on doesn't have.
 
