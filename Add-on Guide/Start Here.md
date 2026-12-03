@@ -68,7 +68,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
 
-**A pass that spots a problem in the guide adds a Guide Feedback section** (Style Guide → GUIDE FEEDBACK); most have none. One that proposes a change ends with a block to copy into a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies what you approve — **never the code session**, whose template denies guide writes.
+**A pass that spots a problem in the guide adds a Guide Feedback section** (Style Guide → GUIDE FEEDBACK); most have none. One that proposes a change ends with a card that starts a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies what you approve — **never the code session**, whose template denies guide writes.
 
 ## Ground rules
 

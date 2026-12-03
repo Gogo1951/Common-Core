@@ -13,7 +13,7 @@ Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any setting
 **A pass never edits the guide or a shared kit copy** (anything Common-Core's `addon-kits/` holds), not even to fix a defect in one, because the next sync puts Common-Core's version back and the fix is lost. When the add-on needs one changed:
 
 1. Say in one plain line what's wrong, e.g. *Two-line Examples run together; they need a blank line between them.*
-2. Give a Common-Core block (Cards, below) holding: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
+2. Make a Common-Core card (Cards, below), titled `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
 
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
@@ -131,11 +131,11 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 ## Cards
 
-**The next pass is a card with a Start button.** **Anything for Common-Core (a kit or guide change, Guide Feedback) is one fenced block to copy**, opening with `Run this in a bare session launched in ~/Common-Core.` and holding everything that session needs, since it sees nothing from this one: the app won't start a Common-Core session from an add-on folder, so never try a card for it.
+**Every hand-off to another session is a card with a Start button, and making it is mandatory:** the next pass, a kit or guide change, and Guide Feedback. A **Common-Core card** (a kit or guide change, Guide Feedback) has a prompt that opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
 
-**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out, so it opens in this folder.
+**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out of every card, Common-Core cards included: the app refuses a card that names another repository.
 
-**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Both fail: give its prompt in a fenced block instead.
+**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Only if both error, give its prompt in a fenced block and say in one line that the card couldn't be made.
 
 **The reply then says only what the cards are**, one line each (*Step 04 and Step 06 are ready to start, side by side.*).
 
