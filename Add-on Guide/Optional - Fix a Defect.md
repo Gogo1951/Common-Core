@@ -2,7 +2,7 @@
 
 **Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `Fix a Defect`. Write scope: **any add-on file the fix needs, except the READMEs** (Pass Preamble → Standing scope).
 
-Run this whenever testing turns up something broken, up to step 12 opening the release PR. After that the release has shipped: the defect is a GitHub issue for the next cycle, not a fix (Pass Preamble → Standing scope). The maintainer describes the defect in plain words, and may paste a Lua error, a Diagnostic Tools report, or a tester's comment. You find the cause, fix it, and say exactly which passes, if any, need to run again.
+Run this whenever testing turns up something broken, up to step 12 opening the release PR and its checks passing. After that the release is closed: the defect is a GitHub issue for the next cycle, not a fix (Pass Preamble → Standing scope). The maintainer describes the defect in plain words, and may paste a Lua error, a Diagnostic Tools report, or a tester's comment. You find the cause, fix it, and say exactly which passes, if any, need to run again.
 
 ## Workflow
 
@@ -21,7 +21,7 @@ Run this whenever testing turns up something broken, up to step 12 opening the r
     | Added a new event, setting or window | `04 - Diagnostics Review.md` |
     | Anything else (logic, data, layout, text) | nothing |
 
-    Then test in game, then `08 - Prelaunch Review.md`.
+    Then test in game, and carry on with the step the cycle was on.
 
 ## Report format
 
@@ -31,4 +31,4 @@ Keep it to a few short lines in player words (Pass Preamble → Every reply):
 - **What's fixed** — one sentence.
 - **Re-run** — the passes from the table, or `Nothing to re-run.`
 
-Then the Copy to Other Flavors command (Pass Preamble), Guide Feedback, and the Next Pass copy block for the first pass to re-run, or for step 8 when there's none.
+Then the Copy to Other Flavors command (Pass Preamble), Guide Feedback, and, only when the table names a pass to re-run, its Next Pass copy block.

@@ -8,7 +8,7 @@
 
 0. **Read** — the preamble's Read first list, then the add-on's `README.md` (the local file is the raw source; Session Prep pulled it from `main`), its TOCs, `Locales/enUS.lua`, and enough of the code to know what a player gets.
 1. **Research** — the Pairs With candidates (section 9).
-2. **Clarify** — only what the record doesn't answer (Style Guide → ASKING THE MAINTAINER). A better pitch over an already-synced one is asked here, as a proposal (Sync duty). An empty phase is normal.
+2. **Clarify** — only what the record doesn't answer (Style Guide → ASKING THE MAINTAINER). A synced pitch is left alone unless the maintainer asked for a new one (Sync duty). An empty phase is normal.
 3. **Write** — `README.md` in the section order below, the pitch last; an infographic for each feature block without an image; every copy of the pitch when it changed.
 4. **Report** — a few lines in chat: what changed, any infographic to convert and upload, and the pitch surfaces rewritten, if any. Then Guide Feedback.
 
@@ -48,7 +48,7 @@ One to three sentences, **255 characters max**, written to be found in CurseForg
 
 **TL;DR line.** Directly under the pitch, a `**TL;DR:**` label (colon inside the bold) and one or two short sentences: the elevator pitch of *why* you'd use it, in benefits to the player. No BS, no fluff. README-only (it syncs nowhere), written fresh rather than restating the pitch, free of the add-on's name, and bound only by the no-em-dash and straight-quotes rules.
 
-**Sync duty:** when the pitch changes, the same pass rewrites every copy of it: `## Notes` in every TOC (the flavor TOCs match line for line), enUS `OPTIONS_DESCRIPTION`, and `OPTIONS_DESCRIPTION` in every other locale, translated fresh from the new English per `07 - Localization Review.md` and the In-Game Rendering Rules. No locale keeps the old pitch. **When an existing pitch is already synced across those surfaces, treat SEO improvements as a proposal to the maintainer, not an automatic edit** — the cascade cost (up to fourteen surfaces, including ten translations) outranks a marginal keyword gain. Rewrite a synced pitch only on the maintainer's say-so.
+**Sync duty:** when the pitch changes, the same pass rewrites every copy of it: `## Notes` in every TOC (the flavor TOCs match line for line), enUS `OPTIONS_DESCRIPTION`, and `OPTIONS_DESCRIPTION` in every other locale, translated fresh from the new English per `07 - Localization Review.md` and the In-Game Rendering Rules. No locale keeps the old pitch. **When an existing pitch is already synced across those surfaces, leave it alone, neither edited nor proposed** — the cascade cost (up to fourteen surfaces, including ten translations) outranks a marginal keyword gain. Rewrite a synced pitch only on the maintainer's say-so.
 
 **SEO rules:**
 

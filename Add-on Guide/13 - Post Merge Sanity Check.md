@@ -13,23 +13,26 @@ Run once step 12's PR is merged into `main`: clean up, document, close out for t
 2. **Gather what's still open.**
     - **Fixed issues.** `gh pr view {PR} --repo {Owner}/{Repo} --json closingIssuesReferences`, then `gh issue view {N} --json state` for each. Close any still open with `gh issue close {N} --repo {Owner}/{Repo} --comment "Fixed in #{PR}."`. On someone else's repo, closing is the owner's: report any still open instead.
     - **The cycle's sessions.** This pass's one sanctioned read outside the launch folder: the Claude Code transcripts for this folder, in `~/.claude/projects/`, under the folder named for the launch folder's path with every character other than a letter or digit turned into `-`. Read only the `.jsonl` files changed since the last release tag's date (`git log -1 --format=%cI {previous tag}`). Read them in place (jq, grep); never copy them or their text out of that folder. If there are none, say so in one line and work from this session's checks alone.
-    - **From those, collect:** fix or feature prompts that never ran (never one the maintainer turned down); defects or questions a pass raised and the cycle never settled; anything a pass said it couldn't check or finish; and every Guide Feedback section.
+    - **From those, collect:** fix or feature prompts that never ran (never one the maintainer turned down or tabled); defects or questions a pass raised and the cycle never settled; anything a pass said it couldn't check or finish (never the routine line that nothing was tried in game); every Guide Feedback section; and every `## Tabled` line in `README-Notes.md` with no issue link.
     - **Leave out** any issue already open (`gh issue list --repo {Owner}/{Repo} --state open --limit 100 --json number,title,body`; judge by what it reports, not its title), and every guide or kit item Common-Core `main` already reflects (fetch the file it names and check).
-3. **Report, ask once, then create.** The report (below), ending with one question per Style Guide → ASKING THE MAINTAINER, with three options: `Create all (Recommended)` / `Pick which ones` / `None for now`. Then create the chosen issues with `gh issue create --repo {Owner}/{Repo} --title "…" --body "…" --label "…"` as bare calls, one quoted argument each, never through `$(...)` or a heredoc. Every issue carries one Area, one Priority and one Type label from Common-Core's `scripts/sync-labels.sh`; items are `Priority: 2 Normal`. Reply with each issue's link in one line. On someone else's repo, never create issues: give each as a title and body to file by hand.
+3. **Report, ask once, then create.** The report (below), ending with one question per Style Guide → ASKING THE MAINTAINER, with four options: `File the loose ends (Recommended)` / `File everything` / `Pick which ones` / `None for now`. Then create the chosen issues with `gh issue create --repo {Owner}/{Repo} --title "…" --body "…" --label "…"` as bare calls, one quoted argument each, never through `$(...)` or a heredoc. Every issue carries one Area, one Priority and one Type label from Common-Core's `scripts/sync-labels.sh`; items are `Priority: 2 Normal`. Reply with each issue's link in one line. On someone else's repo, never create issues: give each as a title and body to file by hand.
 
 ## Report format
 
-1. **Release**, one line: the PR link, plus the tag reminder if untagged.
-2. **Fixed issues**, one line each with its final state, or `No linked issues.`
-3. **Proposed issues**, numbered `Issue N`: the title, one plain sentence saying what the next cycle should do, and its three labels. Left out when there are none, and so is the question.
-4. **Guide & Kit Changes**, the full list (below), when there is any.
-5. The question, last.
+1. **Verdict**, one line: `Everything you asked for this cycle shipped.`, or `N things you asked for didn't ship:` with one line each.
+2. **Release**, one line: the PR link, plus the tag reminder if untagged.
+3. **Fixed issues**, one line each with its final state, or `No linked issues.`
+4. **Tickets to file**, numbered `Ticket N`, one plain line each, in two groups: **Loose ends** (a defect or question the cycle never settled, something a pass couldn't check or finish) and **Suggestions you didn't take** (review prompts that never ran; these are not misses). Labels are chosen when a ticket is created, never printed. Left out when there are none, and so is the question.
+5. **Guide & Kit Changes**: one line saying how many, then the Guide Feedback copy box. The items are never also listed outside the box.
+6. The question, last.
+
+A ticket is never a prompt: Pass Preamble's skim list, fix-prompt and Batch sections don't apply here, and `yes` or `go` only answers the question about filing.
 
 ## Guide & Kit Changes
 
 **This gathers the cycle's Guide Feedback into one list.** Style Guide → GUIDE FEEDBACK binds every item, its bar included; the two-item cap counts only items step 13 adds itself, since each carried-in pass already met its own. Triage's four never-items apply too (no dates, no add-on's current state, no bad examples, no personal information).
 
-- **One numbered line per change:** the file under `Add-on Guide/` or `addon-kits/`, what it says now, what happened this cycle, and the suggested edit, in plain words. Same-point items from different sessions merge into one; conflicting ones are listed as a conflict.
+- **One numbered item per change, inside the box:** the file under `Add-on Guide/` or `addon-kits/`, what it says now, what happened this cycle, and the suggested edit, in plain words. Same-point items from different sessions merge into one; conflicting ones are listed as a conflict.
 - **Every earlier pass's Guide Feedback item is carried in word for word**, so the maintainer triages this one list instead of hunting for the others. Routine data items (Style Guide → GUIDE FEEDBACK) ride along, marked routine.
 - **Close with** the Guide Feedback copy box (Style Guide → GUIDE FEEDBACK → Format) holding every item, word for word. It is mandatory.
 

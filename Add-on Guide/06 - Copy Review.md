@@ -22,7 +22,7 @@ Do not touch code before Phase 3, and do not begin Phase 3 until the Phase 2 ans
     - **Key parity with the code** — every key defined is referenced except `ADDON_SHORT_NAME`, every key referenced is defined (Style Guide → LOCALIZATION).
     No edits yet — collect findings for Phase 2.
 
-2. **Ask about the choices, and only those.** A fix a rule settles (typos and grammar, EN-US, Title Case, rendering, key parity, placeholder style) needs no approval and goes straight to Phase 3 (Style Guide → ASKING THE MAINTAINER). Ask about the rest:
+2. **Ask about the choices, and only those.** A fix a rule settles (typos and grammar, EN-US, Title Case, rendering, key parity, placeholder style) needs no approval and goes straight to Phase 3 (Style Guide → ASKING THE MAINTAINER). Ask about the rest, and only for strings added or changed since the last release tag (`git diff {last release tag} -- Locales/enUS.lua`); a string that shipped unchanged was already accepted and is never asked about again:
     - **Wording** — any improvement beyond what a rule requires, and which term wins where two name one concept.
     - **Structural changes** — strings to **consolidate** (near-duplicate strings that should become one shared key) and strings to **break up** (an overloaded string doing two jobs, or one that concatenates fragments that should be separate keys for translators). For each, name the keys and say why.
 

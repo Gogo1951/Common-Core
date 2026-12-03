@@ -15,11 +15,11 @@ For everything else, drop what fails:
 **Four things never go into these docs, no matter how an item is worded.** Drop any item proposing one, and say so in one line:
 
 - **Date stamps.** Nothing records when something was ruled, verified, or true: no `(maintainer ruling, YYYY-MM)`, no "verified on", no "as of".
-- **The current state of an add-on.** No compliance status, no "conversion pending", no "still uses X", no "not yet adopted". These documents set the rules; they don't track who follows them.
+- **The current state of an add-on.** No compliance status, no "conversion pending", no "still uses X", no "not yet adopted". These documents set the rules; they don't track who follows them. A Design System spec's State line is the one exception (`02 - UX Review.md` → phase 1).
 - **Bad examples.** No "don't do it like add-on X". Every example in these docs shows how something *should* be done. If the only way to illustrate a rule is a counter-example, state the rule without an example.
 - **Personal information.** The guide is public. No real names, no email address other than the Gogo1951 noreply, no machine or host names, no other account handles, and no local path that names a user: a home folder is always `~` or `$HOME`.
 
-**This is the only pass that writes the guide, and it never runs from a code session** — the template code sessions carry denies all writes to `~/Common-Core` by design. Run triage in a session launched in `~/Common-Core`, the guide's local clone: a **bare** Claude Code session (plain `claude` or the desktop app's Code tab, no `wowclaude`, no template, and deliberately no permission settings ever created there), or Cowork with `~/Common-Core` connected. Approve its edit prompts as they come; triage runs are short and occasional, so a handful of approvals is the intended cost. Never work around the deny from a code session (not even via Bash).
+**Only a session launched in `~/Common-Core` writes the guide (this pass, or the maintainer reworking it directly), never a code session** — the template code sessions carry denies all writes to `~/Common-Core` by design. Run triage in a session launched in `~/Common-Core`, the guide's local clone: a plain Claude Code session (plain `claude` or the desktop app's Code tab, no `wowclaude`, no add-on template), or Cowork with `~/Common-Core` connected. The clone's checked-in `.claude/settings.json` pre-approves its edits and its git, gh and test commands, so a run asks for nothing. Never work around the deny from a code session (not even via Bash).
 
 ## Workflow
 

@@ -1,6 +1,6 @@
 # WoW Add-on Code Review (Review-Only, 4-Phase)
 
-**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Code Review`. Write scope: **nothing — report only.** Do not create, edit, or delete any files, including scratch or temp files, beyond the preamble's `README-Notes.md` record. Your only output is the Phase 3 report, in this chat.
+**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Code Review`. Write scope: **nothing — report only.** Do not create, edit, or delete any files, including scratch or temp files, beyond the preamble's `README-Notes.md` record.
 
 It runs after `02 - UX Review.md` and its feature prompts, so it reviews the whole add-on as it will ship.
 
@@ -42,7 +42,7 @@ Its fix prompt copies the reference code word for word, adds both tests where th
 
 Always run **luacheck** over the add-on in Phase 1 (`Includes/` excluded, per the repo's `.luacheckrc` — Style Guide → LINTING). Its warnings are ordinary findings; a missing `.luacheckrc` is one too.
 
-Always run one explicit **comment-accuracy sweep**. Every comment must describe what the code actually does now; a comment that contradicts current behavior is a finding. The fix corrects or deletes the comment, never the code (Style Guide → COMMENTS). Also flag commented-out code and decorative banners, per Style Guide → COMMENTS. Sanctioned `TODO:` markers are exempt; leave them. The `Data/{Game}/` files' comments belong to the Data Review, so this sweep skips them. Flag only what's wrong or clearly noise, never a comment that explains why.
+Always run one explicit **comment-accuracy sweep**. Every comment must describe what the code actually does now; a comment that contradicts current behavior is a finding. The fix corrects or deletes the comment, never the code (Style Guide → COMMENTS). Also flag commented-out code and decorative banners, per Style Guide → COMMENTS. Sanctioned `TODO:` markers are exempt; leave them. The `Data/{Game}/` files' comments belong to the Data Review, so this sweep skips them. Flag only a comment the code has made untrue; never one that explains why, however it is worded.
 
 Always run one explicit **game-name sweep** against Style Guide → GAME NAMES, which is the full specification. Two parts:
 
@@ -83,19 +83,16 @@ Always run one **mandated-copy sweep**, so the strings are in place before Copy 
 ## Report format
 
 Open with a summary of what was reviewed and the result, then the skim list (Pass Preamble → Report format — skim list). Then list the issues, most worth fixing first — no severity labels except **Blocker** where the Pass Preamble names one (a missing target TOC), listed first. Keep the report tight: the description and the fix prompt are the whole issue; no padding, no restating the obvious.
-**At most 10 issues**, not counting a Blocker or the Legacy decisions issue (below), which are always reported. Rank by what a player would feel, defects first; when there are more, report the top 10 and close with one line naming each one left for the next run, a few words apiece. Skip trivial style observations.
+Rank by what a player would feel, defects first. Every finding that clears the bar gets its own fix prompt; none is held back for a later run. Skip trivial style observations.
 
-**Trim `README-Notes.md` first.** Before Phase 2, delete every entry in it that doesn't matter (Style Guide → README-NOTES → Only what matters), in `## Exceptions` and `## Decisions` alike, without asking. What they covered becomes ordinary findings, and the report says in one line which labels went.
+**Legacy decisions.** If `README-Notes.md` still has a `## Decisions` section, the report's last issue is one fix prompt that empties what it can. For each entry about code, it adds a comment at that code per Style Guide → COMMENTS, reads it back, and deletes the entry once the comment is confirmed. It moves each `Declined:` entry under `## Rejected Ideas`, leaves UI copy and layout entries where they are, leaves entries about rows kept out of a data table for the Data Review, deletes the heading if nothing is left, and lists each comment it added as `file: comment`.
 
-**Legacy decisions.** If `README-Notes.md` still has a `## Decisions` section after that trim, the report's last issue is one fix prompt that empties what it can. For each entry about code, it adds a comment at that code per Style Guide → COMMENTS, reads it back, and deletes the entry once the comment is confirmed. It deletes UI copy, layout and `Declined:` entries outright, leaves entries about rows kept out of a data table for the Data Review, deletes the heading if nothing is left, and lists each comment it added as `file: comment`.
-
-Fix-prompt block rules and the non-developer description rule are in the preamble. One addition here: if a fix must run after another issue's fix, say so in one clause inside the Description — there is no separate field for it.
+Fix-prompt block rules and the non-developer description rule are in the preamble. One addition here: if a fix must run after another issue's fix, say so in one clause inside that sentence — there is no separate field for it.
 
 Use this block per issue:
 
 ### Issue N: short title
-**Description:** Plain-language user story for a non-developer (see above) — what the player experiences and why it matters.
-**Fix prompt:**
+One plain sentence for a non-developer: what the player experiences and why it matters.
 ```markdown
 Issue N: short title
 A complete, self-contained, runnable fix prompt following the rules above.

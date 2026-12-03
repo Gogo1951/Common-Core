@@ -6,7 +6,7 @@
 
 The test plan for volunteer testers. They are players, not developers, and every minute they spend reading is a minute not spent testing. **Short beats complete.** The plan points them at what matters; the small defects surface from players anyway.
 
-Run it before handing a build to testers. Their testing is what `08 - Prelaunch Review.md` presumes done.
+A Ready-to-tag step 8 offers it; run it again on its own whenever testers need a fresh plan.
 
 ## The shape, exactly
 
