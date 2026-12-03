@@ -60,7 +60,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **In `References/`, run on demand:**
 
-- **`Guide Feedback Triage Prompt.md`** — Folds approved Guide Feedback into these docs, in a session launched in `~/Common-Core`. *Changes:* the guide docs, approved changes only, committed and pushed to Common-Core `main`.
+- **`Guide Feedback Triage Prompt.md`** — Folds pasted Guide Feedback into these docs without asking, in a session launched in `~/Common-Core`. *Changes:* the guide docs, committed and pushed to Common-Core `main`.
 
 **Steps 2–8 end with a copy-to-other-flavors Run button once the work is done** (Pass Preamble → Copy to Other Flavors): you mirror the working folder into the add-on's other installed clients, then test.
 
@@ -68,7 +68,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
 
-**Every pass ends with a Guide Feedback section** (Style Guide → GUIDE FEEDBACK), in a copy block you paste into a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies what you approve — **never the code session**, whose template denies guide writes.
+**Every pass ends with a Guide Feedback section** (Style Guide → GUIDE FEEDBACK), in a copy block you paste into a **new session in `~/Common-Core`**, where `References/Guide Feedback Triage Prompt.md` applies it — **never the code session**, whose template denies guide writes.
 
 ## Ground rules
 
