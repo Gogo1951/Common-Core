@@ -144,3 +144,4 @@ Anything else does not belong here. Where one add-on departs from the Style Guid
 - **GitHub:** <https://github.com/Gogo1951/Water-Dispenser>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/water-dispenser-revisited>
 - **Wago:** <https://addons.wago.io/addons/water-dispenser>
+- **Extra TOCs:** Mists
