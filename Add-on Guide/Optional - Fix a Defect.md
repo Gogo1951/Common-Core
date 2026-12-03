@@ -31,4 +31,4 @@ Keep it to a few short lines in player words (Pass Preamble → Every reply):
 - **What's fixed** — one sentence.
 - **Re-run** — the passes from the table, or `Nothing to re-run.`
 
-Then the Copy to Other Flavors command (Pass Preamble), Guide Feedback, and the Next Pass card for the first pass to re-run, or for step 8 when there's none.
+Then the Copy to Other Flavors command (Pass Preamble), Guide Feedback, and the Next Pass copy block for the first pass to re-run, or for step 8 when there's none.

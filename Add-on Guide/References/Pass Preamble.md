@@ -13,7 +13,7 @@ Beyond Prep 0's render (`01 - Local Setup.md`), never create or edit any setting
 **A pass never edits the guide or a shared kit copy** (anything Common-Core's `addon-kits/` holds), not even to fix a defect in one, because the next sync puts Common-Core's version back and the fix is lost. When the add-on needs one changed:
 
 1. Say in one plain line what's wrong, e.g. *Two-line Examples run together; they need a blank line between them.*
-2. Make a Common-Core card (Cards, below), titled `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
+2. Give a Common-Core copy block (Copy blocks, below), headed `Common-Core - {kit or file}`, whose prompt is: `In Common-Core, change {file under addon-kits/ or Add-on Guide/}: {what to change and why, in plain words}. Update the kit's spec and the Style Guide if a rule changes. Commit and push to main.`
 
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
@@ -127,18 +127,12 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 **Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
 
-**Offer each next pass as a card** (Cards, below), titled `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), with a `background` saying which pass just finished in this folder and which pass the card runs next, and the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
+**Offer each next pass as a copy block** (Copy blocks, below), headed `Step {NN} - {Prompt Name}` from the prompt file's name without `.md` (`06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt exactly: `Run the pass in Common-Core's Add-on Guide/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
 
-## Cards
+## Copy blocks
 
-**Every hand-off to another session is a card with a Start button, and making it is mandatory:** the next pass, a kit or guide change, and Guide Feedback. A **Common-Core card** (a kit or guide change, Guide Feedback) has a prompt that opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
-
-**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per card; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session with the prompt already running), context `fresh`, a `title`, a `background` of at least 80 characters, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out of every card, Common-Core cards included: the app refuses a card that names another repository.
-
-**If the card won't make.** `start_session` won't load or errors: make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Only if both error, give its prompt in a fenced block and say in one line that the card couldn't be made.
-
-**The reply then says only what the cards are**, one line each (*Step 04 and Step 06 are ready to start, side by side.*).
+**Every hand-off to another session is a prompt in its own fenced `markdown` block, for the maintainer to copy and paste:** the next pass, a kit or guide change, and Guide Feedback. One block per prompt, with a bold heading line above it naming it. Never a card, `start_session` or `spawn_task`. A **Common-Core block** (a kit or guide change, Guide Feedback) opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
 
 ## Guide Feedback
 
-Follow Style Guide → GUIDE FEEDBACK. A pass with something to propose ends with that section; one with nothing leaves it out. Each prompt supplies only its own Pass Name for the context stamp.
+Follow Style Guide → GUIDE FEEDBACK. **Every pass ends with that section, at the end of every step**, whether or not it has anything to propose. Each prompt supplies only its own Pass Name for the context stamp.

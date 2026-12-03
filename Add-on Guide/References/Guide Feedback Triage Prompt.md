@@ -1,6 +1,6 @@
 # Guide Feedback Triage (Fold Feedback Into the Guide)
 
-Fold Guide Feedback from completed passes back into the guide — with maintainer approval per change. Input: one or more **Guide Feedback** blocks (in the prompt of the card that started this session, or pointed to). This pass edits only the guide's own docs (the Style Guide, the master list, and the prompts, all under `Add-on Guide/`) and, for a kit item, that kit under `addon-kits/` with its test in `scripts/`; it never touches an add-on or the rest of Common-Core.
+Fold Guide Feedback from completed passes back into the guide — with maintainer approval per change. Input: one or more **Guide Feedback** blocks (pasted into this session, or pointed to). This pass edits only the guide's own docs (the Style Guide, the master list, and the prompts, all under `Add-on Guide/`) and, for a kit item, that kit under `addon-kits/` with its test in `scripts/`; it never touches an add-on or the rest of Common-Core.
 
 **Keep the docs simple.** Sort every item into **routine data** or **doc feedback** first, then apply the checks below to the doc-feedback ones only.
 

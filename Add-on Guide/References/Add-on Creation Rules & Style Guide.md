@@ -1694,9 +1694,9 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
 
 How a pass proposes a change to these documents. Step 13's Guide & Kit Changes gathers the cycle's items into one list under the same bar; the cap counts only the items step 13 adds itself (`13 - Post Merge Sanity Check.md`).
 
-**Leave the section out when there's nothing to propose.** That is the normal outcome, and it needs no heading or `No changes proposed.` line.
+**Every pass ends with this section, at the end of every step.** When nothing clears the bar, the block says `No changes proposed.` under the stamp.
 
-**Report only what will break.** An item clears the bar only if leaving it unfixed will break the add-on, break the build or release, or make a future pass produce a genuinely wrong result, or if a copy line or reference the guide quotes has gone stale (a moved link, a renamed file, copy the maintainer changed). That is the entire bar. Cuts, wording tweaks, clarity improvements, style preferences, and nice-to-have gaps do not clear it, and neither does anything one add-on does differently: that belongs in its `README-Notes.md`. No pass is rewarded for volume; an empty section is the expected result.
+**Report only what will break.** An item clears the bar only if leaving it unfixed will break the add-on, break the build or release, or make a future pass produce a genuinely wrong result, or if a copy line or reference the guide quotes has gone stale (a moved link, a renamed file, copy the maintainer changed). That is the entire bar. Cuts, wording tweaks, clarity improvements, style preferences, and nice-to-have gaps do not clear it, and neither does anything one add-on does differently: that belongs in its `README-Notes.md`. No pass is rewarded for volume.
 
 **Keep the guide simple.**
 
@@ -1707,4 +1707,4 @@ How a pass proposes a change to these documents. Step 13's Guide & Kit Changes g
 
 **Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, asked about on its own at triage, but exempt from the cap.
 
-**Format.** Title the section **Guide Feedback**, with one context-stamp line directly under it: `Generated on [Date] after performing [Pass Name] on [Add-on Name].` Per item: what the doc currently says, what reality is, and the suggested edit. When there is an item, **the pass must make** one Common-Core card (Pass Preamble → Cards), titled `Guide Feedback - {Add-on Name}`, whose prompt is the triage line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md; edit nothing before I approve.`, then the stamp and every item, word for word.
+**Format.** Title the section **Guide Feedback**, with one context-stamp line directly under it: `Generated on [Date] after performing [Pass Name] on [Add-on Name].` Per item: what the doc currently says, what reality is, and the suggested edit. **The whole section goes in one Common-Core copy block** (Pass Preamble → Copy blocks), headed `Guide Feedback - {Add-on Name}`, whose prompt is the triage line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md; edit nothing before I approve.`, then the stamp and every item, word for word.
