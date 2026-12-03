@@ -4,7 +4,7 @@ Fold Guide Feedback from completed passes back into the guide. Input: one or mor
 
 **Keep the docs simple.** Sort every item into **routine data** or **doc feedback** first, then apply the checks below to the doc-feedback ones only.
 
-**Routine data items are exempt from all of it** — the bar, the two-item cap, and consolidation — because they are data updates, not feedback (Style Guide → GUIDE FEEDBACK defines them). They arrive as exact text, and a value the Prelaunch derived from the master list's own precedence rule is data, not a judgment call. A maintainer's rule-change ruling from a pass is doc feedback, but skips the checks below.
+**Routine data items are exempt from all of it** — the bar, the two-item cap, and consolidation — because they are data updates, not feedback (Style Guide → GUIDE FEEDBACK defines them). They arrive as exact text, and a value the Prelaunch derived from the master list's own precedence rule is data, not a judgment call. A maintainer's rule-change ruling from a pass is doc feedback, but skips the checks below. A maintainer's ruling arrives decided; triage places it and never asks again.
 
 For everything else, drop what fails:
 

@@ -652,10 +652,13 @@ function Kit.FeatureSwitch(setting, order, width)
 end
 
 -- The root panel's Features switches, two to a line, in ns.FEATURES order. One arg.
+-- Each caption is the feature's name alone (Speedy Loot); its own panel's switch keeps Enable.
 function Kit.FeatureSwitches(order)
 	local toggles = {}
 	for _, feature in ipairs(ns.FEATURES or {}) do
-		toggles[#toggles + 1] = Kit.FeatureSwitch(feature.setting)
+		local toggle = Kit.FeatureSwitch(feature.setting)
+		toggle.name = ns.L[feature.name]
+		toggles[#toggles + 1] = toggle
 	end
 	return Kit.Pairs(order, nil, toggles)
 end

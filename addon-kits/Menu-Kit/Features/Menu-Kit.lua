@@ -414,7 +414,8 @@ local function Look(entry)
 		leftColor = leftColor or "TITLE"
 	elseif kind == "toggle" then
 		right = entry.on and TEXT.on or TEXT.off
-		leftColor = leftColor or (not entry.on and "MUTED") or "TEXT"
+		-- The name stays white whether On or Off; only the Off is gray.
+		leftColor = leftColor or "TEXT"
 		rightColor = rightColor or (entry.on and "ON") or "MUTED"
 	elseif kind == "choice" then
 		-- The check sits on the left and every row keeps its room, so names (or values on the right) line up.
