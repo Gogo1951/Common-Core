@@ -1,6 +1,6 @@
 # Thanks for the Buff: Options Panels
 
-**State:** the live reference for on-panel lines and the whisper composer, and home of the emote grid, a pooled-checkbox widget built because about 255 AceConfig toggles froze the UI on every click. No mini-map button. Its feature switches come from `ns.FEATURE_SWITCHES`, close to `ns.FEATURES` but missing fields; sub-panel titles don't name their parent.
+**State:** `live`. The code is the record. The live reference for on-panel lines and the whisper composer, and home of the emote grid, a pooled-checkbox widget built because about 255 AceConfig toggles froze the UI on every click.
 **Live code:** [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Thanks-for-the-Buff/blob/main/Options/Options-Utilities.lua), [`Options/Options.lua`](https://github.com/Gogo1951/Thanks-for-the-Buff/blob/main/Options/Options.lua), [`Options/Options-Emote-Grid.lua`](https://github.com/Gogo1951/Thanks-for-the-Buff/blob/main/Options/Options-Emote-Grid.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core).
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.
