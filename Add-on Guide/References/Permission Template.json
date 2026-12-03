@@ -26,6 +26,7 @@
       "Artifact",
       "ArtifactComments",
       "ArtifactData",
+      "ArtifactCheck",
       "mcp__claude-artifacts",
       "mcp__Claude_Browser",
       "WebFetch(domain:github-production-user-asset-6210df.s3.amazonaws.com)"

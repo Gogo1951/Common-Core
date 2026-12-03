@@ -20,7 +20,7 @@ The guide's monthly retro. Feedback Triage folds feedback into the guide after e
 
 2. **Read everything.** Every file under `Add-on Guide/`, `References/` and its Design System included, in full. Judge only from the files: never trust a summary, a commit message or an earlier session's claims about them. Then read what the guide describes, to check the guide against it: `README.md`, `CLAUDE.md`, `.claude/settings.json`, `scripts/`, `.github/workflows/`, `addon-kits/` and `addon-files/`.
 
-3. **Check**, in this order:
+3. **Check**, in this order. Search with the Read and Grep tools and bare `git` calls, which the clone's settings grant; a script in another language stops for an approval.
     - **What isn't working.** For each thing the maintainer picked or typed, every place in the guide that causes it, allows it or fails to prevent it.
     - **Never Again** (below). For each line: could a session that follows the guide to the letter still break it?
     - **Contradictions.** Every pair of rules that disagree, wherever they sit.
@@ -60,6 +60,6 @@ Each line broke once in sessions that followed the guide. These are tests, not r
 - Every step ends with its plain Guide Feedback box.
 - Steps run in the diagram's order, forward only, and once step 12's release PR has passed its checks nothing is fixed or released again unless the maintainer asks.
 - A feature the maintainer took out, tabled or asked a ticket for stays out of every pass until they ask for it by name.
-- No session asks for an approval the permission template or the clone's settings already grant, and none runs in Auto mode.
+- No session's normal work stops for an approval, beyond Prep 0's one render, and none runs in Auto mode.
 - No pass deletes documentation or comments that still hold: no length cap, no cleanup, no rebuild over a doc that holds.
 - Replies are short, and nothing the maintainer already said is asked again.
