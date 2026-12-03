@@ -961,7 +961,9 @@ local menus = {}
           name = ADDON_NAME .. "Menu",  -- named, so Escape closes it
           build = BuildMainEntries,     -- returns the menu's entries
           flyouts = FLYOUTS,            -- flyouts[key]() returns a sub-menu's entries
-          afterChange = ns.RefreshSettings, -- after every row click and button click
+          afterChange = function() ns.RefreshSettings() end, -- after every row click and button click;
+                                        -- a function, because Options-Kit defines ns.RefreshSettings
+                                        -- and loads after this file: ns.RefreshSettings here is nil
           fallback = nil,               -- optional { RightButton = fn }: when no row's click matches
           publish = nil,                -- false: don't set ns.ShowMenu and the rest
       })

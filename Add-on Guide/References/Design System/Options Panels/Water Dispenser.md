@@ -1,6 +1,6 @@
 # Water Dispenser: Options Panels
 
-**State:** a one-level tree of built tables, no `ns.FEATURES`, no shared refresh: two settings have two different setters, and most setters notify nothing. Its mini-map button still shows a tooltip (`Mini-map Menus/Water Dispenser.md` converts it).
+**State:** live on the kit: every panel is built from `Options/Options-Kit.lua`, copied from Common-Core, and Dispensed Items is a sub-panel under Dispense.
 **Live code:** [`Options/Options.lua`](https://github.com/Gogo1951/Water-Dispenser/blob/main/Options/Options.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/Water-Dispenser/blob/main/Options/Options-General.lua), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Water-Dispenser/blob/main/Options/Options-Utilities.lua), [`Options/Options-Dispensed-Items.lua`](https://github.com/Gogo1951/Water-Dispenser/blob/main/Options/Options-Dispensed-Items.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core). Pairs with `Mini-map Menus/Water Dispenser.md`: build `ns.FEATURES` here, and the menu reads it.
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.
