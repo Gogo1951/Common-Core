@@ -44,7 +44,7 @@ local menu = Kit.CreateMenu({
 	name = ADDON_NAME .. "Menu", -- named, so Escape closes it
 	build = BuildMainEntries,
 	flyouts = FLYOUTS,
-	afterChange = ns.RefreshSettings, -- every row click and button click ends here (One Refresh)
+	afterChange = function() ns.RefreshSettings() end, -- every row click and button click ends here (One Refresh)
 	fallback = nil, -- optional { RightButton = fn }: run when no entry's click matches
 })
 
@@ -69,7 +69,7 @@ OnClick = function(self, button) menu:HandleClick(self, button) end,
 - **Defaults:** `action` is INFO left and VALUE right (what it touches; a kept click or a gesture MUTED). `choice` puts the check on the left (`Kit.CHECK_MARK`) and, on a row not picked, an empty texture the same size (`Kit.CHECK_BLANK`, `Interface\Common\spacer`), then a space and the name; it is VALUE when picked, BODY otherwise, and MUTED for an Off choice. A list of values gives each choice a `right` and no `left`, and the value takes the same color. `item` is VALUE right. VALUE and HELP fall back to `FFFF99` and `CCCCCC` when the add-on's `ns.PALETTE` lacks them. The `hint` kind is retired for new menus: it still draws, blue both sides, so GogoLoot's v1 menu runs on v2 until its move.
 - **`Kit.MoreFeatures(entries, features)`** appends the More Features `submenu` row and builds its flyout: one compact toggle per set-and-forget feature from the add-on's `ns.FEATURES`, gated and confirmed as its switch is (Features Mirror). The row's right side counts the flyout's switches, `4 On, 3 Off` (On count ON, comma TEXT, Off count MUTED), then the arrow; block features aren't counted.
 - **`rightOnHover = true`** on any entry shows its right side only while the row is hovered. The kit still measures it, so the menu never changes width on hover. A click-to-remove list row uses it for its delete icon (Style Guide → MINIMAP MENU → Blocks Beyond Features, Editable list).
-- **`afterChange`** is the add-on's `ns.RefreshSettings` in every add-on (One Refresh).
+- **`afterChange`** calls the add-on's `ns.RefreshSettings` in every add-on (One Refresh). Wrap it, `function() ns.RefreshSettings() end`: Options-Kit defines `ns.RefreshSettings` and the Options group loads after the Features group, so `afterChange = ns.RefreshSettings`, read when this file loads, is nil and nothing refreshes after a click.
 - **Placement** is the kit's (Placement): corner to opposite corner, 2 points apart, by screen halves, flyout and row tooltips on the same side.
 - **Any LDB display works.** The anchor is whatever frame called `OnEnter`: the mini-map button, or a Titan Panel or ChocolateBar plugin.
 - **Every menu, not only the mini-map's.** `menu:Show(anchor, how, flyoutKey)` takes `how` = `"hover"` or `"click"` (off a button's corner), `"line"` (off a window's line, overlapping it by 8) or `"cursor"` (a right-click menu, at the cursor). Sub-menus go three deep, each on the side the menu opened toward. `Kit.MenuHeader(title)` is a right-click menu's header: the title gold, the add-on's Short Name (`Kit.SetText{ shortName = ... }`) gray. Pass `publish = false` to any menu but the mini-map's: the first menu without it sets `ns.ShowMenu(anchor, flyoutKey, how)`, `ns.HideMenu`, `ns.RefreshMenu` (every open menu redraws), `ns.IsMenuShown`, `ns.IsMenuFrame` and `ns.OpenFlyout(key)`, v1's names, so `ns.RefreshSettings` reaches it.
