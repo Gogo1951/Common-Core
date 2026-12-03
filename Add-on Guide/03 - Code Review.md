@@ -8,7 +8,7 @@ It runs after `02 - UX Review.md` and its feature prompts, so it reviews the who
 
 0. **Permissions** — per the preamble.
 1. **Review.** Read the preamble's read-first docs and `References/Style Guide - Build Reference.md`, then everything in scope (see Standards and Ignore): the add-on's code, which is the whole record (READMEs other than the `README-Technical.md` map are skipped; see Ignore). Build a full picture of what the add-on does and how. The reference implementations are named at each rule's own site in the Style Guide; fetch one only for the Reference check below or a detail the guide can't settle. No output yet.
-2. **Clarify — only when needed, before any findings.** Usually nothing needs asking; skip the phase then. Ask per the preamble only what you can't settle from the code and the record. Ask about things that bear on the review, not trivia: whether a frame is ever shown in combat, which client a behavior targets, whether a departure that looks deliberate is intentional (check `git status` and the recent `git log` first, per Style Guide → README-NOTES). No findings until you're confident and any answers are in.
+2. **Clarify — only when needed, before any findings.** Usually nothing needs asking; skip the phase then. Ask per the preamble only what you can't settle from the code and the record. Ask about things that bear on the review, not trivia: whether a frame is ever shown in combat, which client a behavior targets. Never ask whether to keep a departure the maintainer made (Style Guide → README-NOTES): it stays, and Guide Feedback proposes the guide change. No findings until you're confident and any answers are in.
 3. **Report.** Produce the report below.
 
 ## Standards

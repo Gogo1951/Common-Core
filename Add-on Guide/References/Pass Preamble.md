@@ -70,10 +70,10 @@ The items themselves follow in the pass's own order.
 
 ## Report format — fix prompts
 
-Each issue's fix prompt follows its description as plain text, beginning with `Issue N: short title` on its own line. **Never put it in a fenced block:** it runs in this session through Batch apply, so there is nothing to copy.
+Each issue's fix prompt follows its description in a fenced code block (no language tag) holding **only** the prompt text, beginning with `Issue N: short title` on its own line, so the maintainer can copy it.
 
 - Write it as direct instructions. It runs in this same session and can rely on the Style Guide and prior findings being in context.
-- Reference symbols, files, and APIs with inline backticks. No code listings: describe the change precisely enough to run.
+- Reference symbols, files, and APIs with inline backticks. **No fenced code blocks inside the prompt**, which would break the outer block: describe the change precisely enough to run.
 - Every fix leaves the files it edits in StyLua-default formatting, and leaves every comment it touches true to the changed code — update or delete any comment the change makes stale, in the same edit.
 - Don't add explanatory comments the change doesn't require, and never edit a README (Standing scope); step 10 writes the durable *why* up from the code.
 
@@ -131,7 +131,7 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 ## Copy blocks
 
-**Every hand-off to another session is a prompt in its own fenced `markdown` block, for the maintainer to copy and paste:** the next pass, a kit or guide change, and Guide Feedback. One block per prompt, with a bold heading line above it naming it. Never a card, `start_session` or `spawn_task`. A **Common-Core block** (a kit or guide change, Guide Feedback) opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
+**Every hand-off to another session is a prompt in its own fenced `markdown` block, for the maintainer to copy and paste:** the next pass, a kit or guide change, and Guide Feedback. One block per prompt, with a bold heading line above it naming it. Never make a card, `start_session` or `spawn_task`, for anything. A **Common-Core block** (a kit or guide change, Guide Feedback) opens with `Run this in a bare session launched in ~/Common-Core.` and holds everything that session needs, since it sees nothing from this one.
 
 ## Guide Feedback
 

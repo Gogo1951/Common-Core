@@ -33,4 +33,4 @@ Run once step 12's PR is merged into `main`: clean up, document, close out for t
 - **Every earlier pass's Guide Feedback item is carried in word for word**, so the maintainer triages this one list instead of hunting for the others. Routine data items (Style Guide → GUIDE FEEDBACK) ride along, marked routine.
 - **Close with** one Common-Core copy block (Pass Preamble → Copy blocks), headed `Guide Feedback - {Add-on Name}`, whose prompt is the triage line `Triage this Guide Feedback using Add-on Guide/References/Guide Feedback Triage Prompt.md.`, then the stamp `Generated on [Date] after performing the Post Merge Sanity Check on [Add-on Name].` and every item, word for word. The block is mandatory.
 
-**Step 13 ends the cycle.** It offers no next pass, no fix and no follow-up task, only the issues and the Guide Feedback block.
+**Step 13 ends the cycle.** It offers no next pass, no fix and no follow-up task, only the issues and the Guide Feedback block. Once the issues are created, the reply is their links and nothing follows.
