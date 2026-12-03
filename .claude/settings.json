@@ -1,6 +1,16 @@
 {
   "permissions": {
-    "disableAutoMode": "disable"
+    "defaultMode": "default",
+    "disableAutoMode": "disable",
+    "allow": [
+      "Edit(/**)",
+      "Bash(git *)",
+      "Bash(gh *)",
+      "Bash(lua5.1 *)",
+      "Bash(stylua *)",
+      "Bash(luac *)",
+      "Bash(luacheck *)"
+    ]
   },
   "hooks": {
     "SessionStart": [
