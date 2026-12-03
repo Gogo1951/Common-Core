@@ -54,7 +54,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 **Steps 2–8 end with a copy-to-other-flavors Run button once the work is done** (Pass Preamble → Copy to Other Flavors): you mirror the working folder into the add-on's other installed clients, then test.
 
-**Each finished pass offers the next pass's prompt**, in the order the diagram shows (Pass Preamble → Next Pass): a prompt in a copy block you paste into a new session when you're ready. No pass ever starts the next one for you. Step 5 needs no in-game test first. Start step 8 once step 7, and step 5 if it ran, are done and you've tested in game.
+**Each finished pass offers the next pass's prompt**, in the order the diagram shows (Pass Preamble → Next Pass): a card with a Start button that opens it in a new session when you're ready. No pass ever starts the next one for you. Step 5 needs no in-game test first. Start step 8 once step 7, and step 5 if it ran, are done and you've tested in game.
 
 **After step 3 the work runs in two branches, side by side** in the same folder: 4 then 5, and 6 then 7, meeting at 8. **Steps 9–11 also run side by side**; each writes its own file.
 
