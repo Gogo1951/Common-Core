@@ -129,7 +129,7 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 **Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
 
-**Offer each next pass as a card with a Start button** (Next Pass cards, below), titled `Step {NN} - {Prompt Name}` from the prompt file's name without its folder or `.md` (`Development/06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt exactly: `Run the pass in Common-Core's Add-on Guide/Development/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
+**Offer each next pass as a card with a Start button** (Next Pass cards, below), titled `Step {NN} - {Prompt Name}` from the prompt file's name without its folder or `.md` (`Development/06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt opening with that title on its own line (so the session is named after it, card or copy box), then exactly: `Run the pass in Common-Core's Add-on Guide/Development/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.`
 
 ## Next Pass cards
 
