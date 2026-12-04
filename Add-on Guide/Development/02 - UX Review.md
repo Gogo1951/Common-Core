@@ -76,7 +76,7 @@ Every options panel is built from Options-Kit, the shared kit in Common-Core's `
 
 - **Main Page Layout:** the root page holds its listed rows and nothing else, and Features holds the switches (icons allowed, details in each tooltip).
 - **Widget Conventions:** the section and field-set layout (every caption in the label column, every control in the control column), hidden versus gray, line colors (headers gold, captions white), Reset rows, sound previews and tree sidebars.
-- **Helper Text Lives in the Tooltip** and **Example Lines.**
+- **Helper Text Lives in the Tooltip** and **Example Lines**, every name in an Example from the house roster, in its class color.
 - **Panels and Registration:** a sub-panel's title names its parent, and it stays in the tree with its silver line while its feature is off.
 
 Profiles (inherited), Feedback & Support (templated) and Diagnostic Tools (its own pass) are checked only for being in the tree, in order; their pages are never a change here.
