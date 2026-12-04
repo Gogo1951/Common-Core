@@ -54,7 +54,7 @@ One to three sentences, **255 characters max**, written to be found in CurseForg
 
 - Pack in terms users actually search for: the words a player types to find what this add-on does.
 - Cover the obvious nouns *and* their synonyms (e.g., "tracking," "minimap tracking," "find herbs," "find ore," "gathering").
-- **Do not name WoW flavors** (Classic, SoD, Forever, Anniversary, Cata Classic, MoP Classic, Retail) in the pitch — not even "Works with Classic and Anniversary." That information lives in Testing & Localization Status, and only there. The pitch sells value; flavor support is metadata.
+- **Do not name WoW flavors** (Classic, SoD, Forever, Anniversary, Cata Classic, MoP Classic, Retail) in the pitch — not even "Works with Classic and Anniversary." That information lives in Testing & Localization Status, apart from a feature block's not-on-every-flavor warning (Features). The pitch sells value; flavor support is metadata.
 - Avoid author-commentary framing like "A smarter X for Y." Lead with what users search for, not with editorializing.
 
 ### 3. Features
@@ -65,7 +65,7 @@ Each block, in this order:
 
 1. **`### Feature Name`** — the name the player sees in the add-on, in Title Case.
 2. **One image** — a screenshot (Image Handling) or an infographic (below).
-3. **Bullets, one per real reason to install.** No filler to pad the count, and nothing real dropped to shrink it. `* **Bullet Title** // ` and the benefit, never a run-on. Bullet titles in Title Case, no emojis. Every bullet is a reason to install, in the player's words, never how it works.
+3. **Bullets, one per real reason to install.** No filler to pad the count, and nothing real dropped to shrink it. `* **Bullet Title** // ` and the benefit, never a run-on. Bullet titles in Title Case, no emojis. Every bullet is a reason to install, in the player's words, never how it works. **Feature not on every flavor:** when one feature doesn't work on a client the add-on otherwise supports, its block opens its bullets with a plain warning line, `* ⚠️ This feature does not work in {Flavor} or {Flavor}.`, outside the bold-title format; this is the one place a flavor is named outside Testing & Localization Status.
 4. **A table**, only when it says something faster than bullets can (Good to Go's list of consumable macros).
 5. **`> Sample Messages`**, optional and usually left out: only when a line helps the pitch (below).
 
