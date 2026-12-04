@@ -59,7 +59,7 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 
 **Packaging** (this pass alone owns these checks). Fetch these files from the **`main` branch of the add-on's GitHub repo** (the URL in the TOC footer), **not** the local copy. If one can't be fetched, say so and mark its findings reduced-confidence rather than falling back to the local copy.
 - `.pkgmeta` is validated against **the live `Thanks-for-the-Buff` `.pkgmeta`**, which carries the two load-bearing AceDB externals (`AceDB-3.0`, `AceDBOptions-3.0`). The checks: trailing slashes on CurseForge URLs, `package-as` matches the master list's Folder column (the installed folder — not the repo name or CurseForge slug), externals match the TOC Includes block exactly, and mini-map libraries only when there's a mini-map button, matching the live `Magic-Eraser` `.pkgmeta`'s. `enable-toc-creation` is not used — don't flag its absence.
-- `LICENSE` matches `References/Canonical Files/LICENSE.txt`, with `{{YEAR}}` as the add-on's first year; the `.pkgmeta` ignore list is correct (Style Guide → REQUIRED LIBRARIES → .pkgmeta).
+- `LICENSE` matches `References/Canonical Files/LICENSE.txt`, with `{{YEAR}}` as the add-on's first year; the `.pkgmeta` ignore list is correct (Style Guide → REQUIRED LIBRARIES → .pkgmeta), read against `main`'s own TOCs, never the local set.
 - `.luacheckrc` present on `main`.
 - **Shared files are Common-Core's** (`.github/workflows/`, `.gitignore`, `.gitattributes`): its CI fails any copy that differs from `addon-files/`, so this pass never compares them, and one that needs a change is changed in Common-Core and synced, never edited in the add-on (Style Guide → COMMON-CORE).
 
