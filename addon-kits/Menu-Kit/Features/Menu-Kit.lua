@@ -1887,13 +1887,21 @@ function Kit.MoreFeatures(entries, features)
 			on = on + 1
 		end
 	end
+	local off = #list - on
+	local onText = Kit.Color("ON", format(TEXT.featuresOn, on))
+	local offText = Kit.Color("MUTED", format(TEXT.featuresOff, off))
+	local right
+	if off == 0 then
+		right = onText
+	elseif on == 0 then
+		right = offText
+	else
+		right = offText .. " " .. Kit.Color("TEXT", "||") .. " " .. onText
+	end
 	entries[#entries + 1] = {
 		kind = "submenu",
 		left = TEXT.moreFeatures,
-		right = Kit.Color("ON", format(TEXT.featuresOn, on)) .. " " .. Kit.Color("TEXT", "/") .. " " .. Kit.Color(
-			"MUTED",
-			format(TEXT.featuresOff, #list - on)
-		),
+		right = right,
 		submenu = Kit.MORE_FEATURES,
 		flyout = function()
 			return MoreFeaturesRows(features)
