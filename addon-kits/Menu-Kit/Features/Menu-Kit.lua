@@ -1870,8 +1870,8 @@ end
 
 --[[
     The More Features row, last before Options: its right side counts the
-    flyout's switches, "4 On, 3 Off" (On count green, comma white, Off count
-    gray), then the arrow; its flyout holds the switches. Nothing is added when
+    flyout's switches, "3 Off | 4 On" (Off count gray, bar white, On count
+    green), then the arrow; its flyout holds the switches. Nothing is added when
     no feature is left after the gates. features defaults to ns.FEATURES.
 ]]
 Kit.MORE_FEATURES = "moreFeatures"
