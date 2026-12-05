@@ -746,6 +746,7 @@ When code compares a looked-up name with something the client shows, check that 
 - Don't reword existing copy for voice unless specifically asked.
 - **Name a feature for what the player gets, not how it works** (Magic Eraser's Skip Typing DELETE). A player reading the name should know what the switch does and what turning it off brings back.
 - A mini-map menu's feature description leads with what the feature does; a control's `desc` leads with what the control changes. A further sentence or line is only for what the player cannot see for themselves, never a restatement; length alone is never a finding.
+- **No colons in sentences.** Split them into two short sentences instead: "Zone reset. Objectives ignored here are back on the route." This covers the CJK full-width colon (：) and a leading `%s:` in any locale. Labels that are not sentences, like the README's **TL;DR:**, are exempt.
 
 ### English
 
