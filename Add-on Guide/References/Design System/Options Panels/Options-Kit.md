@@ -130,11 +130,12 @@ ns.FEATURES = {
 		click = "ShiftRightButton", -- optional; the button click its Toggle row names
 		gate = function() return true end, -- optional; menu only: can this character use it
 		opensOptions = "AutoVend", -- optional; its More Features row opens this panel
+		icon = "Interface\\Icons\\INV_Misc_Coin_01", -- optional; drawn before the name on the root Features switch
 	},
 }
 ```
 
-- `Kit.FeatureSwitch(setting, order, width)`: the feature's Enable switch. The root panel's Features section and the feature's own panel both draw this one, so they share tooltip, confirm, disabled and setter. `Kit.FeatureSwitches` captions each switch with the feature's name alone (its `name` key, Speedy Loot), dropping Enable; the feature's own panel keeps its `caption` (Enable Speedy Loot).
+- `Kit.FeatureSwitch(setting, order, width)`: the feature's Enable switch. The root panel's Features section and the feature's own panel both draw this one, so they share tooltip, confirm, disabled and setter. `Kit.FeatureSwitches` captions each switch with the feature's name (its `name` key, Speedy Loot), dropping Enable, after its `icon` drawn as `|T` .. icon .. `:16|t ` when the record has one; the feature's own panel keeps its `caption` (Enable Speedy Loot).
 - `Kit.FeatureSwitches(order)`: the root panel's Features switches, two to a line, in `ns.FEATURES` order.
 - Menu-Kit v2's `Kit.MoreFeatures` and `Kit.FeatureBlock` read the same records.
 

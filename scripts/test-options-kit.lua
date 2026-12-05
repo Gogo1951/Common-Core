@@ -124,6 +124,7 @@ ns.FEATURES = {
 		caption = "ENABLE_FARM",
 		desc = "ENABLE_FARM_DESC",
 		block = true,
+		icon = 134414,
 	},
 	{
 		store = "global",
@@ -164,6 +165,8 @@ local pairsArg = Kit.FeatureSwitches(23)
 check(pairsArg.args.pair1 and pairsArg.args.pair2 and not pairsArg.args.pair3, "three features make two pair rows")
 check(pairsArg.args.pair1.args.cell1.width == Kit.PAIR_WIDTH, "pair toggles take PAIR_WIDTH")
 check(pairsArg.args.pair2.args.cell2 == nil, "odd feature leaves the second cell empty")
+check(pairsArg.args.pair1.args.cell1.name == "|T134414:16|t FARM", "a feature's icon leads its root switch caption")
+check(pairsArg.args.pair1.args.cell2.name == "CGE", "a feature with no icon is captioned by its name alone")
 local sw = Kit.FeatureSwitch("cge")
 check(
 	sw.confirm(nil, false) == "CGE_CONFIRM" and sw.confirm(nil, true) == false,

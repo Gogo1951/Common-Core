@@ -24,27 +24,22 @@ Unchanged:
 
 Unchanged: description, Enable Welcome Message, Enable Mini-map Button (disabled while Free Placement Mode is on), the Blizzard tracking-button hook, Features, Key Bindings, /Commands.
 
-- **Features** draws `Kit.FeatureSwitches(23)`: the same five switches from the same `ns.FEATURES`, the same 1.6 pairs.
-- **Key Bindings:** the Cycle Farm Mode Ability row moves onto the grid (Decision 13): caption 2.1, bound key 0.75, Set Key 0.55 (today 1.9 + 0.85 + 0.55 = 3.3).
+- **Features** draws `Kit.FeatureSwitches(23)`: the same five switches from the same `ns.FEATURES`, the same 1.6 pairs, each with its record's `icon`.
+- **Key Bindings:** the Cycle Farm Mode Ability row is already on the grid (Decision 13): caption 2.1, bound key 0.75, Set Key 0.55.
 
 ## Features
 
-`ns.FEATURES` keeps its five records and order. Two additions from the kit's record shape:
+`ns.FEATURES` keeps its five records and order. One addition from the kit's record shape: `targetTracking` adds `gate = ns.KnowsHuntAbility`. No record takes `click`: Right-Click for Clear Tracking is the button's one other click (MINIMAP MENU → Button Clicks), and it belongs to no feature.
 
-| setting | Adds |
-|---|---|
-| `farmMode` | `click = "ShiftLeftButton"` |
-| `targetTracking` | `click = "ShiftRightButton"`, `gate = ns.KnowsHuntAbility` |
-
-With `click` and `gate` on the records, the menu's three blocks can read `ns.FEATURES` the way More Features already does, instead of being written out by hand in `BuildMainEntries` (Features Mirror: "the Features section and the menu both build from it"). That move belongs to the menu's Menu-Kit v2 step (`Mini-map Menus/Tracking Eye.md` → Code); this spec only adds the fields.
+With `gate` on the record, the menu's three blocks can read `ns.FEATURES` the way More Features already does, instead of being written out by hand in `BuildMainEntries` (Features Mirror: "the Features section and the menu both build from it"). That move belongs to the menu's Menu-Kit v2 step (`Mini-map Menus/Tracking Eye.md` → Code); this spec only adds the field.
 
 ## Panels
 
 - **Persistent Tracking:** the three override rows become `Kit.SubToggleRow`. Unchanged to look at.
-- **Farm Mode:** Silence Sounds and Zoom Out become `Kit.SubToggleRow`; the local `FarmSpacer` and `FarmDesc` become `Kit.Spacer` and `Kit.Desc`, which take `hidden`. Cycle Speed becomes `Kit.LabelRow` with `Kit.GetChoice` (today label 1.8 + select 1.6; the kit's 2.1 + 1.3 puts it in every other dropdown's column).
+- **Farm Mode:** Silence Sounds and Zoom Out become `Kit.SubToggleRow`; the local `FarmSpacer` and `FarmDesc` become `Kit.Spacer` and `Kit.Desc`, which take `hidden`. Cycle Speed becomes `Kit.LabelRow` with `Kit.GetChoice`; it is already in every other dropdown's column (2.1 + 1.3).
 - **Abilities:** unchanged. Its class groups and spell toggles are Tracking Eye's.
-- **Come & Get It:** the Default Output row becomes `Kit.LabelRow` with its note as the `helper` line, which the Style Guide now allows, so the README-Notes entry "Default Output note" retires. A spacer separates it from the switch above, and the Example closes its field set: a spacer, `Example:`, the line indented under it (Decision 6), from `Kit.SentLine` for party and whisper.
-- **Free Placement Mode:** Icon Shape and Icon Size become `Kit.SubLabelRow`, so both controls sit in the 1.3 column (today a 0.9 label, totalling 2.015 and 2.915).
+- **Come & Get It:** the Default Output row becomes `Kit.LabelRow` with its note as the `helper` line, which the Style Guide now allows, so the README-Notes entry "Default Output note" retires. A spacer separates it from the switch above, and the Example closes its field set: a spacer, `Example`, the line indented under it (Decision 6), from `Kit.SentLine` for party and whisper.
+- **Free Placement Mode:** Icon Shape and Icon Size become `Kit.SubLabelRow`; both controls already sit in the 1.3 column.
 
 ## Onto the Kit
 
@@ -67,6 +62,6 @@ README-Notes: Free Placement Mode opens options. (Default Output note retires: h
 
 ## Check in Game
 
-- [ ] Every panel looks as it did, apart from the Cycle Speed, Free Placement and key binding columns and the indented Example.
+- [ ] Every panel looks as it did, apart from the indented Example.
 - [ ] Flip each Features switch with the menu open, then each menu row with options open: both follow; the same after a profile switch.
 - [ ] With an options panel open, Farm Mode stays paused; closing the Settings window resumes it.
