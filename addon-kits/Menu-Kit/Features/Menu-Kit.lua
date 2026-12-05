@@ -1890,7 +1890,7 @@ function Kit.MoreFeatures(entries, features)
 	entries[#entries + 1] = {
 		kind = "submenu",
 		left = TEXT.moreFeatures,
-		right = Kit.Color("ON", format(TEXT.featuresOn, on)) .. Kit.Color("TEXT", ",") .. " " .. Kit.Color(
+		right = Kit.Color("ON", format(TEXT.featuresOn, on)) .. " " .. Kit.Color("TEXT", "/") .. " " .. Kit.Color(
 			"MUTED",
 			format(TEXT.featuresOff, #list - on)
 		),
