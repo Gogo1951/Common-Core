@@ -13,16 +13,16 @@ Do not touch code before Phase 3, and do not begin Phase 3 until the Phase 2 ans
 0. **Permissions** — per the preamble.
 
 1. **Review `enUS.lua` for cleanliness.** Read `enUS.lua` end to end and audit the source strings. Check for:
-    - **Typos and grammar** — misspellings, wrong punctuation, broken capitalization inside the display text.
+    - **Typos and grammar** — misspellings, wrong punctuation, colons in sentences (Style Guide → TONE AND COPY → Voice), broken capitalization inside the display text.
     - **EN-US** — American spelling and usage only (Style Guide → TONE AND COPY → English). A British, Australian or Canadian spelling is a typo.
     - **Title Case** — every string that is a title or header (window title, panel or tab name, section header, column header, tooltip title) is in Title Case per Style Guide → TONE AND COPY → English.
     - **Consistency** (make it checkable, not vibes): one term per concept (don't call the same thing "config" in one string and "settings" in another); consistent capitalization for buttons and option names; consistent trailing punctuation; and a consistent placeholder format (`%s`, `%d`, `%1$s` — flag any mixing of styles or any placeholder whose type doesn't match how the code uses it).
     - **Rendering** — Style Guide → TONE AND COPY → In-Game Rendering Rules: no em-dashes, straight quotes, no markdown or emojis.
     - **Comment and formatting hygiene** — the instructional comments and section structure that organize the file are present, accurate, and consistently applied.
-    - **Key parity with the code** — every key defined is referenced except `ADDON_SHORT_NAME`, every key referenced is defined (Style Guide → LOCALIZATION). Skip Lua comments, the kits' key lists included.
+    - **Key parity with the code** — every key defined is referenced except `ADDON_SHORT_NAME`, every key referenced is defined (Style Guide → LOCALIZATION). A key built by joining strings (a name key plus _DESCRIPTION, a prefix plus a kind) counts as referenced when the code builds it; check those prefixes and suffixes before calling a key unused. Skip Lua comments, the kits' key lists included.
     No edits yet — collect findings for Phase 2.
 
-2. **Ask about the choices, and only those.** A fix a rule settles (typos and grammar, EN-US, Title Case, rendering, key parity, placeholder style) needs no approval and goes straight to Phase 3 (Style Guide → ASKING THE MAINTAINER). Ask about the rest, and only for strings added or changed since the last release tag (`git diff {last release tag} -- Locales/enUS.lua`); a string that shipped unchanged was already accepted and is never asked about again:
+2. **Ask about the choices, and only those.** A fix a rule settles (typos and grammar, colons in sentences (Style Guide → TONE AND COPY → Voice), EN-US, Title Case, rendering, key parity, placeholder style) needs no approval and goes straight to Phase 3 (Style Guide → ASKING THE MAINTAINER). Ask about the rest, and only for strings added or changed since the last release tag (`git diff {last release tag} -- Locales/enUS.lua`); a string that shipped unchanged was already accepted and is never asked about again:
     - **Wording** — any improvement beyond what a rule requires, and which term wins where two name one concept.
     - **Structural changes** — strings to **consolidate** (near-duplicate strings that should become one shared key) and strings to **break up** (an overloaded string doing two jobs, or one that concatenates fragments that should be separate keys for translators). For each, name the keys and say why.
 
@@ -32,7 +32,7 @@ Do not touch code before Phase 3, and do not begin Phase 3 until the Phase 2 ans
 
 4. **Verify — required.** Script it where possible:
     - **Parse whole assignments, not physical lines** (Style Guide → LOCALIZATION → Reading Locale Files).
-    - **No dangling code references** — no `.lua`/XML reference points at a key that was renamed or removed. Match **bare string literals** as well as `L["KEY"]`: keys reached through a manifest field (`mapping.formatKey`, `channel.labelKey`, and the like) never appear in the explicit `L["…"]` form, so an `L["KEY"]`-only scan wrongly flags them as unused. Skip `.claude/` and Lua comments, the kits' key lists included.
+    - **No dangling code references** — no `.lua`/XML reference points at a key that was renamed or removed. Match **bare string literals** as well as `L["KEY"]`: keys reached through a manifest field (`mapping.formatKey`, `channel.labelKey`, and the like) never appear in the explicit `L["…"]` form, so an `L["KEY"]`-only scan wrongly flags them as unused. A key built by joining strings (a name key plus _DESCRIPTION, a prefix plus a kind) counts as referenced when the code builds it; check those prefixes and suffixes before calling a key unused. Skip `.claude/` and Lua comments, the kits' key lists included.
     - **Placeholders** — every changed value keeps the count, type, and order its call sites pass.
     - **Parse** — `enUS.lua` and every touched code file still parse, through `stylua --syntax lua51`, `luac -p` and luacheck.
     If anything fails, fix it before finishing.
