@@ -660,7 +660,7 @@ Existing add-ons move onto the scale through the UX Review's picks, never in a s
 
 ## LOCALIZATION
 
-- **Locale files other than `enUS.lua` are written only by the Localization Review (`Development/07 - Localization Review.md`), the new-add-on scaffold (`Project/01 - GitHub Alignment & Cleanup.md`), and a pitch change in `Development/09 - Optional Create README.md`, which retranslates `OPTIONS_DESCRIPTION` alone, and read only by the Prelaunch Review for its own checks.** Every other pass edits and flags `enUS.lua` alone.
+- **Among passes, locale files other than `enUS.lua` are written only by the Localization Review (`Development/07 - Localization Review.md`), the new-add-on scaffold (`Project/01 - GitHub Alignment & Cleanup.md`), Fix a Defect (`Project/03 - Optional - Fix a Defect.md`), and a pitch change in `Development/09 - Optional Create README.md`, which retranslates `OPTIONS_DESCRIPTION` alone, and read only by the Prelaunch Review for its own checks.** Every other pass edits and flags `enUS.lua` alone. A plain request translates the English it adds or changes into every locale in the same edit (`References/Add-on CLAUDE.md`).
 - Always localize, even when the only language is English. All user-facing strings go through `L["KEY"]`, never hardcoded.
 - **Only our own words are localized.** A game name (a spell, item, skill, zone, class or Blizzard UI label) comes from the client by ID and never enters `Locales/` — see GAME NAMES.
 - **An editable message's default text lives in `Data/Message-Languages.lua`, not `Locales/`.** The player picks the language they send in, and AceLocale loads only the client's own file, so every language's default has to load everywhere (MESSAGES → Editable Messages).
