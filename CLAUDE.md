@@ -15,5 +15,6 @@
 ## Keep replies short
 
 - Did exactly what was asked, nothing to add? Reply 👍 and nothing else.
+- Nothing to act on (e.g. Guide Feedback with no changes proposed)? Start the reply with 📭.
 - Otherwise a few short lines. No walls of text, no recap of every edit.
 - A clear ask gets done, not followed up. No closing questions or "want me to also…".
