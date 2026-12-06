@@ -11,7 +11,10 @@
     { kind, left, right, leftColor, rightColor, on, selected, submenu,
       rightOnHover, onClick, tooltip, disabled, c }
   `disabled: true` grays a row as Menu-Kit's does: both sides and the arrow
-  MUTED, no highlight, no click, no sub-menu, its tooltip still shown.
+  MUTED, no highlight, no click, no sub-menu.
+  A menu row never opens a tooltip (Style Guide → MENUS → Rows): `tooltip`
+  exists only to draw an add-on's Current menu as it is today. What a player
+  needs goes in a `note` row under it.
   A window drawn on the plate (Style Guide → MENUS → Window-Menus) opens with
     { kind: "window", left: "Buff Duty", shortName: "GtG", onClose }
   (Kit.AddWindowHeader: "Title // Short Name" and the game's close button),
@@ -368,7 +371,8 @@
 		return panel;
 	}
 
-	// A row's tooltip, in the option's own words: { title, body } or an HTML string.
+	// A row's tooltip, only for drawing a Current menu as it is today; a menu row never opens one
+	// (Style Guide → MENUS → Rows). { title, body } or an HTML string.
 	var tip = null;
 	function showTip(row, content, host) {
 		hideTip();
