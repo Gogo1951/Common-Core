@@ -980,6 +980,7 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 
 ### Rows
 
+- **No tooltips on menu rows.** Hovering a row in any menu, sub-menu or dropdown list never opens a tooltip, item rows included: a tooltip popping up beside a menu covers it and its flyouts. What a player needs to know is on the row or in a `description` or `note` under it.
 - **Every row is 28 points tall:** a 12-point line with 8 above and 8 below (`Kit.ROW_HEIGHT`), so rows read apart and a controller's cursor lands on the row it aims for. This covers menu rows, sub-menus, dropdown lists, and a window's own lines and table rows. 28 is the maintainer's number (SPACING SCALE → A number the maintainer gives); the 8s are on the scale.
 - **The right side says a state or a value, never a button click.** On is C_ON. Off, Paused and any other word for not acting are C_MUTED. What a setting is set to is C_VALUE: a picked choice, a number, a count, a language or a ratio (`English`, `30 Seconds`, `12 Checked`, `68 / 255`). A number is C_VALUE even at 0; only the word Off is gray. **Light yellow is only for values with no color of their own:** anything the game colors keeps that color, never C_VALUE, on its row and in its picker alike: an item quality in its item-quality color (COLORS → Item-quality colors; Uncommon & Lower in Uncommon green), a class or player name in its class color, an item in its quality color. Facts about the menu itself, such as the version or the Short Name, are C_MUTED. So gold is a heading, white a name, blue a button, light yellow a value, green On, and gray Off or meta.
 - **A row that opens a picker** has the setting's name in C_BODY and, on its right in C_VALUE, what it's set to (`Stop Attack`, `Character`), then the arrow. When the picked value is Off, it's C_MUTED. A row that opens a group of rows rather than one setting's choices (a feature title, More Features) is a heading, in C_TITLE. With nothing set inside, the right side is the arrow alone.
@@ -991,7 +992,7 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 - **An action row** is C_INFO and does one thing: opens a window or panel, or acts. What a player should know before clicking sits on its right in C_VALUE, never in brackets in the label: what it touches (`Delete … Used on 1 Bar`). Otherwise its right side is empty.
 - **A destructive action comes last, in C_OFF red,** under the menu's one separator (`Remove Character`, a Delete). It acts at once, with no confirm, and isn't offered on a row the add-on would only add back, such as the player's own. It's the one row that's red; Off stays C_MUTED, and clearing a whole list still asks first (MINIMAP MENU → Blocks Beyond Features).
 - **Icons at line height.** An item or spell row puts its icon before its name, one space, the icon, then the name (`|T…:0|t`).
-- **A row you can't use right now is gray, not hidden,** where the game's own menu would gray it (Share Quest on a quest that can't be shared): both sides C_MUTED, no highlight, no click, its tooltip still shown (`disabled`). A row this character can never use still hides (MINIMAP MENU → Two Homes for Every Setting).
+- **A row you can't use right now is gray, not hidden,** where the game's own menu would gray it (Share Quest on a quest that can't be shared): both sides C_MUTED, no highlight, no click (`disabled`). A row this character can never use still hides (MINIMAP MENU → Two Homes for Every Setting).
 - **A gesture is named like a click.** An action done by dragging names it on the right in C_MUTED (`Move Quest Arrow … Drag`).
 
 ### Sub-menus
@@ -1065,7 +1066,7 @@ The table's mechanism, live with the old six clicks: Tracking Eye's `CLICKS` tab
 - **A spacer above every heading.** The kit inserts it, unless the heading opens the panel or already follows a spacer. Never add one by hand before a heading.
 - **State on the right.** On is C_ON. Off is C_MUTED, never red: an off feature sits back, it isn't an error. The words are the add-on's `MENU_ON` and `MENU_OFF`, On and Off in every add-on, never Enabled and Disabled. A feature with more than two states uses Active (C_ON) or Paused (C_MUTED) for the third, never SEPARATOR gray. Why it's paused, or what it's waiting for, goes in a `note` under the description or at the top of its flyout (Good to Go's `Waiting for: Party, Raid`), never on the title row.
 - **The description is the old tooltip line.** One short C_BODY sentence on what the feature does, so a player reads it without hovering.
-- **The Toggle row** is blue, says only Toggle, flips the feature's Enable switch, and has nothing on its right but the button's kept click, if it keeps one for it (Button Clicks). Its tooltip is that Enable option's name and description.
+- **The Toggle row** is blue, says only Toggle, flips the feature's Enable switch, and has nothing on its right but the button's kept click, if it keeps one for it (Button Clicks).
 - **The arrow.** The kit's thin white chevron (`Menu-Arrow.tga`) sits after the state only when the feature's flyout has something to show. An empty flyout means no arrow, and the title is a plain status heading.
 - **Options last.** A spacer, a separator, then the `[Short Name] Options` action row, with nothing on its right. The header is the Full Name; every other line naming the add-on uses the Short Name (ADD-ON NAMES).
 
@@ -1073,7 +1074,7 @@ The table's mechanism, live with the old six clicks: Tracking Eye's `CLICKS` tab
 
 **The menu and the options panel's Features section are one list.** Every switch in the root panel's Features section (OPTIONS PANEL → Main Page Layout) is in the menu, under the same name, and every feature in the menu has a switch there. One table in the add-on (`ns.FEATURES`, in `Options/Options-Utilities.lua`) names each feature's setting, switch caption and description, whether it's a block, and its click; the Features section and the menu both build from it, so they can't drift. Every add-on with a Features section keeps it, menu or not, in Options-Kit's record shape (`References/Design System/Options Panels/Options-Kit.md` → Features); the kit's `Kit.FeatureSwitch` draws each switch on the root page and atop its panel from the same record.
 
-- **A block or a compact row.** A feature players turn on and off mid-session is a full block. Every other feature is a compact `toggle` row in the **More Features** flyout: the feature's name on the left, On or Off on the right, its switch's caption and description as the tooltip.
+- **A block or a compact row.** A feature players turn on and off mid-session is a full block. Every other feature is a compact `toggle` row in the **More Features** flyout: the feature's name on the left, On or Off on the right.
 - **More Features is one `submenu` row**, last before Options, its switches in a flyout beside it. Its right side counts them, then the arrow: `3 Off | 4 On`, the Off count C_MUTED, one space, a bar in C_TEXT (written `||` in the string), one space, the On count C_ON. With every switch on it shows only the On count (`7 On`); with every switch off, only the Off count (`7 Off`). Every counted `submenu` row takes the same form (Tracking Eye's Movement Conditionals and Safety Conditionals). Two strings, `MENU_FEATURE_COUNT_ON` (`%d On`) and `MENU_FEATURE_COUNT_OFF` (`%d Off`), so each color wraps its count alone. Only the flyout's switches count; a block feature (Magic Eraser's Auto-Vend) doesn't. The count tells a player where things stand without a screen of rows for switches they rarely flip.
 - **Same order.** The Features section lists the block features first, in the menu's order, then the More Features ones, in the menu's order. Two to a line, left to right.
 - **Same name.** The menu's title or row label is the feature's name, the switch's caption without its leading Enable (Enable Auto-Vend → Auto-Vend). A feature with its own panel uses the panel's name.
@@ -1110,7 +1111,6 @@ Live: Tracking Eye's `ns.RefreshSettings` in `Features/Utilities.lua`, reached f
 
 - **Halves decide it**, measured from the button's center against `UIParent` at its effective scale, once when the menu opens; it doesn't jump while open.
 - **The flyout opens on the same side** the menu opened toward, overlapping it by 8 points (`Kit.FLYOUT_OVERLAP`; MENUS → Sub-menus), rising 12 so its first row meets its title.
-- **A row's tooltip** opens on that side too (`ANCHOR_LEFT` or `ANCHOR_RIGHT`).
 - **Clamped to the screen**, strata `DIALOG`, top-level. Any LDB display's frame is a button for this: a Titan Panel plugin along the top opens below it.
 
 Live: Tracking Eye's `PositionMenu` and `PositionFlyout` in `Features/Minimap-Menu.lua`.
@@ -1139,12 +1139,12 @@ Live: Tracking Eye's `FLYOUTS.farm` (status first, then sections, then a separat
 | `toggle` | Name, white whether On or Off | On in C_ON, Off in C_MUTED | A setting's switch |
 | `choice` | Check mark when picked, its empty room otherwise; then the name, C_VALUE when picked, C_BODY otherwise; an Off choice C_MUTED | Nothing, or the value in a list of values | One of a set |
 | `action` | Label, set `leftColor = "INFO"` | Nothing, or what it touches in C_VALUE | Toggle, Clear, Options, and other one-shot clicks |
-| `item` | Icon at line height, the name in its quality color without brackets, then the count (`x4`) | A value, count, have/wanted, or a slot in C_VALUE; money as coins | An item the add-on acts on or lists; hovering shows the item. Menu-Kit v2. |
+| `item` | Icon at line height, the name in its quality color without brackets, then the count (`x4`) | A value, count, have/wanted, or a slot in C_VALUE; money as coins | An item the add-on acts on or lists. Menu-Kit v2. |
 | `value` | Label, C_BODY | Value, C_VALUE (Off in C_MUTED); with a sub-menu, then the arrow | A setting that opens a picker, or a read-out with nothing to click: a total, a setting's read-back. Menu-Kit v2. |
 | `separator` | — | — | A thin line |
 | `spacer` | — | — | A line's room |
 
-**Choice, toggle, item and value rows sit 4 in** (`OPTION_INDENT`, `SPACE.LINE`), so a list under a heading reads as one. Any row can carry a tooltip shown beside it under the cursor, a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `tooltip`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
+**Choice, toggle, item and value rows sit 4 in** (`OPTION_INDENT`, `SPACE.LINE`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
 
 ### Blocks Beyond Features
 
@@ -1153,10 +1153,10 @@ A tooltip carries more than feature blocks. Each kind has one shape in the menu 
 - **Item highlight.** The item the add-on will act on next: a gold `status` heading, its `item` row, then an `action` row for each thing you can do to it, each naming its click (Magic Eraser's Lowest-Value Item: Erase, Protect).
 - **Live report.** What changes with the bags or the group, such as a total or a list of items: a gold `status` heading over `item` or `value` rows. A report that belongs to one feature sits inside that feature's block, between its description and Toggle, and the title still reads On or Off: no count beside it (Good to Go's orders in its Restocker block). A report the player can grow without limit goes last before Options, so nothing above it moves.
 - **Long lists.** A list may stop at a number of rows the add-on picks, then a `note` saying `%d more` (`MENU_MORE`).
-- **Editable list.** A list the player builds (Magic Eraser's Protect List) gets one click-to-remove `item` row per entry. Its right side is a delete icon, shown only while the row is hovered (`rightOnHover`). Its tooltip is the item's own, then a C_HELP line saying what a click does. A Clear row after the list, and any button click doing the same job, asks Yes or No before wiping it, in the same words as the options page's Clear List; with nothing listed, it doesn't ask.
+- **Editable list.** A list the player builds (Magic Eraser's Protect List) gets one click-to-remove `item` row per entry. Its right side is a delete icon, shown only while the row is hovered (`rightOnHover`). A Clear row after the list, and any button click doing the same job, asks Yes or No before wiping it, in the same words as the options page's Clear List; with nothing listed, it doesn't ask.
 - **Every list edit says so in chat.** The menu row, the button click and the key binding print the same sentence for the same outcome (added, moved, already there, removed). A removal reads like the line printed when the item was added. However the player asked for it, a list edit is never silent.
 - **Message line.** One wrapping line in place of a report with nothing to show: a `description` in C_ON when the news is good (bags clean, fully stocked), a `note` when it's just empty.
-- **Master switch.** A switch that silences the whole add-on gets the first block, with no description and its Toggle's tooltip the switch's own. While it's off, the blocks it silences hide and a `note` says why (Control Freak's All Alerts).
+- **Master switch.** A switch that silences the whole add-on gets the first block, with no description. While it's off, the blocks it silences hide and a `note` says why (Control Freak's All Alerts).
 - **Reference flyout.** Notes about another thing's clicks, such as a macro's, go in a flyout of `section` and `value` rows behind a `submenu` title in the class color (`[Class] Macros`), so the menu holds only rows you click here. Each value row names what the macro does on the left and its click on the right in C_MUTED (`Conjure … Right-Click`). It's the one place a menu names a click, and the click is the macro's, not the row's. The job is a verb, never a label: `Conjure Lower Rank … Right-Click Again`, not `Lower-Rank Backup`. The class's live items stay in the menu as `item` rows with their slot on the right.
 
 ### The Pick-List Exception
@@ -1168,7 +1168,6 @@ When picking from a set is the feature's main job, the list lives in the block, 
 - **Hover opens it; Left-Click keeps it open a little longer or closes it.** Hovering the button opens the menu the way the tooltip did. It closes 0.5 seconds after the cursor leaves the button, the menu and the flyout; after a Left-Click, 1.0 seconds. A Left-Click while it's open closes it (Button Clicks).
 - **Escape, flyouts and picks work as in every menu** (MENUS → Sub-menus, Opening and Closing): Escape closes it; hovering or clicking a title opens its flyout and hovering any other clickable row closes it; a pick that acts closes the menu, while a switch or a setting's choice keeps it open and redraws in place (One Refresh).
 - **Read the cursor from `GetCursorPosition`**, not `IsMouseOver`, so a controller's virtual cursor counts (`Kit.IsCursorOver`).
-- **Tooltips reuse the option's strings.** A switch's tooltip is its option's name and description; a spell row's is the spell.
 
 ### The Look
 
