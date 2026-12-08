@@ -927,8 +927,22 @@ dropdown:Close()
 local picked
 local dropField = Kit.CreateDropdownField(UIParent, 160, function()
 	return {
-		{ kind = "choice", left = "Name", selected = picked == "Name", onClick = function() picked = "Name" end },
-		{ kind = "choice", left = "Level", selected = picked == "Level", onClick = function() picked = "Level" end },
+		{
+			kind = "choice",
+			left = "Name",
+			selected = picked == "Name",
+			onClick = function()
+				picked = "Name"
+			end,
+		},
+		{
+			kind = "choice",
+			left = "Level",
+			selected = picked == "Level",
+			onClick = function()
+				picked = "Level"
+			end,
+		},
 	}
 end)
 dropField.cx, dropField.cy = 200, 400
@@ -937,7 +951,10 @@ check(dropField:GetText() == "Name" and dropField.text.text == "Name", "a dropdo
 check(dropField.arrow.text == Kit.SUBMENU_ARROW and dropField.menuKitPlate, "on the plate, with the kit's arrow")
 dropField.scripts.OnClick(dropField)
 local fieldList = named.TestAddonMenuKitDropdown
-check(fieldList and fieldList:IsShown() and fieldList.points[1][2] == dropField, "a click opens the kit's list under it")
+check(
+	fieldList and fieldList:IsShown() and fieldList.points[1][2] == dropField,
+	"a click opens the kit's list under it"
+)
 ShownRows(fieldList)[2].scripts.OnClick(ShownRows(fieldList)[2])
 check(picked == "Level" and dropField:GetText() == "Level", "a pick sets the field's text and runs its click")
 check(not fieldList:IsShown(), "and closes the list")
