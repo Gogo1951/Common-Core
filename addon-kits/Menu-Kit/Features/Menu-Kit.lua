@@ -2250,7 +2250,7 @@ end
     A window's height from y, the bottom of the last thing it shows: EDGE
     under the last text, as on every side. A row already holds SPACE.NEAR
     under its text, so a window ending on a row (the Options line) adds
-    PANEL_INSET; one ending on bare text (Buff Duty's key hint) adds EDGE.
+    PANEL_INSET; one ending on bare text adds EDGE.
     Never rounded: rounding would put filler between its rows.
 ]]
 function Kit.WindowHeight(y, endsOnText)
