@@ -264,7 +264,7 @@ code{font-family:"PT Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:a
 <section class="band">
 <div class="wrap">
 <h2>How it lands in Menu-Kit</h2>
-<p class="lead">Decided, not in <code>addon-kits/Menu-Kit/</code> yet (README → Kit Change 7). This is the shape of the change. The rules are Style Guide → MENUS → Opening and Closing, Sub-menus, and WINDOWS.</p>
+<p class="lead">In <code>addon-kits/Menu-Kit/</code> (README → Kit Change 7). This is how it behaves. The rules are Style Guide → MENUS → Opening and Closing, Sub-menus, and WINDOWS.</p>
 <div class="two">
 <ol class="steps">
 <li><b>The button's <code>OnEnter</code> stops calling <code>Show</code>.</b> It lights the button and starts the rest timer: <code>OnUpdate</code> opens the menu once the cursor has stayed still for <code>REST_OPEN</code>. When another Gogo menu is open, it swaps at once. <code>HandleClick</code>'s Left-Click still opens at once. No tooltip.</li>

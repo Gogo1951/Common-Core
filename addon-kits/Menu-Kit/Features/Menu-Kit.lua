@@ -1,8 +1,9 @@
 local ADDON_NAME, ns = ...
 
 -- luacheck: read globals C_Item C_Timer CreateFrame GameTooltip GetCursorPosition GetItemInfo GetItemQualityColor
--- luacheck: read globals IsShiftKeyDown MenuUtil NO PlaySound SOUNDKIT StaticPopup_Show UIParent UISpecialFrames YES
--- luacheck: globals StaticPopupDialogs
+-- luacheck: read globals GetTime IsShiftKeyDown MenuUtil NO PlaySound SOUNDKIT StaticPopup_Show UIParent
+-- luacheck: read globals UISpecialFrames YES
+-- luacheck: globals StaticPopupDialogs GogoMenuKitOwner
 
 --[[
     Menu-Kit v2: every Gogo add-on's menus, drawn on Pretty Wide Quest Log's
@@ -23,7 +24,8 @@ local ADDON_NAME, ns = ...
     through Kit.SetText.
 
     Spec: Common-Core/Add-on Guide/References/Design System/Mini-map Menus/
-    Menu-Kit.md. Rules: Style Guide → MENUS and MINIMAP MENU.
+    Menu-Kit.md. Rules: Style Guide → MENUS and MINIMAP MENU. How menus and
+    windows open, close and hand over, felt live: Design System/Menu Feel.html.
 
     Entries, each a table with a `kind`:
       header       left, right            The add-on's name, its version on the right
@@ -96,8 +98,15 @@ local LINE_HEIGHT = 12
 local HIGHLIGHT_ALPHA = 0.16
 local SEPARATOR_ALPHA = 0.35
 
-local HOVER_CLOSE_DELAY = 0.5 -- Forgiving for a cursor that slips off the edge, or a controller's
-local CLICK_CLOSE_DELAY = 1.0
+local CLOSE_DELAY = 0.4 -- Once the cursor is off the anchor, the menu, its sub-menus and the path between
+local UNENGAGED_CLOSE = 0.2 -- A menu a rest opened that the cursor never moved onto
+local REST_OPEN = 0.3 -- The cursor still this long on a button opens its menu, on a window makes it active
+local REST_POLL = 0.1 -- How often stillness is measured
+local REST_TRAVEL = 7 -- Points of travel within one poll that still count as resting
+local FLYOUT_DELAY = 0.09 -- On a row this long before its sub-menu opens, so a sweep down a menu flashes none
+local AIM_REST = 0.25 -- Still this long inside a safe triangle, the cursor has stopped aiming
+local AIM_PAD = 4 -- The safe triangle reaches this far past the sub-menu's corners
+local EDGE_ALPHA = 0.6 -- An active window's gold edge
 local MENU_GAP = 2 -- From the launcher's corner to the menu's
 local MAX_DEPTH = 4 -- The menu and three sub-menus deep
 local SCREEN_MARGIN = 64 -- A panel is never taller than the screen less this; past it, it scrolls
@@ -590,10 +599,7 @@ local function Row(panel, index)
 		end
 	end)
 
-	--[[
-		A row that opens a sub-menu opens it, and any other row closes the ones
-		beyond this panel, as a game dropdown's submenu does.
-	]]
+	-- The menu decides what reaching a row does (Menu:EnterRow): the safe triangle, then the sub-menus.
 	row:SetScript("OnEnter", function(self)
 		local entry = self.entry
 		if self.look and (self.look.hover or self.look.rightOnHover) then
@@ -616,11 +622,7 @@ local function Row(panel, index)
 		end
 		local menu = panel.menu
 		if menu then
-			if self.opensFlyout then
-				menu:OpenFlyout(entry.submenu, panel.depth + 1)
-			else
-				menu:CloseFrom(panel.depth + 1)
-			end
+			menu:EnterRow(self, panel)
 		end
 		if panel.onEnterRow then
 			panel.onEnterRow(self, entry)
@@ -946,12 +948,128 @@ function Kit.CreatePanel(name, parent)
 end
 
 --------------------------------------------------------------------------------
+-- Hand-over
+--------------------------------------------------------------------------------
+
+--[[
+    How every Gogo menu and window takes the cursor and gives it up (Style
+    Guide → MENUS → Opening and Closing; Design System/Menu Feel.html):
+
+      nothing opens on a passing cursor   a rest of REST_OPEN (under REST_TRAVEL points
+                                          per REST_POLL) or a click opens a menu or makes
+                                          a window active
+      once one is open, hover works       another Gogo button swaps to its menu at once
+      one at a time, every add-on         GogoMenuKitOwner, the one global every add-on's
+                                          copy of the kit shares, holds what's open
+      a safe triangle                     while the cursor heads for an open menu or
+                                          sub-menu, the rows it crosses wait (Menu:AimingAt)
+      combat closes, never blocks         PLAYER_REGEN_DISABLED closes and blurs, once
+
+    The owner is a plain table of the same shape from every copy, so any
+    copy can close what another opened:
+    { menu = true for a menu, blur, isOpen, isOver, contains(frame) }.
+]]
+
+local abs = math.abs
+local lastMove, lastX, lastY, trackedAt = 0, nil, nil, nil
+
+-- Notes when the cursor last moved, once a frame, for the triangle's AIM_REST.
+local function TrackCursor()
+	local now = GetTime()
+	if trackedAt == now then
+		return
+	end
+	trackedAt = now
+	local x, y = GetCursorPosition()
+	if not lastX or abs(x - lastX) + abs(y - lastY) >= 1 then
+		lastMove = now
+	end
+	lastX, lastY = x, y
+end
+
+-- The cursor in UIParent's points, where REST_TRAVEL is measured.
+local function CursorPoints()
+	local scale = UIParent:GetEffectiveScale()
+	local x, y = GetCursorPosition()
+	return x / scale, y / scale
+end
+
+-- A rest on one frame starts now; Rested(rest, elapsed) is true once the cursor has stayed still REST_OPEN.
+local function NewRest()
+	local x, y = CursorPoints()
+	return { x = x, y = y, poll = 0, still = 0 }
+end
+
+local function Rested(rest, elapsed)
+	rest.poll = rest.poll + elapsed
+	if rest.poll < REST_POLL then
+		return false
+	end
+	local x, y = CursorPoints()
+	if abs(x - rest.x) + abs(y - rest.y) < REST_TRAVEL then
+		rest.still = rest.still + rest.poll
+	else
+		rest.still = 0
+	end
+	rest.x, rest.y, rest.poll = x, y, 0
+	return rest.still >= REST_OPEN
+end
+
+local function Side(px, py, ax, ay, bx, by)
+	return (px - bx) * (ay - by) - (ax - bx) * (py - by)
+end
+
+local function InTriangle(px, py, ax, ay, bx, by, cx, cy)
+	local d1 = Side(px, py, ax, ay, bx, by)
+	local d2 = Side(px, py, bx, by, cx, cy)
+	local d3 = Side(px, py, cx, cy, ax, ay)
+	local negative = d1 < 0 or d2 < 0 or d3 < 0
+	local positive = d1 > 0 or d2 > 0 or d3 > 0
+	return not (negative and positive)
+end
+
+-- Takes over from whatever Gogo menu or window is open, in any add-on, which closes or goes inactive.
+local function Claim(record, anchor)
+	local owner = GogoMenuKitOwner
+	if owner == record then
+		return
+	end
+	-- A menu off a row of what's open (a window's line, a dropdown in a menu) leaves it open.
+	if owner and anchor and owner.contains and owner.contains(anchor) then
+		return
+	end
+	if owner and owner.blur then
+		owner.blur()
+	end
+	GogoMenuKitOwner = record
+end
+
+local function Release(record)
+	if GogoMenuKitOwner == record then
+		GogoMenuKitOwner = nil
+	end
+end
+
+-- True while a Gogo menu, from any add-on, is open: hovering another Gogo button then swaps at once.
+local function RollingOver()
+	local owner = GogoMenuKitOwner
+	return owner ~= nil and owner.menu == true and owner.isOpen ~= nil and owner.isOpen() == true
+end
+
+-- True while the cursor is on what's open, from any add-on, so a window under it doesn't take focus.
+local function OwnerUnderCursor(except)
+	local owner = GogoMenuKitOwner
+	return owner ~= nil and owner ~= except and owner.isOver ~= nil and owner.isOver() == true
+end
+
+--------------------------------------------------------------------------------
 -- Menus
 --------------------------------------------------------------------------------
 
 local Menu = {}
 Menu.__index = Menu
 local menus = {}
+local ArmRest, CancelRest -- The rest on a button before its menu opens (Rest, Focus and Combat, below)
 
 --[[
     A menu and the sub-menus its rows open, with the opening, placing and
@@ -982,8 +1100,23 @@ function Kit.CreateMenu(spec)
 		spec = spec,
 		flyouts = spec.flyouts or {},
 		panels = {},
-		state = { open = {}, idle = 0, closeDelay = HOVER_CLOSE_DELAY, openLeft = true, openDown = true },
+		state = { open = {}, aim = {}, idle = 0, openLeft = true, openDown = true },
 	}, Menu)
+	menu.record = {
+		menu = true,
+		blur = function()
+			menu:Hide()
+		end,
+		isOpen = function()
+			return menu.frame:IsVisible()
+		end,
+		isOver = function()
+			return menu:IsCursorOver()
+		end,
+		contains = function(frame)
+			return Kit.IsInside(frame, menu.frame)
+		end,
+	}
 
 	local main = Kit.CreatePanel(spec.name, UIParent)
 	main.menu = menu
@@ -1076,7 +1209,7 @@ function Kit.CreateDropdownMenu(name)
 			list[index] = entry
 		end
 		shown.entries, shown.onClose = list, onClose
-		kitMenu:Show(anchor, "hover")
+		kitMenu:Show(anchor, "click")
 		-- A dropdown's list hangs straight under its field, or over it, MENU_GAP off it, not off a corner.
 		frame:ClearAllPoints()
 		if upward then
@@ -1210,20 +1343,44 @@ local function PlaceFlyout(panel, row, openLeft)
 end
 
 --[[
-    Opens the menu. how is "hover", "click", "line" or "cursor" (Place, above);
-    a click keeps it open a little longer once the cursor leaves. flyoutKey
-    opens that row's sub-menu at once. An anchor already showing the menu keeps
-    its place and its open sub-menus.
+    Asks for the menu. how is "hover", "click", "line" or "cursor" (Place,
+    above). A hover only starts the rest: the menu opens once the cursor has
+    stayed still on the anchor for REST_OPEN, or at once while another Gogo
+    menu is open (roll-over). Any other how opens it now. A how left out reads
+    as a hover while the cursor is on the anchor, else a click. flyoutKey opens
+    that row's sub-menu at once.
 ]]
 function Menu:Show(anchor, how, flyoutKey)
 	if not ns.db then
 		return
 	end
+	if how == nil then
+		how = (anchor and Kit.IsCursorOver(anchor)) and "hover" or "click"
+	end
+	local showing = self:IsShown() and self.state.anchor == anchor
+	if how == "hover" and anchor and not showing and not RollingOver() then
+		ArmRest(self, anchor, flyoutKey)
+		return
+	end
+	self:Open(anchor, how, flyoutKey)
+end
+
+--[[
+    Opens the menu now, taking over from any other Gogo menu or window. rested
+    is true when a rest opened it: until the cursor moves onto it, it closes
+    after UNENGAGED_CLOSE. An anchor already showing the menu keeps its place
+    and its open sub-menus.
+]]
+function Menu:Open(anchor, how, flyoutKey, rested)
+	if not ns.db then
+		return
+	end
+	CancelRest(self)
 	local state, main = self.state, self.frame
 	local reopen = main:IsShown() and anchor ~= nil and state.anchor == anchor and how ~= "cursor"
 	if not reopen then
-		state.closeDelay = HOVER_CLOSE_DELAY
-		state.open = {}
+		state.open, state.aim, state.how = {}, {}, how
+		state.engaged, state.rested = false, rested == true
 		-- A long list opens at its top.
 		for _, panel in ipairs(self.panels) do
 			panel.scroll, panel.shownFor = 1, nil
@@ -1231,15 +1388,13 @@ function Menu:Show(anchor, how, flyoutKey)
 	end
 	state.anchor = anchor
 	state.idle = 0
-	if how == "click" then
-		state.closeDelay = CLICK_CLOSE_DELAY
-	end
 	if flyoutKey then
 		state.open = { [2] = flyoutKey }
 	end
 	if not reopen then
 		self:Place(anchor, how)
 	end
+	Claim(self.record, anchor)
 	main:Show()
 	self:Render()
 end
@@ -1268,8 +1423,10 @@ function Menu:OpenFlyout(key, depth)
 		return
 	end
 	self.state.open[depth] = key
+	self.state.aim[depth] = nil
 	for deeper = depth + 1, MAX_DEPTH do
 		self.state.open[deeper] = nil
+		self.state.aim[deeper] = nil
 	end
 	self:Render()
 end
@@ -1278,6 +1435,7 @@ end
 function Menu:CloseFrom(depth)
 	local changed = false
 	for level = depth, MAX_DEPTH do
+		self.state.aim[level] = nil
 		if self.state.open[level] ~= nil then
 			self.state.open[level] = nil
 			changed = true
@@ -1346,7 +1504,124 @@ function Menu:IsCursorOver()
 	return false
 end
 
--- Closes a moment after the cursor has left the anchor, the menu, and its sub-menus.
+--[[
+    The safe triangle (Style Guide → MENUS → Sub-menus): true while the cursor,
+    still moving, is inside the triangle from its last point on what opened
+    the panel at depth to that panel's near edge, AIM_PAD past each corner.
+    Depth 1 is the menu itself: off a window's line it has the same triangle;
+    off a button, until the cursor first reaches it, the triangle runs to the
+    menu's two corners beside the one nearest the button, so the path between
+    them never counts as leaving.
+]]
+function Menu:AimingAt(depth)
+	local state, panel = self.state, self.panels[depth]
+	local apex = state.aim[depth]
+	if not (apex and panel and panel:IsShown()) or GetTime() - lastMove > AIM_REST then
+		return false
+	end
+	local left, right, top, bottom = panel:GetLeft(), panel:GetRight(), panel:GetTop(), panel:GetBottom()
+	if not left then
+		return false
+	end
+	local scale = panel:GetEffectiveScale()
+	left, right, top, bottom = left * scale, right * scale, top * scale, bottom * scale
+	local x, y = GetCursorPosition()
+	if depth == 1 and state.how ~= "line" then
+		if state.engaged or state.how == "cursor" then
+			return false
+		end
+		if state.openLeft == state.openDown then
+			return InTriangle(x, y, apex[1], apex[2], left, top, right, bottom)
+		end
+		return InTriangle(x, y, apex[1], apex[2], right, top, left, bottom)
+	end
+	local edge, pad = state.openLeft and right or left, AIM_PAD * scale
+	return InTriangle(x, y, apex[1], apex[2], edge, top + pad, edge, bottom - pad)
+end
+
+function Menu:IsAiming()
+	for depth = 1, MAX_DEPTH do
+		if self:AimingAt(depth) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Lights again a row the triangle kept dark, and darkens row, if given.
+function Menu:Quiet(row)
+	local state = self.state
+	if state.quiet then
+		state.quiet.highlight:SetAlpha(1)
+	end
+	state.quiet = row
+	if row then
+		row.highlight:SetAlpha(0)
+	end
+end
+
+--[[
+    The cursor reached a row. A row whose sub-menu is open keeps it. While the
+    cursor heads for this panel's open sub-menu (the safe triangle), the row
+    neither lights nor acts until the cursor rests AIM_REST or leaves the
+    triangle. Then a row with a sub-menu opens it after FLYOUT_DELAY on it,
+    and any other row closes the sub-menus beyond its panel, as a game
+    dropdown's does.
+]]
+function Menu:EnterRow(row, panel)
+	local state, depth = self.state, panel.depth
+	self:Quiet(nil)
+	state.pending = nil
+	if row.opensFlyout and state.open[depth + 1] == row.entry.submenu then
+		return
+	end
+	if self:AimingAt(depth + 1) then
+		state.pending = { row = row, depth = depth, at = GetTime() }
+		self:Quiet(row)
+	elseif row.opensFlyout then
+		state.pending = { row = row, depth = depth, at = GetTime() }
+	else
+		self:CloseFrom(depth + 1)
+	end
+end
+
+-- Every frame: what a row the cursor reached does, once the triangle and FLYOUT_DELAY allow.
+function Menu:SettleRow()
+	local state = self.state
+	local pending = state.pending
+	if not pending then
+		return
+	end
+	local row, depth = pending.row, pending.depth
+	if not (row:IsVisible() and Kit.IsCursorOver(row)) then
+		state.pending = nil
+		self:Quiet(nil)
+		return
+	end
+	if self:AimingAt(depth + 1) then
+		pending.at = GetTime()
+		return
+	end
+	self:Quiet(nil)
+	if row.opensFlyout then
+		if GetTime() - pending.at < FLYOUT_DELAY then
+			return
+		end
+		state.pending = nil
+		self:OpenFlyout(row.entry.submenu, depth + 1)
+	else
+		state.pending = nil
+		self:CloseFrom(depth + 1)
+	end
+end
+
+--[[
+    Every frame while open: notes the cursor's last point on the anchor and on
+    each row whose sub-menu is open (the safe triangles' corners), settles the
+    row the cursor reached, and closes once the cursor has been off the
+    anchor, the menu, its sub-menus and the triangles for CLOSE_DELAY
+    (UNENGAGED_CLOSE for a menu a rest opened that the cursor never reached).
+]]
 function Menu:OnUpdate(elapsed)
 	local state = self.state
 	local anchor = state.anchor
@@ -1354,17 +1629,40 @@ function Menu:OnUpdate(elapsed)
 		self:Hide()
 		return
 	end
-	if (anchor and Kit.IsCursorOver(anchor)) or self:IsCursorOver() then
+	TrackCursor()
+	local x, y = GetCursorPosition()
+	local onAnchor = anchor ~= nil and Kit.IsCursorOver(anchor)
+	if onAnchor then
+		state.aim[1] = { x, y }
+	end
+	for depth = 1, MAX_DEPTH - 1 do
+		local key, parent = state.open[depth + 1], self.panels[depth]
+		local row = key ~= nil and parent and parent:IsShown() and parent:SubmenuRow(key)
+		if row and Kit.IsCursorOver(row) then
+			state.aim[depth + 1] = { x, y }
+		end
+	end
+	local onMenu = self:IsCursorOver()
+	if onMenu then
+		state.engaged = true
+	end
+	self:SettleRow()
+	if onAnchor or onMenu or self:IsAiming() then
 		state.idle = 0
 		return
 	end
 	state.idle = state.idle + elapsed
-	if state.idle >= state.closeDelay then
+	local delay = (state.rested and not state.engaged) and UNENGAGED_CLOSE or CLOSE_DELAY
+	if state.idle >= delay then
 		self:Hide()
 	end
 end
 
 function Menu:OnHide()
+	self.state.pending = nil
+	self:Quiet(nil)
+	self.state.aim = {}
+	Release(self.record)
 	self.state.open = {}
 	self.state.anchor = nil
 	for depth = 2, #self.panels do
@@ -1380,8 +1678,8 @@ end
 --------------------------------------------------------------------------------
 
 --[[
-    Left-Click toggles the menu in every add-on: it holds a menu that hover
-    opened, and closes one it already holds. Any other click runs the main
+    Left-Click toggles the menu in every add-on: it opens it at once, without
+    waiting for a rest, and closes it while it's open. Any other click runs the main
     entry that names it (the add-on's one kept click, a Right-Click: Style Guide
     → MINIMAP MENU → Button Clicks), else the add-on's fallback for it; a click
     with no job does nothing. True when the click did something.
@@ -1391,11 +1689,10 @@ function Menu:HandleClick(anchor, button)
 		return false
 	end
 	if button == "LeftButton" then
-		local state = self.state
-		if self:IsShown() and state.anchor == anchor and state.closeDelay == CLICK_CLOSE_DELAY then
+		if self:IsShown() and self.state.anchor == anchor then
 			self:Hide()
 		else
-			self:Show(anchor, "click")
+			self:Open(anchor, "click")
 		end
 		return true
 	end
@@ -1418,6 +1715,333 @@ function Menu:HandleClick(anchor, button)
 	end
 	return false
 end
+
+--------------------------------------------------------------------------------
+-- Rest, Focus and Combat
+--------------------------------------------------------------------------------
+
+--[[
+    One frame per copy of the kit watches what a menu's own OnUpdate can't:
+    the rest on a button before its menu opens, the rest on a window before it
+    turns active, and a window's line about to open its flyout. It runs only
+    while one of those is pending or a window that takes focus is on screen.
+]]
+local driver = CreateFrame("Frame")
+driver:Hide()
+local resting -- { menu, anchor, flyoutKey, rest }: the button the cursor arrived on
+local pendingLine -- { row, menu, at }: a window's line about to open its flyout
+local windows = {} -- every window that takes focus (Kit.MakeFocusable)
+
+ArmRest = function(menu, anchor, flyoutKey)
+	if resting and resting.menu == menu and resting.anchor == anchor then
+		return
+	end
+	resting = { menu = menu, anchor = anchor, flyoutKey = flyoutKey, rest = NewRest() }
+	driver:Show()
+end
+
+CancelRest = function(menu)
+	if resting and (menu == nil or resting.menu == menu) then
+		resting = nil
+	end
+end
+
+local function IsActive(window)
+	local focus = window and window.menuKitFocus
+	return focus ~= nil and focus.active
+end
+
+-- A window's line answers hover unless its window takes focus and isn't active.
+local function LineAllowed(row)
+	local window = row.window
+	return not (window and window.menuKitFocus) or IsActive(window)
+end
+
+-- True for a kit menu open off one of window's lines.
+local function OffWindow(menu, window)
+	local anchor = menu.state.anchor
+	return menu:IsShown() and anchor ~= nil and Kit.IsInside(anchor, window)
+end
+
+-- True while the cursor is on a menu open off one of window's lines, or, with aiming, heading into one.
+local function OnWindowMenu(window, aiming)
+	for _, menu in ipairs(menus) do
+		if OffWindow(menu, window) and (menu:IsCursorOver() or (aiming and menu:IsAiming())) then
+			return true
+		end
+	end
+	return false
+end
+
+-- True while the cursor heads from one of a window's lines into the flyout another line opened.
+local function AimingFrom(row)
+	if not row.window then
+		return false
+	end
+	for _, menu in ipairs(menus) do
+		if OffWindow(menu, row.window) and menu.state.anchor ~= row and menu:AimingAt(1) then
+			return true
+		end
+	end
+	return false
+end
+
+local function LightRows(window, on)
+	for _, row in ipairs(window.menuKitFocus.rows) do
+		row.highlight:SetAlpha(on and 1 or 0)
+	end
+end
+
+local function Blur(window)
+	local focus = window.menuKitFocus
+	focus.rest, focus.idle = nil, 0
+	if not focus.active then
+		return
+	end
+	focus.active = false
+	focus.edge:Hide()
+	LightRows(window, false)
+	if pendingLine and pendingLine.row.window == window then
+		pendingLine = nil
+	end
+	for _, menu in ipairs(menus) do
+		if OffWindow(menu, window) then
+			menu:Hide()
+		end
+	end
+	Release(focus.record)
+end
+
+local function Focus(window)
+	local focus = window.menuKitFocus
+	focus.rest, focus.idle = nil, 0
+	if focus.active then
+		return
+	end
+	focus.active = true
+	focus.edge:Show()
+	LightRows(window, true)
+	Claim(focus.record)
+end
+
+-- An active window's edge: a 1-point C_TITLE line at EDGE_ALPHA round it.
+local function AddEdge(window)
+	local edge = CreateFrame("Frame", nil, window)
+	edge:SetAllPoints()
+	edge:SetFrameLevel(window:GetFrameLevel() + 1)
+	local red, green, blue = RGB("TITLE")
+	local function Line(from, to, across)
+		local line = edge:CreateTexture(nil, "OVERLAY")
+		line:SetColorTexture(red, green, blue, EDGE_ALPHA)
+		line:SetPoint(from)
+		line:SetPoint(to)
+		if across then
+			line:SetHeight(1)
+		else
+			line:SetWidth(1)
+		end
+	end
+	Line("TOPLEFT", "TOPRIGHT", true)
+	Line("BOTTOMLEFT", "BOTTOMRIGHT", true)
+	Line("TOPLEFT", "BOTTOMLEFT", false)
+	Line("TOPRIGHT", "BOTTOMRIGHT", false)
+	edge:Hide()
+	return edge
+end
+
+--[[
+    Makes a window that stays on screen take focus (Style Guide → WINDOWS):
+    inactive, hovering it does nothing and lights no line; a rest of REST_OPEN
+    on it or a click makes it active, lights its gold edge, and lets its lines
+    open their flyouts on hover. It goes inactive CLOSE_DELAY after the cursor
+    leaves it and anything open off its lines, on a click elsewhere, when
+    another Gogo menu or window takes over, when it hides, and as combat
+    starts. Kit.AddWindowRow calls it for any line with a flyout.
+]]
+function Kit.MakeFocusable(window)
+	if window.menuKitFocus then
+		return
+	end
+	local focus = { active = false, idle = 0, rows = {} }
+	focus.edge = AddEdge(window)
+	focus.record = {
+		menu = false,
+		blur = function()
+			Blur(window)
+		end,
+		isOpen = function()
+			return focus.active and window:IsVisible()
+		end,
+		isOver = function()
+			return Kit.IsCursorOver(window)
+		end,
+		contains = function(frame)
+			return Kit.IsInside(frame, window)
+		end,
+	}
+	window.menuKitFocus = focus
+	windows[window] = true
+	window:HookScript("OnShow", function()
+		driver:Show()
+	end)
+	window:HookScript("OnHide", function()
+		Blur(window)
+	end)
+	if window:IsVisible() then
+		driver:Show()
+	end
+end
+
+function Kit.IsWindowActive(window)
+	return IsActive(window)
+end
+
+-- Makes a window active now, as a click on it does: for a click the add-on handles itself.
+function Kit.FocusWindow(window)
+	Kit.MakeFocusable(window)
+	if window:IsVisible() then
+		Focus(window)
+	end
+end
+
+-- Opens a kit menu off a window's line now, the line kept lit while it's open.
+local function OpenLineNow(row, menu)
+	local held = menu.heldRow
+	if held and held ~= row then
+		held:UnlockHighlight()
+	end
+	menu.heldRow = nil
+	menu:Show(row, "line")
+	if not menu:IsShown() then
+		return
+	end
+	menu.heldRow = row
+	row:LockHighlight()
+	if not menu.unlocksRow then
+		menu.unlocksRow = true
+		menu.frame:HookScript("OnHide", function()
+			if menu.heldRow then
+				menu.heldRow:UnlockHighlight()
+				menu.heldRow = nil
+			end
+		end)
+	end
+end
+
+-- A window's line the cursor reached opens its flyout once the triangle and FLYOUT_DELAY allow.
+local function SettleLine()
+	local pending = pendingLine
+	local row = pending.row
+	if not (row:IsVisible() and Kit.IsCursorOver(row) and LineAllowed(row)) then
+		pendingLine = nil
+		row.highlight:SetAlpha(LineAllowed(row) and 1 or 0)
+	elseif AimingFrom(row) then
+		pending.at = GetTime()
+		row.highlight:SetAlpha(0)
+	else
+		row.highlight:SetAlpha(1)
+		if GetTime() - pending.at >= FLYOUT_DELAY then
+			pendingLine = nil
+			OpenLineNow(row, pending.menu)
+		end
+	end
+end
+
+-- A window's rest and its time away, every frame it's on screen. False once it's off screen.
+local function WatchWindow(window, elapsed)
+	if not window:IsVisible() then
+		return false
+	end
+	local focus = window.menuKitFocus
+	local over = Kit.IsCursorOver(window)
+	if focus.active then
+		if over or OnWindowMenu(window, true) then
+			focus.idle = 0
+		else
+			focus.idle = focus.idle + elapsed
+			if focus.idle >= CLOSE_DELAY then
+				Blur(window)
+			end
+		end
+	elseif over and not OwnerUnderCursor(focus.record) then
+		focus.rest = focus.rest or NewRest()
+		if Rested(focus.rest, elapsed) then
+			Focus(window)
+		end
+	else
+		focus.rest = nil
+	end
+	return true
+end
+
+driver:SetScript("OnUpdate", function(self, elapsed)
+	TrackCursor()
+	local busy = false
+	if resting then
+		busy = true
+		local rest = resting
+		if not (rest.anchor:IsVisible() and Kit.IsCursorOver(rest.anchor)) then
+			resting = nil
+		elseif RollingOver() then
+			resting = nil
+			rest.menu:Open(rest.anchor, "hover", rest.flyoutKey)
+		elseif Rested(rest.rest, elapsed) then
+			resting = nil
+			rest.menu:Open(rest.anchor, "hover", rest.flyoutKey, true)
+		end
+	end
+	if pendingLine then
+		busy = true
+		SettleLine()
+	end
+	for window in pairs(windows) do
+		if WatchWindow(window, elapsed) then
+			busy = true
+		end
+	end
+	if not busy then
+		self:Hide()
+	end
+end)
+
+--[[
+    Combat closes every menu and turns every window inactive, once; nothing
+    checks combat when opening, so a rest or a click opens them again. A click
+    anywhere makes the window under it active (the click still does its job)
+    and closes or blurs every menu and window it missed. GLOBAL_MOUSE_DOWN
+    isn't on every client: without it, the timers alone close.
+]]
+local events = CreateFrame("Frame")
+events:RegisterEvent("PLAYER_REGEN_DISABLED")
+pcall(events.RegisterEvent, events, "GLOBAL_MOUSE_DOWN")
+events:SetScript("OnEvent", function(_, event)
+	if event == "PLAYER_REGEN_DISABLED" then
+		resting, pendingLine = nil, nil
+		for _, menu in ipairs(menus) do
+			if menu:IsShown() then
+				menu:Hide()
+			end
+		end
+		for window in pairs(windows) do
+			Blur(window)
+		end
+		return
+	end
+	for window in pairs(windows) do
+		local focus = window.menuKitFocus
+		if window:IsVisible() and Kit.IsCursorOver(window) and not OwnerUnderCursor(focus.record) then
+			Focus(window)
+		elseif not OnWindowMenu(window, false) then
+			Blur(window)
+		end
+	end
+	for _, menu in ipairs(menus) do
+		local anchor = menu.state.anchor
+		if menu:IsShown() and not menu:IsCursorOver() and not (anchor and Kit.IsCursorOver(anchor)) then
+			menu:Hide()
+		end
+	end
+end)
 
 --------------------------------------------------------------------------------
 -- Windows
@@ -1490,29 +2114,30 @@ end
     window's edge by FLYOUT_OVERLAP, and keeps the row lit while it's open, as
     a menu row keeps its highlight while its sub-menu is open. For a window
     whose rows share one menu (Currency Replenish's amounts): set what the
-    menu shows, then call this from the row's OnEnter and OnClick.
+    menu shows, then call this from the row's OnClick, and Kit.HoverRowMenu
+    from its OnEnter. On a window that takes focus (Kit.MakeFocusable) it
+    opens only while the window is active, and waits while the cursor heads
+    into the flyout another line opened.
 ]]
 function Kit.OpenRowMenu(row, menu)
-	local held = menu.heldRow
-	if held and held ~= row then
-		held:UnlockHighlight()
-	end
-	menu.heldRow = nil
-	menu:Show(row, "line")
-	if not menu:IsShown() then
+	if not LineAllowed(row) then
 		return
 	end
-	menu.heldRow = row
-	row:LockHighlight()
-	if not menu.unlocksRow then
-		menu.unlocksRow = true
-		menu.frame:HookScript("OnHide", function()
-			if menu.heldRow then
-				menu.heldRow:UnlockHighlight()
-				menu.heldRow = nil
-			end
-		end)
+	if AimingFrom(row) then
+		pendingLine = { row = row, menu = menu, at = GetTime() - FLYOUT_DELAY }
+		driver:Show()
+		return
 	end
+	OpenLineNow(row, menu)
+end
+
+-- As Kit.OpenRowMenu, for the row's OnEnter: the flyout opens once the cursor has been on it FLYOUT_DELAY.
+function Kit.HoverRowMenu(row, menu)
+	if not LineAllowed(row) or (menu:IsShown() and menu.state.anchor == row) then
+		return
+	end
+	pendingLine = { row = row, menu = menu, at = GetTime() }
+	driver:Show()
 end
 
 --[[
@@ -1520,7 +2145,10 @@ end
     menus' font, row.left at its left and row.right at its right. With a
     flyout, the row carries the sub-menu arrow in its own column (row.right
     ends where it begins), lights across its whole width under the cursor,
-    and hovering anywhere on it or a click opens the flyout (Kit.OpenRowMenu).
+    and hovering anywhere on it or a click opens the flyout (Kit.HoverRowMenu,
+    Kit.OpenRowMenu). Its window takes focus (Kit.MakeFocusable): until the
+    window is active, the row neither lights nor opens on hover; a click makes
+    the window active and opens it.
     flyout is a function returning the entries, on a menu of the row's own
     (row.menu, afterChange after every click there), or a kit menu several
     rows share. Without one, it's a plain line: no arrow, no highlight, and
@@ -1561,11 +2189,17 @@ function Kit.AddWindowRow(frame, flyout, afterChange)
 	else
 		row.menu = flyout
 	end
-	local function Open(self)
+	Kit.MakeFocusable(frame)
+	local focus = frame.menuKitFocus
+	focus.rows[#focus.rows + 1] = row
+	row.highlight:SetAlpha(focus.active and 1 or 0)
+	row:SetScript("OnEnter", function(self)
+		Kit.HoverRowMenu(self, self.menu)
+	end)
+	row:SetScript("OnClick", function(self)
+		Kit.FocusWindow(self.window)
 		Kit.OpenRowMenu(self, self.menu)
-	end
-	row:SetScript("OnEnter", Open)
-	row:SetScript("OnClick", Open)
+	end)
 	return row
 end
 

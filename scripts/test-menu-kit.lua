@@ -130,6 +130,9 @@ end
 function Frame:GetBottom()
 	return self.box and self.box[4]
 end
+function Frame:SetAlpha(alpha)
+	self.alpha = alpha
+end
 function Frame:LockHighlight()
 	self.locked = true
 end
@@ -137,7 +140,8 @@ function Frame:UnlockHighlight()
 	self.locked = false
 end
 function Frame:RegisterEvent(event)
-	events[event] = self
+	events[event] = events[event] or {}
+	table.insert(events[event], self)
 end
 function Frame:CreateTexture()
 	return setmetatable({ shown = true, scripts = {}, points = {} }, Frame)
@@ -184,12 +188,13 @@ function Frame:CreateFontString()
 	return setmetatable({ shown = true, scripts = {}, points = {} }, FontString)
 end
 
-local named = {}
+local named, frames = {}, {}
 function CreateFrame(_, name, parent)
 	local frame = setmetatable({ shown = true, scripts = {}, points = {}, name = name, parent = parent }, Frame)
 	if name then
 		named[name] = frame
 	end
+	frames[#frames + 1] = frame
 	return frame
 end
 UIParent = CreateFrame("Frame", "UIParent")
@@ -221,6 +226,21 @@ function GameTooltip:AddLine(text, r, g, b)
 end
 function GetCursorPosition()
 	return cursor.x, cursor.y
+end
+local now = 0
+function GetTime()
+	return now
+end
+-- Lets time pass in tenths, running every visible frame's OnUpdate as the game would.
+local function Wait(seconds)
+	for _ = 1, math.floor(seconds / 0.1 + 0.5) do
+		now = now + 0.1
+		for _, frame in ipairs(frames) do
+			if frame.scripts.OnUpdate and frame:IsVisible() then
+				frame.scripts.OnUpdate(frame, 0.1)
+			end
+		end
+	end
 end
 function IsShiftKeyDown()
 	return shift
@@ -464,7 +484,12 @@ check(rows[4].left.text == "Pre-drawn v1 item row", "a v1 item row with its own 
 -- A row's helper is a new section of its tooltip: a spacer above it, gray
 panel:Render({
 	{ kind = "item", itemID = 4544, helper = "Click to take it off your Ignore List." },
-	{ kind = "action", left = "Plain", tooltip = Kit.OptionTooltip("Plain", "Does a thing."), helper = "Shift skips it." },
+	{
+		kind = "action",
+		left = "Plain",
+		tooltip = Kit.OptionTooltip("Plain", "Does a thing."),
+		helper = "Shift skips it.",
+	},
 	{ kind = "item", itemID = 6948 },
 })
 rows = ShownRows(panel)
@@ -536,8 +561,11 @@ local button = CreateFrame("Button", "TestButton")
 button.cx, button.cy = 1800, 1000 -- Top right
 button.box = { 1790, 1810, 1010, 990 }
 menu.frame:Hide()
+cursor.x, cursor.y = 1800, 1000
 ns.ShowMenu(button, nil, "hover")
-check(menu:IsShown(), "hovering the button opens the menu")
+check(not menu:IsShown(), "a cursor reaching the button opens nothing yet")
+Wait(0.4)
+check(menu:IsShown(), "resting on the button opens the menu")
 local point = menu.frame.points[1]
 check(point[1] == "TOPRIGHT" and point[3] == "BOTTOMLEFT" and point[4] == -2, "top right: below and left, 2 apart")
 check(menu.frame.tooltipAnchor == "ANCHOR_LEFT", "row tooltips open on the same side")
@@ -560,21 +588,34 @@ check(GameTooltip.lines[#GameTooltip.lines] == "Turns it on.", "its tooltip is t
 local more = byText["More Features"]
 check(more and more.opensFlyout, "More Features opens its flyout")
 check(more.right.text:find("2 On", 1, true) and more.right.text:find("1 Off", 1, true), "it counts: 2 On, 1 Off")
-check(more.right.text == "|cff33cc332 On|r|cffffffff,|r |cff8080801 Off|r", "On green, comma white, Off gray")
+check(more.right.text == "|cff8080801 Off|r |cffffffff|||r |cff33cc332 On|r", "Off gray, bar white, On green")
 local onRight = byText.Feature.right.points[1]
 check(onRight[1] == "TOPRIGHT" and onRight[2] < -8, "a right side ends where the arrow's column begins")
 
 -- Sub-menus
+-- The cursor reaches a row and stays on it a tenth, past FLYOUT_DELAY. Only that row sits under the cursor.
+local entered
+local function Enter(row)
+	if entered then
+		entered.box = nil
+	end
+	row.box = { cursor.x - 1, cursor.x + 1, cursor.y + 1, cursor.y - 1 }
+	entered = row
+	row.scripts.OnEnter(row)
+	Wait(0.1)
+end
 byText.Feature.scripts.OnEnter(byText.Feature)
+check(not (menu.panels[2] and menu.panels[2]:IsShown()), "a title's flyout waits for a rest on it")
+Enter(byText.Feature)
 local flyout = menu.panels[2]
 check(flyout and flyout:IsShown(), "hovering a title opens its flyout")
 check(byText.Feature.locked, "the title keeps its highlight while its flyout is open")
 local place = flyout.points[1]
 check(place[1] == "TOPRIGHT" and place[3] == "TOPLEFT" and place[4] == 0 and place[5] == 8, "it overlaps, rising 8")
 local deeper = ShownRows(flyout)[3] -- After the spacer the kit puts above a heading
-deeper.scripts.OnEnter(deeper)
+Enter(deeper)
 check(menu.panels[3] and menu.panels[3]:IsShown(), "a sub-menu opens a sub-menu")
-byText.Toggle.scripts.OnEnter(byText.Toggle)
+Enter(byText.Toggle)
 check(not flyout:IsShown() and not menu.panels[3]:IsShown(), "hovering another row closes them")
 check(not byText.Feature.locked, "and lets go of the highlight")
 ns.OpenFlyout("empty")
@@ -593,8 +634,8 @@ check(not menu:HandleClick(button, "MiddleButton") and not optionsOpened, "Shift
 shift = false
 menu:Hide()
 ns.ShowMenu(button, nil, "hover")
-check(menu:HandleClick(button, "LeftButton") and menu:IsShown(), "Left-Click holds a menu hover opened")
-check(menu.state.closeDelay == 1.0, "for a second")
+check(not menu:IsShown(), "a rest that has only begun opens nothing")
+check(menu:HandleClick(button, "LeftButton") and menu:IsShown(), "Left-Click opens it at once, without the rest")
 check(menu:HandleClick(button, "LeftButton") and not menu:IsShown(), "a second Left-Click closes it")
 check(menu:HandleClick(button, "LeftButton") and menu:IsShown(), "and a third opens it again")
 local erased
@@ -611,6 +652,9 @@ local quiet = Kit.CreateMenu({
 })
 quiet:HandleClick(button, "LeftButton")
 check(not erased and quiet:IsShown(), "Left-Click toggles the menu even with a Left-Click fallback")
+check(not menu:IsShown(), "and opening one menu closes the other: one at a time")
+menu:HandleClick(button, "LeftButton")
+check(menu:IsShown() and not quiet:IsShown(), "both ways")
 
 -- More Features' flyout
 ns.OpenFlyout(Kit.MORE_FEATURES)
@@ -653,10 +697,10 @@ point = context.frame.points[1]
 check(point[1] == "BOTTOMLEFT" and point[4] == 300 and point[5] == 200, "a right-click menu opens at the cursor")
 check(ShownRows(context.frame)[1].right.text == "TA", "its header names the add-on's Short Name")
 cursor.x, cursor.y = -1000, -1000
-context:OnUpdate(0.45)
+context:OnUpdate(0.3)
 check(context:IsShown(), "it waits while the cursor is away")
-context:OnUpdate(0.05)
-check(not context:IsShown(), "and closes 0.5 seconds after the cursor leaves")
+context:OnUpdate(0.1)
+check(not context:IsShown(), "and closes 0.4 seconds after the cursor leaves")
 check(Kit.IsMenuFrame(ShownRows(menu.frame)[1] or menu.frame), "IsMenuFrame knows the kit's menus")
 check(not Kit.IsMenuFrame(button), "and nothing else")
 -- Disabled rows, gestures, windows
@@ -691,11 +735,26 @@ end)
 window.box = { 100, 420, 600, 400 } -- left, right, top, bottom
 window.cx, window.cy = 260, 500 -- Left half: the flyout opens right
 line.box = { 108, 412, 432, 412 } -- ROW_INSET in from the window's sides
-line.scripts.OnEnter(line)
-check(line.menu:IsShown(), "hovering a window's Options line opens its flyout")
 line.cx, line.cy = 260, 422
+cursor.x, cursor.y = 260, 422
+-- The cursor reaches a line and stays on it a tenth, past FLYOUT_DELAY.
+local function Hover(row)
+	row.scripts.OnEnter(row)
+	Wait(0.1)
+end
+Hover(line)
+check(not line.menu:IsShown() and line.highlight.alpha == 0, "an inactive window's line neither opens nor lights")
+Wait(0.3)
+check(Kit.IsWindowActive(window) and line.highlight.alpha == 1, "a rest on the window makes it active, its lines lit")
+Hover(line)
+check(line.menu:IsShown(), "then hovering its Options line opens the flyout")
 line.menu:Hide()
-line.scripts.OnEnter(line)
+Kit.FocusWindow(CreateFrame("Frame", "TestOther", UIParent))
+check(not Kit.IsWindowActive(window), "another window taking focus blurs it")
+line.scripts.OnClick(line)
+check(Kit.IsWindowActive(window) and line.menu:IsShown(), "a click on a line makes the window active and opens it")
+line.menu:Hide()
+Hover(line)
 local linePoint = line.menu.frame.points[1]
 check(
 	linePoint[1] == "TOPLEFT" and linePoint[3] == "TOPRIGHT" and linePoint[4] == -(8 - 8),
@@ -703,7 +762,7 @@ check(
 )
 line.box = { 100, 420, 432, 412 }
 line.menu:Hide()
-line.scripts.OnEnter(line)
+Hover(line)
 check(line.menu.frame.points[1][4] == -8, "measured from where the line really ends")
 line.menu:Hide()
 
@@ -724,7 +783,7 @@ end, function()
 	afterRan = afterRan + 1
 end)
 skipLine.box, skipLine.cx, skipLine.cy = line.box, line.cx, line.cy
-skipLine.scripts.OnEnter(skipLine)
+Hover(skipLine)
 local skipRow = ShownRows(skipLine.menu.frame)[1]
 skipRow.scripts.OnClick(skipRow)
 check(afterRan == 1, "a flyout's own afterChange runs")
@@ -737,7 +796,10 @@ local titled = CreateFrame("Frame", "TestTitled", UIParent)
 local titleText, closeButton = Kit.AddWindowHeader(titled, "Buff Duty")
 local tp, cp = titleText.points[1], closeButton.points[1]
 check(tp[1] == "TOPLEFT" and tp[4] == 16 and tp[5] == -16, "the title's text sits 16 from the top and left")
-check(cp[1] == "RIGHT" and cp[4] == -16 and cp[5] == -22, "the close button sits 16 from the right, on the title's line")
+check(
+	cp[1] == "RIGHT" and cp[4] == -16 and cp[5] == -22,
+	"the close button sits 16 from the right, on the title's line"
+)
 check(Kit.WINDOW_BODY_TOP == 36, "the body starts right under the title's line and a row's 8")
 local body = CreateFrame("Frame", "TestBody", UIParent)
 local amounts = Kit.AddWindowRow(body, function()
@@ -753,7 +815,12 @@ check(
 	"a row spans the window 8 in from each side, so its highlight covers the whole line"
 )
 check(under == -64, "placing a row returns the y under it")
-amounts.scripts.OnEnter(amounts)
+amounts.box = { cursor.x - 1, cursor.x + 1, cursor.y + 1, cursor.y - 1 }
+Hover(amounts)
+check(not amounts.menu:IsShown(), "until its window is active, hovering a row opens nothing")
+Kit.FocusWindow(body)
+check(amounts.highlight.alpha == 1, "once it is, its rows light")
+Hover(amounts)
 check(amounts.menu:IsShown() and amounts.locked, "hovering anywhere on the row opens its flyout and keeps it lit")
 amounts.menu:Hide()
 check(not amounts.locked, "the row goes dark when its flyout closes")
@@ -766,8 +833,8 @@ local shared = Kit.CreateMenu({
 })
 local rowA, rowB = Kit.AddWindowRow(body, shared), Kit.AddWindowRow(body, shared)
 check(rowA.menu == shared and rowB.menu == shared, "rows can share one menu")
-rowA.scripts.OnEnter(rowA)
-rowB.scripts.OnEnter(rowB)
+rowA.scripts.OnClick(rowA)
+rowB.scripts.OnClick(rowB)
 check(not rowA.locked and rowB.locked, "only the row the shared menu is open off stays lit")
 shared:Hide()
 check(not rowB.locked, "and it goes dark when the menu closes")
@@ -812,7 +879,7 @@ rows[1].scripts.OnEnter(rows[1])
 check(not (grayMenu.panels[2] and grayMenu.panels[2]:IsShown()), "not on hover")
 rows[1].scripts.OnClick(rows[1])
 check(not (grayMenu.panels[2] and grayMenu.panels[2]:IsShown()), "nor on a click")
-rows[2].scripts.OnEnter(rows[2])
+Enter(rows[2])
 check(grayMenu.panels[2] and grayMenu.panels[2]:IsShown(), "while a live one does")
 -- A panel grows to fit its rows: well past the old 20-row cap, it still shows every row
 local longEntries = {}
@@ -869,5 +936,102 @@ dropdown:Open(field, { { kind = "choice", left = "One", onClick = function() end
 dropPoint = dropFrame.points[1]
 check(dropPoint[1] == "BOTTOMLEFT" and dropPoint[3] == "TOPLEFT" and dropPoint[5] == 2, "or 2 over it")
 dropdown:Close()
+
+-- Menu feel (Design System → Menu Feel.html): rests, one menu at a time across add-ons, closing, combat, the safe triangle
+local function Fire(event)
+	for _, frame in ipairs(events[event] or {}) do
+		frame.scripts.OnEvent(frame, event)
+	end
+end
+local otherNs = { L = L, PALETTE = ns.PALETTE, db = { profile = {}, global = {} } }
+assert(loadfile(arg[1] or "addon-kits/Menu-Kit/Features/Menu-Kit.lua"))("OtherAddon", otherNs)
+local other = otherNs.MenuKit.CreateMenu({
+	name = "OtherAddonMenu",
+	build = function()
+		return { { kind = "toggle", left = "Other", on = true, onClick = function() end } }
+	end,
+})
+local otherButton = CreateFrame("Button", "OtherButton")
+otherButton.cx, otherButton.cy = 1770, 1000
+otherButton.box = { 1760, 1780, 1010, 990 }
+menu.frame.box = { 1500, 1788, 988, 700 }
+other.frame.box = { 1400, 1700, 980, 700 }
+
+cursor.x, cursor.y = 1800, 1000
+ns.ShowMenu(button, nil, "hover")
+Wait(0.1)
+cursor.x, cursor.y = 500, 500
+Wait(0.5)
+check(not menu:IsShown(), "a cursor passing over the button opens nothing")
+cursor.x, cursor.y = 1800, 1000
+ns.ShowMenu(button, nil, "hover")
+Wait(0.4)
+check(menu:IsShown() and GogoMenuKitOwner == menu.record, "a rest opens it, and it holds the owner every copy shares")
+cursor.x, cursor.y = 500, 500
+Wait(0.1)
+check(menu:IsShown(), "a menu a rest opened, never reached, waits a moment")
+Wait(0.1)
+check(not menu:IsShown() and GogoMenuKitOwner == nil, "then closes 0.2 seconds after the cursor leaves")
+
+menu:HandleClick(button, "LeftButton")
+cursor.x, cursor.y = 1770, 1000
+other:Show(otherButton, "hover")
+check(other:IsShown() and not menu:IsShown(), "with one menu open, another add-on's button opens its menu at once")
+check(GogoMenuKitOwner == other.record, "and takes the owner")
+cursor.x, cursor.y = 1500, 800
+Wait(0.1)
+cursor.x, cursor.y = 100, 100
+Wait(0.3)
+check(other:IsShown(), "a menu the cursor reached waits while it's away")
+Wait(0.1)
+check(not other:IsShown(), "and closes 0.4 seconds after it leaves")
+
+menu:HandleClick(button, "LeftButton")
+cursor.x, cursor.y = 1600, 800
+Fire("GLOBAL_MOUSE_DOWN")
+check(menu:IsShown(), "a click on the menu keeps it open")
+cursor.x, cursor.y = 100, 100
+Fire("GLOBAL_MOUSE_DOWN")
+check(not menu:IsShown(), "a click anywhere else closes it")
+menu:HandleClick(button, "LeftButton")
+Fire("PLAYER_REGEN_DISABLED")
+check(not menu:IsShown(), "entering combat closes it")
+cursor.x, cursor.y = 1800, 1000
+ns.ShowMenu(button, nil, "hover")
+Wait(0.4)
+check(menu:IsShown(), "and a rest opens it again in combat")
+
+-- The safe triangle: the menu opened left from the top right, its sub-menu left of it
+local function MenuRow(left)
+	for _, row in ipairs(ShownRows(menu.frame)) do
+		if row.entry.left == left then
+			return row
+		end
+	end
+end
+local function OpenFull()
+	menu:OpenFlyout("full", 2)
+	menu.panels[2].box = { 1300, 1508, 990, 700 }
+	menu.state.aim[2] = { 1600, 900 } -- The cursor's last point on the Feature row
+end
+OpenFull()
+check(menu.panels[2]:IsShown(), "the sub-menu is open")
+cursor.x, cursor.y = 1560, 880 -- Heading for it, inside the triangle
+Wait(0.1)
+local crossed = MenuRow("Toggle")
+Enter(crossed)
+check(menu.panels[2]:IsShown() and crossed.highlight.alpha == 0, "a row crossed on the way neither acts nor lights")
+Wait(0.3)
+check(
+	not menu.panels[2]:IsShown() and crossed.highlight.alpha == 1,
+	"a rest there ends the triangle: it lights and acts"
+)
+OpenFull()
+cursor.x, cursor.y = 1700, 750 -- Outside the triangle
+Wait(0.1)
+crossed.box = { cursor.x - 1, cursor.x + 1, cursor.y + 1, cursor.y - 1 }
+crossed.scripts.OnEnter(crossed)
+check(not menu.panels[2]:IsShown(), "outside it, a row acts at once")
+menu:Hide()
 
 print("all passed")
