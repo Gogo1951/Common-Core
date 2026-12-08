@@ -700,9 +700,7 @@ function Panel:Render(source, context)
 		local look = looks[index]
 		local clickable = (entry.onClick ~= nil or row.opensFlyout) and not entry.disabled
 		row.look = look
-		row:EnableMouse(
-			clickable or (look and (look.hover or look.rightOnHover)) ~= nil
-		)
+		row:EnableMouse(clickable or (look and (look.hover or look.rightOnHover)) ~= nil)
 		row.highlight:SetShown(clickable)
 		row.line:SetShown(kind == "separator")
 		row.arrow:SetShown(arrows[index] or false)
