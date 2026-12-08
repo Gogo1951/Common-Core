@@ -1183,6 +1183,66 @@ function Kit.CreateDropdownMenu(name)
 	return menu
 end
 
+--[[
+    The field a dropdown hangs from: a read-only line on the plate, width wide
+    and Kit.ROW_HEIGHT tall, its value on the left and the kit's arrow on the
+    right. A click opens the kit's list under it (Kit.CreateDropdownMenu), or
+    closes it; a pick writes the entry's left text into the field before its
+    own onClick runs. entries is a list or a function returning one, read on
+    every open so the check follows the pick. field:SetText(text) and
+    field:GetText() read and write what it shows.
+]]
+local dropdownList
+function Kit.CreateDropdownField(parent, width, entries)
+	local field = CreateFrame("Button", nil, parent)
+	field:SetSize(width, Kit.ROW_HEIGHT)
+	Kit.AddPlate(field)
+	field.arrow = field:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	field.arrow:SetPoint("RIGHT", -TEXT_INSET, 0)
+	field.arrow:SetText(Kit.SUBMENU_ARROW)
+	field.text = field:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	field.text:SetPoint("LEFT", TEXT_INSET, 0)
+	field.text:SetPoint("RIGHT", field.arrow, "LEFT", -ARROW_GAP, 0)
+	field.text:SetJustifyH("LEFT")
+	field.text:SetWordWrap(false)
+	field.highlight = field:CreateTexture(nil, "HIGHLIGHT")
+	field.highlight:SetAllPoints()
+	local red, green, blue = RGB("TITLE")
+	field.highlight:SetColorTexture(red, green, blue, HIGHLIGHT_ALPHA)
+
+	function field:SetText(text)
+		self.value = text
+		Paint(self.text, text, "VALUE")
+	end
+
+	function field:GetText()
+		return self.value
+	end
+
+	field:RegisterForClicks("LeftButtonUp")
+	field:SetScript("OnClick", function(self)
+		dropdownList = dropdownList or Kit.CreateDropdownMenu(ADDON_NAME .. "MenuKitDropdown")
+		local list = {}
+		for index, entry in ipairs(type(entries) == "function" and entries() or entries) do
+			if entry.onClick then
+				local copy, pick = {}, entry.onClick
+				for key, value in pairs(entry) do
+					copy[key] = value
+				end
+				copy.onClick = function(...)
+					self:SetText(entry.left)
+					return pick(...)
+				end
+				entry = copy
+			end
+			list[index] = entry
+		end
+		PlayClick()
+		dropdownList:Open(self, list)
+	end)
+	return field
+end
+
 -- Every open menu redraws in place; the rest wait until they open.
 function Kit.RefreshAll()
 	for _, menu in ipairs(menus) do

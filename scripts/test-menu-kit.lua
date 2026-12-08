@@ -923,6 +923,25 @@ dropPoint = dropFrame.points[1]
 check(dropPoint[1] == "BOTTOMLEFT" and dropPoint[3] == "TOPLEFT" and dropPoint[5] == 2, "or 2 over it")
 dropdown:Close()
 
+-- A dropdown field draws its value and arrow, opens the kit's list under it, and takes the pick
+local picked
+local dropField = Kit.CreateDropdownField(UIParent, 160, function()
+	return {
+		{ kind = "choice", left = "Name", selected = picked == "Name", onClick = function() picked = "Name" end },
+		{ kind = "choice", left = "Level", selected = picked == "Level", onClick = function() picked = "Level" end },
+	}
+end)
+dropField.cx, dropField.cy = 200, 400
+dropField:SetText("Name")
+check(dropField:GetText() == "Name" and dropField.text.text == "Name", "a dropdown field shows its value")
+check(dropField.arrow.text == Kit.SUBMENU_ARROW and dropField.menuKitPlate, "on the plate, with the kit's arrow")
+dropField.scripts.OnClick(dropField)
+local fieldList = named.TestAddonMenuKitDropdown
+check(fieldList and fieldList:IsShown() and fieldList.points[1][2] == dropField, "a click opens the kit's list under it")
+ShownRows(fieldList)[2].scripts.OnClick(ShownRows(fieldList)[2])
+check(picked == "Level" and dropField:GetText() == "Level", "a pick sets the field's text and runs its click")
+check(not fieldList:IsShown(), "and closes the list")
+
 -- Menu feel (Design System → Menu Feel.html): rests, one menu at a time across add-ons, closing, combat, the safe triangle
 local function Fire(event)
 	for _, frame in ipairs(events[event] or {}) do
