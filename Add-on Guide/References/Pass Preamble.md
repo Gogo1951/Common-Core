@@ -61,6 +61,8 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 
 ## Report format — skim list
 
+**Every report's first line leads with one status emoji**, so the result reads at a glance: 🟢 nothing to act on, 🟡 something to review or decide, 🔴 a blocker or something broken. A pass with its own verdict puts the emoji on that verdict.
+
 Outside its copy boxes a report is this and nothing more: the summary or verdict and the skim list, 15 lines at most together, then one sentence per item above its box. No severity, area or dependency fields, and no command output unless a check failed.
 
 **Every report that lists issues or feature prompts opens with a skim list**, right after its opening summary or verdict, whatever the pass's own report format says next: one line per item, its `Issue N` or `Feature N` and a few plain words, in up to three groups in this order, each left out when empty.
