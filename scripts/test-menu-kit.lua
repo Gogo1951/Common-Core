@@ -472,7 +472,7 @@ rows[1].box = { 0, 300, 100, 80 }
 cursor.x, cursor.y = 10, 90
 rows[1].scripts.OnEnter(rows[1])
 check(rows[1].right:IsShown(), "and shows on hover")
-check(GameTooltip.item == 6948, "hovering an item shows the item")
+check(GameTooltip.item == nil, "hovering an item opens no tooltip")
 rows[1].scripts.OnLeave(rows[1])
 check(not rows[1].right:IsShown(), "and hides again on leave")
 cursor.x, cursor.y = -1000, -1000
@@ -481,29 +481,16 @@ check(events.GET_ITEM_INFO_RECEIVED ~= nil, "and waits for it")
 check(rows[3].left.color[1] == 1 and rows[3].right.text == "12", "a value row reads BODY and TEXT")
 check(rows[4].left.text == "Pre-drawn v1 item row", "a v1 item row with its own left still draws")
 
--- A row's helper is a new section of its tooltip: a spacer above it, gray
+-- No menu row opens a tooltip, item rows included
 panel:Render({
-	{ kind = "item", itemID = 4544, helper = "Click to take it off your Ignore List." },
-	{
-		kind = "action",
-		left = "Plain",
-		tooltip = Kit.OptionTooltip("Plain", "Does a thing."),
-		helper = "Shift skips it.",
-	},
-	{ kind = "item", itemID = 6948 },
+	{ kind = "item", itemID = 4544 },
+	{ kind = "action", left = "Plain", onClick = function() end },
 })
 rows = ShownRows(panel)
-GameTooltip.lines = {}
+GameTooltip.lines, GameTooltip.item = {}, nil
 rows[1].scripts.OnEnter(rows[1])
-check(GameTooltip.item == 4544 and #GameTooltip.lines == 2, "an item row's helper follows the item's tooltip")
-check(GameTooltip.lines[1] == " ", "after a spacer")
-check(GameTooltip.lines[2] == "Click to take it off your Ignore List.", "then the helper")
-check(math.abs(GameTooltip.lastColor[1] - 0.8) < 0.01, "in HELP gray")
 rows[2].scripts.OnEnter(rows[2])
-check(#GameTooltip.lines == 4 and GameTooltip.lines[3] == " ", "a row's own tooltip gets the spacer too")
-GameTooltip.lines = {}
-rows[3].scripts.OnEnter(rows[3])
-check(#GameTooltip.lines == 0, "no helper, nothing added")
+check(GameTooltip.item == nil and #GameTooltip.lines == 0, "hovering a row opens no tooltip")
 
 -- A menu, its sub-menus and the public names
 local refreshed = 0
@@ -568,7 +555,6 @@ Wait(0.4)
 check(menu:IsShown(), "resting on the button opens the menu")
 local point = menu.frame.points[1]
 check(point[1] == "TOPRIGHT" and point[3] == "BOTTOMLEFT" and point[4] == -2, "top right: below and left, 2 apart")
-check(menu.frame.tooltipAnchor == "ANCHOR_LEFT", "row tooltips open on the same side")
 
 rows = ShownRows(menu.frame)
 local byText = {}
@@ -584,7 +570,7 @@ check(byText.Toggle.right.text == "Right-Click", "the Toggle row names the kept 
 check(not byText["Test Options"].right:IsShown(), "the Options row names no click")
 GameTooltip.lines = {}
 byText.Toggle.scripts.OnEnter(byText.Toggle)
-check(GameTooltip.lines[#GameTooltip.lines] == "Turns it on.", "its tooltip is the option's own text, no shortcut line")
+check(#GameTooltip.lines == 0, "and opens no tooltip")
 local more = byText["More Features"]
 check(more and more.opensFlyout, "More Features opens its flyout")
 check(more.right.text:find("2 On", 1, true) and more.right.text:find("1 Off", 1, true), "it counts: 2 On, 1 Off")

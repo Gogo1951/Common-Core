@@ -114,7 +114,7 @@ Built from the components, in the order a menu runs top to bottom. **See them li
 - **Message line.** One wrapping line that stands in for a report: green when the news is good (bags clean, fully stocked), a gray note when it's just empty or off.
 - **Master switch.** An add-on-wide switch gets the first block. While it's off, the blocks it silences hide and a note says why (Control Freak's All Alerts).
 - **Reference flyout.** Notes about something else's clicks (Good to Go's macros) go in a flyout of value rows behind a class-colored title, each reading job first and click second in gray (`Conjure … Right-Click`), so the menu only holds rows you click here.
-- **More Features.** One `submenu` row, last before Options, its set-and-forget switches in a flyout. Its right side counts them, `4 On, 3 Off`: the On count green, the comma white, the Off count gray. Block features aren't counted.
+- **More Features.** One `submenu` row, last before Options, its set-and-forget switches in a flyout. Its right side counts them, `3 Off | 4 On`: the Off count gray, the bar white, the On count green; one count alone when all match. Block features aren't counted.
 - **Options footer.** Spacer, separator, the `[Short Name] Options` action row. Last, always.
 - **Clicks.** Every action is a row a controller can click, and only the button's one kept click is named on a row. A rest of 0.3 seconds or a Left-Click opens the menu, never a passing cursor, and a Left-Click while it's open closes it, in every add-on (`Menu Feel.html`). A button keeps at most one other click, Right-Click, for one action repeated all session (Magic Eraser's Erase), named on that row's right in MUTED. A row answers any mouse button. Style Guide → MINIMAP MENU → Button Clicks.
 

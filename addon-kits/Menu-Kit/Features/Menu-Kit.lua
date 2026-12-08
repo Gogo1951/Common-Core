@@ -1,6 +1,6 @@
 local ADDON_NAME, ns = ...
 
--- luacheck: read globals C_Item C_Timer CreateFrame GameTooltip GetCursorPosition GetItemInfo GetItemQualityColor
+-- luacheck: read globals C_Item C_Timer CreateFrame GetCursorPosition GetItemInfo GetItemQualityColor
 -- luacheck: read globals GetTime IsShiftKeyDown MenuUtil NO PlaySound SOUNDKIT StaticPopup_Show UIParent
 -- luacheck: read globals UISpecialFrames YES
 -- luacheck: globals StaticPopupDialogs GogoMenuKitOwner
@@ -50,9 +50,7 @@ local ADDON_NAME, ns = ...
       click                   the button's kept click that does the same ("RightButton"), its name from
                               clicks drawn gray on the right; or a gesture's localized name ("Drag"),
                               drawn the same and routing nothing
-      disabled                true: gray, no highlight, no click, no sub-menu (its arrow gray); its tooltip still shows
-      tooltip                 a function(GameTooltip), shown beside the row under the cursor
-      helper                  a gray sentence under the row's tooltip (or an item's), after a spacer
+      disabled                true: gray, no highlight, no click, no sub-menu (its arrow gray)
       submenu                 the key of the flyout its hover opens (flyouts[key]), or with
       flyout                  a function returning the flyout's entries in place of flyouts[key]
       rightOnHover            true: the right side shows only while the row is hovered
@@ -529,27 +527,10 @@ local function LooksKey(entries, looks, arrows)
 			look and look.font and tostring(look.font.path) .. "@" .. tostring(look.font.size) or "",
 			arrows[index] and ">" or "",
 			entry.onClick and "c" or "",
-			entry.tooltip and "t" or "",
 			entry.disabled and "d" or "",
 		}, "\31")
 	end
 	return table.concat(parts, "\30")
-end
-
--- A new section of a tooltip gets a spacer above it: the row's helper sits one blank line under the rest, gray.
-local function AddHelper(tooltip, helper)
-	if not helper or helper == "" then
-		return
-	end
-	tooltip:AddLine(" ")
-	local red, green, blue = RGB("HELP")
-	tooltip:AddLine(helper, red, green, blue, true)
-end
-
-local function HideOwnTooltip(owner)
-	if GameTooltip:GetOwner() == owner then
-		GameTooltip:Hide()
-	end
 end
 
 local function Row(panel, index)
@@ -605,21 +586,6 @@ local function Row(panel, index)
 		if self.look and (self.look.hover or self.look.rightOnHover) then
 			Dress(self, true)
 		end
-		if entry and entry.tooltip then
-			GameTooltip:SetOwner(self, panel.tooltipAnchor or "ANCHOR_RIGHT")
-			entry.tooltip(GameTooltip)
-			AddHelper(GameTooltip, entry.helper)
-			GameTooltip:Show()
-		elseif entry and entry.kind == "item" and (entry.itemID or entry.link) then
-			GameTooltip:SetOwner(self, panel.tooltipAnchor or "ANCHOR_RIGHT")
-			if entry.link then
-				GameTooltip:SetHyperlink(entry.link)
-			else
-				GameTooltip:SetItemByID(entry.itemID)
-			end
-			AddHelper(GameTooltip, entry.helper)
-			GameTooltip:Show()
-		end
 		local menu = panel.menu
 		if menu then
 			menu:EnterRow(self, panel)
@@ -632,9 +598,7 @@ local function Row(panel, index)
 		if self.look and (self.look.hover or self.look.rightOnHover) then
 			Dress(self, false)
 		end
-		HideOwnTooltip(self)
 	end)
-	row:SetScript("OnHide", HideOwnTooltip)
 	panel.rows[index] = row
 	return row
 end
@@ -737,10 +701,7 @@ function Panel:Render(source, context)
 		local clickable = (entry.onClick ~= nil or row.opensFlyout) and not entry.disabled
 		row.look = look
 		row:EnableMouse(
-			clickable
-				or entry.tooltip ~= nil
-				or (kind == "item" and (entry.itemID or entry.link) ~= nil)
-				or (look and (look.hover or look.rightOnHover)) ~= nil
+			clickable or (look and (look.hover or look.rightOnHover)) ~= nil
 		)
 		row.highlight:SetShown(clickable)
 		row.line:SetShown(kind == "separator")
@@ -1328,7 +1289,6 @@ function Menu:Place(anchor, how)
 			)
 		end
 	end
-	main.tooltipAnchor = state.openLeft and "ANCHOR_LEFT" or "ANCHOR_RIGHT"
 end
 
 -- A sub-menu beside the row that opened it, overlapping its panel, its first row level with that row.
@@ -1479,7 +1439,6 @@ function Menu:Render()
 		if panel.shownFor ~= key then
 			panel.scroll, panel.shownFor = 1, key
 		end
-		panel.tooltipAnchor = main.tooltipAnchor
 		panel:Render(entries, context)
 		PlaceFlyout(panel, row, self.state.openLeft)
 		panel:Show()
@@ -1667,9 +1626,6 @@ function Menu:OnHide()
 	self.state.anchor = nil
 	for depth = 2, #self.panels do
 		self.panels[depth]:Hide()
-	end
-	if Kit.IsInside(GameTooltip:GetOwner(), self.frame) then
-		GameTooltip:Hide()
 	end
 end
 
@@ -2315,12 +2271,11 @@ function Kit.Confirm(text, onYes)
 end
 
 -- A switch bound to one saved field of store, a table. onChange(value) runs after the write.
-function Kit.Toggle(store, field, name, desc, onChange)
+function Kit.Toggle(store, field, name, _desc, onChange)
 	return {
 		kind = "toggle",
 		left = name,
 		on = store[field] and true or false,
-		tooltip = Kit.OptionTooltip(name, desc),
 		onClick = function()
 			store[field] = not store[field]
 			if onChange then
@@ -2342,8 +2297,7 @@ end
           toggle = { name, desc, flip, click, label, on, confirm },
       })
 
-    toggle.name and desc are the feature's Enable option, its tooltip. label
-    replaces Toggle (Open). click is the button's kept click that does the same
+    label replaces Toggle (Open). click is the button's kept click that does the same
     (RightButton), named gray on the row's right.
     With on and confirm, turning it off asks confirm first.
 ]]
@@ -2370,7 +2324,6 @@ function Kit.FeatureBlock(entries, block)
 			kind = "action",
 			left = toggle.label or TEXT.toggle,
 			click = toggle.click,
-			tooltip = toggle.name and Kit.OptionTooltip(toggle.name, toggle.desc) or nil,
 			onClick = function()
 				if toggle.on and toggle.confirm then
 					Kit.Confirm(toggle.confirm, function()
@@ -2481,7 +2434,6 @@ local function MoreFeaturesRows(features)
 			kind = "toggle",
 			left = L[feature.name],
 			on = on,
-			tooltip = Kit.OptionTooltip(L[feature.caption], L[feature.desc]),
 			closes = feature.opensOptions ~= nil,
 			onClick = function()
 				if feature.opensOptions then
