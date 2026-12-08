@@ -29,6 +29,6 @@ Keep it to a few short lines in player words (Pass Preamble → Every reply):
 
 - **What was wrong** — one sentence a player would recognize.
 - **What's fixed** — one sentence.
-- **Re-run** — 🟡 the passes from the table, or `🟢 Nothing to re-run.`
+- **Re-run** — 🟡 the passes from the table, or `🟢 Nothing to Re-Run.`
 
 Then the Copy to Other Flavors command (Pass Preamble), Guide Feedback, and, only when the table names a pass to re-run, its Next Pass card.

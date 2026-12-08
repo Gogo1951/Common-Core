@@ -19,7 +19,7 @@ Run once step 12's PR is merged into `main`: clean up, document, close out for t
 
 ## Report format
 
-1. **Verdict**, one line: `🟢 Everything you asked for this cycle shipped.`, or `🟡 N things you asked for didn't ship:` with one line each.
+1. **Verdict**, one line: `🟢 Everything You Asked for This Cycle Shipped.`, or `🟡 N Things You Asked for Didn't Ship:` with one line each.
 2. **Release**, one line: the PR link, plus the tag reminder if untagged.
 3. **Fixed issues**, one line each with its final state, or `No linked issues.`
 4. **Tickets to file**, numbered `Ticket N`, one plain line each, in two groups: **Loose ends** (a defect or question the cycle never settled, something a pass couldn't check or finish) and **Suggestions you didn't take** (review prompts that never ran; these are not misses). Labels are chosen when a ticket is created, never printed. Left out when there are none, and so is the question.

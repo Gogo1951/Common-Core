@@ -121,9 +121,9 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 | `Development/04 - Diagnostics Review.md` | `Development/05 - Data Review.md` when phase 4 says yes, else nothing |
 | `Development/06 - Copy Review.md` | `Development/07 - Localization Review.md` |
 | `Development/07 - Localization Review.md` | `Development/08 - Prelaunch Review.md`, with one line: start it once any Data Review session has finished too |
-| `Development/08 - Prelaunch Review.md`, verdict **Not ready** | Nothing: once its chosen fixes have run, it checks again **in this same session** and gives its new verdict |
+| `Development/08 - Prelaunch Review.md`, verdict **Not Ready** | Nothing: once its chosen fixes have run, it checks again **in this same session** and gives its new verdict |
 | `Project/03 - Optional - Fix a Defect.md` | the pass its report names to re-run, else nothing: the cycle carries on from the step it was on |
-| `Development/08 - Prelaunch Review.md`, verdict **Ready to tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, then `Development/12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
+| `Development/08 - Prelaunch Review.md`, verdict **Ready to Tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, then `Development/12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
 | `Development/12 - Create Release Notes & PR.md` | `Development/13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
 | `Development/13 - Post Merge Sanity Check.md` | Nothing, ever: the cycle is done |
 
