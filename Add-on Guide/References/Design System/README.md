@@ -27,6 +27,7 @@ It grows in waves, one surface at a time:
 | `Tooltips/` | `Tooltip-Kit.md`, the tooltip kit's spec: the hooks, the block shapes, what each add-on's block becomes, and how to check it in game. |
 | `Chat Lines.html` | Every chat line the Style Guide defines, in a mock chat box in its exact colors and format: prints, the welcome message, the combat refusal, sent lines, a whisper and Example lines, each naming its rule. Open it next to `menu-mock.css`. |
 | `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the Style Guide wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
+| `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a minimap, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
 | `Wireframe Starter.html` | The page the UX Review copies and fills in for its wireframe: tabs per window, Current beside Proposed, each change a multiple-choice card whose options show their own example on hover or click, a Try first switch, `FILL` slots marked. Self-contained. |
 
 ## Foundations
@@ -115,7 +116,7 @@ Built from the components, in the order a menu runs top to bottom. **See them li
 - **Reference flyout.** Notes about something else's clicks (Good to Go's macros) go in a flyout of value rows behind a class-colored title, each reading job first and click second in gray (`Conjure … Right-Click`), so the menu only holds rows you click here.
 - **More Features.** One `submenu` row, last before Options, its set-and-forget switches in a flyout. Its right side counts them, `4 On, 3 Off`: the On count green, the comma white, the Off count gray. Block features aren't counted.
 - **Options footer.** Spacer, separator, the `[Short Name] Options` action row. Last, always.
-- **Clicks.** Every action is a row a controller can click, and only the button's one kept click is named on a row. Hover opens the menu; Left-Click holds it open or closes it, in every add-on. A button keeps at most one other click, Right-Click, for one action repeated all session (Magic Eraser's Erase), named on that row's right in MUTED. A row answers any mouse button. Style Guide → MINIMAP MENU → Button Clicks.
+- **Clicks.** Every action is a row a controller can click, and only the button's one kept click is named on a row. A rest of 0.3 seconds or a Left-Click opens the menu, never a passing cursor, and a Left-Click while it's open closes it, in every add-on (`Menu Feel.html`). A button keeps at most one other click, Right-Click, for one action repeated all session (Magic Eraser's Erase), named on that row's right in MUTED. A row answers any mouse button. Style Guide → MINIMAP MENU → Button Clicks.
 
 ## Wave 1: The Six Mini-map Buttons
 
@@ -154,6 +155,7 @@ Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mi
 4. **The click table moves into the kit.** *(Since changed: only the button's one kept click, a Right-Click, is named on its row, and Left-Click always toggles the menu. Decision 1.)* An action entry names its click, and the kit draws that click's name on the row's right in MUTED and routes the button's `OnClick` to the same function. The API is `Mini-map Menus/Menu-Kit.md` → API. `action` rows default to INFO left and MUTED right, and the `hint` kind retires: the Options row is an action row.
 5. **One canonical copy, in Common-Core.** The kit and its plate move to `addon-kits/Menu-Kit/` here, are copied into each add-on with a mini-map button, and CI checks every copy matches, the way `addon-files/` works today. Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1, then copies it from Common-Core instead of Tracking Eye on GitHub.
 6. **Flyouts and hover-only right text.** Tracking Eye and Magic Eraser both build flyouts by hand; the kit takes them (Kit Change 1), with `Kit.MoreFeatures` drawing the More Features row, its count and its flyout, and a `rightOnHover` entry flag that shows a row's right side only on hover without changing the menu's width. The API is `Mini-map Menus/Menu-Kit.md` → API.
+7. **Menu feel** (`Menu Feel.html`; Style Guide → MENUS → Opening and Closing): open on a rest or a click, roll-over between buttons, one owner shared by every add-on's copy, the safe triangle, a window's active state, and combat closing without blocking. Decided, not in the kit yet.
 
 ## Will It Fit
 
@@ -195,6 +197,7 @@ All decided by the maintainer; the Style Guide's MINIMAP MENU says each one now.
 16. **An editable list's rows remove on click**, and its Clear asks first.
 17. **Every list edit prints a chat line**, the same sentence from the row, the button and the key binding.
 18. **A setting's value is VALUE light yellow**, both beside its picker's arrow and on the picked row inside, so the two match; choices not picked are white, and Off stays gray.
+19. **Menus open on a rest or a click, never a passing cursor** (`Menu Feel.html`). Once one is open, hover works and rolls over to the next button, as the Finder's menu bar does; one Gogo menu at a time; a safe triangle into every sub-menu; a window's lines answer hover only while it's active; no tooltip while resting; combat closes menus once and never stops them reopening.
 
 ## Using the Mock Kit
 

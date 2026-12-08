@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Feel</title>
+<meta name="claude:search" content="A UX review of mini-map button menus for game add-ons, with a live playground: a mock game screen with a minimap, three buttons and their menus, where you can switch between today's hover behaviour, the decided hover-intent focus model and a click-only option, focus a Buff Duty window, enter combat, and watch replays. Shows safe triangles for sub-menus, menu-bar roll-over, close timing, and the research behind each number. Like a design review board or interaction prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Caption:wght@700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design review board, decision first, then the evidence
+   IDEA the game's own screen on the review table: a minimap you can actually poke
+   PICTURE the live playground, Today vs Proposed vs Hover intent, with replays and visible safe zones
+   COLOUR white page; the game band is the add-ons' own dark plate with TITLE gold and INFO blue; red for today's faults, green for the fix
+   TYPE PT Sans Caption 700 + PT Sans (the design system's stand-in for the game font)
+   LAYOUT dark band: title, verdict, stage beside controls; at 720px controls drop under the stage; below, problems, timing, research, kit sketch */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1215);--ink:light-dark(#15171b,#e8eaee);--mute:light-dark(#596170,#9aa3ae);--rule:light-dark(#e2e5ea,#272c33);--panel:light-dark(#f4f6f8,#161a1f);--info:light-dark(#006fae,#4cc3ff);--bad:light-dark(#c42d2d,#ff7070);--good:light-dark(#17803a,#52d27c);--gold:#ffd100}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans","Trebuchet MS",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Sans Caption","PT Sans",Arial,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+h3{font-size:18px;margin-bottom:6px}
+a{color:var(--info)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.game{background:linear-gradient(180deg,#14170f,#1b1d16);color:#eceadf}
+.game h1{color:#fff}
+.verdict{font-size:18px;max-width:62ch;margin:10px 0 22px;color:#d9d6c8}
+.verdict b{color:var(--gold);font-weight:700}
+.play{display:grid;grid-template-columns:minmax(0,760px) minmax(260px,1fr);gap:20px;align-items:start}
+.stagewrap{position:relative;width:100%;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px #3a3d33}
+#stage{position:absolute;left:0;top:0;width:760px;height:470px;transform-origin:0 0;touch-action:none;user-select:none;-webkit-user-select:none;font:12px/12px "PT Sans",Arial,sans-serif}
+#stage>svg{position:absolute;inset:0;width:760px;height:470px}
+#ui{position:absolute;inset:0}
+#ov{pointer-events:none}
+.hint{font-size:14px;color:#a9a693;margin:8px 0 0}
+.btn{position:absolute;width:30px;height:30px;border-radius:50%;background:#1c1a14;box-shadow:0 0 0 2px #b9a46a,0 0 0 3px #1a160c,0 2px 4px #000a}
+.btn.hot{box-shadow:0 0 0 2px #fff3b0,0 0 0 3px #1a160c,0 0 10px #ffd10088}
+.btn svg{position:absolute;inset:0}
+.pl{position:absolute;background:rgba(10,10,18,.9);border:1px solid #5d5d6c;border-radius:4px;box-shadow:0 4px 14px #0008}
+.rw{position:absolute;left:8px;right:8px;height:28px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 8px;border-radius:2px;white-space:nowrap}
+.rw.hl{background:rgba(255,209,0,.16)}
+.rw.opt{padding-left:12px}
+.c-title{color:#ffd100}.c-info{color:#00bbff}.c-body{color:#fff}.c-value{color:#ffff99}.c-on{color:#33cc33}.c-muted{color:#808080}
+.arr{color:#fff;margin-left:6px;font-size:13px}
+.pl.win{transition:border-color .15s,box-shadow .15s}
+.pl.win.act{border-color:rgba(255,209,0,.6)}
+.c-sep{color:#aaa}
+.ics{display:flex;gap:4px}.ics i{width:16px;height:16px;border-radius:2px;box-shadow:inset 0 0 0 1px #000a}
+#sw.combat{box-shadow:0 0 0 3px #cc3333}
+.cbt{font:700 14px "PT Sans",Arial,sans-serif;min-height:44px;border-radius:4px;border:1px solid #6b2a2a;background:#3a1d1d;color:#ffd6d0;cursor:pointer;padding:0 12px;margin-top:10px;width:100%}
+.cbt[aria-pressed=true]{background:#cc3333;color:#fff;border-color:#cc3333}
+.cbt:focus-visible{outline:2px solid #4cc3ff;outline-offset:2px}
+.ctl{background:#22251c;border:1px solid #3a3d33;border-radius:6px;padding:14px;display:grid;gap:12px;color:#e9e6d8}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#14170f;padding:4px;border-radius:6px}
+.seg button,.ghosts button{font:700 14px "PT Sans",Arial,sans-serif;min-height:44px;border-radius:4px;border:0;cursor:pointer}
+.seg button{background:transparent;color:#cfcbb7}
+.seg button[aria-pressed=true]{background:#ffd100;color:#14170f}
+.seg button:focus-visible,.ghosts button:focus-visible,.ctl input:focus-visible{outline:2px solid #4cc3ff;outline-offset:2px}
+#pdesc{margin:0;font-size:14px;line-height:1.45;color:#d6d2c0;min-height:5.8em}
+.ctl label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.ctl input{width:18px;height:18px;accent-color:#ffd100}
+.ghosts{display:grid;gap:6px}
+.ghosts b{font-size:13px;color:#a9a693;font-weight:400}
+.ghosts button{background:#323628;color:#fff;text-align:left;padding:0 12px}
+.ghosts button:hover{background:#3d4231}
+.ghosts button:disabled{opacity:.5;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.stat{background:#14170f;border-radius:4px;padding:8px 10px}
+.stat span{display:block;font-size:12px;color:#a9a693}
+.stat b{font-size:22px;font-variant-numeric:tabular-nums}
+.stat.bad b{color:#ff7a6b}.stat.good b{color:#6fe08f}
+#log{list-style:none;margin:0;padding:0;font-size:13px;line-height:1.4;max-height:9.8em;overflow:hidden;display:grid;gap:3px}
+#log li{color:#cfcbb7}#log li.bad{color:#ff8f82}#log li.good{color:#7fe39c}
+#log li time{color:#7d7a68;font-variant-numeric:tabular-nums;margin-right:6px}
+.lead{font-size:18px;max-width:70ch;color:var(--mute);margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border-top:3px solid var(--ink);padding-top:14px}
+.card svg{width:100%;height:auto;display:block;margin:6px 0 12px;background:#1b1d16;border-radius:4px}
+.card p{margin:0 0 8px}
+.fix{color:var(--good);font-weight:700}
+.now{color:var(--bad);font-weight:700}
+.tl{display:grid;gap:14px;max-width:980px}
+.tlr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.tlr>div:first-child{font-weight:700;font-size:15px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:20px;border-radius:2px;position:relative}
+.bar i em{position:absolute;left:calc(100% + 6px);top:0;font-style:normal;font-size:13px;line-height:20px;white-space:nowrap;color:var(--ink)}
+.bar.t i{background:var(--bad)}.bar.p i{background:var(--good)}
+.bar .k{color:var(--mute);font-size:13px}
+.axis{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;font-size:12px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between;padding-left:6em;padding-right:22%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule)}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td:first-child{width:22%;font-weight:700}
+.sandbox{background:var(--panel);border-left:4px solid var(--info);padding:16px 18px;margin:0 0 24px;max-width:980px}
+.sandbox p{margin:6px 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+pre{background:#1b1d16;color:#e8e4d4;padding:16px;border-radius:6px;font:13px/1.5 "PT Mono",ui-monospace,monospace;margin:0;overflow-x:auto}
+.copy{float:right;font:700 13px "PT Sans",Arial;min-height:36px;padding:0 12px;border-radius:4px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;margin-bottom:8px}
+ol.steps,ul.plain{margin:0;padding-left:1.2em}
+ol.steps li,ul.plain li{margin-bottom:8px}
+code{font-family:"PT Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:anywhere}
+.ask{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ask div{background:var(--panel);padding:14px 16px;border-radius:6px}
+.ask p{margin:4px 0 0;font-size:15px}
+.rule{border:0;border-top:1px solid var(--rule);margin:0}
+@media(max-width:1060px){.play{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}.seg,#pdesc{grid-column:1/-1}}
+@media(max-width:860px){.cards,.ask{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ctl{grid-template-columns:minmax(0,1fr)}.tlr,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}table{font-size:13px}td:first-child{width:auto}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="band game">
+<div class="wrap">
+<h1>Menu Feel</h1>
+<p class="verdict">In a game the cursor is busy aiming at the world, so it crosses the minimap and the add-ons' windows all the time. Decided: <b>a rest or a click gives a menu or a window focus; once focused, hover works, rolls over to the next button, and reaches into flyouts through a safe triangle. One Gogo menu at a time, no tooltips, and combat closes menus without locking them.</b></p>
+<div class="play">
+<div>
+<div class="stagewrap" id="sw"><div id="stage" aria-label="Mock game screen with a minimap, three add-on buttons and a Buff Duty window">
+<svg id="world" viewBox="0 0 760 470" aria-hidden="true"></svg>
+<div id="ui"></div>
+<svg id="ov" viewBox="0 0 760 470" aria-hidden="true"></svg>
+</div></div>
+<p class="hint">Rest on a minimap button, or on the Buff Duty window, until it lights; then hover works. Try to reach <i>Sense Undead</i> in Tracking Eye's flyout. Esc closes. Shaded areas are the safe zones.</p>
+</div>
+<div class="ctl">
+<div class="seg" role="group" aria-label="Behaviour">
+<button id="p-today" data-p="today" aria-pressed="false">Today</button>
+<button id="p-intent" data-p="intent" aria-pressed="true">Decided</button>
+<button id="p-proposed" data-p="proposed" aria-pressed="false">Click only</button>
+</div>
+<p id="pdesc"></p>
+<div class="ghosts"><b>Watch a replay</b>
+<button id="g-sweep" data-g="sweep">Pass over the minimap to hit a mob</button>
+<button id="g-fly" data-g="fly">Reach into a flyout</button>
+<button id="g-hop" data-g="hop">Hop from one button to another</button>
+<button id="g-brush" data-g="brush">Brush past Buff Duty to hit a mob</button>
+</div>
+<div>
+<label><input type="checkbox" id="zones" checked> Show safe zones</label>
+<button class="cbt" id="combat" aria-pressed="false">Enter combat</button>
+<div class="stats" style="margin-top:10px">
+<div class="stat" id="s-open"><span>Menus and flyouts opened</span><b>0</b></div>
+<div class="stat bad" id="s-max"><span>Most open at once</span><b>0</b></div>
+<div class="stat bad" id="s-steal"><span>Flyouts lost on the way</span><b>0</b></div>
+<div class="stat good" id="s-save"><span>Saved by the triangle</span><b>0</b></div>
+</div>
+</div>
+<ol id="log" aria-live="polite"></ol>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Three faults, three fixes</h2>
+<p class="lead">All three come from one cause: Menu-Kit treats the cursor arriving as a request. In a game it usually isn't, so the menu has to wait for a clearer signal: a click, a rest, or a direction.</p>
+<div class="cards">
+<div class="card">
+<h3>1. Opens too fast, closes too slow</h3>
+<svg viewBox="0 0 280 150" aria-hidden="true">
+<circle cx="220" cy="92" r="52" fill="#3b5a2e" stroke="#b9a46a" stroke-width="3"/>
+<circle cx="178" cy="40" r="10" fill="#1c1a14" stroke="#b9a46a" stroke-width="2"/>
+<rect x="40" y="52" width="128" height="80" rx="3" fill="#0a0a12e6" stroke="#5d5d6c"/>
+<rect x="50" y="62" width="70" height="6" fill="#ffd100"/><rect x="50" y="78" width="96" height="6" fill="#fff" opacity=".8"/><rect x="50" y="94" width="84" height="6" fill="#fff" opacity=".8"/><rect x="50" y="110" width="60" height="6" fill="#00bbff"/>
+<path d="M10 140 C 90 110, 150 50, 178 40 S 120 90 96 104" fill="none" stroke="#ff7a6b" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M90 98l9 10-3-12z" fill="#fff"/>
+<text x="10" y="20" fill="#ff9c90" font-size="12" font-family="PT Sans">Cursor passes once; menu covers the mob</text>
+</svg>
+<p><span class="now">Today:</span> the button's <code>OnEnter</code> calls <code>Show</code> at 0 ms; the menu then waits 0.5 s, 1 s if clicked, and the plate it dropped over your target keeps it alive.</p>
+<p><span class="fix">Decided:</span> a menu opens once the cursor rests 0.3 s on its button, or on a Left-Click. A cursor passing over opens nothing, and there's no tooltip. It closes 0.4 s after the cursor leaves, at once on a click elsewhere, on Esc, and as combat starts; it opens again in combat as normal.</p>
+</div>
+<div class="card">
+<h3>2. Menus pile up</h3>
+<svg viewBox="0 0 280 150" aria-hidden="true">
+<circle cx="236" cy="104" r="44" fill="#3b5a2e" stroke="#b9a46a" stroke-width="3"/>
+<circle cx="196" cy="50" r="9" fill="#1c1a14" stroke="#b9a46a" stroke-width="2"/><circle cx="226" cy="34" r="9" fill="#1c1a14" stroke="#ffd100" stroke-width="2"/><circle cx="256" cy="36" r="9" fill="#1c1a14" stroke="#b9a46a" stroke-width="2"/>
+<rect x="26" y="66" width="156" height="74" rx="3" fill="#0a0a12e6" stroke="#5d5d6c"/>
+<rect x="56" y="50" width="156" height="80" rx="3" fill="#0a0a12f0" stroke="#5d5d6c"/>
+<rect x="70" y="62" width="64" height="6" fill="#ffd100"/><rect x="70" y="78" width="100" height="6" fill="#fff" opacity=".8"/><rect x="70" y="94" width="80" height="6" fill="#fff" opacity=".8"/>
+<rect x="36" y="76" width="16" height="6" fill="#ffd100" opacity=".7"/><rect x="36" y="92" width="16" height="6" fill="#fff" opacity=".5"/>
+<text x="10" y="20" fill="#ff9c90" font-size="12" font-family="PT Sans">Each add-on's menu ignores the others</text>
+</svg>
+<p><span class="now">Today:</span> every add-on embeds its own copy of the kit, and no copy knows another is open. Worse, <code>IsCursorOver</code> is geometric, so a menu under another one counts as hovered and never closes.</p>
+<p><span class="fix">Decided:</span> one shared owner across every copy of the kit, so opening any Gogo menu, or focusing a Gogo window, closes the last. Once a rest or a click has given the menus focus, moving onto another Gogo button swaps to its menu at once, as the Finder's menu bar does.</p>
+</div>
+<div class="card">
+<h3>3. No safe triangle</h3>
+<svg viewBox="0 0 280 150" aria-hidden="true">
+<rect x="128" y="18" width="136" height="124" rx="3" fill="#0a0a12e6" stroke="#5d5d6c"/>
+<rect x="136" y="38" width="120" height="20" fill="#ffd10029"/>
+<rect x="146" y="45" width="50" height="6" fill="#ffd100"/><rect x="146" y="68" width="70" height="6" fill="#fff" opacity=".8"/><rect x="146" y="88" width="80" height="6" fill="#fff" opacity=".8"/><rect x="146" y="108" width="60" height="6" fill="#00bbff"/>
+<rect x="16" y="30" width="120" height="112" rx="3" fill="#0a0a12f0" stroke="#5d5d6c"/>
+<rect x="26" y="40" width="50" height="6" fill="#ffd100"/><rect x="30" y="58" width="70" height="6" fill="#fff" opacity=".8"/><rect x="30" y="76" width="60" height="6" fill="#fff" opacity=".8"/><rect x="30" y="94" width="76" height="6" fill="#fff" opacity=".8"/><rect x="30" y="112" width="66" height="6" fill="#ffff99"/>
+<polygon points="214,48 136,26 136,146" fill="#33cc3333" stroke="#33cc33" stroke-width="1.5"/>
+<path d="M214 48 Q 170 90 104 116" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="10" y="14" fill="#9be8ad" font-size="12" font-family="PT Sans">Rows inside the triangle can't steal the flyout</text>
+</svg>
+<p><span class="now">Today:</span> a row's <code>OnEnter</code> closes any flyout at once, so the diagonal from <i>Tracking</i> to its lower picks crosses <i>Farm Mode</i> and the flyout vanishes.</p>
+<p><span class="fix">Decided:</span> while the cursor moves inside the triangle from its last point on the opener row to the flyout's near edge, other rows wait. If it rests 0.25 s or leaves the triangle, hover acts as normal. Flyouts open after a 0.09 s rest, so sweeping down the menu doesn't flash them.</p>
+</div>
+</div>
+<div class="sandbox" style="margin:28px 0 0">
+<h3>4. Windows get a focused state</h3>
+<p>A window that stays on screen, like Good to Go's Buff Duty, has the same fault: brush past it and its lines open their flyouts. It now has two states. <b>Inactive</b>: drawn as always, and hovering it does nothing, no flyouts and no row highlight. <b>Active</b>: a rest of 0.3 s on it or a click makes it active, a 1-point gold edge at 60% runs round it, and then it behaves as a menu does. A click on an inactive window also does that row's job, so a buff click mid-fight never needs two clicks.</p>
+<p>It drops back to inactive 0.4 s after the cursor leaves, on a click elsewhere, on Esc, when a Gogo menu opens, and as combat starts. The window itself stays; only its focus goes.</p>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+<div class="wrap">
+<h2>The timing, side by side</h2>
+<p class="lead">Every delay decided sits inside the range the research gives. Today's numbers are Menu-Kit's <code>HOVER_CLOSE_DELAY</code> and <code>CLICK_CLOSE_DELAY</code>, and the instant <code>OnEnter</code> handlers.</p>
+<div class="tl" id="tl"></div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+<div class="wrap">
+<h2>Why a menu waits for a rest or a click</h2>
+<p class="lead">Desktop software only opens menus on hover after a first click, and the game's own UI never opens a menu on hover at all. Hover menus come from websites, where nothing else wants the pointer. A rest is the gentlest signal that still tells a pass from a request.</p>
+<div class="sandbox">
+<h3>The linked sandbox: the safe triangle</h3>
+<p>The reference demo: <a href="https://codesandbox.io/p/sandbox/vmgyfg?file=%2Findex.js">codesandbox.io/p/sandbox/vmgyfg</a>. What follows is the technique from the Smashing article it accompanies.</p>
+<p>The submenu's parent row tracks the cursor. A triangle runs from the cursor to the submenu's two near corners. On the web it is an invisible, hoverable element (a <code>clip-path</code> polygon driven by CSS variables), so moving through it keeps the parent hovered. While the cursor stays inside, the rows it crosses can't take over.</p>
+<p><b>In the game:</b> WoW frames can't be triangles, so the kit tests the same triangle in <code>OnUpdate</code> with <code>GetCursorPosition</code>. The playground above runs that logic. It works for a controller's virtual cursor too, since the kit already reads positions rather than <code>IsMouseOver</code>.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Source</th><th>What it found</th><th>What we take</th></tr></thead>
+<tbody>
+<tr><td><a href="https://www.nngroup.com/articles/timing-exposing-content">Nielsen Norman Group: Timing Guidelines for Exposing Hidden Content</a></td><td>Treat it as intent only once the cursor has paused 0.3 to 0.5 s; show the content within 0.1 s after that; hide only once the cursor has been away longer than 0.5 s.</td><td>A rest of 0.3 s gives focus. Close at 0.4 s, under today's 0.5 and 1.0.</td></tr>
+<tr><td><a href="https://baymard.com/blog/dropdown-menu-flickering-issue">Baymard Institute: drop-down flickering</a></td><td>Hover drop-downs need a 300 to 500 ms delay, or they flash open as the cursor passes.</td><td>The fault in finding 1, measured on shoppers.</td></tr>
+<tr><td><a href="https://www.npmjs.org/package/hoverintent">hoverIntent</a></td><td>Opens only once the cursor slows below 7 px per 100 ms poll, rather than on arrival.</td><td>The "resting" test: under 7 points of travel per 0.1 s counts as still.</td></tr>
+<tr><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.systemparameters.menushowdelay">Windows MenuShowDelay</a></td><td>400 ms by default between resting on a submenu item and its submenu appearing.</td><td>A delay alone works but feels slow; with a triangle, 90 ms is enough.</td></tr>
+<tr><td><a href="https://github.com/kamens/jQuery-menu-aim">jQuery-menu-aim (Amazon's mega drop-down)</a></td><td>Replaces delays with direction: a cursor heading toward the open submenu doesn't trigger the rows it crosses.</td><td>The triangle, with a rest to end it.</td></tr>
+<tr><td><a href="https://www.smashingmagazine.com/2023/08/better-context-menus-safe-triangles/">Smashing Magazine: Better Context Menus With Safe Triangles</a></td><td>The triangle from cursor to submenu edge, built as a hoverable shape; notes Radix and React Aria do the same with direction plus a timeout.</td><td>Finding 3, and the sandbox above.</td></tr>
+<tr><td>The game's own UI</td><td>The tracking, calendar and queue buttons on the minimap show a tooltip on hover and a menu on click. The game's dropdowns close on a click elsewhere; the older ones also hide 2 s after the cursor leaves (<code>UIDROPDOWNMENU_SHOW_TIME</code>).</td><td>A deliberate signal before anything opens. We take a rest as well as a click, and show no tooltip.</td></tr>
+<tr><td>Desktop menu bars (macOS, Windows)</td><td>The first menu needs a click; after that, hovering the next title switches menus at once. Esc or a click elsewhere leaves.</td><td>The model for the whole design: a signal gives focus, then hover works, menus, windows and flyouts alike.</td></tr>
+<tr><td>Other games</td><td>Menus sit behind a click or a button press; hover shows tooltips only, which vanish on leave and never block the world.</td><td>The cursor is a game tool; a menu must not take it.</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<hr class="rule">
+
+<section class="band">
+<div class="wrap">
+<h2>How it lands in Menu-Kit</h2>
+<p class="lead">Decided, not in <code>addon-kits/Menu-Kit/</code> yet (README → Kit Change 7). This is the shape of the change. The rules are Style Guide → MENUS → Opening and Closing, Sub-menus, and WINDOWS.</p>
+<div class="two">
+<ol class="steps">
+<li><b>The button's <code>OnEnter</code> stops calling <code>Show</code>.</b> It lights the button and starts the rest timer: <code>OnUpdate</code> opens the menu once the cursor has stayed still for <code>REST_OPEN</code>. When another Gogo menu is open, it swaps at once. <code>HandleClick</code>'s Left-Click still opens at once. No tooltip.</li>
+<li><b>Windows on the plate get focus</b> (<code>Kit.CreateWindow</code>, Buff Duty first): the same rest or click sets <code>state.focused</code> and lights the edge; while unfocused, its rows' <code>OnEnter</code> does nothing. A click on an unfocused row focuses and acts.</li>
+<li><b>One owner for every copy of the kit</b>: a shared global, the one thing two add-ons' copies can both see. <code>Show</code> claims it and hides the previous owner.</li>
+<li><b>Closing</b>: <code>CLOSE_DELAY</code> 0.4 s replaces the 0.5 and 1.0 pair; <code>GLOBAL_MOUSE_DOWN</code> outside the button and panels closes at once; Esc as now. The bridge triangle covers the gap from the button to the menu. A window loses focus on the same triggers.</li>
+<li><b>Combat</b>: <code>PLAYER_REGEN_DISABLED</code> hides every menu and unfocuses every window, once. Nothing checks combat when opening, so a rest or a click opens them again mid-fight.</li>
+<li><b>Row <code>OnEnter</code> only records the row.</b> <code>OnUpdate</code> decides: open its flyout after <code>FLYOUT_DELAY</code>, close the current one, or wait while <code>IsAiming</code>.</li>
+<li><b>The same triangle serves every flyout</b>: the mini-map menu, <code>Kit.OpenContextMenu</code>, a window line's flyout and More Features.</li>
+<li><b>Check in each flavor</b> that <code>GLOBAL_MOUSE_DOWN</code> fires on the Classic clients as it does on Retail, and that a controller's cursor drives <code>IsAiming</code>.</li>
+</ol>
+<div>
+<button class="copy" id="copy">Copy</button>
+<pre id="lua">-- Menu-Kit: a sketch of the decided change, not built yet.
+local REST_OPEN = 0.30    -- cursor still this long on a button or window: focus
+local ROLL_OVER = 0       -- a menu is open: another button swaps at once
+local CLOSE_DELAY = 0.40  -- once off the button, menu, flyouts and bridge
+local FLYOUT_DELAY = 0.09 -- rest on a row this long to open its flyout
+local AIM_REST = 0.25     -- still this long in the triangle: no longer aiming
+local AIM_PAD = 4
+
+-- One Gogo menu on screen, across every add-on's copy of the kit.
+local function Claim(menu)
+	local owner = _G.GogoMenuKitOwner
+	if owner and owner ~= menu and owner.Hide then
+		owner:Hide()
+	end
+	_G.GogoMenuKitOwner = menu
+end
+
+-- Combat closes what's open once; it never blocks opening again.
+local combat = CreateFrame("Frame")
+combat:RegisterEvent("PLAYER_REGEN_DISABLED")
+combat:SetScript("OnEvent", function()
+	local owner = _G.GogoMenuKitOwner
+	if owner and owner.Blur then
+		owner:Blur() -- a menu hides; a window stays, unfocused
+	end
+end)
+
+local function Side(px, py, ax, ay, bx, by)
+	return (px - bx) * (ay - by) - (ax - bx) * (py - by)
+end
+
+local function InTriangle(px, py, ax, ay, bx, by, cx, cy)
+	local d1 = Side(px, py, ax, ay, bx, by)
+	local d2 = Side(px, py, bx, by, cx, cy)
+	local d3 = Side(px, py, cx, cy, ax, ay)
+	local neg = d1 &lt; 0 or d2 &lt; 0 or d3 &lt; 0
+	local pos = d1 &gt; 0 or d2 &gt; 0 or d3 &gt; 0
+	return not (neg and pos)
+end
+
+-- True while the cursor heads from the opener row to the flyout.
+function Menu:IsAiming(flyout)
+	local state = self.state
+	local aim = state.aim -- the cursor's last point on the opener row
+	if not (aim and flyout:IsShown()) then
+		return false
+	end
+	if GetTime() - state.lastMove &gt; AIM_REST then
+		return false
+	end
+	local x, y = Kit.CursorPosition(flyout)
+	local edge = state.openLeft and flyout:GetRight() or flyout:GetLeft()
+	return InTriangle(x, y, aim.x, aim.y,
+		edge, flyout:GetTop() + AIM_PAD, edge, flyout:GetBottom() - AIM_PAD)
+end</pre>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" style="padding-top:0">
+<div class="wrap">
+<h2>Your calls, decided</h2>
+<div class="ask">
+<div><h3>Hover intent</h3><p>A 0.3 s rest or a click gives focus, for minimap buttons and for windows like Buff Duty alike. An unfocused window ignores hover; a focused one shows as active.</p></div>
+<div><h3>No tooltip</h3><p>Hovering a button shows nothing but its highlight until the rest opens the menu.</p></div>
+<div><h3>Combat closes, never blocks</h3><p>Entering combat closes every menu and unfocuses every window, once. A rest or a click opens them again mid-fight.</p></div>
+</div>
+</div>
+</section>
+
+<script>
+{
+const W=760,H=470,BR=15,MW=224,FW=176,RH=28,PAD=8,OV=8;
+const MM={x:652,y:140,r:90};
+const ch=(l,on)=>({k:'toggle',l,on});
+const DEF={
+ te:{name:'Tracking Eye',rows:[{k:'header',l:'Tracking Eye',r:'v4.1'},{k:'sub',l:'Tracking',r:'Find Herbs',fly:'track'},ch('Farm Mode',true),ch('Target Tracking',false),{k:'sub',l:'More Features',r:'4 On, 3 Off',fly:'more'},{k:'action',l:'Tracking Eye Options'}],
+  fly:{track:{pick:'Find Herbs',title:'Tracking',rows:['Find Herbs','Find Minerals','Find Fish','Find Treasure','Track Beasts','Sense Undead']},more:{title:'More Features',tog:[ch('Auto Resume',true),ch('Combat Hide',true),ch('Sound',false),ch('Chat Notes',true)]}}},
+ me:{name:'Magic Eraser',rows:[{k:'header',l:'Magic Eraser',r:'v2.3'},{k:'action',l:'Erase',r:'Right-Click'},{k:'sub',l:'Protect List',r:'3 Items',fly:'protect'},ch('Auto-Vend',true),{k:'sub',l:'More Features',r:'3 On, 1 Off',fly:'more'},{k:'action',l:'Magic Eraser Options'}],
+  fly:{protect:{title:'Protect List',tog:[ch('Hearthstone',true),ch('Fishing Pole',true),ch('Light Feather',true)]},more:{title:'More Features',tog:[ch('Erase Grays',true),ch('Confirm Rares',true),ch('Quiet Mode',false),ch('Summary',true)]}}},
+ gl:{name:'GogoLoot',rows:[{k:'header',l:'GogoLoot',r:'v5.0'},{k:'sub',l:'Automated Rolls',r:'Greed',fly:'rolls'},ch('Automated Opening',true),{k:'sub',l:'Loot Announcements',r:'Party',fly:'ann'},{k:'sub',l:'More Features',r:'2 On, 2 Off',fly:'more'},{k:'action',l:'GogoLoot Options'}],
+  fly:{rolls:{pick:'Greed',title:'Automated Rolls',rows:['Need','Greed','Pass','Off']},ann:{pick:'Party',title:'Loot Announcements',rows:['Party','Raid','Say','Off']},more:{title:'More Features',tog:[ch('Master Looting',true),ch('Soft Reserve',false),ch('Fast Loot',true),ch('Quest Items',false)]}}}
+ ,bd:{name:'Buff Duty',win:{l:24,t:84,w:216},rows:[{k:'wtitle',l:'Buff Duty',s:'GtG'},{k:'party',l:'Brannoc',c:'#C79C6E',ic:['#6fa8ff','#ffcf6a']},{k:'party',l:'Sefi',c:'#FFFFFF',ic:['#ffcf6a']},{k:'party',l:'Kaelra',c:'#3FC7EB',ic:['#6fa8ff','#b68cff']},{k:'tsub',l:'Your Target',on:true,fly:'target'},{k:'opt',l:'Options',fly:'opts'}],
+  fly:{target:{title:'Your Target',tog:[ch('Include NPCs',false)]},opts:{title:'Show in Window',tog:[ch('In Party',true),ch('In Raid',true),ch('Solo',false),ch('Lock Window',false)]}}}
+};
+const ORDER=['te','me','gl'],ANG={te:232,me:258,gl:284};
+const BTN={};
+for(const id of ORDER){const a=ANG[id]*Math.PI/180;BTN[id]={id,x:Math.round(MM.x+104*Math.cos(a)),y:Math.round(MM.y+104*Math.sin(a))}}
+const MOB={l:446,t:200,w:74,h:52};
+const isWin=m=>!!DEF[m.id].win;
+const P={
+ today:{open:'hover',hoverClose:500,clickClose:1000,exclusive:false,rollover:false,outside:false,tri:false,bridge:false,flyDelay:0,
+  d:'What ships now. Hover opens a menu at once; it waits 0.5 s after the cursor leaves (1 s once clicked). Menus from different add-ons stack, and any row the cursor crosses closes the open flyout.'},
+ proposed:{open:'click',hoverClose:400,clickClose:400,exclusive:true,rollover:true,roll:0,outside:true,tri:true,bridge:true,flyDelay:90,aim:250,
+  d:'Click only, as the Finder’s menu bar: a Left-Click gives a menu or window focus, and resting does nothing. Everything else as Decided.'},
+ intent:{open:'intent',rest:300,unengaged:200,hoverClose:400,clickClose:400,exclusive:true,rollover:true,roll:0,outside:true,tri:true,bridge:true,flyDelay:90,aim:250,
+  d:'Decided. Resting 0.3 s on a button or on Buff Duty, or a click, gives it focus; then hover works and moving onto another button swaps at once. One you never moved into closes after 0.2 s. Closes 0.4 s after the cursor leaves, on a click elsewhere, and as combat starts. Flyouts open after 0.09 s; the triangle holds them while you aim.'}
+};
+let mode='intent',cfg=P.intent,combat=false;
+let menus=[],cur={x:-999,y:-999},samples=[],lastMove=0,dwell=0,dwellBtn=null,ghost=null,last=0,now=0,mobFlash=0;
+const stats={opens:0,max:0,steals:0,saves:0};
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),ui=$('#ui'),ov=$('#ov'),logEl=$('#log');
+const inR=(p,r)=>p.x>=r.l&&p.x<=r.l+r.w&&p.y>=r.t&&p.y<=r.t+r.h;
+const menuRect=id=>{const n=16+DEF[id].rows.length*RH,w=DEF[id].win;if(w)return{l:w.l,t:w.t,w:w.w,h:n};const b=BTN[id];return{l:b.x-BR-2-MW,t:b.y+BR+2,w:MW,h:n}};
+const rowRect=(pr,i)=>({l:pr.l+PAD,t:pr.t+PAD+i*RH,w:pr.w-2*PAD,h:RH});
+const flyRows=(id,key)=>{const f=DEF[id].fly[key];return[{k:'section',l:f.title}].concat(f.rows?f.rows.map(l=>({k:'choice',l})):f.tog)};
+const flyRect=m=>{const mr=menuRect(m.id),rr=rowRect(mr,m.flyIdx);return{l:isWin(m)?mr.l+mr.w-OV:mr.l+OV-FW,t:rr.t-PAD,w:FW,h:16+flyRows(m.id,m.fly).length*RH}};
+const find=id=>menus.find(m=>m.id===id);
+const rowAt=(p,pr,n)=>{if(!inR(p,pr))return null;const i=Math.floor((p.y-pr.t-PAD)/RH);return(p.x>=pr.l+PAD&&p.x<=pr.l+pr.w-PAD&&i>=0&&i<n)?i:-2};
+function topHit(p){for(let j=menus.length-1;j>=0;j--){const m=menus[j];if(m.fly){const fr=flyRect(m),i=rowAt(p,fr,flyRows(m.id,m.fly).length);if(i!==null)return{m,area:'fly',idx:i}}const mr=menuRect(m.id),i=rowAt(p,mr,DEF[m.id].rows.length);if(i!==null)return{m,area:'main',idx:i}}return null}
+const inBtn=(p,id)=>{const b=BTN[id];return!!b&&(p.x-b.x)**2+(p.y-b.y)**2<=(BR+1)**2};
+const btnAt=p=>{for(const id of ORDER)if(inBtn(p,id))return BTN[id];return null};
+function side(p,a,b){return(p.x-b.x)*(a.y-b.y)-(a.x-b.x)*(p.y-b.y)}
+function inTri(p,a,b,c){const d1=side(p,a,b),d2=side(p,b,c),d3=side(p,c,a);return!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))}
+function flyTri(m){const fr=flyRect(m),ex=isWin(m)?fr.l:fr.l+fr.w;return[m.apex,{x:ex,y:fr.t-4},{x:ex,y:fr.t+fr.h+4}]}
+const aimTri=(m,p)=>m.fly&&m.apex&&inTri(p,...flyTri(m));
+const aiming=(m,p)=>cfg.tri&&aimTri(m,p)&&now-lastMove<cfg.aim;
+function bridgeTri(m){const mr=menuRect(m.id);return[m.bApex,{x:mr.l,y:mr.t-2},{x:mr.l+mr.w+2,y:mr.t+mr.h}]}
+function speed(){let o=null;for(const s of samples)if(s.t>=now-100){o=s;break}return o?Math.abs(cur.x-o.x)+Math.abs(cur.y-o.y):0}
+function log(msg,cls){const li=document.createElement('li');if(cls)li.className=cls;const tm=document.createElement('time');tm.textContent=(now/1000).toFixed(1)+'s';li.append(tm,msg);logEl.prepend(li);while(logEl.children.length>7)logEl.lastChild.remove()}
+const openCount=()=>menus.filter(m=>!isWin(m)).length;
+const winM=()=>menus.find(isWin);
+function open(id,how,why){if(cfg.exclusive){for(const o of[...menus])if(o.id!==id)close(o,'a menu opened',true)}menus=menus.filter(o=>o.id!==id);menus.push({id,how,idle:0,eng:false,fly:null,flyIdx:-1,apex:null,hov:-1,pend:null,guard:false,bApex:inBtn(cur,id)?{x:cur.x,y:cur.y}:null});stats.opens++;stats.max=Math.max(stats.max,openCount());log(`${DEF[id].name} opened (${why||how})`,openCount()>1?'bad':'')}
+function focusWin(w,why){if(cfg.exclusive)for(const o of[...menus])if(o!==w)close(o,'a window took focus',true);w.focus=true;w.how=why==='click'?'click':'hover';w.idle=0;w.dwell=0;log(`Buff Duty active (${why})`,'good')}
+function close(m,why,quiet){if(isWin(m)){if(m.focus&&(!quiet||mode==='today'||why!=='a menu opened'))log(`Buff Duty inactive: ${why}`);m.focus=false;m.dwell=0;m.pend=null;setFly(m,-1);return}menus=menus.filter(o=>o!==m);if(!quiet||mode==='today')log(`${DEF[m.id].name} closed: ${why}`)}
+function setFly(m,i){if(i<0){m.fly=null;m.flyIdx=-1;m.apex=null;m.guard=false}else{if(m.flyIdx!==i)stats.opens++;if(isWin(m)&&m.flyIdx!==i){log(`Buff Duty: ${DEF[m.id].rows[i].l} flyout opened`,mode==='today'&&!ghostUse?'bad':'')}m.fly=DEF[m.id].rows[i].fly;m.flyIdx=i}}
+let ghostUse=false;
+function steal(m,r){stats.steals++;log(`${r.l} took the ${DEF[m.id].rows[m.flyIdx].l} flyout on the way`,'bad')}
+function moveTo(x,y){if(Math.abs(x-cur.x)+Math.abs(y-cur.y)>=1)lastMove=now;cur={x,y};samples.push({t:now,x,y});while(samples.length&&samples[0].t<now-300)samples.shift();for(const m of menus)m.pin=false}
+function flyLogic(m,top,p){
+ if(!top){m.hov=-1;return}
+ if(top.area==='fly'){m.pend=null;m.guard=false;m.hov=-1;return}
+ const i=top.idx;if(i<0)return;
+ const rows=DEF[m.id].rows,r=rows[i],entered=i!==m.hov;m.hov=i;
+ if(i===m.flyIdx){m.apex={x:p.x,y:p.y};m.pend=null;m.guard=false;return}
+ if(!cfg.tri){if(!entered)return;if(r.fly){if(m.fly&&aimTri(m,p))steal(m,r);setFly(m,i);m.apex={x:p.x,y:p.y}}else if(m.fly){if(aimTri(m,p))steal(m,r);setFly(m,-1)}return}
+ if(m.fly&&aiming(m,p)){if(!m.guard){m.guard=true;stats.saves++;log(`Held ${rows[m.flyIdx].l} open while crossing ${r.l}`,'good')}m.pend=null;return}
+ m.guard=false;
+ if(r.fly){if(!m.pend||m.pend.i!==i)m.pend={i,t:now};if(now-m.pend.t>=cfg.flyDelay){setFly(m,i);m.apex={x:p.x,y:p.y};m.pend=null}}
+ else{m.pend=null;if(m.fly)setFly(m,-1)}
+}
+function step(dt){
+ const p=cur,top=topHit(p),b=top?null:btnAt(p);
+ if(b&&b===dwellBtn&&speed()<7)dwell+=dt;else{dwell=0;dwellBtn=b}
+ if(b){const m=find(b.id);
+  if(m)m.bApex={x:p.x,y:p.y};
+  else if(cfg.open==='hover')open(b.id,'hover','hover');
+  else if(cfg.open==='intent'&&dwell>=cfg.rest)open(b.id,'hover','rested 0.3 s');
+  else if(cfg.rollover&&openCount()&&dwell>=cfg.roll)open(b.id,menus[menus.length-1].how,'rolled over');}
+ const w=winM();
+ if(w&&!w.focus){if(top&&top.m===w){if(cfg.open==='hover')focusWin(w,'hover');else if(cfg.open==='intent'){w.dwell=speed()<7?w.dwell+dt:0;if(w.dwell>=cfg.rest)focusWin(w,'rested 0.3 s')}}else w.dwell=0}
+ for(const m of menus){if(isWin(m)&&!m.focus){m.hov=-1;continue}flyLogic(m,top&&top.m===m?top:null,p)}
+ for(const m of[...menus]){
+  if(m.pin||(isWin(m)&&!m.focus))continue;
+  const mr=menuRect(m.id),fr=m.fly?flyRect(m):null,onPanel=inR(p,mr)||(fr&&inR(p,fr));
+  if(onPanel)m.eng=true;
+  let inside=onPanel||inBtn(p,m.id);
+  if(!inside&&cfg.bridge&&m.bApex&&!m.eng&&inTri(p,...bridgeTri(m)))inside=true;
+  if(!inside&&m.fly&&aiming(m,p))inside=true;
+  m.idle=inside?0:m.idle+dt;
+  let d=m.how==='click'?cfg.clickClose:cfg.hoverClose;
+  if(cfg.unengaged&&!m.eng&&m.how==='hover')d=cfg.unengaged;
+  if(m.idle>=d)close(m,m.eng?'cursor left':'never entered');
+ }
+}
+function rowClick(top){
+ const m=top.m;
+ if(isWin(m)&&!m.focus)focusWin(m,'click');
+ if(top.idx<0)return;
+ if(top.area==='fly'){const f=DEF[m.id].fly[m.fly],r=flyRows(m.id,m.fly)[top.idx];
+  if(r.k==='choice'){f.pick=r.l;DEF[m.id].rows[m.flyIdx].r=r.l;log(`Picked ${r.l}`,'good')}
+  else if(r.k==='toggle'){r.on=!r.on;log(`${r.l} ${r.on?'On':'Off'}`)}return}
+ const r=DEF[m.id].rows[top.idx];
+ if(r.k==='toggle'||r.k==='tsub'){r.on=!r.on;log(`${r.l} ${r.on?'On':'Off'}`)}
+ else if(r.k==='party')log(`Buffed ${r.l}`,'good');
+ else if(r.k==='opt'){setFly(m,top.idx);m.apex={x:cur.x,y:cur.y}}
+ else if(r.k==='sub'){setFly(m,top.idx);m.apex={x:cur.x,y:cur.y}}
+ else if(r.k==='action')log(`${r.l} clicked`);
+}
+function down(p){
+ const top=topHit(p);
+ if(top){rowClick(top);if(inR(p,MOB))log('Meant the boar; a menu was in the way','bad');return}
+ const b=btnAt(p);
+ if(b){const m=find(b.id);
+  if(cfg.open==='hover'){if(m&&m.how==='click')close(m,'button clicked');else if(m){m.how='click';m.idle=0;log(`${DEF[b.id].name} held by a click`)}else open(b.id,'click','click')}
+  else{if(m)close(m,'button clicked');else open(b.id,'click','click')}
+  return}
+ if(cfg.outside)for(const m of[...menus])close(m,'clicked elsewhere');
+ if(inR(p,MOB)){mobFlash=now;log('Attacked the boar','good')}
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rowHTML(r,i,pr,hl,isFly,m){
+ let l='',rt='',cls='rw',lc='c-body';
+ if(r.k==='header'){lc='c-title';rt=`<span class="c-muted">${esc(r.r)}</span>`}
+ else if(r.k==='section')lc='c-title';
+ else if(r.k==='sub'){lc='c-title';rt=`<span><span class="c-value">${esc(r.r)}</span><span class="arr">&#8250;</span></span>`}
+ else if(r.k==='toggle'){cls+=' opt';rt=r.on?'<span class="c-on">On</span>':'<span class="c-muted">Off</span>'}
+ else if(r.k==='action'){lc='c-info';if(r.r)rt=`<span class="c-muted">${esc(r.r)}</span>`}
+ else if(r.k==='wtitle')return`<div class="rw" style="top:${PAD+i*RH}px"><span><span class="c-body">${esc(r.l)}</span> <span class="c-sep">//</span> <span class="c-info">${esc(r.s)}</span></span><span class="c-muted">&#10005;</span></div>`;
+ else if(r.k==='party'){rt=`<span class="ics">${r.ic.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;l=`<span style="color:${r.c}">${esc(r.l)}</span>`;return`<div class="${cls}${hl?' hl':''}" style="top:${PAD+i*RH}px">${l}${rt}</div>`}
+ else if(r.k==='tsub'){rt=`<span>${r.on?'<span class="c-on">On</span>':'<span class="c-muted">Off</span>'}<span class="arr">&#8250;</span></span>`}
+ else if(r.k==='opt'){lc='c-info';rt='<span class="arr">&#8250;</span>'}
+ else if(r.k==='choice'){cls+=' opt';const picked=DEF[m.id].fly[m.fly].pick===r.l;lc=picked?'c-value':'c-body';if(picked)rt='<span class="c-value">&#10003;</span>'}
+ l=`<span class="${lc}">${esc(r.l)}</span>`;
+ return`<div class="${cls}${hl?' hl':''}" style="top:${PAD+i*RH}px">${l}${rt}</div>`;
+}
+const ICON={te:'<ellipse cx="15" cy="15" rx="9" ry="5.5" fill="none" stroke="#9fe0ff" stroke-width="1.6"/><circle cx="15" cy="15" r="2.8" fill="#9fe0ff"/>',
+ me:'<rect x="9" y="11" width="12" height="8" rx="1.5" transform="rotate(-30 15 15)" fill="#ff9fb4"/><rect x="9" y="11" width="5" height="8" transform="rotate(-30 15 15)" fill="#fff" opacity=".7"/>',
+ gl:'<circle cx="15" cy="15" r="7" fill="#e8b93a"/><circle cx="15" cy="15" r="4.5" fill="none" stroke="#9a6d10" stroke-width="1.3"/>'};
+let key='';
+function render(top){
+ const k=JSON.stringify([combat,menus.map(m=>[m.id,m.fly,m.flyIdx,m.guard,m.focus]),top&&[top.m.id,top.area,top.idx],btnAt(cur)&&!top?btnAt(cur).id:'',DEF.te.rows[1].r,DEF.gl.rows[1].r,DEF.gl.rows[3].r,JSON.stringify(DEF).length,ORDER.map(id=>DEF[id].rows.map(r=>r.on?1:0).join('')).join(),Object.values(DEF).map(d=>Object.values(d.fly).map(f=>(f.tog||[]).map(t=>t.on?1:0).join('')).join()).join()]);
+ if(k===key)return;key=k;
+ const hb=top?null:btnAt(cur);sw.classList.toggle('combat',combat);
+ let h=ORDER.map(id=>{const b=BTN[id];return`<div class="btn${(hb&&hb.id===id)||find(id)?' hot':''}" style="left:${b.x-BR}px;top:${b.y-BR}px"><svg viewBox="0 0 30 30">${ICON[id]}</svg></div>`}).join('');
+ for(const m of menus){
+  const mr=menuRect(m.id),rows=DEF[m.id].rows,live=!isWin(m)||m.focus;
+  h+=`<div class="pl${isWin(m)?' win':''}${isWin(m)&&m.focus?' act':''}" style="left:${mr.l}px;top:${mr.t}px;width:${mr.w}px;height:${mr.h}px">`+rows.map((r,i)=>rowHTML(r,i,mr,i===m.flyIdx||(live&&!m.guard&&top&&top.m===m&&top.area==='main'&&top.idx===i&&r.k!=='header'&&r.k!=='wtitle'),false,m)).join('')+'</div>';
+  if(m.fly){const fr=flyRect(m),fl=flyRows(m.id,m.fly);h+=`<div class="pl" style="left:${fr.l}px;top:${fr.t}px;width:${fr.w}px;height:${fr.h}px">`+fl.map((r,i)=>rowHTML(r,i,fr,top&&top.m===m&&top.area==='fly'&&top.idx===i&&r.k!=='section',true,m)).join('')+'</div>'}
+ }
+ ui.innerHTML=h;
+}
+const zones=$('#zones');
+function overlay(){
+ let s='';
+ if(zones.checked)for(const m of menus){
+  if(m.fly&&m.apex){const t=flyTri(m),pts=t.map(q=>q.x+','+q.y).join(' ');
+   s+=cfg.tri?`<polygon points="${pts}" fill="rgba(51,204,51,${m.guard?.3:.14})" stroke="#33cc33" stroke-width="1.2"/>`:`<polygon points="${pts}" fill="rgba(204,51,51,.1)" stroke="#ff6b5b" stroke-width="1.2" stroke-dasharray="4 3"/>`}
+  if(cfg.bridge&&m.bApex&&!m.eng){const pts=bridgeTri(m).map(q=>q.x+','+q.y).join(' ');s+=`<polygon points="${pts}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)" stroke-dasharray="3 3"/>`}
+ }
+ if(now-mobFlash<500)s+=`<ellipse cx="${MOB.l+37}" cy="${MOB.t+30}" rx="46" ry="32" fill="none" stroke="#ffd100" stroke-width="2" opacity="${1-(now-mobFlash)/500}"/>`;
+ if(combat)s+=`<text x="380" y="22" text-anchor="middle" fill="#ff6b5b" font-size="13" font-weight="700" font-family="PT Sans" style="paint-order:stroke;stroke:#000;stroke-width:3px">In combat</text>`;
+ if(ghost)s+=`<path transform="translate(${cur.x},${cur.y})" d="M0 0 L0 17 L4.5 13 L8 20.5 L10.6 19.3 L7.2 12 L13 12 Z" fill="#fff" stroke="#000" stroke-width="1.2"/>`;
+ ov.innerHTML=s;
+}
+function stat(){for(const[id,v]of[['#s-open',stats.opens],['#s-max',stats.max],['#s-steal',stats.steals],['#s-save',stats.saves]])$(id+' b').textContent=v}
+function tick(t){const dt=last?Math.min(100,t-last):16;last=t;now=t;if(ghost)ghostStep(t);step(dt);render(topHit(cur));overlay();stat();requestAnimationFrame(tick)}
+// Replays
+const rowC=(id,i)=>{const r=rowRect(menuRect(id),i);return r.t+RH/2};
+function scripts(){
+ const te=menuRect('te'),me=menuRect('me'),tb=BTN.te,mb=BTN.me,mc={x:MOB.l+37,y:MOB.t+30};
+ const flyTop=rowRect(te,1).t-PAD,senseY=flyTop+PAD+6*RH+RH/2;
+ const clickOpen=cfg.open==='click',arrive=cfg.open==='intent'?480:clickOpen?150:250,bd=menuRect('bd');
+ return{
+  sweep:[{x:170,y:440,ms:0},{x:tb.x,y:tb.y,ms:420},{x:mb.x,y:mb.y,ms:110},{x:mc.x,y:mc.y,ms:380},{wait:650},{click:1},{wait:900}],
+  fly:[{x:300,y:440,ms:0},{x:tb.x,y:tb.y,ms:420},{wait:arrive},clickOpen?{click:1}:{wait:1},{x:te.l+150,y:rowC('te',1),ms:360},{wait:380},{x:te.l-80,y:senseY,ms:380},{wait:260},{click:1},{wait:900}],
+  hop:[{x:300,y:440,ms:0},{x:tb.x,y:tb.y,ms:400},{wait:arrive},clickOpen?{click:1}:{wait:1},{x:te.l+110,y:rowC('te',3),ms:320},{wait:350},{x:mb.x,y:mb.y,ms:340},{wait:520},{x:me.l+120,y:rowC('me',3),ms:360},{wait:1000}],
+  brush:[{x:20,y:440,ms:0},{x:bd.l+90,y:rowC('bd',5),ms:300},{x:bd.l+150,y:rowC('bd',4),ms:120},{x:mc.x,y:mc.y,ms:420},{wait:650},{click:1},{wait:900}]
+ };
+}
+const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+function ghostStep(t){
+ const g=ghost,s=g.steps[g.i];
+ if(!s){ghost=null;document.querySelectorAll('.ghosts button').forEach(b=>b.disabled=false);return}
+ const el=t-g.t0;let done=false;
+ if(s.wait!==undefined)done=el>=s.wait;
+ else if(s.click){down(cur);done=true}
+ else{const k=s.ms?Math.min(1,el/s.ms):1,e=ease(k);moveTo(g.from.x+(s.x-g.from.x)*e,g.from.y+(s.y-g.from.y)*e);done=k>=1}
+ if(done){g.i++;g.t0=t;g.from={x:cur.x,y:cur.y}}
+}
+function reset(){menus=[{id:'bd',how:'hover',idle:0,eng:true,focus:false,dwell:0,fly:null,flyIdx:-1,apex:null,hov:-1,pend:null,guard:false,bApex:null}];Object.assign(stats,{opens:0,max:0,steals:0,saves:0});logEl.textContent='';key=''}
+function runGhost(name){reset();ghost={steps:scripts()[name],i:0,t0:now,from:{x:cur.x,y:cur.y}};document.querySelectorAll('.ghosts button').forEach(b=>b.disabled=true);log(`Replay in ${$('#p-'+mode).textContent}`)}
+function setMode(p){mode=p;cfg=P[p];document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===p)));$('#pdesc').textContent=cfg.d;reset();ghost=null;document.querySelectorAll('.ghosts button').forEach(b=>b.disabled=false)}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.p)));
+document.querySelectorAll('.ghosts button').forEach(b=>b.addEventListener('click',()=>runGhost(b.dataset.g)));
+let scale=1;
+const sw=$('#sw');
+function fit(){scale=Math.min(1,sw.clientWidth/W);stage.style.transform=`scale(${scale})`;sw.style.height=H*scale+'px'}
+const ro=new ResizeObserver(fit);ro.observe(sw);
+const pt=e=>{const r=stage.getBoundingClientRect();return{x:(e.clientX-r.left)/scale,y:(e.clientY-r.top)/scale}};
+stage.addEventListener('pointermove',e=>{if(ghost)return;const p=pt(e);moveTo(p.x,p.y)});
+stage.addEventListener('pointerleave',()=>{if(!ghost)moveTo(-999,-999)});
+stage.addEventListener('pointerdown',e=>{if(ghost)return;const p=pt(e);moveTo(p.x,p.y);down(p)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const m of[...menus])close(m,'Esc')}});
+const cb=$('#combat');
+cb.addEventListener('click',()=>{combat=!combat;cb.setAttribute('aria-pressed',String(combat));cb.textContent=combat?'Leave combat':'Enter combat';
+ if(!combat){log('Left combat');return}
+ if(mode==='today'){log('Entered combat: menus stay open','bad');return}
+ const had=openCount()||(winM()&&winM().focus);for(const m of[...menus])close(m,'combat started',true);log(had?'Entered combat: menus closed; they reopen as normal':'Entered combat','good')});
+// World
+(function(){
+ let s=`<defs><radialGradient id="g1" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#4a6236"/><stop offset="1" stop-color="#1e2617"/></radialGradient>
+ <radialGradient id="mm" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5f7d43"/><stop offset=".7" stop-color="#3f5a2d"/><stop offset="1" stop-color="#2b3d1f"/></radialGradient></defs>
+ <rect width="760" height="470" fill="url(#g1)"/>
+ <path d="M-20 360 C 160 300, 260 340, 420 300 S 640 260, 790 300 L790 330 C 640 300, 520 330, 420 340 S 160 350, -20 400 Z" fill="#6b5a3a" opacity=".55"/>`;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ for(let i=0;i<14;i++){const x=20+rnd()*300,y=150+rnd()*240,r=14+rnd()*16;s+=`<ellipse cx="${x+4}" cy="${y+r*.9}" rx="${r}" ry="${r*.35}" fill="#000" opacity=".25"/><rect x="${x-2}" y="${y}" width="4" height="${r*.8}" fill="#3a2a18"/><circle cx="${x}" cy="${y-r*.3}" r="${r}" fill="${rnd()>.5?'#2f4a22':'#385a28'}"/><circle cx="${x-r*.3}" cy="${y-r*.6}" r="${r*.45}" fill="#4f7438" opacity=".7"/>`}
+ const mx=MOB.l,my=MOB.t;
+ s+=`<g transform="translate(${mx},${my})"><ellipse cx="37" cy="48" rx="30" ry="6" fill="#000" opacity=".3"/><rect x="18" y="34" width="5" height="14" fill="#3b2a20"/><rect x="48" y="34" width="5" height="14" fill="#3b2a20"/><ellipse cx="36" cy="30" rx="26" ry="15" fill="#6d4a35"/><path d="M14 24 Q 36 10 58 22" fill="none" stroke="#4a3022" stroke-width="5"/><ellipse cx="60" cy="32" rx="11" ry="9" fill="#7a5540"/><path d="M68 36 l7 -4" stroke="#efe6d0" stroke-width="2.4"/><circle cx="62" cy="28" r="1.6" fill="#200"/></g>
+ <text x="${mx+37}" y="${my-12}" text-anchor="middle" fill="#ff5a4a" font-size="11" font-family="PT Sans" style="paint-order:stroke;stroke:#000;stroke-width:3px">Rabid Boar</text><rect x="${mx+7}" y="${my-6}" width="60" height="5" fill="#000"/><rect x="${mx+8}" y="${my-5}" width="46" height="3" fill="#d22"/>`;
+ s+=`<circle cx="${MM.x}" cy="${MM.y}" r="${MM.r+5}" fill="#120f08"/><circle cx="${MM.x}" cy="${MM.y}" r="${MM.r}" fill="url(#mm)"/><path d="M${MM.x-80} ${MM.y+30} C ${MM.x-30} ${MM.y-10}, ${MM.x+20} ${MM.y+40}, ${MM.x+86} ${MM.y-6}" stroke="#8b7650" stroke-width="5" fill="none" opacity=".7"/><circle cx="${MM.x+34}" cy="${MM.y-40}" r="16" fill="#3d6a8a" opacity=".8"/><circle cx="${MM.x}" cy="${MM.y}" r="${MM.r}" fill="none" stroke="#b9a46a" stroke-width="4"/><path d="M${MM.x} ${MM.y-7} l5 12 -5 -3 -5 3 z" fill="#ffe680"/><circle cx="${MM.x-34}" cy="${MM.y+26}" r="2.5" fill="#ffd100"/><circle cx="${MM.x+12}" cy="${MM.y+56}" r="2.5" fill="#ffd100"/>`;
+ s+=`<g transform="translate(16,16)"><rect width="172" height="44" rx="4" fill="#0a0a12" opacity=".8"/><circle cx="22" cy="22" r="17" fill="#6d5a45" stroke="#b9a46a" stroke-width="2"/><rect x="46" y="10" width="116" height="10" fill="#1e7a1e"/><rect x="46" y="24" width="116" height="8" fill="#2a4fb8"/></g>`;
+ s+=`<rect x="174" y="428" width="412" height="38" rx="4" fill="#0a0a12" opacity=".85"/>`;
+ for(let i=0;i<12;i++)s+=`<rect x="${180+i*33.5}" y="433" width="29" height="28" rx="3" fill="#2a2c33" stroke="#555a66"/>`;
+ $('#world').innerHTML=s;
+})();
+// Timing chart
+(function(){
+ const MAX=1000,rows=[
+  ['Menu opens after the cursor lands',[['t','Today',0,'0 ms, on arrival'],['p','Decided',300,'300 ms rest, or a click']]],
+  ['Window lines react to hover',[['t','Today',0,'at once'],['p','Decided',300,'once active: 300 ms rest, or a click']]],
+  ['Menu closes after the cursor leaves',[['t','Today',1000,'500 ms hover, 1,000 ms clicked'],['p','Decided',400,'400 ms, or at once on a click elsewhere']]],
+  ['Another button, menu already open',[['t','Today',0,'opens a second menu on top'],['p','Decided',0,'swaps at once, as the Finder does']]],
+  ['Flyout opens on its row',[['t','Today',0,'0 ms'],['p','Decided',90,'90 ms rest']]],
+  ['Flyout survives a crossed row',[['t','Today',0,'never'],['p','Decided',250,'while aiming; ends after 250 ms still']]],
+  ['Combat starts',[['t','Today',0,'menus stay open'],['p','Decided',0,'closes once; reopens as normal']]]
+ ];
+ $('#tl').innerHTML=rows.map(([lab,bs])=>`<div class="tlr"><div>${lab}</div><div class="bars">${bs.map(([c,k,v,txt])=>`<div class="bar ${c}"><span class="k">${k}</span><div style="padding-right:22%"><i style="width:${Math.max(.6,v/MAX*100)}%"><em>${txt}</em></i></div></div>`).join('')}</div></div>`).join('')+`<div class="axis"><div></div><div><span>0</span><span>0.5 s</span><span>1 s</span></div></div>`;
+})();
+$('#copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#lua').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Select and copy'}setTimeout(()=>e.target.textContent='Copy',1500)});
+// Open mid-use: Tracking Eye's menu held, its Tracking flyout open, the triangle drawn.
+setMode('intent');
+{const id='te',mr=menuRect(id);menus.push({id,how:'click',idle:0,eng:true,fly:'track',flyIdx:1,apex:{x:mr.l+150,y:rowC(id,1)},hov:-1,pend:null,guard:false,bApex:null,pin:true})}
+log('Rest on a button, or click it, to open its menu');
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

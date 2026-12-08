@@ -106,7 +106,7 @@ Live reference: **Tracking Eye** — the folder layout, end to end, mini-map men
 |`Features/Tooltip-Kit.lua`|With tooltip lines of its own. The tooltip hooks and blocks, copied unchanged from Common-Core's `addon-kits/Tooltip-Kit/`; CI checks it byte for byte (TOOLTIPS).|
 |`Features/Announcements.lua`|The add-on's own messages, built on Chat-Kit: an editable message's fill and build functions (MESSAGES → Editable Messages).|
 |`Features/{Feature-Name}.lua`|Self-contained feature module. Owns its logic, timers, caches. Exposes only what other modules need via the namespace.|
-|`Features/Minimap-Button.lua`|Optional. LDB object and button; hover and left-click open the menu.|
+|`Features/Minimap-Button.lua`|Optional. LDB object and button; a rest or a Left-Click on it opens the menu.|
 |`Features/Menu-Kit.lua`|With the button. The menu renderer, copied unchanged from Common-Core's `addon-kits/Menu-Kit/`; CI checks it byte for byte (MINIMAP MENU).|
 |`Features/Minimap-Menu.lua`|With the button. What goes in the menu: its feature blocks, flyouts and Options row.|
 |`Diagnostics/`|The Diagnostic Tools framework and panel, with the add-on's own manifests and context probe in `Manifests.lua` — see DIAGNOSTIC TOOLS. Self-contained English strings. No gameplay logic.|
@@ -925,12 +925,13 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 - **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 4 in from it (`Kit.WINDOW_LINE_INDENT`), so the window stays short.
 - **The Options line follows the body directly,** with no spacer or separator above it.
 - **One type size.** Title, headings, rows and notes are the same size; they differ by color only.
-- **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
+- **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout once the window is active. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
 - **Height is never rounded; width is a multiple of 16** (SPACING SCALE).
 - **Icons are 20 points, and a window is at least 200 wide.** These two are the maintainer's numbers (SPACING SCALE → A number the maintainer gives): never moved onto the scale.
 - **A list of consumables shows only what the player carries.**
 - **It moves by its title bar only,** clamped to the screen, and reopens where the player left it: its position saved in the save model's presentation scope (SAVED VARIABLES → The Two Models), as the mini-map button's is, with a Reset Position that puts it back in the center.
 - **The close button and Escape close it** (its frame named and in `UISpecialFrames`). A window with buttons the game blocks in combat closes when combat starts and stays closed; any other window stays open.
+- **Its lines answer hover only while it's active.** A window that stays on screen starts inactive and becomes active on a rest or a click, as a menu opens (MENUS → Opening and Closing). Inactive, hovering it opens nothing and lights no row. Active, a 1-point C_TITLE edge at 60% runs round it, and it works as a menu. A click on an inactive window's row makes it active and does that row's job, so a click mid-fight never takes two. It goes inactive on everything that closes a menu; the window itself stays.
 
 Drawn: `References/Design System/Windows and Tooltips.html`. Built: Menu-Kit's `Kit.WindowTitle`, `Kit.AddWindowHeader`, `Kit.AddWindowRow`, `Kit.PlaceWindowRow`, `Kit.AddOptionsLine`, `Kit.PlaceOptionsLine`, `Kit.WindowHeight` and `Kit.WindowWidth` in Common-Core's [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit).
 
@@ -945,7 +946,7 @@ A table of rows in a window (a list of characters, items or amounts in columns) 
 - **Names are in class color, sorted A to Z,** with no row pinned to the top. A picker listing the same characters uses the same order.
 - **Number columns hold still.** Each is as wide as the widest value it can be expected to hold (Good to Go's Currency Replenish: `10,000g 99s 99c`), so the window never changes width as values change. Values sit at the column's right edge, and the head sits right-aligned over the values, not over any arrow after them.
 - **Money in a window or menu is written in full, with the coin icons:** `1g 00s 00c`. Under 1 gold, `28s 05c`; under 1 silver, `5c`. The first coin shown takes no leading zero; every coin after it takes two digits.
-- **Hovering anywhere on a row opens its flyout,** not just its arrow, and the whole row lights, as a menu row's does.
+- **Hovering anywhere on a row opens its flyout** once the window is active, not just its arrow, and the whole row lights, as a menu row's does.
 - **The button line:** the button at the right; any status at the left, where the names start, on the same line. A status is a sentence with a period in C_MUTED, except that one meaning all is done is C_ON (`Everyone is full.`) and one meaning it can't be done is C_OFF (`Not enough gold.`). The window gives the status no other line.
 
 -----
@@ -999,21 +1000,28 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 
 - **A row that opens a sub-menu holds nothing else to click.** A button that belongs to it (Buff Duty's icons) goes on a row of its own under it, where hovering opens nothing, so reaching for the button never opens the sub-menu over it.
 - **They overlap their menu, as the game's own sub-menus do.** A sub-menu's edge sits 8 points inside its menu's (`Kit.FLYOUT_OVERLAP`, `ROW_INSET`, where a row's highlight ends), drawn over it but never over the row's arrow, its first row level with the row that opened it (`Kit.FLYOUT_RISE`, 8). Never a gap and never flush: a sub-menu set apart reads as a second menu.
-- **Hovering the row opens it**, and a click does too, unless the row is a switch, whose click flips it. Hovering any other clickable row closes it. The row keeps its highlight while its sub-menu is open.
+- **Resting on the row opens it,** for 0.09 seconds (`FLYOUT_DELAY`), so sweeping down a menu doesn't flash sub-menus open; a click opens it at once, unless the row is a switch, whose click flips it. Hovering any other clickable row closes it, unless the cursor is on its way into it (next). The row keeps its highlight while its sub-menu is open.
+- **A safe triangle into every sub-menu.** While the cursor moves inside the triangle from its last point on the row to the sub-menu's two near corners, 4 points past each (`AIM_PAD`), the rows it crosses neither light nor close the sub-menu. It ends when the cursor rests for 0.25 seconds (`AIM_REST`) or leaves the triangle. It is read from `GetCursorPosition` in `OnUpdate`, so a controller's cursor gets it too.
 - **The side away from the screen edge**, decided once when the menu opens; a sub-menu of a sub-menu goes the same way.
 - **Off a window's line** (Buff Duty's Options), the line is the row: the flyout overlaps the window by the same 8 points, measured from the window's edge, level with the line.
 - **A change keeps it open.** A switch or a setting's choice redraws in place, so the player sees the new value (Macro Storage). A pick that acts, casting, opening a window or going somewhere, closes it.
 
 ### Opening and Closing
 
+Live example: `References/Design System/Menu Feel.html`, a mock screen where every rule here can be felt beside the old behavior, with replays.
+
+- **Nothing opens on a passing cursor.** A menu off a button opens, and a window becomes active, only on a rest or a click: the cursor still on it for 0.3 seconds (`REST_OPEN`; still is under 7 points of travel in 0.1 seconds) or a Left-Click. Nothing shows while it waits: no tooltip.
+- **Once one is open, hover works,** as in the Finder's menu bar: rows light, sub-menus open, and moving onto another Gogo button swaps to its menu at once.
+- **One at a time, across every add-on.** Opening a Gogo menu or making a window active closes the menu, or deactivates the window, before it, whichever add-on owns it. Every add-on's copy of the kit shares one owner.
 - **A right-click menu** opens where the game opens its own, at the cursor. **A menu off a button or a line** opens beside it, on the side away from the screen edge (MINIMAP MENU → Placement for the mini-map button), clamped to the screen at strata `DIALOG`.
-- **It closes** 0.5 seconds after the cursor leaves it, its sub-menus and the frame that opened it (1.0 seconds when a Left-Click opened it), on Escape (its frame named and in `UISpecialFrames`), and on a pick that acts. Half a second forgives a cursor that slips off the edge, and a controller's slower one.
+- **It closes** 0.4 seconds after the cursor leaves it, its sub-menus, the frame that opened it and the path between that frame and the menu (`CLOSE_DELAY`); 0.2 seconds when a rest opened it and the cursor never moved onto it; at once on a click anywhere else; on Escape (its frame named and in `UISpecialFrames`); on a pick that acts; and as combat starts.
+- **Combat closes, never blocks.** As combat starts, every menu closes and every window goes inactive, once. A rest or a click opens them again mid-fight.
 - **Off a button, 2 points off its corner** (`MENU_GAP`), in every menu.
 - **It grows to fit its rows and scrolls only past the screen.** Every menu, sub-menu and dropdown list is as tall as its rows, with no scroll thumb and no mouse wheel. Only one that would run off the screen stops at the screen's height less a margin and scrolls, the wheel moving 3 rows at a time and a thin gray thumb showing where the view sits (Menu-Kit.md).
 
 ### Window-Menus
 
-A small window drawn on the plate that stays open (Good to Go's Buff Duty) is one of the menus. Its header is the window title with the close button (WINDOWS, `Kit.AddWindowHeader`), then its body of window rows (`Kit.AddWindowRow`), then, right under them, a blue Options line in the rows' own font with the sub-menu arrow (`Kit.AddOptionsLine`, placed by `Kit.PlaceOptionsLine`), laid out as WINDOWS sets out. Hovering or clicking the line opens its flyout, overlapping the window by 8 points as any sub-menu does. Nothing on it is in a smaller font.
+A small window drawn on the plate that stays open (Good to Go's Buff Duty) is one of the menus. Its header is the window title with the close button (WINDOWS, `Kit.AddWindowHeader`), then its body of window rows (`Kit.AddWindowRow`), then, right under them, a blue Options line in the rows' own font with the sub-menu arrow (`Kit.AddOptionsLine`, placed by `Kit.PlaceOptionsLine`), laid out as WINDOWS sets out. Once the window is active (WINDOWS), hovering or clicking the line opens its flyout, overlapping the window by 8 points as any sub-menu does. Nothing on it is in a smaller font.
 
 **Menu-Kit v2 draws all of these**; its calls are in `References/Design System/Mini-map Menus/Menu-Kit.md` → API.
 
@@ -1044,7 +1052,7 @@ Drawn: `References/Design System/Mini-map Menus.html`, every row kind and patter
 
 **Left-Click toggles the menu, and a button has at most one other click.** The six clicks the old tooltips listed were kept only for habit.
 
-- **Left-Click opens the menu and keeps it open a little longer, in every add-on,** and a Left-Click while it's open closes it. No add-on gives Left-Click another job: Magic Eraser's Erase moves to Right-Click.
+- **Left-Click opens the menu at once, in every add-on,** and a Left-Click while it's open closes it. No add-on gives Left-Click another job: Magic Eraser's Erase moves to Right-Click.
 - **At most one other click: Right-Click,** for one action a player repeats many times a session, where opening the menu each time would slow them down (Magic Eraser's Erase). Most add-ons keep none. No Middle-Click, no Shift, no Ctrl or Alt. Options is the menu's last row and the slash command, with no click of its own.
 - **The kept click is named on its row.** If it does it, the menu says so: the row that does the same job names the click on its right in C_MUTED (`Clear Tracking … Right-Click`, `MENU_CLICK_RIGHT`). No other row names a click.
 - **A row answers any mouse button.** Right-clicking a row does what left-clicking it does, so an old habit can't miss.
@@ -1165,7 +1173,7 @@ When picking from a set is the feature's main job, the list lives in the block, 
 
 ### Behavior
 
-- **Hover opens it; Left-Click keeps it open a little longer or closes it.** Hovering the button opens the menu the way the tooltip did. It closes 0.5 seconds after the cursor leaves the button, the menu and the flyout; after a Left-Click, 1.0 seconds. A Left-Click while it's open closes it (Button Clicks).
+- **A rest or a Left-Click opens it; a Left-Click while it's open closes it** (Button Clicks). A cursor passing over the button opens nothing, and no tooltip shows while it rests. Roll-over to another button, one menu at a time, closing and combat are MENUS → Opening and Closing.
 - **Escape, flyouts and picks work as in every menu** (MENUS → Sub-menus, Opening and Closing): Escape closes it; hovering or clicking a title opens its flyout and hovering any other clickable row closes it; a pick that acts closes the menu, while a switch or a setting's choice keeps it open and redraws in place (One Refresh).
 - **Read the cursor from `GetCursorPosition`**, not `IsMouseOver`, so a controller's virtual cursor counts (`Kit.IsCursorOver`).
 
@@ -1194,7 +1202,7 @@ When picking from a set is the feature's main job, the list lives in the block, 
    | `[Short Name] Options` + Shift + Middle-Click | `[Short Name] Options` `action` row, nothing on its right; the click is removed |
 
 4. **Keep the translations.** The strings the kit reads take one set of names in every add-on: `MENU_ON`, `MENU_OFF`, `MENU_TOGGLE`, `MENU_OPEN`, `MENU_MORE` (`%d more`), `MENU_MORE_FEATURES` (`More Features`), `MENU_FEATURE_COUNT_ON` (`%d On`), `MENU_FEATURE_COUNT_OFF` (`%d Off`), `MENU_PAUSED` (`Paused`), `MENU_OPTIONS` (`[Short Name] Options`) and, only where the button keeps a click, `MENU_CLICK_RIGHT` (`Right-Click`). The conversion renames and adds them in `enUS.lua` only, and its prompt lists each old → new key. The Localization Review then carries every locale across: a renamed key keeps its text, and a key new to the add-on takes Tracking Eye's translations from its [`Locales/`](https://github.com/Gogo1951/Tracking-Eye/tree/main/Locales) on GitHub, and `MENU_MORE` takes GogoLoot's from [its `Locales/`](https://github.com/Gogo1951/GogoLoot/tree/main/Locales), and `MENU_FEATURE_COUNT_ON` / `MENU_FEATURE_COUNT_OFF` take Magic Eraser's from [its `Locales/`](https://github.com/Gogo1951/Magic-Eraser/tree/main/Locales). Every other tooltip string keeps its key rather than being written fresh. Option rows reuse the options' own keys.
-5. **Point the button at the menu.** The LDB object's `OnEnter` (not `OnTooltipShow`) shows the menu, `OnLeave` does nothing, since the menu closes itself, and `OnClick` hands the click to the kit (`Menu-Kit.md` → API), which runs the matching row as Button Clicks says. Remove the tooltip code, and keep only the click Button Clicks keeps.
+5. **Point the button at the menu.** The LDB object's `OnEnter` (not `OnTooltipShow`) hands the hover to the kit, which opens the menu on a rest, `OnLeave` does nothing, since the menu closes itself, and `OnClick` hands the click to the kit (`Menu-Kit.md` → API), which runs the matching row as Button Clicks says. Remove the tooltip code, and keep only the click Button Clicks keeps.
 6. **Gate the rows.** For each class, race or profession row, add an `IsPlayerSpell` check in the menu only. Leave the options panel alone.
 7. **Check it in game** on at least three classes, one of which can't use any gated row, and with a controller:
    - Each class sees only its own rows; the options panel still shows all of them.
@@ -1203,6 +1211,7 @@ When picking from a set is the feature's main job, the list lives in the block, 
    - The menu opens left of the button on the right half of the screen and below it on the top half.
    - Escape closes it; a pick closes it; a switch doesn't.
    - The controller's cursor opens, hovers and clicks every row.
+   - A cursor passing over the button opens nothing; a 0.3-second rest or a Left-Click does. Entering combat closes it, and it opens again in combat.
    - Every click the tooltip named still does its job on the button, and its row names it.
 
 -----
