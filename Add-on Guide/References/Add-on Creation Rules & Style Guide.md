@@ -1704,7 +1704,7 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
 
 How a pass proposes a change to these documents. Step 13's Guide & Kit Changes gathers the cycle's items into one list under the same bar; the cap counts only the items step 13 adds itself (`Development/13 - Post Merge Sanity Check.md`).
 
-**Every pass ends with this section, and so does a plain request the guide disagrees with.** When a pass has nothing that clears the bar, the box says `No changes proposed.` under the stamp.
+**Every pass ends with this section, and so does a plain request the guide disagrees with.** When a pass has nothing that clears the bar, the box holds no items: its status line is `🟢 No Changes Suggested`.
 
 **What clears the bar.** First and always: **anything the maintainer asked for or changed this session that the guide or a kit disagrees with.** Spot it and propose the guide change, so it gets locked in and the next session doesn't undo it. Beyond that, an item clears the bar only if leaving it unfixed will break the add-on, break the build or release, or make a future pass produce a genuinely wrong result, or if a copy line or reference the guide quotes has gone stale (a moved link, a renamed file). That is the entire bar. Cuts, wording tweaks, clarity improvements, style preferences, and nice-to-have gaps do not clear it. No pass is rewarded for volume.
 
@@ -1717,4 +1717,4 @@ How a pass proposes a change to these documents. Step 13's Guide & Kit Changes g
 
 **Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`Development/01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
 
-**Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the line `Triage this Guide Feedback using Add-on Guide/Guide/02 - Feedback Triage.md.`, then the stamp `Generated on [Date] after performing [Pass Name] on [Add-on Name].`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.
+**Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the status line, `🟢 No Changes Suggested` or `🟡 Changes Suggested`, then the line `Triage this Guide Feedback using Add-on Guide/Guide/02 - Feedback Triage.md.`, then the stamp `Generated on [Date] after performing [Pass Name] on [Add-on Name].`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.
