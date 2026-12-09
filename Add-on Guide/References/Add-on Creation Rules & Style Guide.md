@@ -1033,6 +1033,8 @@ Live example: `References/Design System/Menu Feel.html`, a mock screen where eve
 
 A small window drawn on the plate that stays open (Good to Go's Buff Duty) is one of the menus. Its header is the window title with the close button (WINDOWS, `Kit.AddWindowHeader`), then its body of window rows (`Kit.AddWindowRow`), then, right under them, a blue Options line in the rows' own font with the sub-menu arrow (`Kit.AddOptionsLine`, placed by `Kit.PlaceOptionsLine`), laid out as WINDOWS sets out. The Options line shows only while the window is active (WINDOWS → focus); inactive, the window ends at the row above it, its height changing out of combat only. Once the window is active (WINDOWS), hovering or clicking the line opens its flyout, overlapping the window by 8 points as any sub-menu does. Nothing on it is in a smaller font.
 
+- **Buff Duty shows first names only, on WoW Forever too.** Forever's names are `First Last` with no realm, and Buff Duty's rows still show only the first name, the same as the short name on a realm client.
+
 **Menu-Kit v2 draws all of these**; its calls are in `References/Design System/Mini-map Menus/Menu-Kit.md` → API.
 
 ## MINIMAP MENU
