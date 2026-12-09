@@ -42,7 +42,7 @@ For everything else, drop what fails:
 
 5. **Commit and push.** Don't ask first. Run each as a bare call from `~/Common-Core`:
     - `git config user.name "Gogo1951"` and `git config user.email "Gogo1951@users.noreply.github.com"`, repo-local only.
-    - `gh auth status` must show `Gogo1951`. Any other account: stop, and tell the maintainer to switch (`gh auth switch`).
+    - `gh api user --jq .login` must print `Gogo1951`. Any other account: stop, and tell the maintainer to switch (`gh auth switch`).
     - Stage only the files this run changed under `Add-on Guide/`, `addon-kits/` and `scripts/`, then commit with a one-line message naming each change in plain words (`Release Notes format: …; Copy Review: …`).
     - `git log -1 --format='%an %ae / %cn %ce'` shows Gogo1951 with the noreply address as both author and committer; amend anything else before pushing.
     - `git push origin main`. If it is rejected because `main` moved, `git pull --rebase -q` and push again. Never force-push.
