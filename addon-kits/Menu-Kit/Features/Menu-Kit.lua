@@ -104,7 +104,6 @@ local REST_TRAVEL = 7 -- Points of travel within one poll that still count as re
 local FLYOUT_DELAY = 0.09 -- On a row this long before its sub-menu opens, so a sweep down a menu flashes none
 local AIM_REST = 0.25 -- Still this long inside a safe triangle, the cursor has stopped aiming
 local AIM_PAD = 4 -- The safe triangle reaches this far past the sub-menu's corners
-local EDGE_ALPHA = 0.6 -- An active window's gold edge
 local MENU_GAP = 2 -- From the launcher's corner to the menu's
 local MAX_DEPTH = 4 -- The menu and three sub-menus deep
 local SCREEN_MARGIN = 64 -- A panel is never taller than the screen less this; past it, it scrolls
@@ -271,23 +270,17 @@ end
 -- The Plate
 --------------------------------------------------------------------------------
 
---[[
-    Nine pieces: the corners at their own size, keeping the angle and shadow, the
-    edges and middle stretched. Laid under any frame: a panel, a window, the
-    game's menu or a dropdown's list. Returns the plate's own frame, so a caller
-    can hide it again; a frame that already has one gets it back, shown.
-]]
-function Kit.AddPlate(frame)
-	if frame.menuKitPlate then
-		frame.menuKitPlate:Show()
-		return frame.menuKitPlate
-	end
+-- A frame over the plate's whole art, shadow and all, round a frame.
+local function PlateFrame(frame)
 	local plate = CreateFrame("Frame", nil, frame)
 	plate:SetPoint("TOPLEFT", -PLATE_MARGIN.left * PLATE_SCALE, PLATE_MARGIN.top * PLATE_SCALE)
 	plate:SetPoint("BOTTOMRIGHT", PLATE_MARGIN.right * PLATE_SCALE, -PLATE_MARGIN.bottom * PLATE_SCALE)
-	plate:SetFrameLevel(frame:GetFrameLevel()) -- Under the rows, which sit above their panel
-	plate:SetAlpha(PLATE_ALPHA)
+	return plate
+end
 
+-- Lays the plate's nine pieces on a frame from PlateFrame, and returns them.
+local function LayPlate(plate)
+	local textures = {}
 	local near, far = PLATE_CORNER / PLATE_SIZE, 1 - PLATE_CORNER / PLATE_SIZE
 	local corner = PLATE_CORNER * PLATE_SCALE
 
@@ -295,6 +288,7 @@ function Kit.AddPlate(frame)
 		local texture = plate:CreateTexture(nil, "BACKGROUND")
 		texture:SetTexture(PLATE_TEXTURE)
 		texture:SetTexCoord(left, right, top, bottom)
+		textures[#textures + 1] = texture
 		return texture
 	end
 
@@ -326,6 +320,24 @@ function Kit.AddPlate(frame)
 	local middle = Piece(near, far, near, far)
 	middle:SetPoint("TOPLEFT", topLeft, "BOTTOMRIGHT")
 	middle:SetPoint("BOTTOMRIGHT", bottomRight, "TOPLEFT")
+	return textures
+end
+
+--[[
+    Nine pieces: the corners at their own size, keeping the angle and shadow, the
+    edges and middle stretched. Laid under any frame: a panel, a window, the
+    game's menu or a dropdown's list. Returns the plate's own frame, so a caller
+    can hide it again; a frame that already has one gets it back, shown.
+]]
+function Kit.AddPlate(frame)
+	if frame.menuKitPlate then
+		frame.menuKitPlate:Show()
+		return frame.menuKitPlate
+	end
+	local plate = PlateFrame(frame)
+	plate:SetFrameLevel(frame:GetFrameLevel()) -- Under the rows, which sit above their panel
+	plate:SetAlpha(PLATE_ALPHA)
+	LayPlate(plate)
 
 	frame.menuKitPlate = plate
 	return plate
@@ -1838,27 +1850,21 @@ local function Focus(window)
 	Claim(focus.record)
 end
 
--- An active window's edge: a 1-point C_TITLE line at EDGE_ALPHA round it.
+--[[
+    An active window's edge: the plate's border turned C_TITLE, its slanted
+    corners kept. A copy of the plate's pieces, added over it, so only the gray
+    border lights and the black fill stays black. It hangs off the window, not
+    the plate, so the plate's opacity doesn't dim it.
+]]
 local function AddEdge(window)
-	local edge = CreateFrame("Frame", nil, window)
-	edge:SetAllPoints()
+	local edge = PlateFrame(window)
 	edge:SetFrameLevel(window:GetFrameLevel() + 1)
 	local red, green, blue = RGB("TITLE")
-	local function Line(from, to, across)
-		local line = edge:CreateTexture(nil, "OVERLAY")
-		line:SetColorTexture(red, green, blue, EDGE_ALPHA)
-		line:SetPoint(from)
-		line:SetPoint(to)
-		if across then
-			line:SetHeight(1)
-		else
-			line:SetWidth(1)
-		end
+	for _, texture in ipairs(LayPlate(edge)) do
+		texture:SetDrawLayer("OVERLAY")
+		texture:SetBlendMode("ADD")
+		texture:SetVertexColor(red, green, blue)
 	end
-	Line("TOPLEFT", "TOPRIGHT", true)
-	Line("BOTTOMLEFT", "BOTTOMRIGHT", true)
-	Line("TOPLEFT", "BOTTOMLEFT", false)
-	Line("TOPRIGHT", "BOTTOMRIGHT", false)
 	edge:Hide()
 	return edge
 end
@@ -1866,7 +1872,7 @@ end
 --[[
     Makes a window that stays on screen take focus (Style Guide → WINDOWS):
     inactive, hovering it does nothing and lights no line; a rest of REST_OPEN
-    on it or a click makes it active, lights its gold edge, and lets its lines
+    on it or a click makes it active, turns its border gold, and lets its lines
     open their flyouts on hover. It goes inactive CLOSE_DELAY after the cursor
     leaves it and anything open off its lines, on a click elsewhere, when
     another Gogo menu or window takes over, when it hides, and as combat
