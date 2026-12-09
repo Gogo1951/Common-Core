@@ -917,7 +917,21 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 
 ## WINDOWS
 
-**Every window's title reads `Title // Short Name`:** the title in C_TEXT white, the slashes C_SEPARATOR, the Short Name C_INFO blue, at the left of the title bar, with the game's close button at its right end. It holds for the add-on's own windows (the Restock List, the quest log, the Distribution window) and for a window drawn on the menu plate (Buff Duty: MENUS → Window-Menus). The title is Title Case, and its key holds the title part only (ADD-ON NAMES). Menu-Kit's `Kit.WindowTitle(title)` builds the string.
+**Every window's title reads `Title // Short Name`:** the title in C_TEXT white, the slashes C_SEPARATOR, the Short Name C_INFO blue, with the game's close button at the title bar's right end. It holds for the add-on's own windows (the Restock List, the quest log, the Distribution window) and for a window drawn on the menu plate (Buff Duty: MENUS → Window-Menus). The title is Title Case, and its key holds the title part only (ADD-ON NAMES). Menu-Kit's `Kit.WindowTitle(title)` builds the string.
+
+- **A list of consumables shows only what the player carries.**
+- **It moves by its title bar only,** clamped to the screen, and reopens where the player left it: its position saved in the save model's presentation scope (SAVED VARIABLES → The Two Models), as the mini-map button's is, with a Reset Position that puts it back in the center.
+- **The close button and Escape close it** (its frame named and in `UISpecialFrames`). A window with buttons the game blocks in combat closes when combat starts and stays closed; any other window stays open.
+- **Its lines answer hover only while it's active.** A window that stays on screen starts inactive and becomes active on a rest or a click, as a menu opens (MENUS → Opening and Closing). Inactive, hovering it opens nothing and lights no row. Active, the window's border turns gold, and it works as a menu. A click on an inactive window's row makes it active and does that row's job, so a click mid-fight never takes two. It goes inactive on everything that closes a menu; the window itself stays.
+- **A marker the add-on draws looks the same on every map it draws it on:** one disc, one color code, one icon set.
+
+### Large Windows
+
+A list or editor with panes (the Restock List, the quest log) uses Blizzard's portrait window: the add-on's book or icon in the portrait ring, the title centered, a toolbar line under the title, the panes inset, and along the bottom any status at the left and the buttons at the right.
+
+### Window-Menus and Side Panels
+
+A window-menu (Buff Duty: MENUS → Window-Menus) and a map or info panel docked to a large window sit on the menu plate, the title at the left of the title bar.
 
 - **Laid out by the menus' numbers,** so every window spaces alike. Menu-Kit lays it out (below); a window never picks its own row height, gaps or margins.
 - **16 points from the plate's edge to the text on all four sides,** as in a menu. The title's text starts 16 down and 16 in. The game's close button is 16 points square (`Kit.WINDOW_HEADER_HEIGHT`, never the template's own size), its right edge 16 from the plate's right, centered on the title's line, as `Kit.AddWindowHeader` places it. This holds for every window and every panel drawn on the menu plate, whatever its header shows. The button is never tucked into the plate's corner. A row holds 8 above and below its text, so rows sit 8 in from the plate, and the window ends 8 under its last row: 16 under that row's text, or 16 under bare text when that comes last. The bottom margin never changes with what the window shows.
@@ -928,10 +942,6 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 - **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout once the window is active. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
 - **Height is never rounded; width is a multiple of 16** (SPACING SCALE).
 - **Icons are 20 points, and a window is at least 200 wide.** These two are the maintainer's numbers (SPACING SCALE → A number the maintainer gives): never moved onto the scale.
-- **A list of consumables shows only what the player carries.**
-- **It moves by its title bar only,** clamped to the screen, and reopens where the player left it: its position saved in the save model's presentation scope (SAVED VARIABLES → The Two Models), as the mini-map button's is, with a Reset Position that puts it back in the center.
-- **The close button and Escape close it** (its frame named and in `UISpecialFrames`). A window with buttons the game blocks in combat closes when combat starts and stays closed; any other window stays open.
-- **Its lines answer hover only while it's active.** A window that stays on screen starts inactive and becomes active on a rest or a click, as a menu opens (MENUS → Opening and Closing). Inactive, hovering it opens nothing and lights no row. Active, the window's border turns gold, and it works as a menu. A click on an inactive window's row makes it active and does that row's job, so a click mid-fight never takes two. It goes inactive on everything that closes a menu; the window itself stays.
 
 Drawn: `References/Design System/Windows and Tooltips.html`. Built: Menu-Kit's `Kit.WindowTitle`, `Kit.AddWindowHeader`, `Kit.AddWindowRow`, `Kit.PlaceWindowRow`, `Kit.AddOptionsLine`, `Kit.PlaceOptionsLine`, `Kit.WindowHeight` and `Kit.WindowWidth` in Common-Core's [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit).
 
