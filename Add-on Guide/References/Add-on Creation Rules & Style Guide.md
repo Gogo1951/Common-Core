@@ -354,7 +354,7 @@ Live reference: **GogoLoot** — `Features/Core.lua`.
 
 **An add-on that carries a retired add-on's features takes it over with Handover-Kit,** Common-Core's `addon-kits/Handover-Kit/` (`Features/Handover-Kit.lua`), copied unchanged like every kit. The retired add-on's final release ships the same file. Its calls and its `HANDOVER_*` strings, which ship in every locale of both add-ons, are in the file's header.
 
-- **The new add-on calls `Kit.TakeOver` on the line after `AceDB:New`.** It copies the old saved-variables table into `global.handover[folder]` once, applies it once per account and once per profile (old values win, once), disables the old add-on for every character, and says so in a popup.
+- **The new add-on calls `Kit.TakeOver` on the line after `PruneOtherClientCharacters()`.** It copies the old saved-variables table into `global.handover[folder]` once, applies it once per account and once per profile (old values win, once), disables the old add-on for every character, and says so in a popup.
 - **The new add-on's TOC lists the old folder in `## OptionalDeps`,** so the old table is loaded before it opens its own.
 - **The final release calls `Kit.PointTo`** and keeps its `## SavedVariables` line and its features. While the new add-on isn't loaded, it shows a popup with the new add-on's link at every login; while it is, it stays silent.
 - **The handover never expires.** It is not a migration (Migration Windows): no `MIGRATION` tag and no removal date, since a player can install the old add-on at any time.

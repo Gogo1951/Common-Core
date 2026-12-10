@@ -19,7 +19,7 @@ local ADDON_NAME, ns = ...
     rest. It never expires: a player can install the old add-on years from now,
     so neither side carries a removal date or a MIGRATION tag.
 
-    New add-on side, called on the line after AceDB:New:
+    New add-on side, called on the line after PruneOtherClientCharacters():
 
       Kit.TakeOver({
           folder = "Open-Sesame",          the old add-on's folder
