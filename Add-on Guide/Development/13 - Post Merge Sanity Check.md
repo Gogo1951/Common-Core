@@ -26,7 +26,7 @@ Run once step 12's PR is merged into `main`: clean up, document, close out for t
 5. **Guide & Kit Changes**: one line saying how many, then the Guide Feedback copy box. The items are never also listed outside the box.
 6. **One closing line**, last: `Say go to run all N prompts now, say file them to file all N, or name the numbers to file only those.`
 
-Each ticket's plain line is followed by a self-contained fix prompt in its own `markdown` copy box, with `Ticket N: short title` on its first line (Pass Preamble → Report format — fix prompts), and the last one is followed by the Batch prompt (Pass Preamble → Batch apply). A ticket that only asks for a check in game is a prompt too: it gives the maintainer the checks, waits for the answers, then fixes what fails. `go` runs the prompts by the Batch rules; `file them` or ticket numbers file the tickets.
+Each ticket's plain line is followed by a self-contained fix prompt in its own `markdown` copy box, with `Ticket N: short title` on its first line (Pass Preamble → Report format — fix prompts), and the last one is followed by the Batch prompt (Pass Preamble → Batch apply). A ticket that only asks for a check in game is a prompt too: it asks the checks by Style Guide → ASKING THE MAINTAINER, then fixes what fails. `go` runs the prompts by the Batch rules; `file them` or ticket numbers file the tickets.
 
 ## Guide & Kit Changes
 
