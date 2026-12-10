@@ -1,8 +1,8 @@
 local ADDON_NAME, ns = ...
 
 -- luacheck: read globals C_AddOns C_Timer CreateFrame DisableAddOn GetRealmName IsAddOnLoaded IsLoggedIn
--- luacheck: read globals IsMacClient ReloadUI StaticPopup_Show UnitName
--- luacheck: globals StaticPopupDialogs
+-- luacheck: read globals BackdropTemplateMixin IsMacClient ReloadUI StaticPopup_Show UIParent UnitName
+-- luacheck: globals StaticPopupDialogs UISpecialFrames
 
 --[[
     Handover-Kit: a retired add-on handed over to the add-on that carries its
@@ -255,45 +255,110 @@ local function ShowReload(which, body)
 	StaticPopup_Show(name)
 end
 
-local function EditBoxOf(dialog)
-	if dialog.GetEditBox then
-		return dialog:GetEditBox()
+--[[
+    C is the kit's own frame, drawn as the game's dialogs are: a StaticPopup
+    can only put text above its box, and C's hint goes under the link. Top to
+    bottom: the message, the link, the hint, Okay. The link sits selected in a
+    box that can't be changed, ready to copy.
+]]
+local LINK_WIDTH = 320 -- a StaticPopup's width
+local LINK_TEXT_WIDTH = 290
+local LINK_BOX_WIDTH = 280
+local LINK_BOX_HEIGHT = 32
+local LINK_BUTTON_WIDTH = 128
+local LINK_BUTTON_HEIGHT = 21
+local LINK_EDGE = 16 -- from the frame's edge to the message, and from Okay to the bottom
+local LINK_GAP = 8
+local LINK_BUTTON_GAP = 12
+
+local linkFrame
+
+local function LinkFrame()
+	if linkFrame then
+		return linkFrame
 	end
-	return dialog.editBox or dialog.EditBox
+	local frame = CreateFrame(
+		"Frame",
+		POPUP_PREFIX .. "C_" .. ADDON_NAME,
+		UIParent,
+		BackdropTemplateMixin and "BackdropTemplate" or nil
+	)
+	frame:SetWidth(LINK_WIDTH)
+	frame:SetPoint("TOP", UIParent, "TOP", 0, -135) -- where the game shows its first popup
+	frame:SetFrameStrata("DIALOG")
+	frame:SetToplevel(true)
+	frame:EnableMouse(true)
+	frame:SetBackdrop({
+		bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
+		edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+		tile = true,
+		tileSize = 32,
+		edgeSize = 32,
+		insets = { left = 11, right = 12, top = 12, bottom = 11 },
+	})
+	UISpecialFrames[#UISpecialFrames + 1] = frame:GetName() -- Escape closes it
+
+	local message = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	message:SetWidth(LINK_TEXT_WIDTH)
+	message:SetPoint("TOP", frame, "TOP", 0, -LINK_EDGE)
+
+	local box = CreateFrame("EditBox", nil, frame, "InputBoxTemplate")
+	box:SetSize(LINK_BOX_WIDTH, LINK_BOX_HEIGHT)
+	box:SetAutoFocus(false)
+	box:SetPoint("TOP", message, "BOTTOM", 0, -LINK_GAP)
+
+	local hint = frame:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	hint:SetWidth(LINK_TEXT_WIDTH)
+	hint:SetPoint("TOP", box, "BOTTOM", 0, -LINK_GAP)
+
+	local okay = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+	okay:SetSize(LINK_BUTTON_WIDTH, LINK_BUTTON_HEIGHT)
+	okay:SetPoint("TOP", hint, "BOTTOM", 0, -LINK_BUTTON_GAP)
+	okay:SetScript("OnClick", function()
+		frame:Hide()
+	end)
+
+	box:SetScript("OnTextChanged", function(self)
+		if self:GetText() ~= frame.url then
+			self:SetText(frame.url)
+		end
+		self:HighlightText()
+	end)
+	box:SetScript("OnEnterPressed", function()
+		frame:Hide()
+	end)
+	box:SetScript("OnEscapePressed", function()
+		frame:Hide()
+	end)
+
+	frame.message, frame.box, frame.hint, frame.okay = message, box, hint, okay
+	frame:Hide()
+	linkFrame = frame
+	return frame
 end
 
--- C: the link sits selected in a box that can't be changed, ready to copy.
 local function ShowLink(body, url)
-	local name = POPUP_PREFIX .. "C_" .. ADDON_NAME
+	local frame = LinkFrame()
 	local keys = (IsMacClient and IsMacClient()) and "Cmd+C" or "Ctrl+C"
-	local function Close(box)
-		box:GetParent():Hide()
-	end
-	StaticPopupDialogs[name] = {
-		text = PopupSafe(body .. "\n\n" .. Fill(Text("HANDOVER_COPY_HINT"), { keys = keys })),
-		button1 = Text("HANDOVER_OKAY"),
-		hasEditBox = true,
-		editBoxWidth = 280,
-		OnShow = function(self)
-			local box = EditBoxOf(self)
-			box:SetText(url)
-			box:SetFocus()
-			box:HighlightText()
-		end,
-		EditBoxOnTextChanged = function(box)
-			if box:GetText() ~= url then
-				box:SetText(url)
-			end
-			box:HighlightText()
-		end,
-		EditBoxOnEnterPressed = Close,
-		EditBoxOnEscapePressed = Close,
-		timeout = 0,
-		whileDead = true,
-		hideOnEscape = true,
-		preferredIndex = 3,
-	}
-	StaticPopup_Show(name)
+	frame.url = url
+	frame.message:SetText(body)
+	frame.hint:SetText(Fill(Text("HANDOVER_COPY_HINT"), { keys = keys }))
+	frame.okay:SetText(Text("HANDOVER_OKAY"))
+	frame:SetHeight(
+		LINK_EDGE
+			+ frame.message:GetHeight()
+			+ LINK_GAP
+			+ LINK_BOX_HEIGHT
+			+ LINK_GAP
+			+ frame.hint:GetHeight()
+			+ LINK_BUTTON_GAP
+			+ LINK_BUTTON_HEIGHT
+			+ LINK_EDGE
+	)
+	frame:Show()
+	frame.box:SetText(url)
+	frame.box:SetFocus()
+	frame.box:HighlightText()
 end
 
 --------------------------------------------------------------------------------

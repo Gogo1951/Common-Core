@@ -37,24 +37,81 @@ local function RunTimers()
 		table.remove(timers, 1)()
 	end
 end
-function CreateFrame()
-	local frame = { events = {} }
-	function frame:RegisterEvent(event)
+-- Frames, font strings, edit boxes and buttons: one stand-in that records what the kit sets.
+local named = {}
+local NO_OPS = {
+	"SetWidth",
+	"SetSize",
+	"SetFrameStrata",
+	"SetToplevel",
+	"EnableMouse",
+	"SetBackdrop",
+	"SetAutoFocus",
+	"SetFocus",
+}
+local function Widget(name)
+	local widget = { events = {}, scripts = {}, highlights = 0, name = name }
+	for _, method in ipairs(NO_OPS) do
+		widget[method] = function() end
+	end
+	function widget:RegisterEvent(event)
 		self.events[event] = true
 	end
-	function frame:UnregisterEvent(event)
+	function widget:UnregisterEvent(event)
 		self.events[event] = nil
 	end
-	function frame:SetScript(_, fn)
-		self.onEvent = fn
+	function widget:SetScript(script, fn)
+		self.scripts[script] = fn
 	end
+	function widget:SetPoint(point, relativeTo, relativePoint, x, y)
+		self.point = { point = point, relativeTo = relativeTo, relativePoint = relativePoint, x = x, y = y }
+	end
+	function widget:SetText(text)
+		self.text = text
+	end
+	function widget:GetText()
+		return self.text
+	end
+	function widget:HighlightText()
+		self.highlights = self.highlights + 1
+	end
+	function widget:GetName()
+		return self.name
+	end
+	function widget:GetHeight()
+		return self.height or 12
+	end
+	function widget:SetHeight(height)
+		self.height = height
+	end
+	function widget:Show()
+		self.visible = true
+		if self.name then
+			shown[#shown + 1] = self.name
+		end
+	end
+	function widget:Hide()
+		self.visible = false
+	end
+	function widget:CreateFontString()
+		return Widget()
+	end
+	return widget
+end
+function CreateFrame(_, name)
+	local frame = Widget(name)
 	frames[#frames + 1] = frame
+	if name then
+		named[name] = frame
+	end
 	return frame
 end
+UIParent = Widget()
+UISpecialFrames = {}
 local function Fire(event)
 	for _, frame in ipairs(frames) do
-		if frame.events[event] and frame.onEvent then
-			frame.onEvent(frame, event)
+		if frame.events[event] and frame.scripts.OnEvent then
+			frame.scripts.OnEvent(frame, event)
 		end
 	end
 	RunTimers()
@@ -231,57 +288,44 @@ for login = 1, 2 do
 	Fire("PLAYER_LOGIN")
 	check(#shown == 1 and shown[1] == "GOGO_HANDOVER_C_Open-Sesame", "popup C, login " .. login)
 end
-popup = StaticPopupDialogs["GOGO_HANDOVER_C_Open-Sesame"]
+local link = named["GOGO_HANDOVER_C_Open-Sesame"]
+check(link.visible, "popup C is up")
 check(
-	popup.text
-		== "Open Sesame is now a part of GogoLoot. Install GogoLoot to keep getting updates."
-			.. "\n\nPress Ctrl+C to copy the link.",
-	"popup C's text"
+	link.message.text == "Open Sesame is now a part of GogoLoot. Install GogoLoot to keep getting updates.",
+	"popup C's message"
 )
-check(popup.button1 == "Okay" and popup.button2 == nil and popup.hasEditBox, "popup C's box and one button")
+check(link.hint.text == "Press Ctrl+C to copy the link.", "popup C's hint")
+check(link.okay.text == "Okay", "popup C's one button")
+check(UISpecialFrames[#UISpecialFrames] == "GOGO_HANDOVER_C_Open-Sesame", "Escape closes popup C")
+
+-- Top to bottom: the message, the link, the hint, Okay.
+check(link.message.point.relativeTo == link and link.message.point.point == "TOP", "the message opens popup C")
+check(
+	link.box.point.relativeTo == link.message and link.box.point.relativePoint == "BOTTOM",
+	"the link under the message"
+)
+check(link.hint.point.relativeTo == link.box and link.hint.point.relativePoint == "BOTTOM", "the hint under the link")
+check(link.okay.point.relativeTo == link.hint and link.okay.point.relativePoint == "BOTTOM", "Okay under the hint")
+check(link.height == 16 + 12 + 8 + 32 + 8 + 12 + 12 + 21 + 16, "popup C is as tall as its lines")
 
 -- The box: holds the link, selected; can't be changed; re-selects.
-local box = { text = "", highlights = 0 }
-function box:SetText(text)
-	self.text = text
-end
-function box:GetText()
-	return self.text
-end
-function box:SetFocus() end
-function box:HighlightText()
-	self.highlights = self.highlights + 1
-end
-local hidden = false
-local dialog = {
-	editBox = box,
-	Hide = function()
-		hidden = true
-	end,
-}
-function box:GetParent()
-	return dialog
-end
-popup.OnShow(dialog)
+local box = link.box
 check(box.text == LINK and box.highlights == 1, "the box holds the link, selected")
 box.text = "typed over"
-popup.EditBoxOnTextChanged(box)
+box.scripts.OnTextChanged(box)
 check(box.text == LINK and box.highlights == 2, "the box puts the link back and re-selects")
-popup.EditBoxOnEscapePressed(box)
-check(hidden, "Escape in the box closes the popup")
-dialog.editBox, dialog.GetEditBox = nil, function()
-	return box
-end
-box.text = ""
-popup.OnShow(dialog)
-check(box.text == LINK, "the box is found through GetEditBox too")
+box.scripts.OnEscapePressed(box)
+check(not link.visible, "Escape in the box closes popup C")
+link:Show()
+link.okay.scripts.OnClick(link.okay)
+check(not link.visible, "Okay closes popup C")
 
 -- 7. On a Mac, the hint names Cmd+C.
 mac = true
 kit = Login("Open-Sesame", OLD_L)
 PointTo(kit)
 Fire("PLAYER_LOGIN")
-check(StaticPopupDialogs[shown[1]].text:find("Press Cmd+C to copy the link.", 1, true), "Cmd+C on a Mac")
+check(named[shown[1]].hint.text == "Press Cmd+C to copy the link.", "Cmd+C on a Mac")
 mac = false
 
 -- 8. Called after PLAYER_LOGIN has passed: still shown, on the next frame.
@@ -303,7 +347,7 @@ loaded["GogoLoot"] = false
 -- Text
 --------------------------------------------------------------------------------
 
--- 10. A translation puts the names in its own order; a % in a title reaches the popup doubled.
+-- 10. A translation puts the names in its own order.
 kit = Login("Open-Sesame", {
 	ADDON_TITLE = "100% Open",
 	HANDOVER_INSTALL = "Installiere {new}: {old} gehört jetzt dazu.",
@@ -311,10 +355,10 @@ kit = Login("Open-Sesame", {
 })
 PointTo(kit)
 Fire("PLAYER_LOGIN")
-popup = StaticPopupDialogs[shown[1]]
-check(popup.text:find("Installiere GogoLoot: 100%% Open gehört jetzt dazu.", 1, true), "translated, names reordered")
-check(popup.button1 == "Okay!", "a translated button")
-check(popup.text:find("Press Ctrl+C to copy the link.", 1, true), "an untranslated key reads English")
+link = named[shown[1]]
+check(link.message.text == "Installiere GogoLoot: 100% Open gehört jetzt dazu.", "translated, names reordered")
+check(link.okay.text == "Okay!", "a translated button")
+check(link.hint.text == "Press Ctrl+C to copy the link.", "an untranslated key reads English")
 
 -- 11. Without a title of its own, the kit names the add-on by its folder.
 kit = Login(
@@ -328,9 +372,21 @@ kit = Login(
 PointTo(kit)
 Fire("PLAYER_LOGIN")
 check(
-	StaticPopupDialogs[shown[1]].text:find("Open-Sesame is now a part of GogoLoot.", 1, true),
+	named[shown[1]].message.text:find("Open-Sesame is now a part of GogoLoot.", 1, true),
 	"AceLocale's echoed key falls back to English and the folder"
 )
+
+-- 12. StaticPopup_Show formats A's and B's text, so a % in a title reaches it doubled.
+loaded["Open-Sesame"] = true
+kit = Login("GogoLoot", NEW_L)
+kit.TakeOver({
+	folder = "Open-Sesame",
+	title = "100% Open",
+	savedVariables = "OpenSesameDB",
+	db = OpenDatabase("Main - Realm"),
+})
+Fire("PLAYER_ENTERING_WORLD")
+check(StaticPopupDialogs[shown[1]].text:find("100%% Open is now", 1, true), "a % in a title is doubled for A and B")
 
 if failures > 0 then
 	say(failures .. " failed")
