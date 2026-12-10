@@ -264,6 +264,9 @@ check(Kit.Tint("TITLE", "a||rb") == Kit.Color("TITLE", "a||rb"), "Tint leaves an
 local sent = Kit.SentLine("PARTY", "Need " .. items[6948][2] .. " x2 " .. items[6948][2])
 deepest, open = MaxDepth(sent)
 check(deepest <= 3 and open == 0, "SentLine with links stays shallow")
+check(Kit.SentLine("SAY", "Hi"):find("says: Hi") and Kit.SentLine("YELL", "Hi"):find("^|cffFF4040"), "SentLine draws Say and Yell")
+check(Kit.SentLine("GUILD", "Hi"):find("^|cff40FF40%[Guild%]"), "SentLine draws Guild")
+check(Kit.SentLine("CHANNEL", "Hi", 1, "General"):find("^|cffFFC0C0%[1%. General%] %[.-Aero.-%]: Hi"), "SentLine draws a numbered channel")
 local lr = Kit.LabelRow(5, nil, "Output", { type = "select" }, nil, "Reaches only your layer.")
 check(
 	lr.args.row and lr.args.helper.args.cell2.width == Kit.CONTROL_WIDTH,

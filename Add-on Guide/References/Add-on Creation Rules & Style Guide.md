@@ -1415,6 +1415,10 @@ Live reference: **Water Dispenser** — the Dispense panel's toggles; **Thanks f
 |The player's own window (`print()`)|The exact string the print helper builds: Full Name, separator and body in their branded colors, player names in class colors|Body `C_TEXT`|
 |`PARTY`, `RAID` or `INSTANCE_CHAT`|`[Party] [Name]: message`, from the client's `CHAT_PARTY_GET`|`ChatTypeInfo.PARTY`, fallback `AAAAFF`|
 |`WHISPER`|`[Name] whispers: message`, from `CHAT_WHISPER_GET`: the line as the person receiving it sees it|`ChatTypeInfo.WHISPER`, fallback `FF80FF`|
+|`SAY`|`[Name] says: message`, from `CHAT_SAY_GET`|`ChatTypeInfo.SAY`, fallback `FFFFFF`|
+|`YELL`|`[Name] yells: message`, from `CHAT_YELL_GET`|`ChatTypeInfo.YELL`, fallback `FF4040`|
+|`GUILD`|`[Guild] [Name]: message`, from `CHAT_GUILD_GET`|`ChatTypeInfo.GUILD`, fallback `40FF40`|
+|A numbered channel (`/1` and the rest)|`[N. Channel Name] [Name]: message`|`ChatTypeInfo.CHANNELN`, fallback `FFC0C0`|
 
   Every group channel is drawn as party chat: party is the one every group has. Read the color from `ChatTypeInfo` so a player who recolored a channel sees their own color.
 - **"You" is the character the player is on.** The sender of a party line or whisper, and every place the line names the player, is the current character (`GetUnitName("player")`) in its class color, read when the line is drawn rather than when the panel is built.
