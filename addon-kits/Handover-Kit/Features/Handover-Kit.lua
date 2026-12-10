@@ -20,8 +20,9 @@ local ADDON_NAME, ns = ...
     rest. It never expires: a player can install the old add-on years from now,
     so neither side carries a removal date or a MIGRATION tag.
 
-    New add-on side, called on the line after PruneOtherClientCharacters(),
-    or after the add-on's own load-time profile switch when it has one:
+    New add-on side, called once the database is open and on the character's
+    own profile: on the line after PruneOtherClientCharacters(), or after any
+    later step that switches the profile (Good to Go's UseOwnProfileWhenUnnamed()):
 
       Kit.TakeOver({
           folder = "Open-Sesame",          the old add-on's folder
