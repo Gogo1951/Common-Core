@@ -1,8 +1,8 @@
 # Post Merge Sanity Check
 
-**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Post Merge Sanity Check`. Write scope: **GitHub issues only** — closing the release's Fixed issues and creating the issues you approve. No code, no file edits, no commits, no push, no PR, ever.
+**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Post Merge Sanity Check`. Write scope: **GitHub issues only** — closing the release's Fixed issues and creating the issues you approve. No code, no file edits, no commits, no push, no PR, unless the maintainer asks to fix tickets now (Step 13 ends the cycle, below).
 
-Run once step 12's PR is merged into `main`: clean up, document, close out for the day. It closes the release's Fixed issues, writes down what's still open as issues for the next cycle, and hands over the Guide Feedback block. Nothing it finds is fixed here: whatever it finds is an issue for the next cycle.
+Run once step 12's PR is merged into `main`: clean up, document, close out for the day. It closes the release's Fixed issues, writes down what's still open as issues for the next cycle, and hands over the Guide Feedback block. Whatever it finds is an issue for the next cycle, unless the maintainer asks to fix it now.
 
 **Identity.** `Development/12 - Create Release Notes & PR.md` → Identity binds this pass: `gh auth status`, run bare, must show `Gogo1951` before any GitHub write, and its PII sweep covers every issue title, body, label and comment this pass writes. Nothing from a session transcript is quoted into an issue: issues are written fresh, in plain words.
 
@@ -36,4 +36,4 @@ A ticket is never a prompt: Pass Preamble's skim list, fix-prompt and Batch sect
 - **Every earlier pass's Guide Feedback item is carried in word for word**, so the maintainer triages this one list instead of hunting for the others. Routine data items (Style Guide → GUIDE FEEDBACK) ride along, marked routine.
 - **Close with** the Guide Feedback copy box (Style Guide → GUIDE FEEDBACK → Format) holding every item, word for word. It is mandatory.
 
-**Step 13 ends the cycle.** It offers no next pass, no fix and no follow-up task, only the issues and the Guide Feedback block. Once the issues are created, the reply is their links and nothing follows.
+**Step 13 ends the cycle.** It offers no next pass, no fix and no follow-up task, only the issues and the Guide Feedback block. If the maintainer asks to fix tickets now, fix them in this session and open a follow-up PR by step 12's Identity and Always Start From the Latest `main` rules, with the fixed issues in its Linked Issues block. Otherwise, once the issues are created, the reply is their links and nothing follows.
