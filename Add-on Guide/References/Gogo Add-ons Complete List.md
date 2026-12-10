@@ -65,6 +65,7 @@ Anything else does not belong here. Where one add-on departs from the Style Guid
 - **GitHub:** <https://github.com/Gogo1951/Come-and-Get-It>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/come-get-it>
 - **Wago:** <https://addons.wago.io/addons/come-and-get-it>
+- **Extra TOCs:** Mists, Mainline
 - **Retired note:** rolled into Tracking Eye, which carries its features now. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
 - **Identity note:** "Come & Get It" (with the ampersand) is the correct title everywhere it's displayed. The repo (`Come-and-Get-It`), folder (`ComeAndGetIt`), and slugs keep their release-wired spellings.
 
