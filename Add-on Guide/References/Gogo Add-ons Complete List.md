@@ -33,7 +33,7 @@ Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. Curs
 | Add-on | Status | Short Name | Repo | Folder | X-Curse-Project-ID | X-Wago-ID | Category (enUS) | Target marker | Slash command |
 |---|---|---|---|---|---|---|---|---|---|
 | Come & Get It | Retired → Tracking Eye | Come & Get It | `Come-and-Get-It` | `ComeAndGetIt` | `1128926` | `QN537vKB` | Other | — (plain player-voice line, no marker) | `/cgi` |
-| Connoisseur & Restocker | Retired → Good to Go | C&R | `Connoisseur-Restocker` | `Consumable-Connoisseur` | `1416865` | `aN0XyQNj` | Buffs & Debuffs | — (player-only) | `/foodie` |
+| Connoisseur & Restocker | Retired → Good to Go | C & R | `Connoisseur-Restocker` | `Consumable-Connoisseur` | `1416865` | `aN0XyQNj` | Buffs & Debuffs | — (player-only) | `/foodie` |
 | Control Freak | Active | Control Freak | `Control-Freak` | `Control-Freak` | `1401345` | `mNw73LNo` | Combat | — (urgent combat notifications, no marker) | `/freak` |
 | GDKPd | Retired | GDKPd | `GDKPd-Classic` | `GDKPd` | `397856` | — | — | — | `/gdkpd`, `/gdkp` |
 | GogoLoot | Active | GogoLoot | `GogoLoot` | `GogoLoot` | `423347` | `qGYZ3ONg` | Loot | `{rt4}` Triangle | `/gogo` |
