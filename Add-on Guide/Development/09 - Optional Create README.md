@@ -36,6 +36,10 @@
 
 ## Required Sections (in order)
 
+### 0. Retirement Notice (a retired add-on's final release only)
+
+Above the H1, a bold line naming the add-on it is now part of, linked to that add-on's CurseForge page from the master list, then a short H1 notice that this is the final release, why to install the successor, and a Download list with the successor's CurseForge and Wago links. When the README already has one, keep it verbatim.
+
 ### 1. Title
 
 H1, `Full Name (Short Name)`: `# Good to Go (GtG)`. When the two names are the same, the name alone: `# Tracking Eye`. That's it.
