@@ -169,8 +169,8 @@ local function TakeOver(kit, profile)
 		savedVariables = "OpenSesameDB",
 		db = OpenDatabase(profile),
 		defaults = OLD_DEFAULTS,
-		applyAccount = function(data)
-			accountCalls[#accountCalls + 1] = data
+		applyAccount = function(data, oldProfileName)
+			accountCalls[#accountCalls + 1] = { data = data, name = oldProfileName }
 		end,
 		applyProfile = function(data, oldProfileName)
 			profileCalls[#profileCalls + 1] = { data = data, name = oldProfileName }
@@ -207,9 +207,9 @@ check(type(record.copy) == "table" and record.copy ~= OpenSesameDB, "the whole o
 OpenSesameDB.profiles["Main - Realm"].speedy = "changed"
 check(record.copy.profiles["Main - Realm"].speedy == false, "the copy is deep")
 check(record.copy.global.notify == nil, "the stored copy keeps the old table as saved")
-check(#accountCalls == 1, "applyAccount runs once")
-check(accountCalls[1].global.notify == true, "a stripped account key is filled with the old default")
-check(accountCalls[1].global.ignore[1] == 1234, "an old account value wins over its default")
+check(#accountCalls == 1 and accountCalls[1].name == "Main - Realm", "applyAccount runs once, with the profileKeys entry")
+check(accountCalls[1].data.global.notify == true, "a stripped account key is filled with the old default")
+check(accountCalls[1].data.global.ignore[1] == 1234, "an old account value wins over its default")
 check(#profileCalls == 1 and profileCalls[1].name == "Main - Realm", "applyProfile gets the profileKeys entry")
 local oldProfile = profileCalls[1].data.profiles["Main - Realm"]
 check(oldProfile.speedy == false, "an old profile value wins over its default")

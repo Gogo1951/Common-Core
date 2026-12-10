@@ -27,7 +27,7 @@ local ADDON_NAME, ns = ...
           savedVariables = "OpenSesameDB", the old add-on's SavedVariables global
           db = ns.db,                      this add-on's AceDB
           defaults = { ... },              optional: the old add-on's AceDB defaults
-          applyAccount = function(data) end,
+          applyAccount = function(data, oldProfileName) end,
           applyProfile = function(data, oldProfileName) end,
       })
 
@@ -389,7 +389,7 @@ function Kit.TakeOver(spec)
 			local data = Filled(record.copy, spec.defaults, oldProfileName, charKey)
 			if not accountDone then
 				if spec.applyAccount then
-					spec.applyAccount(data)
+					spec.applyAccount(data, oldProfileName)
 				end
 				record.account = true
 			end
