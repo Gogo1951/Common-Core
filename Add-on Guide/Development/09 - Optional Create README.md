@@ -71,7 +71,7 @@ Each block, in this order:
 2. **One image** — a screenshot (Image Handling) or an infographic (below).
 3. **Bullets, one per real reason to install.** No filler to pad the count, and nothing real dropped to shrink it. `* **Bullet Title** // ` and the benefit, never a run-on. Bullet titles in Title Case, no emojis. Every bullet is a reason to install, in the player's words, never how it works. **Feature not on every flavor:** when one feature doesn't work on a client the add-on otherwise supports, its block opens its bullets with a plain warning line, `* ⚠️ This feature does not work in {Flavor} or {Flavor}.`, outside the bold-title format; this is the one place a flavor is named outside Testing & Localization Status.
 4. **A table**, only when it says something faster than bullets can (Good to Go's list of consumable macros).
-5. **`> Sample Messages`**, optional and usually left out: only when a line helps the pitch (below).
+5. **`Sample Messages`**, optional and usually left out: only when a line helps the pitch (below).
 
 ```markdown
 ### Restocker
@@ -91,15 +91,21 @@ Common bloat, cut on sight:
 
 **Optional:** a **Safety First** bullet is great in the block of a feature that touches inventory, chat, or anything destructive.
 
-> * **Safety First** // Never touches quest items, BoP gear, recipes, mounts, pets, or legendaries.
+```markdown
+* **Safety First** // Never touches quest items, BoP gear, recipes, mounts, pets, or legendaries.
+```
 
 **Required when true:** a feature that **starts off**, **can be turned off**, or **can be set up the player's way** says so in its block, in one bullet, usually the last. Players weigh these before installing: a feature that starts off looks broken until they know to turn it on, and "you can switch it off" or "you pick which ones" answers the worry that stops an install. Say it as a benefit in the player's words, never the menu path or slash command (Setup has those). Skip it only for a feature with no switch or settings.
 
-> * **Off Until You Want It** // Starts off. Turn it on in the options whenever you're ready.
+```markdown
+* **Off Until You Want It** // Starts off. Turn it on in the options whenever you're ready.
+```
 
-> * **Your Rules** // Choose which bags it sorts, or switch it off entirely.
+```markdown
+* **Your Rules** // Choose which bags it sorts, or switch it off entirely.
+```
 
-**Sample Messages.** Not required, and most features don't need them: a block without them is complete. Include a line only if it helps the pitch, making a player want the add-on more than the bullets alone do. Routine prints never qualify: progress and counts, "Done.", confirmations, limit or refusal notices, and errors. When in doubt, leave them out. A feature that has them ends its own block with a blockquote reading `> Sample Messages`, after its bullets (and table), never a `####` header: Markdown draws `###` and `####` too close in size to tell apart, and the quote bar ties the title to its lines. Then that feature's best few lines, five at most, each its own blockquote with a blank line between them. Never a separate section after the features, and never one feature's lines under another's block. The bold label names what triggers the line, a comma, then where it lands: `**Self:**` is a print to the player's own window, `**Party:**` or `**Raid:**` a group announcement, `**Message To {Name}:**` a whisper; prefix `🔊 & ` when the line also plays a sound. The text is the line as the game shows it, with links as `[Name]` and names from the house roster (Style Guide → Example Lines), minus the target marker: a sent line starts at its first word, never `{rtN}`:
+**Sample Messages.** Not required, and most features don't need them: a block without them is complete. Include a line only if it helps the pitch, making a player want the add-on more than the bullets alone do. Routine prints never qualify: progress and counts, "Done.", confirmations, limit or refusal notices, and errors. When in doubt, leave them out. A feature that has them ends its own block with a plain line reading `Sample Messages`, after its bullets (and table), never a `####` header: Markdown draws `###` and `####` too close in size to tell apart. Then that feature's best few lines, five at most, each its own paragraph with a blank line between them. Never a separate section after the features, and never one feature's lines under another's block. The bold label names what triggers the line, a comma, then where it lands: `**Self:**` is a print to the player's own window, `**Party:**` or `**Raid:**` a group announcement, `**Message To {Name}:**` a whisper; prefix `🔊 & ` when the line also plays a sound. The text is the line as the game shows it, with links as `[Name]` and names from the house roster (Style Guide → Example Lines), minus the target marker: a sent line starts at its first word, never `{rtN}`:
 
 ```markdown
 ### Restocker
@@ -108,11 +114,11 @@ Common bloat, cut on sight:
 
 * **Pick Your Staples Once** // Every merchant and bank visit tops up your food, water, ammo, and reagents.
 
-> Sample Messages
+Sample Messages
 
-> **Back in Town, 🔊 & Self:** Good to Go // Don't forget to restock while you're in town!
+**Back in Town, 🔊 & Self:** Good to Go // Don't forget to restock while you're in town!
 
-> **Ready Check, Self:** Good to Go // Missing Items : Healthstone, Mana Potion
+**Ready Check, Self:** Good to Go // Missing Items : Healthstone, Mana Potion
 ```
 
 Every README has at least one feature block; a README without one is broken.
@@ -164,19 +170,21 @@ Per-add-on, change **only** the colored status emoji. The template's emojis are 
 
 **Section template (paste this, change only the emojis):**
 
-> 🔴 World of Warcraft // 12.1.7
->
-> 🔴 Mists of Pandaria Classic // 5.5.4
->
-> 🟢 Burning Crusade Anniversary // 2.5.6
->
-> 🟢 World of Warcraft: Forever // 1.60.1
->
-> 🟡 World of Warcraft: Season of Discovery // 1.15.9
->
-> 🟢 World of Warcraft: Classic // 1.15.9
->
-> **Available Locales** // enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW
+```markdown
+🔴 World of Warcraft // 12.1.7
+
+🔴 Mists of Pandaria Classic // 5.5.4
+
+🟢 Burning Crusade Anniversary // 2.5.6
+
+🟢 World of Warcraft: Forever // 1.60.1
+
+🟡 World of Warcraft: Season of Discovery // 1.15.9
+
+🟢 World of Warcraft: Classic // 1.15.9
+
+**Available Locales** // enUS, deDE, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW
+```
 
 The locale list matches the master list's Shared constants — the source of truth for the set. Don't extend or trim it based on the testing matrix.
 
@@ -186,30 +194,40 @@ History first, then Special Thanks. Include a block only when it has entries, an
 
 **History** — the ancestry. Pick the one lead line that is true:
 
-> 👾 **I didn't create this add-on, I just updated it.**
+```markdown
+👾 **I didn't create this add-on, I just updated it.**
+```
 
 when Gogo1951 took over someone else's add-on, or
 
-> 🚀 **This add-on stands on the shoulders of those that came before.**
+```markdown
+🚀 **This add-on stands on the shoulders of those that came before.**
+```
 
 when Gogo1951 rolled prior add-ons, WeakAuras, or an absorbed subsystem into this one. Then the ancestors:
 
-> * {Ancestor Author Name}'s [{Ancestor Add-On Name}]({URL})
+```markdown
+* {Ancestor Author Name}'s [{Ancestor Add-On Name}]({URL})
+```
 
 **Special Thanks** — testers, translators, and anyone who played a key role. Names come from the existing README or the maintainer, never invented; no one to thank means no sub-section. Bold name, ` // `, then a sentence in the maintainer's voice on what they did:
 
-> ### Special Thanks
->
-> * **{Name}** // {What they did, as a full sentence.}
+```markdown
+### Special Thanks
+
+* **{Name}** // {What they did, as a full sentence.}
+```
 
 ### 8. `## Get Involved`
 
 Always present, verbatim except the GitHub URL. CurseForge and Wago live in Setup, so they're not repeated here.
 
-> ❤️ **You can help make this better!** Feedback, code contributions, testing, and localization assistance are always appreciated. If you'd like to get involved, please reach out.
->
-> * [GitHub]({URL})
-> * [Discord](https://discord.gg/eh8hKq992Q)
+```markdown
+❤️ **You can help make this better!** Feedback, code contributions, testing, and localization assistance are always appreciated. If you'd like to get involved, please reach out.
+
+* [GitHub]({URL})
+* [Discord](https://discord.gg/eh8hKq992Q)
+```
 
 ### 9. `## Related Add-ons`
 
@@ -231,9 +249,11 @@ Always present, verbatim except the GitHub URL. CurseForge and Wago live in Setu
 
 **Format:** one `### 🟢 Pairs With` sub-section, skipped with the whole section when it has no entries. Inside it, one `*` bullet per add-on, alphabetical by add-on name. Escape Markdown characters in author names (`enshadowed\_`).
 
-> ### 🟢 Pairs With
->
-> * oscarucb's [RaidBuffStatus](https://www.curseforge.com/wow/addons/raidbuffstatus)
+```markdown
+### 🟢 Pairs With
+
+* oscarucb's [RaidBuffStatus](https://www.curseforge.com/wow/addons/raidbuffstatus)
+```
 
 ## What Doesn't Belong Here
 
