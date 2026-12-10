@@ -16,4 +16,4 @@ This folder is one of Gogo1951's WoW add-ons. Its guide is Common-Core's `Add-on
 - **English you add or change** is translated into every other locale in the same edit, except where a pass's write scope, or the prompt being run, says otherwise.
 - **Other sessions may be working in this folder** (steps 4–7 and 9–11 run side by side). Ignore changes to files you aren't editing, `.claude/` included; never stop or ask about them. Re-read a file before editing it.
 - **The guide and kit copies are read-only here, and nothing here ever needs to write them** (anything Common-Core's `addon-kits/` holds, anything in the guide). If one needs changing, say what in one line, add it to this step's Guide Feedback, and carry on with the work. Never try to write it, and never stop over it.
-- **No branches and no worktrees.** Commit only when the maintainer asks, or in step 12.
+- **No branches and no worktrees, except step 12's release branch.** Commit only when the maintainer asks, or in step 12.
