@@ -1,6 +1,7 @@
 local ADDON_NAME, ns = ...
 
 -- luacheck: read globals C_Container C_Item C_Timer ChatTypeInfo CHAT_PARTY_GET CHAT_WHISPER_GET CreateFrame
+-- luacheck: read globals CHAT_GUILD_GET CHAT_SAY_GET CHAT_YELL_GET
 -- luacheck: read globals Enum GameTooltip GetUnitName hooksecurefunc InCombatLockdown LibStub NUM_BAG_SLOTS
 -- luacheck: read globals RAID_CLASS_COLORS
 -- luacheck: read globals Settings UIParent UnitClass
