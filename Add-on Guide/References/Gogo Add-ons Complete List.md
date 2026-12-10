@@ -65,14 +65,14 @@ Anything else does not belong here. Where one add-on departs from the Style Guid
 - **GitHub:** <https://github.com/Gogo1951/Come-and-Get-It>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/come-get-it>
 - **Wago:** <https://addons.wago.io/addons/come-and-get-it>
-- **Retired note:** rolled into Tracking Eye, which carries its features now.
+- **Retired note:** rolled into Tracking Eye, which carries its features now. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
 - **Identity note:** "Come & Get It" (with the ampersand) is the correct title everywhere it's displayed. The repo (`Come-and-Get-It`), folder (`ComeAndGetIt`), and slugs keep their release-wired spellings.
 
 ### Connoisseur & Restocker
 - **GitHub:** <https://github.com/Gogo1951/Connoisseur-Restocker>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/connoisseur-restocker>
 - **Wago:** <https://addons.wago.io/addons/connoisseur>
-- **Retired note:** rolled into Good to Go, mostly a rename. Good to Go lists it in `ns.REPLACED_ADDONS` (`Data/Data.lua`) and imports its saved data, and C&R's final release tells players to switch.
+- **Retired note:** rolled into Good to Go, mostly a rename. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
 - **Identity note:** Brand name `Connoisseur & Restocker`; GitHub repo `Connoisseur-Restocker`; packaged folder is `Consumable-Connoisseur`; CurseForge slug is `connoisseur-restocker`; Wago slug is `connoisseur`. The in-Lua identity constant stays `Connoisseur` (see Style Guide → NAMING → canonical in-Lua identity).
 
 ### Control Freak
@@ -112,7 +112,7 @@ Anything else does not belong here. Where one add-on departs from the Style Guid
 - **GitHub:** <https://github.com/Gogo1951/Open-Sesame>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/open-sesame>
 - **Wago:** <https://addons.wago.io/addons/open-sesame>
-- **Retired note:** rolled into GogoLoot, whose Automated Opening carries its auto-opening now.
+- **Retired note:** rolled into GogoLoot, whose Automated Opening carries its auto-opening now. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
 
 ### Play It Forward
 - **GitHub:** <https://github.com/Gogo1951/Play-It-Forward>

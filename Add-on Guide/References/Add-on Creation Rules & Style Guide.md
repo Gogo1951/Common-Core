@@ -61,6 +61,7 @@ Repo-Name/
 │   ├── Menu-Kit.lua                With a mini-map menu, once the button's tooltip has moved — the menu renderer, copied unchanged (MINIMAP MENU)
 │   ├── Chat-Kit.lua                Every print and sent message, copied unchanged (MESSAGES)
 │   ├── Tooltip-Kit.lua             With tooltip lines of its own — the hooks and blocks, copied unchanged (TOOLTIPS)
+│   ├── Handover-Kit.lua            Taking over a retired add-on, or in a retired add-on's final release — copied unchanged (SAVED VARIABLES → Retired Add-ons)
 │   └── Minimap-Menu.lua            With a mini-map menu, once the button's tooltip has moved — what goes in the menu (MINIMAP MENU)
 ├── Includes/
 │   ├── Images/                     The icon and other art
@@ -104,6 +105,7 @@ Live reference: **Tracking Eye** — the folder layout, end to end, mini-map men
 |`Features/Utilities.lua`|Stateless functions used by multiple files: API shims, color accessors, tooltip helpers, parsing, small game-state predicates.|
 |`Features/Chat-Kit.lua`|Every print and sent message, copied unchanged from Common-Core's `addon-kits/Chat-Kit/`; CI checks it byte for byte (MESSAGES).|
 |`Features/Tooltip-Kit.lua`|With tooltip lines of its own. The tooltip hooks and blocks, copied unchanged from Common-Core's `addon-kits/Tooltip-Kit/`; CI checks it byte for byte (TOOLTIPS).|
+|`Features/Handover-Kit.lua`|Taking over a retired add-on, or in a retired add-on's final release. The handover, copied unchanged from Common-Core's `addon-kits/Handover-Kit/`; CI checks it byte for byte (SAVED VARIABLES → Retired Add-ons).|
 |`Features/Announcements.lua`|The add-on's own messages, built on Chat-Kit: an editable message's fill and build functions (MESSAGES → Editable Messages).|
 |`Features/{Feature-Name}.lua`|Self-contained feature module. Owns its logic, timers, caches. Exposes only what other modules need via the namespace.|
 |`Features/Minimap-Button.lua`|Optional. LDB object and button; a rest or a Left-Click on it opens the menu.|
@@ -348,6 +350,15 @@ Live reference: **GogoLoot** — `Features/Core.lua`.
 
 **A remove-after date expires that one migration, never migrations as a class.** Every new data-structure change gets its own fresh 30-day bridge — no shared cutoff ever means "no migrations from here on."
 
+### Retired Add-ons
+
+**An add-on that carries a retired add-on's features takes it over with Handover-Kit,** Common-Core's `addon-kits/Handover-Kit/` (`Features/Handover-Kit.lua`), copied unchanged like every kit. The retired add-on's final release ships the same file. Its calls and its `HANDOVER_*` strings, which ship in every locale of both add-ons, are in the file's header.
+
+- **The new add-on calls `Kit.TakeOver` on the line after `AceDB:New`.** It copies the old saved-variables table into `global.handover[folder]` once, applies it once per account and once per profile (old values win, once), disables the old add-on for every character, and says so in a popup.
+- **The new add-on's TOC lists the old folder in `## OptionalDeps`,** so the old table is loaded before it opens its own.
+- **The final release calls `Kit.PointTo`** and keeps its `## SavedVariables` line and its features. While the new add-on isn't loaded, it shows a popup with the new add-on's link at every login; while it is, it stays silent.
+- **The handover never expires.** It is not a migration (Migration Windows): no `MIGRATION` tag and no removal date, since a player can install the old add-on at any time.
+
 ### Reset
 
 **Canonical rule. Profile reset lives on the Profiles panel and nowhere else:** the General panel carries no reset control, and the Profiles panel adds no separate account-wide reset button. **Reset Profile** is the stock AceDBOptions-3.0 control and resets only the active profile (`ns.db:ResetProfile()`) — what that clears follows from the model, per the table above. Don't hand-roll a profile reset, and don't nil the SavedVariables global directly. Beyond Reset Profile, a panel may carry a **Reset** for any setting that takes real effort to put back by hand — a text input's default, an emote or ability checklist, or an item list's defaults (**Restore defaults**, Build Reference → Item Lists) — and for keys Reset Profile cannot reach. Each is an `execute` on the panel that owns the setting, writes that setting's `ns.DATABASE_DEFAULTS` values back and nothing else, and sets `confirm = true` when it discards more than one value. It is drawn as a Reset row (OPTIONS PANEL → Widget Conventions). Every player-editable text input carries its Reset on its own row; any other is added only when requested, and one already present was requested.
@@ -404,6 +415,7 @@ Features/Core.lua
 Features/Utilities.lua
 Features/Chat-Kit.lua
 Features/Tooltip-Kit.lua
+Features/Handover-Kit.lua
 Features/Announcements.lua
 Features/{Feature-Name}.lua
 Features/Menu-Kit.lua
@@ -430,7 +442,7 @@ Diagnostics/Options-Diagnostics.lua
 Options/Options.lua
 ```
 
-Group headers are single-hash `#` comments; `##` is reserved for metadata fields the client parses, never a section divider. Localization loads first after Includes — AceLocale must register locales before `Data/Data.lua` calls `GetLocale`. `Data/Flavor.lua` opens the Data block because everything after it may read the flavor. The TOC's own flavor folder follows `Data/Data.lua`, and `Data/Default-Settings.lua` closes the block, since its default lists come from that folder. The add-on section is dependency-first throughout: the kits follow `Features/Utilities.lua`, Chat-Kit then Tooltip-Kit (neither needs the other; this is just one order everywhere), with Menu-Kit just before the menu it draws; the Diagnostics panel file loads with the Options block, just before `Options.lua` registers it.
+Group headers are single-hash `#` comments; `##` is reserved for metadata fields the client parses, never a section divider. Localization loads first after Includes — AceLocale must register locales before `Data/Data.lua` calls `GetLocale`. `Data/Flavor.lua` opens the Data block because everything after it may read the flavor. The TOC's own flavor folder follows `Data/Data.lua`, and `Data/Default-Settings.lua` closes the block, since its default lists come from that folder. The add-on section is dependency-first throughout: the kits follow `Features/Utilities.lua`, Chat-Kit, Tooltip-Kit, then Handover-Kit (none needs another; this is just one order everywhere), with Menu-Kit just before the menu it draws; the Diagnostics panel file loads with the Options block, just before `Options.lua` registers it.
 
 **Merged fragments load dependency-first.** When feature options are composed into the General panel as builder fragments rather than registered as their own panels, those files load *before* `Options-General.lua`.
 
