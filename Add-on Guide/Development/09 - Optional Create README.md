@@ -150,7 +150,7 @@ Numbered list, 4-6 steps.
 
 The smaller, non-core things a player is glad to have read after installing, and nothing else. Short, with tables and bullets over paragraphs. Never a repeat of anything a feature block says, never a trivial option (Voice & Tone), and no Options panel list, settings inventory or slash command list (the options' tooltips carry those).
 
-- **`### Mini-map Button`** (whenever the add-on has one) — a one-row table, `Hover or Left-Click | Opens the mini-map menu` (an action button: `Hover | Opens the mini-map menu` and `Left-Click | [its main job]`), plus one line on what the menu holds.
+- **`### Mini-map Button`** (whenever the add-on has one) — a table: `Left-Click, or rest your cursor on it | Opens the mini-map menu`, plus a `Right-Click | [its job]` row when the button keeps one (Style Guide → MINIMAP MENU → Button Clicks), plus one line on what the menu holds.
 - **A game setting the add-on changes and leaves changed** (a lasting CVar write) — always disclosed here, so then the section is never skipped (Style Guide → WRITING USER CVARS). A setting muted for a moment and put back gets no line.
 - Beyond those, **at most two** sub-sections worth a player's time: a why-it-works-this-way story (Control Freak's "Every Alert Works the Same Way"), or a `### Good to Know` list of small non-core features and class-specific callouts, in the feature bullet format, five at most.
 
