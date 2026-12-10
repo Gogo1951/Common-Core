@@ -65,7 +65,7 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 
 Outside its copy boxes a report is this and nothing more: the summary or verdict and the skim list, 15 lines at most together, then one sentence per item above its box. No severity, area or dependency fields, and no command output unless a check failed.
 
-**Every report that lists issues or feature prompts opens with a skim list**, right after its opening summary or verdict, whatever the pass's own report format says next: one line per item, its `Issue N` or `Feature N` and a few plain words, in up to three groups in this order, each left out when empty.
+**Every report that lists issues or feature prompts opens with a skim list**, right after its opening summary or verdict, whatever the pass's own report format says next: one line per item, its `Issue N`, `Feature N` or `Ticket N` and a few plain words, in up to three groups in this order, each left out when empty.
 
 1. **Defects in Code** — something is broken, and the fix restores what was meant.
 2. **Improvements to Code** — less memory, better performance or easier upkeep, with nothing a player sees.
@@ -87,7 +87,7 @@ Each issue's fix prompt follows its description in its own fenced `markdown` cop
 
 ## Batch apply
 
-When a report contains at least one fix or feature prompt (`Issue N` or `Feature N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
+When a report contains at least one fix or feature prompt (`Issue N`, `Feature N` or `Ticket N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
 
 ```markdown
 Batch: run each prompt below by itself, in the order given. After each one, run stylua, luac, luacheck and the offline tests when the add-on has them, and make sure it's clean before moving on to the next. If one fails, stop and tell me which and why. Give me one line per prompt, then say they're done, that none of it has been tried in game, and give me the Copy to Other Flavors command (Pass Preamble in Common-Core's Add-on Guide).
