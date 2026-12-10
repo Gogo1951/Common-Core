@@ -12,7 +12,7 @@ The first review of the cycle: how the add-on looks and reads to a player, and w
 
 ## Workflow: six phases (0–5)
 
-**Every phase runs in full, every time:** phase 2's research, every window drawn, a mock chat box or other simulator, a picker for each class or game version, and the **Try this** lists.
+**Every phase runs in full, every time:** phase 2's research, every window drawn, a mock chat box or other simulator, a picker for each class or game version, and the **Try this** lists. A rerun the maintainer calls a sanity check covers only what changed since the last run's wireframe. It skips phase 2, and it draws only when it finds a change.
 
 0. **Permissions.** Follow the preamble. Drawing and publishing the wireframe is this pass's job, already approved: never ask in chat whether to draw, publish or republish it.
 
