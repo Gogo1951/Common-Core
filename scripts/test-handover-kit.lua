@@ -268,6 +268,31 @@ check(
 	"popup B's text"
 )
 
+-- 6. An unnamed login: db.keys.char is the client's placeholder; charKey names the real profile key.
+loaded["Open-Sesame"] = false
+OpenSesameDB = nil
+savedGlobal.handover["Open-Sesame"] = {
+	copy = { profileKeys = { ["Main - Realm"] = "Shared" }, profiles = { Shared = { speedy = false } } },
+	account = true,
+}
+character = "Unknown"
+profileCalls = {}
+kit = Login("GogoLoot", NEW_L)
+kit.TakeOver({
+	folder = "Open-Sesame",
+	title = "Open Sesame",
+	savedVariables = "OpenSesameDB",
+	db = OpenDatabase("Main - Realm"),
+	defaults = OLD_DEFAULTS,
+	charKey = "Main - Realm",
+	applyProfile = function(data, oldProfileName)
+		profileCalls[#profileCalls + 1] = { data = data, name = oldProfileName }
+	end,
+})
+check(#profileCalls == 1 and profileCalls[1].name == "Shared", "charKey reads the real profileKeys entry")
+check(profileCalls[1].data.profiles.Shared.speedy == false, "charKey's old profile value reaches applyProfile")
+character = "Main"
+
 --------------------------------------------------------------------------------
 -- Old Add-on Side
 --------------------------------------------------------------------------------
