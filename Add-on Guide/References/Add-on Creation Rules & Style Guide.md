@@ -51,7 +51,7 @@ Repo-Name/
 │   ├── Data.lua
 │   ├── Default-Settings.lua
 │   └── {Game}/{Table-Name}-{Game}.lua  Optional as a set — one folder per flavor; see DATA → Flavor Folders
-├── Diagnostics/                    Diagnostic Tools, copied whole — see DIAGNOSTIC TOOLS
+├── Diagnostics/                    Diagnostic Tools: Diagnostics-Kit plus the add-on's manifests — see DIAGNOSTIC TOOLS
 ├── Features/
 │   ├── Core.lua
 │   ├── Utilities.lua
@@ -111,7 +111,8 @@ Live reference: **Tracking Eye** — the folder layout, end to end, mini-map men
 |`Features/Minimap-Button.lua`|Optional. LDB object and button; a rest or a Left-Click on it opens the menu.|
 |`Features/Menu-Kit.lua`|With the button. The menu renderer, copied unchanged from Common-Core's `addon-kits/Menu-Kit/`; CI checks it byte for byte (MINIMAP MENU).|
 |`Features/Minimap-Menu.lua`|With the button. What goes in the menu: its feature blocks, flyouts and Options row.|
-|`Diagnostics/`|The Diagnostic Tools framework and panel, with the add-on's own manifests and context probe in `Manifests.lua` — see DIAGNOSTIC TOOLS. Self-contained English strings. No gameplay logic.|
+|`Diagnostics/Diagnostics-Kit.lua`|The Diagnostic Tools framework and panel, copied unchanged from Common-Core's `addon-kits/Diagnostics-Kit/`, first in the TOC's Diagnostics group; CI checks it byte for byte (DIAGNOSTIC TOOLS).|
+|`Diagnostics/Manifests.lua`|The add-on's own manifests and context probe, read by Diagnostics-Kit. A feature's probe or Message Length report may sit in its own `Manifests-{Feature}.lua` or `Message-Length-{Feature}.lua` beside it. Self-contained English strings. No gameplay logic.|
 |`Options/Options-Kit.lua`|Once the add-on is on Options-Kit. The shared options pieces, copied unchanged from Common-Core's `addon-kits/Options-Kit/`, first in the TOC's Options group; CI checks it byte for byte.|
 |`Options/Options.lua`|AceConfig registration, Blizzard panel wiring, panel navigation, slash commands. Nothing else.|
 |`Options/Options-Utilities.lua`|Shared options infrastructure: widget helpers, shared list builders, custom AceGUI widgets, item-cache warming.|
@@ -424,14 +425,8 @@ Features/Minimap-Menu.lua
 Features/Minimap-Button.lua
 
 # Diagnostics
-Diagnostics/Diagnostics-Core.lua
+Diagnostics/Diagnostics-Kit.lua
 Diagnostics/Manifests.lua
-Diagnostics/Event-Log.lua
-Diagnostics/Code-Reports.lua
-Diagnostics/Settings-Reports.lua
-Diagnostics/Validate-Data.lua
-Diagnostics/Localization-Reports.lua
-Diagnostics/Report-Runner.lua
 
 # Options
 Options/Options-Utilities.lua
@@ -439,11 +434,10 @@ Options/Options-General.lua
 Options/Options-{Feature-Name}.lua
 Options/Options-Profiles.lua
 Options/Options-Feedback-Support.lua
-Diagnostics/Options-Diagnostics.lua
 Options/Options.lua
 ```
 
-Group headers are single-hash `#` comments; `##` is reserved for metadata fields the client parses, never a section divider. Localization loads first after Includes — AceLocale must register locales before `Data/Data.lua` calls `GetLocale`. `Data/Flavor.lua` opens the Data block because everything after it may read the flavor. The TOC's own flavor folder follows `Data/Data.lua`, and `Data/Default-Settings.lua` closes the block, since its default lists come from that folder. The add-on section is dependency-first throughout: the kits follow `Features/Utilities.lua`, Chat-Kit, Tooltip-Kit, then Handover-Kit (none needs another; this is just one order everywhere), with Menu-Kit just before the menu it draws; the Diagnostics panel file loads with the Options block, just before `Options.lua` registers it.
+Group headers are single-hash `#` comments; `##` is reserved for metadata fields the client parses, never a section divider. Localization loads first after Includes — AceLocale must register locales before `Data/Data.lua` calls `GetLocale`. `Data/Flavor.lua` opens the Data block because everything after it may read the flavor. The TOC's own flavor folder follows `Data/Data.lua`, and `Data/Default-Settings.lua` closes the block, since its default lists come from that folder. The add-on section is dependency-first throughout: the kits follow `Features/Utilities.lua`, Chat-Kit, Tooltip-Kit, then Handover-Kit (none needs another; this is just one order everywhere), with Menu-Kit just before the menu it draws. Diagnostics-Kit opens the Diagnostics block, ahead of the add-on's manifests, and `Options.lua` registers its panel.
 
 **Merged fragments load dependency-first.** When feature options are composed into the General panel as builder fragments rather than registered as their own panels, those files load *before* `Options-General.lua`.
 
@@ -1543,7 +1537,7 @@ The stock table already carries the profile picker, **Copy From**, **Delete a Pr
 
 ## DIAGNOSTIC TOOLS
 
-A standard `Options > [Add-on Name] > Diagnostic Tools` panel **ships in every add-on**. The framework — the runner, the panel, the event buffer, every builder — is copied from Magic Eraser, re-authoring only what Live Reference below lists. What changes per add-on is the *contents* of the manifests the framework reads, scoped strictly to the add-on's real surface:
+A standard `Options > [Add-on Name] > Diagnostic Tools` panel **ships in every add-on**. The framework — the runner, the panel, the event buffer, every shared report — is Diagnostics-Kit (Kit below), the same file in every add-on. What changes per add-on is the *contents* of the manifests the kit reads, scoped strictly to the add-on's real surface:
 
 - **Events** — driven off `ns.EVENT_NAMES`, so the diagnostic set can never drift from what the add-on registers. Events a shared kit registers on its own frame are the kit's and stay out of it.
 - **API calls** — every API COMPATIBILITY routes — called directly as a namespaced API, or reached through a guard or an `ns` accessor — gets a row in `ns.DIAGNOSTIC_API_CHECKS`, plus the load-bearing APIs the core loop depends on. Incidental globals (`print`, `UnitClass`) don't get rows, and an add-on never probes an API it doesn't use. Tests are existence or shape checks only.
@@ -1554,33 +1548,36 @@ A standard `Options > [Add-on Name] > Diagnostic Tools` panel **ships in every a
 
 These are environment probes and state capture for defect reports, not tests; logic tests live in `Tests/` (LUA 5.1 → Offline Tests).
 
-Report sections, Event Log and Validate Data: `References/Style Guide - Build Reference.md` → DIAGNOSTIC TOOLS.
+Report sections, Event Log and Validate Data: `References/Style Guide - Build Reference.md` → DIAGNOSTIC TOOLS. The kit's manifest tables and its calls: `References/Diagnostics-Kit.md`.
 
 ### Layout
 
-Five tabs (`childGroups = "tab"`) sit under the warning and the enable toggle, four where the add-on ships no data files (Live Reference):
+Five tabs (`childGroups = "tab"`) sit under the warning and the enable toggle, four where the add-on ships no data files:
 
-- **Run Tests** holds the live tools, none of which is a report: the Event Log, the Taint Log, an **In-Game Tools** box and an **External Tools** box, each a titled inline group, plus any live tool of the add-on's own (a watch it starts and stops), as a titled box between the Event Log and the Taint Log.
-- **Settings** holds the add-on's context probes, Saved Variables, Display Context where it applies, and Other Add-ons. **Code** holds Event Registration, API Endpoints and Library Versions, plus any code-health report of the add-on's own, built in its manifests (Good to Go's Options Tables). **Data** holds one Validate Data report per data file. **Localization** holds Locale Context, Game Names and, where the add-on sends chat or writes macros, Message Length (Build Reference → DIAGNOSTIC TOOLS → Localization Tab). Each of these tabs has a **Run All** and one row per report, with the report's name and last state on the left, what it covers in silver beneath, and its button on the right. Each has **one** output box showing whatever ran last on that tab: the Report Header once, then a `---- [Report Title] ----` block per report with each report's own header stripped. The copy line is the only text beneath the box: no tab adds a hint or legend under it, the Data tab included.
+- **Run Tests** holds the live tools, none of which is a report: the Event Log, the Taint Log, an **In-Game Tools** box and an **External Tools** box, each a titled inline group, plus any live tool of the add-on's own (a watch it starts and stops, `ns.DIAGNOSTIC_LIVE_TOOLS`), as a titled box between the Event Log and the Taint Log.
+- **Settings** holds the add-on's context probes and Display Context where it applies, then Saved Variables and Other Add-ons. **Code** holds Event Registration, API Endpoints, Options Tables (AceConfig's validator over every options panel), any code-health report of the add-on's own, and Library Versions. **Data** holds one Validate Data report per data file. **Localization** holds Locale Context, Game Names and, where the add-on sends chat or writes macros, Message Length (Build Reference → DIAGNOSTIC TOOLS → Localization Tab). Each of these tabs has a **Run All** and one row per report, with the report's name and last state on the left, what it covers in silver beneath, and its button on the right. Each has **one** output box showing whatever ran last on that tab: the Report Header once, then a `---- [Report Title] ----` block per report with each report's own header stripped. The copy line is the only text beneath the box: no tab adds a hint or legend under it, the Data tab included.
 
-Reports and tabs come from two manifests, `ns.DIAGNOSTIC_REPORTS` and `ns.DIAGNOSTIC_SECTIONS`, so a new report is a manifest row, not panel code. The runner runs one report at a time, a frame apart, and one run at a time. It disables every run button while a run is going, and **Stop** keeps what finished. A report that throws is written into the box as an error, and the run goes on. Run All is the bulk path; there is no combined all-tabs report.
+The kit builds the tabs from its own reports and the add-on's `ns.DIAGNOSTIC_REPORTS_OWN`, so a new report is a manifest row, not panel code. The runner runs one report at a time, a frame apart, and one run at a time. It disables every run button while a run is going, and **Stop** keeps what finished. A report that throws is written into the box as an error, and the run goes on. Run All is the bulk path; there is no combined all-tabs report.
 
 Rows sit label-left, controls-right, each in an unnamed inline group. A tab's pane is 60px narrower than a plain panel, and a titled box takes another 20px, so rows spend `ns.OPTIONS_ROW_WIDTH` less those insets, with slack.
 
-### Live Reference
+### Kit
 
-Copy Magic Eraser's `Diagnostics/` folder whole. Re-author only what describes this add-on: every manifest table and every builder that reads its features or frames, wherever it lives (`Manifests.lua`, the Settings tab's report list in `Report-Runner.lua`, the event-filter tables and `ns:SuppressUncorrelatedMessage` in `Event-Log.lua`, Display Context in `Settings-Reports.lua`), plus Run Tests' own live tools and the probe's strings in `Diagnostics-Core.lua`. Saved Variables reads the table name from `ns.SAVED_VARIABLES_NAME` in `Data/Data.lua`. Magic Eraser's probes are **Eraser Context** and **Merchant & Bank Context**, and its Display Context reads the mini-map button; replace them with the state behind this add-on's own "nothing happens" reports.
+**Every add-on's framework is Diagnostics-Kit**, Common-Core's `addon-kits/Diagnostics-Kit/` (`Diagnostics/Diagnostics-Kit.lua`). Like every kit, it's copied in unchanged and never edited in a copy, and CI's **Shared kits match Common-Core** check compares it byte for byte. Its spec, `References/Diagnostics-Kit.md`, lists what it reads and how an add-on still on a copied framework moves onto it. No add-on is the reference: the kit is.
 
-An add-on with no data files leaves out `Validate-Data.lua`, its TOC line and the Data tab's row in `ns.DIAGNOSTIC_SECTIONS`. Magic Eraser sends no chat, so it has no Message Length report: an add-on that sends chat or writes macros takes Pretty Wide Quest Log's (`ns:BuildMessageLengthReport` in `Localization-Reports.lua`, the `messages` row in `Report-Runner.lua`, and `MESSAGES_TITLE` / `MESSAGES_DESCRIPTION` in `Diagnostics-Core.lua`) and re-authors it. An add-on with several features may build one Message Length report per feature in its own `Message-Length-<Feature>.lua`, each reading `ns.DiagnosticShownText`, which `Localization-Reports.lua` exports as `ns.DiagnosticShownText = ShownText`. An add-on not yet on Options-Kit has `Options-Diagnostics.lua` use its own `ns.OptionsDesc` and `ns.OptionsSpacer` in place of `Kit.Desc` and `Kit.Spacer`; nothing else in that file differs. The folder needs nothing from the rest of the add-on: `Diagnostics-Core.lua` defines every helper the folder reads (item stats, tooltip lines, comma-formatted numbers), under names of its own so they never collide with the add-on's.
+The add-on writes only what describes it, in `Diagnostics/Manifests.lua` and any `Manifests-{Feature}.lua` or `Message-Length-{Feature}.lua` beside it:
+- its reports by tab (context probes and Display Context, code-health reports, Message Length)
+- the API, data, name-lookup and event-filter manifests
+- the Event Log's examples line
+- any live tool
 
-- [Magic-Eraser/Diagnostics](https://github.com/Gogo1951/Magic-Eraser/tree/main/Diagnostics)
-- [Pretty-Wide-Quest-Log/Diagnostics/Localization-Reports.lua](https://github.com/Gogo1951/Pretty-Wide-Quest-Log/blob/main/Diagnostics/Localization-Reports.lua) (Message Length only)
+Saved Variables reads the table name from `ns.SAVED_VARIABLES_NAME` in `Data/Data.lua`. A context probe reports the state behind this add-on's own "nothing happens" reports. An add-on with no data files leaves `ns.DIAGNOSTIC_DATA_SOURCES` empty and gets no Data tab. An add-on that sends chat or writes macros adds a Message Length report per Build Reference → Localization Tab. The kit needs nothing from the rest of the add-on beyond the names its spec lists. Its helpers (tooltip lines, comma-formatted numbers, shown text, the secret-value check) are under `ns` names of its own, so they never collide with the add-on's.
 
 ### Strings (Not Localized)
 
 Diagnostics strings stay in the diagnostics files as plain English — developer-facing troubleshooting text is never added to `Locales/` or translated. Define them once in `ns.DiagnosticsStrings`. The one localized string diagnostics reads is `ns.L["ADDON_TITLE"]`.
 
-**The panel's copy is Magic Eraser's, word for word**: the warning, the enable toggle, every tab intro, every shared report's title and description, and the copy line. Only the probes' strings and any line that describes this add-on rather than the panel are re-authored. For example:
+**The panel's copy is the kit's**: the warning, the enable toggle, every tab intro, every shared report's title and description, and the copy line. The add-on writes only its own reports' titles and descriptions, inline in their manifest rows, plus its live tools' strings. For example:
 
 ```lua
 WARNING = "These tools help diagnose problems and are meant for developers. They won't change how the add-on works, but their output includes technical details about your client and installed add-ons. Leave this off unless you're troubleshooting with someone.",
@@ -1588,7 +1585,7 @@ ENABLE = "Enable Diagnostic Tools",
 COPY_HINT = "Click in the box, press Ctrl+A to select it all, then Ctrl+C to copy.",
 ```
 
-Live reference: **Magic Eraser** — the `ns.DiagnosticsStrings` table in [`Diagnostics/Diagnostics-Core.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Diagnostics/Diagnostics-Core.lua).
+Built: the `ns.DiagnosticsStrings` table in Diagnostics-Kit's [`Diagnostics/Diagnostics-Kit.lua`](https://github.com/Gogo1951/Common-Core/blob/main/addon-kits/Diagnostics-Kit/Diagnostics/Diagnostics-Kit.lua).
 
 ### Enable Gate
 
@@ -1665,7 +1662,7 @@ AceGUI-3.0 loads through its `.xml`. The last two lines ship only with a mini-ma
 **Every add-on is built on [Common-Core](https://github.com/Gogo1951/Common-Core), which holds the shared CI and release logic for all Gogo add-ons; its README is the source of truth wherever this section and it differ.** Nothing in it ships to players. Its `.github/workflows/package.yml` and `ci.yml` are reusable workflows: add-ons call them and never copy their logic.
 
 - **Shared files.** `addon-files/` holds the files every add-on carries an exact copy of: `.github/workflows/package.yml` and `.github/workflows/ci.yml` (thin callers), `.gitignore` and `.gitattributes`. `scripts/sync-addon-files.sh <add-on folder>` copies them in, and CI fails an add-on whose copy differs. They change only in Common-Core, then get synced to every add-on: never edit one inside an add-on.
-- **Shared kits.** `addon-kits/<Kit>/` holds code an add-on adopts whole: `Options-Kit` (OPTIONS PANEL), `Menu-Kit` (MINIMAP MENU), `Chat-Kit` (MESSAGES), `Tooltip-Kit` (TOOLTIPS) and `Handover-Kit` (SAVED VARIABLES → Retired Add-ons). A kit's folders mirror the add-on's own paths. `scripts/sync-addon-kits.sh --adopt <Kit> <add-on folder>` copies one in the first time; a plain run refreshes every kit each add-on has adopted. An add-on holding any of a kit's files has adopted it, and CI fails it if any of them differs. They change only in Common-Core.
+- **Shared kits.** `addon-kits/<Kit>/` holds code an add-on adopts whole: `Options-Kit` (OPTIONS PANEL), `Menu-Kit` (MINIMAP MENU), `Chat-Kit` (MESSAGES), `Tooltip-Kit` (TOOLTIPS), `Handover-Kit` (SAVED VARIABLES → Retired Add-ons) and `Diagnostics-Kit` (DIAGNOSTIC TOOLS). A kit's folders mirror the add-on's own paths. `scripts/sync-addon-kits.sh --adopt <Kit> <add-on folder>` copies one in the first time; a plain run refreshes every kit each add-on has adopted. An add-on holding any of a kit's files has adopted it, and CI fails it if any of them differs. They change only in Common-Core.
 - **Per add-on, written by hand:** `.pkgmeta`, `.luacheckrc`, the TOCs, `LICENSE` and the README files.
 
 ### What CI Enforces
