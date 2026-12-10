@@ -16,7 +16,7 @@
 
 Run first, every time until the date above. Earlier passes cut real documentation; put it back:
 
-1. `git log --since=2026-11-20 -p` plus `git diff` over `README-Technical.md` and every Lua file outside `Includes/` finds every removed or shortened comment and every removed doc line, this release's uncommitted work included.
+1. `git log --since=2026-11-20 -p` plus `git diff` over `README-Technical.md` and every Lua file outside `Includes/`, the shared kit copies (anything Common-Core's `addon-kits/` holds) and the copied Diagnostics framework (only `Diagnostics/Manifests.lua` and the add-on's own parts count) finds every removed or shortened comment and every removed doc line, this release's uncommitted work included.
 2. **Comments.** Each removed or shortened comment that explains why (a trap, a coupling, a constraint, a design reason, a maintainer's choice) and still matches today's code goes back at that code as it was. Comments only, never code.
 3. **The doc.** Take the longest `README-Technical.md` from that window as the starting point for the update below, keeping every section, Pitfall and line that still holds against today's code.
 4. **Verify.** `stylua --syntax lua51`, `luac -p` and luacheck on every touched Lua file, and each file's code unchanged: the `luac5.1 -l -l -p` listing of its `luac5.1 -s` output (written to `${TMPDIR:-/tmp}`, never the add-on folder) is identical before and after once `<?:N,M>` line pairs and `0x…` addresses are masked (`sed -E 's/<\?:[0-9]+,[0-9]+>/<?>/; s/0x[0-9a-f]+/0x/g'`).
