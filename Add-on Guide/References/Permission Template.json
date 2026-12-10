@@ -37,10 +37,10 @@
       "ArtifactCheck",
       "mcp__claude-artifacts",
       "mcp__Claude_Browser",
+      "mcp__ccd_session",
       "WebFetch(domain:github-production-user-asset-6210df.s3.amazonaws.com)"
     ],
     "deny": [
-      "mcp__ccd_session",
       "Edit(~/Common-Core/**)",
       "Write(~/Common-Core/**)",
       "Edit(//Applications/World of Warcraft/**/WTF/**)",
