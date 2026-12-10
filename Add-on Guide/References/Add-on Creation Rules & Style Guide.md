@@ -357,6 +357,7 @@ Live reference: **GogoLoot** — `Features/Core.lua`.
 - **The new add-on calls `Kit.TakeOver` on the line after `PruneOtherClientCharacters()`.** It copies the old saved-variables table into `global.handover[folder]` once, applies it once per account and once per profile (old values win, once), disables the old add-on for every character, and says so in a popup.
 - **The new add-on's TOC lists the old folder in `## OptionalDeps`,** so the old table is loaded before it opens its own.
 - **The final release calls `Kit.PointTo`** and keeps its `## SavedVariables` line and its features. While the new add-on isn't loaded, it shows a popup with the new add-on's link at every login; while it is, it stays silent.
+- **The final release's `.pkgmeta` adds `required-dependencies:`** with the new add-on's CurseForge slug from the master list, so CurseForge installs it alongside.
 - **The handover never expires.** It is not a migration (Migration Windows): no `MIGRATION` tag and no removal date, since a player can install the old add-on at any time.
 
 ### Reset
@@ -1650,7 +1651,7 @@ AceGUI-3.0 loads through its `.xml`. The last two lines ship only with a mini-ma
 
 ### .pkgmeta
 
-**Start from [Thanks-for-the-Buff/.pkgmeta](https://github.com/Gogo1951/Thanks-for-the-Buff/blob/main/.pkgmeta):** set `package-as` and make the externals mirror the TOC Includes block exactly, capability libraries included — a mini-map add-on copies its two externals from [Magic-Eraser/.pkgmeta](https://github.com/Gogo1951/Magic-Eraser/blob/main/.pkgmeta). Everything else is copied verbatim.
+**Start from [Thanks-for-the-Buff/.pkgmeta](https://github.com/Gogo1951/Thanks-for-the-Buff/blob/main/.pkgmeta):** set `package-as` and make the externals mirror the TOC Includes block exactly, capability libraries included — a mini-map add-on copies its two externals from [Magic-Eraser/.pkgmeta](https://github.com/Gogo1951/Magic-Eraser/blob/main/.pkgmeta). Everything else is copied verbatim, except a retired add-on's final release, which adds `required-dependencies` (SAVED VARIABLES → Retired Add-ons).
 
 - `package-as` is the **installed folder name** inside the published zip — the master list's Folder column and the Lua `ADDON_NAME` vararg. It is not the repo name and not the CurseForge slug.
 - `enable-nolib-creation: no` and no `enable-toc-creation`: every add-on ships its libraries in-tree, and the flavor TOCs are hand-written and ship as-is.
