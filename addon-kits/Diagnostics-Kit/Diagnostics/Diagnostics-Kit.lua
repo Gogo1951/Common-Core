@@ -1032,12 +1032,31 @@ do
 	end
 
 	--[[
-	    The spell, area, map and map art kinds' reads get API Endpoints rows only
-	    when a manifest source uses that kind, so an add-on never probes an API it
-	    doesn't use. A read two kinds share gets one row.
+	    Each kind's own reads get API Endpoints rows only when a manifest source
+	    uses that kind, so an add-on never probes an API it doesn't use. A read two
+	    kinds share gets one row. Both halves of a modern/legacy pair get a row.
 	]]
 	local KIND_API_CHECKS = {
 		-- { kind, namespace or nil for a global, function }
+		{ "item", "C_Item", "GetItemInfo" },
+		{ "item", "C_Item", "GetItemInfoInstant" },
+		{ "item", "C_Item", "DoesItemExistByID" },
+		{ "item", "C_Item", "RequestLoadItemDataByID" },
+		{ "item", "C_Item", "GetItemSpell" },
+		{ "item", "C_Item", "GetDetailedItemLevelInfo" },
+		{ "item", "C_Item", "GetItemClassInfo" },
+		{ "item", "C_Item", "GetItemSubClassInfo" },
+		{ "item", "C_Item", "GetItemStats" },
+		{ "item", nil, "GetItemStats" },
+		{ "item", "C_Spell", "GetSpellDescription" },
+		{ "item", "C_Spell", "RequestLoadSpellData" },
+		{ "item", "C_Spell", "IsSpellDataCached" },
+		{ "quest", "C_QuestLog", "GetTitleForQuestID" },
+		{ "quest", "C_QuestLog", "GetQuestInfo" },
+		{ "quest", "C_QuestLog", "RequestLoadQuestByID" },
+		{ "spell", "C_Spell", "GetSpellDescription" },
+		{ "spell", "C_Spell", "RequestLoadSpellData" },
+		{ "spell", "C_Spell", "IsSpellDataCached" },
 		{ "spell", "C_Spell", "DoesSpellExist" },
 		{ "spell", "C_Spell", "GetSpellName" },
 		{ "spell", nil, "IsPlayerSpell" },
@@ -1060,6 +1079,9 @@ do
 		for _, check in ipairs(readerApiChecks) do
 			checks[#checks + 1] = check
 		end
+		-- The tooltip reader's getters; where either is missing, the scan tooltip reads instead.
+		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetItemByID")
+		checks[#checks + 1] = ApiCheck("C_TooltipInfo", "GetSpellByID")
 		local kindsUsed = {}
 		for _, entry in ipairs(sources) do
 			for _, source in ipairs(entry.sources) do
