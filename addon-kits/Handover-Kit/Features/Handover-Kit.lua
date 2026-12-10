@@ -10,8 +10,9 @@ local ADDON_NAME, ns = ...
     the old add-on's final release points players to the new one.
 
     Copied unchanged from Common-Core's addon-kits/Handover-Kit/ into
-    Features/Handover-Kit.lua, after Tooltip-Kit in the TOC, and checked
-    byte for byte by CI. Never edit a copy: change Common-Core's and
+    Features/Handover-Kit.lua, after Tooltip-Kit in the TOC (or after
+    Features/Utilities.lua in an add-on without it), and checked byte for
+    byte by CI. Never edit a copy: change Common-Core's and
     sync it (Common-Core/scripts/sync-addon-kits.sh).
 
     The kit knows nothing about the add-on. It reads only ns.L (ADDON_TITLE and
