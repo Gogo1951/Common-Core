@@ -1057,7 +1057,6 @@ Drawn: `References/Design System/Mini-map Menus.html`, every row kind and patter
 - **Hiding a row never changes its saved value.** A hidden switch keeps working as set.
 - **A whole feature can hide.** Tracking Eye drops the Target Tracking block on a character with no ability a hunt can cast.
 - **The add-on's own state may hide rows.** A feature switched off hides its settings, as the options panel does.
-- **Long pickers stay in options.** A choice of more than a handful of values (Tracking Eye's 17 Cycle Speeds) is a dropdown, not a menu.
 - **Set-and-forget features get a compact row, not a block.** Tracking Eye's Free Placement Mode and Come & Get It aren't changed mid-session, so each is one On/Off row in the More Features flyout (Features Mirror, below). A feature's sub-menu may carry any of its settings the maintainer wants players to tune from the menu; the options panel still carries all of them.
 
 ### Button Clicks
