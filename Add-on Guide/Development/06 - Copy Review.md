@@ -1,6 +1,6 @@
 # WoW Add-on Copy Review (enUS Only, Editing, 5-Phase)
 
-**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Copy Review`. Write scope: **`Locales/enUS.lua` and code references to renamed keys.** No other locale file is touched; `Development/07 - Localization Review.md` translates them next.
+**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `the Copy Review`. Write scope: **`Locales/enUS.lua`, code references to renamed keys, and offline test expectations that quote an English value this pass changed.** No other locale file is touched; `Development/07 - Localization Review.md` translates them next.
 
 Polish the English. `enUS.lua` is the source every other locale is translated from, so it gets right first, and the report carries a before-and-after table of every English string this pass changed.
 
