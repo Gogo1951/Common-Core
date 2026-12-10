@@ -27,7 +27,7 @@ Bring every other locale into line with `enUS.lua`, which `Development/06 - Copy
     - **Everything is translated** — no renamed key whose English changed kept the old key's value, and no value equals `enUS` except as When a value may stay English allows or a game-name flag exempts.
     - **Placeholder match** — count and type per key against `enUS`, in the same order unless numbered (`%2$s`, which translators use to reorder words), where each number must point at an `enUS` placeholder of the same type (a mismatch crashes at runtime — highest-value check).
     - **Message languages** — every `Data.MESSAGE_LANGUAGES` row has the same defaults as the `enUS` row, each holding the same `{tokens}`.
-    - **Rendering** — no em-dashes or curly quotes in any locale's values, per Style Guide → TONE AND COPY → In-Game Rendering Rules.
+    - **Rendering** — no em-dashes or curly quotes in any locale's values (Style Guide → TONE AND COPY → In-Game Rendering Rules), and no colon in a sentence where the enUS value has none, a leading `%s:` and the CJK `：` included (TONE AND COPY → Voice); labels are exempt.
     - **Parse** — every touched file still parses and registers the correct locale code.
     If anything fails, fix it before finishing.
 
