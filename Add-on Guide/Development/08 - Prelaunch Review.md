@@ -68,7 +68,7 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 - `enUS.lua` is complete: every key referenced in code is defined, every defined key is referenced except `ADDON_SHORT_NAME` (Style Guide → LOCALIZATION).
 - **Format placeholders match enUS in count and type in every locale, in the same order unless numbered (`%2$s`), where each number must point at an enUS placeholder of the same type** — a `%s`/`%d` mismatch crashes at runtime.
 - An `enUS.lua` key missing from a locale is a finding (players see English); orphans are harmless, one-line count per file.
-- No locale value is itself the name of a spell, item, skill, zone, class or Blizzard UI label (Style Guide → GAME NAMES). One that does is a finding: the name must come from the client by ID.
+- No locale value is itself the name of a spell, item, skill, zone, class or Blizzard UI label (Style Guide → GAME NAMES). One that does is a finding: the name must come from the client by ID. Match strings that GAME NAMES → Prefer IDs over names allows are not.
 
 **Documentation:**
 - The **Feedback & Support** panel's URLs (`ns.LINKS`) — Discord, CurseForge, Wago, GitHub, in that order (see Style Guide → OPTIONS PANEL → Feedback & Support Panel) — are all present and match the add-on's master-list row, and the Help [Add-on Name] Level Up paragraphs above them and the copy caption below them are the mandated copy with the correct Full Name.

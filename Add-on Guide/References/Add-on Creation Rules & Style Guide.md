@@ -728,7 +728,7 @@ A spell, a skill line, an item, an aura, a zone and a faction are separate recor
 
 All three clients ship every call in the table (wow-ui-source's API documentation on the `classic_era`, `classic_anniversary` and `forever` branches).
 
-- **Prefer IDs over names when the client gives you IDs.** A name match is a fallback for APIs that return only names (Era's `GetSkillLineInfo`, pet food types, zone text). When an API returns an ID, compare the ID and never look at the name.
+- **Prefer IDs over names when the client gives you IDs.** A name match is a fallback for APIs that return only names (Era's `GetSkillLineInfo`, pet food types, zone text). When an API returns an ID, compare the ID and never look at the name. When code matches text the client prints and the source record can't be established (the two candidate records differ in some locale), the locale may hold the client's names as match strings, one per candidate, semicolon-separated, with a comment saying so. That is not a finding.
 - **Locale files hold only our own words:** option labels, tips, messages, and concepts that aren't one game record ("Bread", "Water", "Arrows"). A value that is itself the name of a spell, item, skill, zone, class or Blizzard UI label doesn't belong in `Locales/`; prose that mentions one is our own words.
 - **The IDs live in the flavor folders** (DATA → Flavor Folders), usually `Data/{Game}/Game-IDs-{Game}.lua`, even an ID that is the same on every client, such as a skill line. Class tokens aren't IDs; they stay code constants. Name each constant after its record kind: `FIRST_AID_SKILL_LINE_ID`, never `FIRST_AID_ID`.
 - **A name in a data row or a trailing comment is an English label for maintainers.** Code never shows it or matches against it.
