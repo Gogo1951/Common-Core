@@ -820,7 +820,7 @@ All cross-player chat goes through Chat-Kit, so the marker, name and separator a
 
 ### Editable Messages
 
-**A message sent straight to one player is the player's to word.** A whisper gets a box the player types in, a default they can Reset to, and the add-on sends whatever is saved. It stays fixed text only when its body is data the add-on assembles, such as links packed across several messages, which no template can hold.
+**A message sent straight to one player, or an announce macro's body, is the player's to word.** A whisper gets a box the player types in, a default they can Reset to, and the add-on sends whatever is saved. It stays fixed text only when its body is data the add-on assembles, such as links packed across several messages, which no template can hold.
 
 - **The wire format doesn't change.** It is still `{rtN} Message // Short Name`. The marker and sign-off are added to whatever the player typed and are never part of the saved text, so they can't be deleted.
 - **Tokens are `{word}` placeholders**, replaced with `gsub`, never format codes, so a player can't crash the send with a stray `%`. An add-on fills only the tokens it lists on the panel. `{name}` is always the recipient's short name (`Ambiguate(name, "short")`); a spell or item token becomes its link.
@@ -840,9 +840,9 @@ All cross-player chat goes through Chat-Kit, so the marker, name and separator a
 1. **Send Messages In**: a label row (Build Reference → Label-Beside-Control Rows) with a `select` of the native names, and its own tooltip.
 2. **The message row**: the label, the marker drawn as its texture, the box, `// Short Name` in `C_SEPARATOR`, and Reset. The cells total `ns.OPTIONS_ROW_WIDTH`. Each of the two captions is a row label whose tooltip says it's added to every message the add-on sends.
 3. **The tokens line**, under the message row, starting under the box (a blank cell holds the label column). It lists each token in `C_INFO` with what it becomes. **No live count of room left:** AceConfig redraws only after the box is saved, so a count lags the typing and reads wrong.
-4. **A Too Long line**, in `C_OFF`, shown only while the filled message is over `ns.CHAT_MESSAGE_MAX_LENGTH`, saying the default text goes out instead. Fill it with the Example's own sample parts and measure bytes, not letters, because ruRU and the CJK locales spend two or three per letter.
+4. **A Too Long line**, in `C_OFF`, shown only while the filled message is over `ns.CHAT_MESSAGE_MAX_LENGTH`, saying the default text goes out instead. Fill it with the Example's own sample parts and measure bytes, not letters, because ruRU and the CJK locales spend two or three per letter. A macro's Too Long counts only once the item list is cut to one item; a longer list is cut at item boundaries as before.
 5. **The Example line** (OPTIONS PANEL → Example Lines), drawn from the build function.
-6. **Send Test to Me**, an `execute` that sends the built message as a real whisper to the current character, so the player sees the marker and links drawn by real chat.
+6. **Send Test to Me**, an `execute` that sends the built message as a real whisper to the current character, so the player sees the marker and links drawn by real chat. An announce macro has no Send Test to Me: the player fires it, and the Example shows the result.
 
 Live reference: **Thanks for the Buff** — `DefineWhisperComposer` in `Options/Options-Give-Thanks.lua`, `ns.FillThanksWhisper` and `ns:BuildThanksWhisper` in `Features/Announcements.lua`, `Data/Message-Languages.lua`, and `MigrateMessageLanguage` in `Features/Core.lua`.
 
