@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1220" viewBox="0 0 680 1220" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1300" viewBox="0 0 680 1300" role="img">
 <title>Add-on pass workflow</title>
-<desc>Optional GitHub Alignment and Cleanup (Project 01), then 01 Local Setup, then three optional jobs side by side (Paste In GitHub Issues, Address Reported Defects, Create New Features), then Preliminary Manual Testing, iterating until it is right, then 02 UX Review and 03 Code Review. Then two branches side by side: 04 Diagnostics Review then the optional 05 Data Review, beside 06 Copy Review then 07 Localization Review. They meet at Final Manual Testing, iterating until it is right. Then 08 Prelaunch Review. Not ready means fix and run 08 again; Ready to tag offers 09, 10 and 11, then 12 Release Notes and PR, then 13 Post Merge Sanity Check once the PR is merged.</desc>
+<desc>Optional GitHub Alignment and Cleanup (Project 01), then 01 Local Setup, then three optional jobs side by side (Paste In GitHub Issues, Address Reported Defects, Create New Features), then Preliminary Manual Testing, iterating until it is right, then 02 UX Review and 03 Code Review. Then two branches side by side: 04 Diagnostics Review then the optional 05 Data Review, beside 06 Copy Review then 07 Localization Review. They meet at Final Manual Testing, iterating until it is right. Then 08 Prelaunch Review. Not ready means fix and run 08 again; Ready to tag offers 09, 10 and 11, then 12 Release Notes and PR, then 13 Post Merge Sanity Check once the PR is merged, then 14 Reset for CurseForge once the release is live.</desc>
 <style>
 text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;text-anchor:middle;dominant-baseline:central}
 .th{font-size:14px;font-weight:600}.ts{font-size:12px}
@@ -82,6 +82,8 @@ rect{stroke-width:1}
 <g class="t"><rect x="230" y="1036" width="220" height="52" rx="8"/><text class="th" x="340" y="1053">12 Release Notes &amp; PR</text><text class="ts" x="340" y="1072">Once 09–11 finish</text></g>
 <line x1="340" y1="1090" x2="340" y2="1114" class="arr" marker-end="url(#a)"/>
 <g class="t"><rect x="230" y="1116" width="220" height="52" rx="8"/><text class="th" x="340" y="1133">13 Post Merge Check</text><text class="ts" x="340" y="1152">Once the PR is merged</text></g>
+<line x1="340" y1="1170" x2="340" y2="1194" class="arr" marker-end="url(#a)"/>
+<g class="t"><rect x="230" y="1196" width="220" height="52" rx="8"/><text class="th" x="340" y="1213">14 Reset for CurseForge</text><text class="ts" x="340" y="1232">Once the release is live</text></g>
 
-<text class="ts note" x="340" y="1198">Purple: reviews · Amber: manual testing · Teal: docs and release · Dashed: optional</text>
+<text class="ts note" x="340" y="1278">Purple: reviews · Amber: manual testing · Teal: docs and release · Dashed: optional</text>
 </svg>

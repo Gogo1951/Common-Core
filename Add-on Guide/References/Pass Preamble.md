@@ -125,7 +125,8 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 | `Project/03 - Optional - Fix a Defect.md` | the pass its report names to re-run, else nothing: the cycle carries on from the step it was on |
 | `Development/08 - Prelaunch Review.md`, verdict **Ready to Tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, then `Development/12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
 | `Development/12 - Create Release Notes & PR.md` | `Development/13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
-| `Development/13 - Post Merge Sanity Check.md` | Nothing, ever: the cycle is done |
+| `Development/13 - Post Merge Sanity Check.md` | `Development/14 - Reset for CurseForge.md`, with one line: start it once the release is live on CurseForge |
+| `Development/14 - Reset for CurseForge.md` | Nothing, ever: the cycle is done |
 
 **After step 3 the work runs in two branches, side by side:** 4 then 5, and 6 then 7, meeting at 8. `Development/05 - Data Review.md` reads each client's tables from wago.tools and QuestieDB, so it needs no in-game test first; step 4 says whether it is worth running (`Development/04 - Diagnostics Review.md` → phase 4).
 

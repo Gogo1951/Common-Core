@@ -55,7 +55,7 @@ The single source for the actual JSON is `References/Permission Template.json` �
 
 ## Session Prep — Claude runs this at the start of every code session
 
-Its steps are Prep 0 to Prep 5, the names used across the guide, so they never mix with the pipeline's step numbers. **A session started with this file runs all of it, Prep 0 to Prep 5, without asking.** **Every other session runs only Prep 0**: one started from a Next Pass prompt (Pass Preamble → Next Pass), a plain request, `Project/03 - Optional - Fix a Defect.md`, steps 12 and 13, and every other pass, since Prep 1 would overwrite everything the cycle changed.
+Its steps are Prep 0 to Prep 5, the names used across the guide, so they never mix with the pipeline's step numbers. **A session started with this file runs all of it, Prep 0 to Prep 5, without asking.** **Every other session runs only Prep 0**: one started from a Next Pass prompt (Pass Preamble → Next Pass), a plain request, `Project/03 - Optional - Fix a Defect.md`, steps 12 and 13, and every other pass, since Prep 1 would overwrite everything the cycle changed. Step 14 runs no prep at all.
 
 0. **Render / heal the permission file and the session rules, and refresh the shared kits and files, from GitHub `main`.** From the add-on folder, run these exactly, as two separate calls. **Run the first (permissions) call only in a session started with this file (step 1 of the cycle).** Every other session skips it, file or no file; a folder with none gets it at the next cycle's step 1. Permissions are set once at step 1 and carry over to every later step of the cycle; a template change waits for the next cycle's step 1.
 
