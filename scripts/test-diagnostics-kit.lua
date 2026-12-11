@@ -187,6 +187,15 @@ ns.DIAGNOSTIC_REPORTS_OWN = {
 			end,
 			count = { "FAIL", "all pass", "%d failed" },
 		},
+		{
+			id = "lookup",
+			title = "Item Lookup",
+			description = "Looks up a typed item.",
+			input = { field = "lookupItem", description = "An item link or ID." },
+			build = function(value)
+				return "looked up: " .. tostring(value)
+			end,
+		},
 	},
 	localization = {
 		{
@@ -211,6 +220,18 @@ ns.DIAGNOSTIC_API_CHECKS = {
 		"C_Missing.Function",
 		function()
 			return C_Missing ~= nil -- luacheck: ignore 113
+		end,
+	},
+	{
+		"C_Detail.Found",
+		function()
+			return true, "found 3"
+		end,
+	},
+	{
+		"C_Throws.Call",
+		function()
+			error("call exploded", 0)
 		end,
 	},
 }
@@ -253,7 +274,7 @@ end
 local sections = ns:GetDiagnosticSections()
 check(#sections == 3, "no data files, no Data tab")
 check(keys(ns:GetDiagnosticSection("settings")) == "context,broken,saved,addons", "Settings order")
-check(keys(ns:GetDiagnosticSection("code")) == "events,api,optionsTables,health,libs", "Code order")
+check(keys(ns:GetDiagnosticSection("code")) == "events,api,optionsTables,health,lookup,libs", "Code order")
 check(keys(ns:GetDiagnosticSection("localization")) == "locale,names,messagesWhispers", "Localization order")
 
 local function run(key)
@@ -281,10 +302,15 @@ check(select(2, ns:GetDiagnosticReportStatus("broken")) == ns.DiagnosticsStrings
 check(ns.diagnostics.running == nil, "run finished")
 
 ns.brokenOptions = true
+ns.diagnostics.lookupItem = "19019"
 local code = run("code")
 check(has(code, "[FAIL] CHAT_MSG_WHISPER (IsEventValid: INVALID)"), "Event Registration flags a bad event")
 check(select(2, ns:GetDiagnosticReportStatus("events")) == "1 failed to register", "events note")
 check(has(code, "[PASS] C_Item.GetItemInfo") and has(code, "[FAIL] C_Missing.Function"), "API Endpoints")
+check(has(code, "[PASS] C_Item.GetItemInfo\n"), "a check with no detail prints its row alone")
+check(has(code, "[PASS] C_Detail.Found -- found 3"), "a check's second return follows its row")
+check(has(code, "[FAIL] C_Throws.Call -- call exploded"), "a throwing check shows its error")
+check(has(code, "---- Item Lookup ----\nlooked up: 19019"), "a report's input reaches build")
 check(not has(code, "(Validate Data)"), "no data files, no Validate Data API rows")
 check(has(code, "[FAIL] TestAddon: TestAddon.select: missing values"), "Options Tables flags a bad panel")
 check(has(code, "[SKIP] TestAddon_Diagnostics"), "Options Tables skips an unregistered panel")
@@ -426,6 +452,7 @@ check(off.args.runTests == nil and off.args.settings == nil, "off: the tabs are 
 check(off.args.toggleEnable and off.args.descWarning, "off: the warning and toggle show")
 check(resetCalls == 1, "off resets the add-on's live tools")
 check(ns.diagnostics.log == nil and next(ns.diagnostics.outputs) == nil, "off clears the log and every box")
+check(ns.diagnostics.lookupItem == nil, "off clears every report's input")
 
 ns:SetDiagnosticsEnabled(true)
 local on = ns.BuildDiagnosticsOptions()
@@ -435,6 +462,12 @@ check(runTests.boxTaint.order == 4, "the Taint Log follows the live tool")
 check(runTests.boxEventLog.args.descPrivacy ~= nil, "a CHAT_MSG_* event adds the privacy hint")
 check(on.args.settings and on.args.code and on.args.localization and not on.args.data, "report tabs")
 check(on.args.settings.args.row1 and on.args.settings.args.row4 and not on.args.settings.args.row5, "a row per report")
+local lookupRow = on.args.code.args.row5.args
+check(lookupRow.cell2.type == "input" and lookupRow.cell3.type == "execute", "an input sits between label and Run")
+lookupRow.cell2.set(nil, "  12345  ")
+check(ns.diagnostics.lookupItem == "12345" and lookupRow.cell2.get() == "12345", "the input keeps its trimmed value")
+lookupRow.cell2.set(nil, "   ")
+check(ns.diagnostics.lookupItem == nil, "an empty input stores nil")
 
 ns:SetTaintLog(true)
 check(ns:GetTaintLogState() == 2, "Taint Log on is verbose")

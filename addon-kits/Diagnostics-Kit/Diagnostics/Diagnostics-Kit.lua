@@ -31,13 +31,17 @@ local ADDON_NAME, ns = ...
                                     for a report that runs over several
                                     frames), plus either note = fn(text) or
                                     count = { tag, none, some } for its status
-                                    note. Settings: the context probes and
+                                    note, and input = { field, description }
+                                    for a report that takes a typed value,
+                                    handed to build(value). Settings: the context probes and
                                     Display Context, ahead of Saved Variables
                                     and Other Add-ons. Code: code-health
                                     reports, after Options Tables. Localization:
                                     the Message Length reports, after Game
                                     Names.
       ns.DIAGNOSTIC_API_CHECKS      { { label, fn }, ... }: API Endpoints rows.
+                                    fn returns pass, then optionally what it
+                                    found, printed after the row.
       ns.DIAGNOSTIC_DATA_SOURCES    Validate Data's manifest; no data, no Data tab.
       ns.DIAGNOSTIC_NAME_LOOKUPS    Game Names' rows.
       ns.DIAGNOSTIC_EVENT_EXCLUDE   { [event] = true }: firehoses never logged.
@@ -386,6 +390,11 @@ function ns:SetDiagnosticsEnabled(value)
 		ns.diagnostics.outputs = {}
 		ns.diagnostics.status = {}
 		ns.diagnostics.progress = nil
+		for _, report in pairs(ns.DIAGNOSTIC_REPORTS or {}) do
+			if report.input then
+				ns.diagnostics[report.input.field] = nil
+			end
+		end
 		for _, tool in ipairs(ns.DIAGNOSTIC_LIVE_TOOLS or {}) do
 			if tool.reset then
 				pcall(tool.reset)
@@ -700,9 +709,10 @@ end
 
 --[[
     The add-on's own rows (ns.DIAGNOSTIC_API_CHECKS), then the readers Validate
-    Data calls, which it adds only when the add-on ships data files. A [FAIL]
-    on one half of a modern/legacy pair is the report working, so the row
-    carries no count.
+    Data calls, which it adds only when the add-on ships data files. A check
+    returns pass, then optionally what it found, which follows the row after
+    " -- "; a check that throws shows its error there. A [FAIL] on one half of
+    a modern/legacy pair is the report working, so the row carries no count.
 ]]
 function ns:RunApiChecks()
 	local lines = { GetClientHeader(), "" }
@@ -714,8 +724,14 @@ function ns:RunApiChecks()
 		checks[#checks + 1] = check
 	end
 	for _, check in ipairs(checks) do
-		local ok, result = pcall(check[2])
-		lines[#lines + 1] = ((ok and result) and "[PASS] " or "[FAIL] ") .. check[1]
+		local ok, result, detail = pcall(check[2])
+		local line = ((ok and result) and "[PASS] " or "[FAIL] ") .. check[1]
+		if not ok then
+			line = line .. " -- " .. tostring(result)
+		elseif detail ~= nil then
+			line = line .. " -- " .. tostring(detail)
+		end
+		lines[#lines + 1] = line
 	end
 	return table.concat(lines, "\n")
 end
@@ -2379,7 +2395,9 @@ do
 	    frames (start, handed a callback taking the text, its note and any
 	    problem, with stop to cancel it). note turns a built report's text into
 	    the few words its status row shows; count = { tag, none, some } is the
-	    common case, counting [tag] lines.
+	    common case, counting [tag] lines. A report with input = { field,
+	    description } gets a box on its row; build is handed what the player
+	    typed there (ns.diagnostics[field]), or nil.
 	]]
 	local function CountNote(spec)
 		local pattern = "%[" .. spec[1] .. "%]"
@@ -2699,7 +2717,8 @@ do
 			if run.generation ~= runGeneration then
 				return
 			end
-			local ok, text = pcall(report.build)
+			local value = report.input and ns.diagnostics[report.input.field] or nil
+			local ok, text = pcall(report.build, value)
 			if not ok then
 				Complete(run, id, string.format(D.REPORT_ERROR, tostring(text)), D.REPORT_ERROR_NOTE)
 				return
@@ -2822,6 +2841,7 @@ do
 	local DEFAULT_ROW_WIDTH = 3.4
 	UI.ROW_SLACK = 0.05
 	UI.REPORT_BUTTON_WIDTH = 0.7
+	UI.REPORT_INPUT_WIDTH = 0.9
 	UI.LOG_BUTTON_WIDTH = 0.5
 	UI.TAINT_BUTTON_WIDTH = 0.6
 	UI.COPY_LABEL_WIDTH = 0.75
@@ -3095,22 +3115,53 @@ do
 			.. "|r"
 	end
 
+	--[[
+	    A report with input gets a box between its label and its button. What
+	    the player types is kept in ns.diagnostics[input.field], trimmed, with
+	    an empty box stored as nil, and is cleared when the panel is switched
+	    off.
+	]]
+	local function ReportInput(input)
+		return {
+			type = "input",
+			name = "",
+			desc = input.description,
+			width = UI.REPORT_INPUT_WIDTH,
+			disabled = Running,
+			get = function()
+				return ns.diagnostics[input.field] or ""
+			end,
+			set = function(_, value)
+				value = value and value:match("^%s*(.-)%s*$") or ""
+				ns.diagnostics[input.field] = value ~= "" and value or nil
+			end,
+		}
+	end
+
 	local function ReportRow(section, id, order)
 		local report = ns:GetDiagnosticReport(id)
-		return UI.Row(order, {
+		local labelWidth = UI.TAB_ROW_WIDTH - UI.REPORT_BUTTON_WIDTH - UI.ROW_SLACK
+		if report.input then
+			labelWidth = labelWidth - UI.REPORT_INPUT_WIDTH
+		end
+		local cells = {
 			UI.Desc(function()
 				return ReportLabel(id)
-			end, nil, nil, UI.TAB_ROW_WIDTH - UI.REPORT_BUTTON_WIDTH - UI.ROW_SLACK),
-			UI.Button(
-				report.dataIndex and D.REPORT_VALIDATE or D.REPORT_RUN,
-				report.description,
-				UI.REPORT_BUTTON_WIDTH,
-				function()
-					ns:RunDiagnosticReport(section.key, id)
-				end,
-				Running
-			),
-		})
+			end, nil, nil, labelWidth),
+		}
+		if report.input then
+			cells[#cells + 1] = ReportInput(report.input)
+		end
+		cells[#cells + 1] = UI.Button(
+			report.dataIndex and D.REPORT_VALIDATE or D.REPORT_RUN,
+			report.description,
+			UI.REPORT_BUTTON_WIDTH,
+			function()
+				ns:RunDiagnosticReport(section.key, id)
+			end,
+			Running
+		)
+		return UI.Row(order, cells)
 	end
 
 	local function BuildSectionGroup(section, order)

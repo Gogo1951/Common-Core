@@ -26,7 +26,7 @@ Every table is optional except `ns.DIAGNOSTIC_REPORTS_OWN.settings`, which holds
 | Table | What it holds |
 |---|---|
 | `ns.DIAGNOSTIC_REPORTS_OWN` | The add-on's reports, by tab: `settings` (context probes and Display Context), `code` (code-health reports of its own), `localization` (Message Length). |
-| `ns.DIAGNOSTIC_API_CHECKS` | `{ label, fn }` rows for API Endpoints. The kit adds Validate Data's own rows after them, when the add-on ships data files. |
+| `ns.DIAGNOSTIC_API_CHECKS` | `{ label, fn }` rows for API Endpoints. `fn` returns pass, then optionally what it found, which the row prints after ` -- `; a check that throws prints its error there. The kit adds Validate Data's own rows after them, when the add-on ships data files. |
 | `ns.DIAGNOSTIC_DATA_SOURCES` | Validate Data's manifest (Build Reference → DIAGNOSTIC TOOLS → Validate Data). Kinds: `item`, `spell`, `quest`, `area`, `map`, `mapArt`, `other`, `value`. With no entries there's no Data tab. |
 | `ns.DIAGNOSTIC_NAME_LOOKUPS` | Game Names' rows: `{ constant, kind, id, lookup, request }`. |
 | `ns.DIAGNOSTIC_EVENT_EXCLUDE` | `{ [event] = true }`: firehoses the add-on registers that are never logged. Normally empty. |
@@ -53,6 +53,7 @@ A report is a table:
 ```
 
 - `build` returns the report's text, which opens on the Report Header. A report that runs over several frames gives `start = fn(onFinish)` and `stop = fn` instead, and calls `onFinish(text, note)` when it's done, or `onFinish(nil, nil, problem)` if it fails.
+- A report that takes a value from the player gives `input = { field, description }`. The kit draws an input between the row's label and its Run button (`description` is its tooltip), keeps the trimmed value in `ns.diagnostics[field]` (nil when empty), clears it when the panel is switched off, and hands it to `build(value)`, on Run All too. `build` handles nil.
 - The status note comes from `count = { tag, none, some }`, which counts `[tag]` lines, or from `note = fn(text)`. Leave both out when a count would be misleading.
 - Order on each tab: **Settings** shows the add-on's reports, then Saved Variables and Other Add-ons. **Code** shows Event Registration, API Endpoints, Options Tables, the add-on's reports, then Library Versions. **Data** has one Validate Data report per data file. **Localization** shows Locale Context, Game Names, then the add-on's reports.
 - A Message Length report prints one `[OK]` or `[OVER]` line per message (`[SHORTENED]` where its builder cut it to fit), with the message on the next line through `ns.DiagnosticShownText`, and uses the count above. An add-on with several features may build one per feature, each in its own `Message-Length-{Feature}.lua`.
