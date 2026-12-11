@@ -2284,7 +2284,6 @@ end
           host = function() ... end,             -- the window it hangs off now, or nil to hide
           onClick = function() ... end,          -- toggles its window; then tab:SetLit(shown)
           menu = function() ... end,             -- the hover menu's entries: header, Open or Close, Options
-          order = nil,                           -- optional: a lower order sits higher among kit tabs
       })
       tab:Sync()        -- on the add-on's events: shows, places and lights it, or hides it
       tab:SetCount(n)   -- the count at its corner, hidden at 0 or nil
@@ -2313,8 +2312,9 @@ local SIDE_TAB_NUDGE = 0.5
 
 --[[
     Every add-on's kit tabs, shared through one global as GogoMenuKitOwner is,
-    so two add-ons' tabs stack the same way round every time: a tab steps
-    under the kit tabs ranked above it and ignores those ranked below.
+    so two add-ons' tabs stack the same way round every time: in the order
+    they were made, which is load order. A tab steps under the kit tabs made
+    before it and ignores those made after.
 ]]
 GogoMenuKitSideTabs = GogoMenuKitSideTabs or { seq = 0, ranks = setmetatable({}, { __mode = "k" }) }
 local sideTabs = GogoMenuKitSideTabs
@@ -2324,10 +2324,7 @@ local function RankedAbove(other, frame)
 	if not (a and b) then
 		return true -- Not a kit tab: always stepped under
 	end
-	if a.order ~= b.order then
-		return a.order < b.order
-	end
-	return a.seq < b.seq
+	return a < b
 end
 
 local function ScreenBox(frame)
@@ -2395,7 +2392,7 @@ function Kit.CreateSideTab(spec)
 	local frame = CreateFrame("CheckButton", spec.name, UIParent, BackdropTemplateMixin and "BackdropTemplate" or nil)
 	tab.frame = frame
 	sideTabs.seq = sideTabs.seq + 1
-	sideTabs.ranks[frame] = { order = spec.order or 0, seq = sideTabs.seq }
+	sideTabs.ranks[frame] = sideTabs.seq
 
 	frame:SetSize(Kit.SIDE_TAB_SIZE, Kit.SIDE_TAB_SIZE)
 	if frame.SetBackdrop then

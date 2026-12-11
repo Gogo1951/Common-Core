@@ -1078,10 +1078,16 @@ host.box = { 100, 500, 900, 400 }
 host.width, host.height = 400, 500
 local hostShown = true
 local clicked = 0
+local upper = Kit.CreateSideTab({
+	name = "UpperTab",
+	icon = "upper",
+	host = function()
+		return hostShown and host or nil
+	end,
+})
 local lower = Kit.CreateSideTab({
 	name = "LowerTab",
 	icon = "lower",
-	order = 2,
 	host = function()
 		return hostShown and host or nil
 	end,
@@ -1090,14 +1096,6 @@ local lower = Kit.CreateSideTab({
 	end,
 	menu = function()
 		return { Kit.MenuHeader("Lower") }
-	end,
-})
-local upper = Kit.CreateSideTab({
-	name = "UpperTab",
-	icon = "upper",
-	order = 1,
-	host = function()
-		return hostShown and host or nil
 	end,
 })
 check(lower.frame.width == 40 and lower.icon.width == 32, "a side tab is a 40 square round a 32 icon")
@@ -1111,10 +1109,10 @@ check(
 )
 Lay(upper.frame)
 lower:Sync()
-check(lower.frame.points[1][5] == -(48 + 40 + 4), "a tab ranked lower steps under the one above, 4 between")
+check(lower.frame.points[1][5] == -(48 + 40 + 4), "a tab made later steps under the one above, 4 between")
 Lay(lower.frame)
 upper:Sync()
-check(upper.frame.points[1][5] == -48, "the tab ranked higher ignores the one under it, so they never swap")
+check(upper.frame.points[1][5] == -48, "the tab made first ignores the one under it, so they never swap")
 local foreign = CreateFrame("Button", "SomeOtherTab", UIParent)
 foreign.width, foreign.height = 32, 32
 foreign.box = { 502, 534, 852, 820 }
