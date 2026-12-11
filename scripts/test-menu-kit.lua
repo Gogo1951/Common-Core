@@ -1056,4 +1056,83 @@ crossed.scripts.OnEnter(crossed)
 check(not menu.panels[2]:IsShown(), "outside it, a row acts at once")
 menu:Hide()
 
+-- Side tabs: a 40 square off the host's top right, 48 down, stepping under any tab already in that column
+function UIParent:GetChildren()
+	local list = {}
+	for _, frame in ipairs(frames) do
+		if frame.parent == UIParent then
+			list[#list + 1] = frame
+		end
+	end
+	return unpack(list)
+end
+-- Where SetPoint("TOPLEFT", host, "TOPRIGHT", 0, -top) puts a frame, as the game would lay it out.
+local function Lay(frame)
+	local point = frame.points[1]
+	local host = point[2]
+	local left, top = host.box[2], host.box[3] + point[5]
+	frame.box = { left, left + frame.width, top, top - frame.height }
+end
+local host = CreateFrame("Frame", "HostWindow", UIParent)
+host.box = { 100, 500, 900, 400 }
+host.width, host.height = 400, 500
+local hostShown = true
+local clicked = 0
+local lower = Kit.CreateSideTab({
+	name = "LowerTab",
+	icon = "lower",
+	order = 2,
+	host = function()
+		return hostShown and host or nil
+	end,
+	onClick = function()
+		clicked = clicked + 1
+	end,
+	menu = function()
+		return { Kit.MenuHeader("Lower") }
+	end,
+})
+local upper = Kit.CreateSideTab({
+	name = "UpperTab",
+	icon = "upper",
+	order = 1,
+	host = function()
+		return hostShown and host or nil
+	end,
+})
+check(lower.frame.width == 40 and lower.icon.width == 32, "a side tab is a 40 square round a 32 icon")
+check(lower.frame.parent == UIParent, "parented to UIParent, never to its window")
+check(not lower.frame:IsShown(), "hidden until synced")
+upper:Sync()
+local p = upper.frame.points[1]
+check(
+	p[1] == "TOPLEFT" and p[2] == host and p[3] == "TOPRIGHT" and p[4] == 0 and p[5] == -48,
+	"anchored 48 down off the window's top right"
+)
+Lay(upper.frame)
+lower:Sync()
+check(lower.frame.points[1][5] == -(48 + 40 + 4), "a tab ranked lower steps under the one above, 4 between")
+Lay(lower.frame)
+upper:Sync()
+check(upper.frame.points[1][5] == -48, "the tab ranked higher ignores the one under it, so they never swap")
+local foreign = CreateFrame("Button", "SomeOtherTab", UIParent)
+foreign.width, foreign.height = 32, 32
+foreign.box = { 502, 534, 852, 820 }
+upper:Sync()
+check(upper.frame.points[1][5] == -(48 + 32 + 4), "any other add-on's tab in the column is stepped under")
+foreign:Hide()
+upper:Sync()
+check(upper.frame.points[1][5] == -48, "and when it goes, the tab moves back up")
+lower:SetCount(15)
+check(lower.count:IsShown() and lower.count.text == 15, "a count shows at the icon's corner")
+lower:SetCount(0)
+check(not lower.count:IsShown(), "and hides at 0")
+lower.frame.scripts.OnClick(lower.frame)
+check(clicked == 1, "a click runs onClick")
+lower.frame.scripts.OnEnter(lower.frame)
+check(lower.menu ~= nil, "hovering it makes its menu")
+hostShown = false
+lower:Sync()
+check(not lower.frame:IsShown(), "it hides when its window does")
+
 print("all passed")

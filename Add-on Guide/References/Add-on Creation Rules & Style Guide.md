@@ -954,6 +954,18 @@ A window-menu (Buff Duty: MENUS → Window-Menus) and a map or info panel docked
 
 Drawn: `References/Design System/Windows and Tooltips.html`. Built: Menu-Kit's `Kit.WindowTitle`, `Kit.AddWindowHeader`, `Kit.AddWindowRow`, `Kit.PlaceWindowRow`, `Kit.AddOptionsLine`, `Kit.PlaceOptionsLine`, `Kit.WindowHeight` and `Kit.WindowWidth` in Common-Core's [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit).
 
+### Side Tabs
+
+A button an add-on hangs off a Blizzard window's right edge (Play It Forward's gift on the mail window, Good to Go's Currency Replenish on the mail window, Good to Go's Enhanced Spellbook on the spellbook) looks and works the same in every add-on.
+
+- **A 40-point square with a 32-point icon centered,** on a black backdrop at 90% (`Interface\Buttons\WHITE8X8`) with the tooltip border (`Interface\Tooltips\UI-Tooltip-Border`, edge 16, insets 4), so the rounded border floats round the icon. 40, 32 and 48 are the maintainer's numbers (SPACING SCALE → A number the maintainer gives).
+- **The border is C_TITLE gold:** at 55% at rest, full while its window is open. The hover light is `ButtonHilight-Square` and the lit state `CheckButtonHilight`, both additive over the icon only.
+- **Anchored TOPLEFT to the host's TOPRIGHT, 48 down,** parented to UIParent, never to the Blizzard window. It stacks under any tab already in that column with 4 between, rechecked while the host is up.
+- **A count, when it has one,** is `NumberFontNormal` in C_TEXT at the icon's bottom-right, 2 in, hidden at 0.
+- **Click toggles its window; hover opens its menu** (header, Open or Close, then Options: MENUS).
+
+Live reference: **Good to Go** — `Features/Currency-Replenish/Currency-Replenish-Tab.lua`. Built: Menu-Kit's `Kit.CreateSideTab` and `Kit.MailboxHost` in Common-Core's [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit); a side tab is never built by hand.
+
 ### Tables
 
 A table of rows in a window (a list of characters, items or amounts in columns) reads the same in every add-on.
