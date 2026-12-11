@@ -22,7 +22,8 @@ Every add-on is built on Common-Core (Style Guide → COMMON-CORE), and this lis
     - private vulnerability reporting;
     - CodeQL default setup;
     - read-only default workflow token;
-    - squash merge only, with head branches deleted automatically.
+    - squash merge only, with head branches deleted automatically;
+    - the CodeRabbit GitHub App has access to the repo (github.com/settings/installations → CodeRabbit → Repository access; maintainer-only, no `gh` command). The existing-add-on check confirms it by finding a `CodeRabbit` check on the repo's latest PR.
 8. Put the repo on the [Gogo Add-ons project board](https://github.com/users/Gogo1951/projects/6). Every issue and PR belongs there. No per-repo setup is needed: the synced issue forms name the board, and Common-Core's scheduled `project-board.yml` sweep adds the rest for every repo that has the `issue-labels.yml` caller. The sweep only runs when Common-Core holds the `PROJECT_TOKEN` secret (a classic personal access token with the `project` scope); without it every run skips with a warning. Check both: `gh secret list -R Gogo1951/Common-Core` names `PROJECT_TOKEN`, and every issue and PR in the repo is on the board. Add any that are missing with `gh project item-add 6 --owner Gogo1951 --url <issue or PR URL>`.
 9. Open a PR and confirm CI passes. Then use **Run workflow** on "Package and release" in the Actions tab for a dry run, which builds the zip and uploads nothing. Only then push the first tag.
 
