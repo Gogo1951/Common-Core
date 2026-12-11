@@ -33,6 +33,7 @@ Every table is optional except `ns.DIAGNOSTIC_REPORTS_OWN.settings`, which holds
 | `ns.DIAGNOSTIC_MESSAGE_EVENTS` | `{ [event] = { id = position, correlates = fn(id, text, ...) } }`: events classified per firing by an id (Build Reference → Event Log Noise). |
 | `ns.DIAGNOSTIC_GATED_EVENTS` | `{ [event] = { reason = "...", acts = fn(...) } }` or `{ reason = "...", decode = fn(...) }`: a firehose with no id, whose handler acts on some firings only. |
 | `ns.DIAGNOSTIC_EVENT_EXAMPLES` | One sentence after the Event Log's intro: the reports it's best for. |
+| `ns.DIAGNOSTIC_EVENT_PRIVACY` | One sentence: what the log holds that a player should check before pasting it. Replaces the kit's warning about chat messages, which shows only when the add-on registers a `CHAT_MSG_*` event. |
 | `ns.DIAGNOSTIC_LIVE_TOOLS` | `{ { build = fn(order, ui), reset = fn } }`: the add-on's own boxes on Run Tests. |
 
 ### Reports

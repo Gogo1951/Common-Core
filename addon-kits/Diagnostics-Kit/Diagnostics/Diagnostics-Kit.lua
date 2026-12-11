@@ -48,6 +48,9 @@ local ADDON_NAME, ns = ...
                                     { reason, decode = fn(...) } }: firehoses
                                     whose handler acts on some firings only.
       ns.DIAGNOSTIC_EVENT_EXAMPLES  One sentence after the Event Log's intro.
+      ns.DIAGNOSTIC_EVENT_PRIVACY   One sentence: what the log holds that a
+                                    player should check before pasting it, in
+                                    place of the kit's chat-message warning.
       ns.DIAGNOSTIC_LIVE_TOOLS      { { build = fn(order, ui), reset = fn }, ... }:
                                     the add-on's own boxes on Run Tests.
 
@@ -2943,6 +2946,7 @@ do
 
 	local function BuildEventLogBox(order)
 		local examples = ns.DIAGNOSTIC_EVENT_EXAMPLES
+		local privacy = ns.DIAGNOSTIC_EVENT_PRIVACY or (LogsChat() and D.EVENT_LOG_PRIVACY)
 		return UI.Box(D.EVENT_LOG_TITLE, order, {
 			descIntro = UI.HelpDesc(examples and (D.EVENT_LOG_INTRO .. " " .. examples) or D.EVENT_LOG_INTRO, 1),
 			rowControls = UI.Row(2, {
@@ -2968,7 +2972,7 @@ do
 				return ns.diagnostics.eventLogReport
 			end, 3, 8, NoEventLogReport),
 			descCopy = UI.HelpDesc(D.COPY_HINT, 4, NoEventLogReport),
-			descPrivacy = LogsChat() and UI.HelpDesc(D.EVENT_LOG_PRIVACY, 5) or nil,
+			descPrivacy = privacy and UI.HelpDesc(privacy, 5) or nil,
 		})
 	end
 
