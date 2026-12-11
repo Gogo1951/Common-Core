@@ -410,6 +410,7 @@ Locales/enUS.lua
 Data/Flavor.lua
 Data/Data.lua
 Data/TBC/{Table-Name}-TBC.lua
+Data/Message-Languages.lua
 Data/Default-Settings.lua
 
 # Add-on Name
