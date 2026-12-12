@@ -77,6 +77,9 @@ end
 function Frame:SetFrameLevel(level)
 	self.level = level
 end
+function Frame:SetParent(parent)
+	self.parent = parent
+end
 function Frame:GetFrameLevel()
 	return self.level or 0
 end
@@ -964,6 +967,76 @@ check(
 ShownRows(fieldList)[2].scripts.OnClick(ShownRows(fieldList)[2])
 check(picked == "Level" and dropField:GetText() == "Level", "a pick sets the field's text and runs its click")
 check(not fieldList:IsShown(), "and closes the list")
+
+-- A window's dropdown is AceGUI's closed box, no label, opening the kit's list
+local aceWidgets = {}
+LibStub = function(name)
+	if name ~= "AceGUI-3.0" then
+		return nil
+	end
+	return {
+		Create = function(_, kind)
+			local widget = {
+				kind = kind,
+				frame = CreateFrame("Frame", nil, UIParent),
+				button = CreateFrame("Button"),
+				button_cover = CreateFrame("Button"),
+				callbacks = {},
+				height = 44,
+			}
+			function widget:SetLabel(text)
+				self.label = text
+				self.height = (text and text ~= "") and 44 or 26
+			end
+			function widget:SetWidth(w)
+				self.width = w
+			end
+			function widget:SetText(text)
+				self.text = text
+			end
+			function widget:SetCallback(name, fn)
+				self.callbacks[name] = fn
+			end
+			aceWidgets[#aceWidgets + 1] = widget
+			return widget
+		end,
+	}
+end
+local windowHost = CreateFrame("Frame", "WindowHost", UIParent)
+windowHost:SetFrameLevel(10)
+local toggled = 0
+local windowDrop = Kit.CreateWindowDropdown(windowHost, 192, function(self)
+	toggled = toggled + 1
+	return { {
+		kind = "choice",
+		left = "Bags",
+		onClick = function()
+			self:SetText("Bags")
+		end,
+	} }
+end)
+check(windowDrop and windowDrop.widget.kind == "Dropdown", "a window's dropdown is AceGUI's")
+check(windowDrop.widget.height == 26 and windowDrop.widget.width == 192, "26 tall with no label, as wide as asked")
+check(windowDrop.frame.parent == windowHost and windowDrop.frame.level > 10, "raised above its parent")
+windowDrop:SetText("Bank")
+check(windowDrop:GetText() == "Bank" and windowDrop.widget.text == "Bank", "it shows its text")
+windowDrop.frame.cx, windowDrop.frame.cy = 300, 400
+windowDrop.widget.button.scripts.OnClick(windowDrop.widget.button)
+local windowList = named.TestAddonMenuKitWindowDropdown
+check(toggled == 1 and windowList and windowList:IsShown(), "its button opens the kit's list")
+check(windowList.points[1][2] == windowDrop.frame, "under the box")
+ShownRows(windowList)[1].scripts.OnClick(ShownRows(windowList)[1])
+check(windowDrop:GetText() == "Bags" and not windowList:IsShown(), "a pick runs its click and closes the list")
+windowDrop.widget.button_cover.scripts.OnClick(windowDrop.widget.button_cover)
+windowDrop.widget.button.scripts.OnClick(windowDrop.widget.button)
+check(toggled == 2 and not windowList:IsShown(), "a click on the open box closes it")
+GameTooltip.lines = {}
+windowDrop.widget.callbacks.OnEnter()
+check(#GameTooltip.lines == 0, "no tooltip until one is set")
+windowDrop:SetTooltip(Kit.OptionTooltip("List", "Which list to restock from."))
+windowDrop.widget.callbacks.OnEnter()
+check(GameTooltip.owner == windowDrop.frame and GameTooltip.lines[1] == "List", "SetTooltip shows it on hover")
+LibStub = nil
 
 -- Menu feel (Design System → Menu Feel.html): rests, one menu at a time across add-ons, closing, combat, the safe triangle
 local function Fire(event)

@@ -655,12 +655,13 @@ Add later classes only if a supported flavor includes them. Item-quality colors 
 
 **Every size and gap the add-on sets in game points is a step on one scale: 2, 4, 8, 16, 32, 64, 128.** Padding, margins, the space between controls, `SetPoint` offsets, row heights, icon and texture sizes, and border insets all take a value from it. A width past 128, such as a window's, is a multiple of 16. A window's height is never rounded: it is what its rows and gaps add up to, and rounding it would only put filler between them (WINDOWS). Each choice is then a step up or down the scale, never a number tuned by eye, and every window spaces the same way.
 
-Four things sit outside it:
+Five things sit outside it:
 
 - **A number the maintainer gives.** It is used exactly as given, never rounded onto the scale (Pass Preamble → The maintainer's word wins).
 - **AceConfig `width` values.** They are fractions of the panel's column, not points; Build Reference → Label-Beside-Control Rows governs them.
 - **Geometry fitted to Blizzard's art**, such as Icon Fit's 20-point icon and its offset inside LibDBIcon's ring.
 - **A 1-point line or border.**
+- **A control's own height,** which is AceGUI's (WINDOWS → Controls).
 
 Existing add-ons move onto the scale through the UX Review's picks, never in a sweep.
 
@@ -970,15 +971,21 @@ Live reference: **Good to Go** — `Features/Currency-Replenish/Currency-Repleni
 
 A table of rows in a window (a list of characters, items or amounts in columns) reads the same in every add-on.
 
-- **Every line is a 28-point row:** the setting lines above the table, the column heads, each row and the Options line alike. No row is shorter or taller than the rest.
+- **Every line is a 28-point row:** the setting lines above the table, the column heads, each row and the Options line alike. No row is shorter or taller than the rest, except a row holding a text field or dropdown (MENUS → Rows).
 - **The table follows the window's body rules:** it starts 36 down when it opens the body, and the table sits right under any setting lines above it.
 - **Columns sit 32 points apart.**
 - **The name column opens with a check column:** 16 points for the check, then 4 points of room. The check marks the player's own row; every other row keeps the same room empty, so the names line up. The column's head starts where the names start, not at the check. The column is at least 208 points wide and grows to fit the longest name.
 - **Names are in class color, sorted A to Z,** with no row pinned to the top. A picker listing the same characters uses the same order.
 - **Number columns hold still.** Each is as wide as the widest value it can be expected to hold (Good to Go's Currency Replenish: `10,000g 99s 99c`), so the window never changes width as values change. Values sit at the column's right edge, and the head sits right-aligned over the values, not over any arrow after them.
+- **A column of text fields is sized to the values players usually type,** not the most it accepts (a longer value scrolls inside the field). Its head is left-aligned with the fields' front edge, and it sits 16 from the next column, not 32, because its border already marks it off. The room it doesn't need goes to the name column.
+- **A table whose columns fall into named groups may tint each group:** a bright label over softer captions, one hue per group, kept as the add-on's own window colors. Never INFO, ON or OFF, or an item-quality color.
 - **Money in a window or menu is written in full, with the coin icons:** `1g 00s 00c`. Under 1 gold, `28s 05c`; under 1 silver, `5c`. The first coin shown takes no leading zero; every coin after it takes two digits.
 - **Hovering anywhere on a row opens its flyout** once the window is active, not just its arrow, and the whole row lights, as a menu row's does.
 - **The button line:** the button at the right; any status at the left, where the names start, on the same line. A status is a sentence with a period in C_MUTED, except that one meaning all is done is C_ON (`Everyone is full.`) and one meaning it can't be done is C_OFF (`Not enough gold.`). The window gives the status no other line.
+
+### Controls
+
+A window's text field, dropdown, button and checkbox are the options panel's: AceGUI's sizes (field 20, dropdown 26 with no label, button 24, checkbox 24), and a window's dropdown is AceGUI's own closed box opening the kit's list (Menu-Kit's `Kit.CreateWindowDropdown`). A band or row that holds controls is its tallest control plus 8 above and 8 below. Controls that do different jobs sit 16 apart; a field and its own button sit 8 apart. A text field's text sits 8 in from its border on both sides (`SetTextInsets`), and a field sized to its content counts that inset.
 
 -----
 
@@ -1012,8 +1019,8 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 
 ### Rows
 
-- **No tooltips on menu rows.** Hovering a row in any menu, sub-menu or dropdown list never opens a tooltip, item rows included, except an item picker's rows, which show the game's own item tooltip: a tooltip popping up beside a menu covers it and its flyouts. What a player needs to know is on the row or in a `description` or `note` under it.
-- **Every row is 28 points tall:** a 12-point line with 8 above and 8 below (`Kit.ROW_HEIGHT`), so rows read apart and a controller's cursor lands on the row it aims for. This covers menu rows, sub-menus, dropdown lists, and a window's own lines and table rows. 28 is the maintainer's number (SPACING SCALE → A number the maintainer gives); the 8s are on the scale.
+- **No tooltips on menu rows.** Hovering a row in any menu, sub-menu or dropdown list never opens a tooltip, item rows included, except an item picker's rows, which show the game's own item tooltip: a tooltip popping up beside a menu covers it and its flyouts. What a player needs to know is on the row or in a `description` or `note` under it. A dropdown's list holds its choices and nothing else: no `note` or `description` rows between them.
+- **Every row is 28 points tall:** a 12-point line with 8 above and 8 below (`Kit.ROW_HEIGHT`), so rows read apart and a controller's cursor lands on the row it aims for. This covers menu rows, sub-menus, dropdown lists, and a window's own lines and table rows, except a row holding a text field or dropdown: that row is the control's height plus 8 above and 8 below (WINDOWS → Controls), so a 20-point field makes a 36-point row. 28 is the maintainer's number (SPACING SCALE → A number the maintainer gives); the 8s are on the scale.
 - **The right side says a state or a value, never a button click.** On is C_ON. Off, Paused and any other word for not acting are C_MUTED. What a setting is set to is C_VALUE: a picked choice, a number, a count, a language or a ratio (`English`, `30 Seconds`, `12 Checked`, `68 / 255`). A number is C_VALUE even at 0; only the word Off is gray. **Light yellow is only for values with no color of their own:** anything the game colors keeps that color, never C_VALUE, on its row and in its picker alike: an item quality in its item-quality color (COLORS; Uncommon & Lower in Uncommon green), a class or player name in its class color, an item in its quality color. Facts about the menu itself, such as the version or the Short Name, are C_MUTED. So gold is a heading, white a name, blue a button, light yellow a value, green On, and gray Off or meta.
 - **A row that opens a picker** has the setting's name in C_BODY and, on its right in C_VALUE, what it's set to (`Stop Attack`, `Character`), then the arrow. When the picked value is Off, it's C_MUTED. A row that opens a group of rows rather than one setting's choices (a feature title, More Features) is a heading, in C_TITLE. With nothing set inside, the right side is the arrow alone.
 - **In a picker, the pick matches its row.** The picked choice is C_VALUE with the check, the same color as the value on the row that opened it. The other choices are C_BODY, not gray: an option not yet picked isn't unavailable. An Off choice stays C_MUTED, picked or not.

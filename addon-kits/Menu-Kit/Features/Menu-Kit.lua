@@ -3,6 +3,7 @@ local ADDON_NAME, ns = ...
 -- luacheck: read globals C_Item C_Timer CreateFrame GetCursorPosition GetItemInfo GetItemQualityColor
 -- luacheck: read globals GetTime IsShiftKeyDown MenuUtil NO PlaySound SOUNDKIT StaticPopup_Show UIParent
 -- luacheck: read globals UISpecialFrames YES BackdropTemplateMixin MailFrame TSM_API issecretvalue
+-- luacheck: read globals LibStub GameTooltip
 -- luacheck: globals StaticPopupDialogs GogoMenuKitOwner GogoMenuKitSideTabs
 
 --[[
@@ -1251,6 +1252,87 @@ function Kit.CreateDropdownField(parent, width, entries)
 		dropdownList:Open(self, list)
 	end)
 	return field
+end
+
+--[[
+    A window's dropdown (Style Guide → WINDOWS → Controls): the options panel's
+    own closed box, AceGUI's Dropdown with no label, 26 tall and width wide,
+    opening the kit's list (Kit.CreateDropdownMenu) under it in place of
+    AceGUI's pullout. A click calls onToggle(dropdown), which returns the
+    entries to show (or nil to show none); a click on the open box closes it.
+    Picks run their own onClick, which sets the box's text.
+    The widget is raised above parent and never released: its button is
+    rewired, so it never goes back to AceGUI's pool for another add-on.
+    dropdown:SetText(text) and dropdown:GetText() set and read what it shows;
+    dropdown:SetTooltip(fill) shows fill(GameTooltip) on hover (Kit.OptionTooltip
+    makes one), or nothing when fill is nil. dropdown.frame is its frame to place,
+    dropdown.widget the AceGUI widget.
+]]
+local windowDropdownList
+function Kit.CreateWindowDropdown(parent, width, onToggle)
+	local AceGUI = LibStub and LibStub("AceGUI-3.0", true)
+	if not AceGUI then
+		return nil
+	end
+	local widget = AceGUI:Create("Dropdown")
+	widget:SetLabel(nil)
+	widget:SetWidth(width)
+	local frame = widget.frame
+	frame:SetParent(parent)
+	frame:SetFrameStrata(parent:GetFrameStrata())
+	frame:SetFrameLevel(parent:GetFrameLevel() + SPACE.NEAR)
+	frame:Show()
+
+	local dropdown = { widget = widget, frame = frame }
+
+	function dropdown:SetText(text)
+		self.value = text
+		widget:SetText(text or "")
+	end
+
+	function dropdown:GetText()
+		return self.value
+	end
+
+	function dropdown:SetTooltip(fill)
+		self.tooltip = fill
+	end
+
+	local function Toggle()
+		windowDropdownList = windowDropdownList or Kit.CreateDropdownMenu(ADDON_NAME .. "MenuKitWindowDropdown")
+		PlayClick()
+		if windowDropdownList:IsOpenFor(frame) then
+			windowDropdownList:Close()
+			return
+		end
+		local entries = onToggle and onToggle(dropdown)
+		if entries then
+			windowDropdownList:Open(frame, entries)
+		end
+	end
+	for _, button in ipairs({ widget.button, widget.button_cover }) do
+		if button then
+			button:SetScript("OnClick", Toggle)
+		end
+	end
+
+	widget:SetCallback("OnEnter", function()
+		if not dropdown.tooltip or not GameTooltip then
+			return
+		end
+		-- On the side away from the screen's edge, as a menu opens.
+		local center = frame:GetCenter()
+		local right = not center or center < UIParent:GetWidth() / 2
+		GameTooltip:SetOwner(frame, right and "ANCHOR_RIGHT" or "ANCHOR_LEFT")
+		dropdown.tooltip(GameTooltip)
+		GameTooltip:Show()
+	end)
+	widget:SetCallback("OnLeave", function()
+		if GameTooltip and GameTooltip:GetOwner() == frame then
+			GameTooltip:Hide()
+		end
+	end)
+	return dropdown
 end
 
 -- Every open menu redraws in place; the rest wait until they open.
