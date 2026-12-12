@@ -936,7 +936,7 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 
 ### Large Windows
 
-A list or editor with panes (the Restock List, the quest log) uses Blizzard's portrait window: the add-on's book or icon in the portrait ring, the title centered, a toolbar line under the title, the panes inset, and along the bottom any status at the left and the buttons at the right.
+A list or editor with panes (the Restock List, the Enhanced Spellbook) sits on the menu plate like every other window (Window-Menus and Side Panels): the title at the left, a toolbar line under it, then the panes, and along the bottom any status at the left and the buttons at the right. No portrait, inset borders or resize grip.
 
 ### Window-Menus and Side Panels
 
