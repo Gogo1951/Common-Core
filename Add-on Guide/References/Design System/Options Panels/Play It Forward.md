@@ -25,7 +25,7 @@
 Description, Enable Welcome Message, Features, /Commands. No mini-map toggle (no button).
 
 - **Features** draws `Kit.FeatureSwitches(23)` (pairs at 1.6; today three flat toggles at exactly 1.7, on the wrap edge).
-- **Captions gain Enable** (Decision 5): each becomes Enable and the feature's name, as every other add-on's are. Today's captions are verbs (Distribute Gear, Share Badge of Generosity), so "Enable Distribute Gear" won't do: the maintainer words the three feature names (a noun each, such as Gear Giving), and the panels keep their own titles.
+- **Captions become feature names** (Decision 5): each is the feature's name alone, as every other add-on's are, and its own panel's switch keeps Enable. Today's captions are verbs (Distribute Gear, Share Badge of Generosity), so the maintainer words the three feature names (a noun each, such as Gear Giving), and the panels keep their own titles.
 
 ## Features
 

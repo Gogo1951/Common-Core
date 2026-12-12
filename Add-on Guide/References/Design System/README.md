@@ -284,7 +284,7 @@ Options-Kit's pieces (`Options Panels/Options-Kit.md` → API), each drawn in th
 ### Patterns
 
 - **Root page.** Description, Enable Welcome Message, Enable Mini-map Button (with a button), Features, any tool rows, Key Bindings, /Commands. Nothing else (Style Guide → Main Page Layout).
-- **Features section.** `ns.FEATURES` switches, two to a line, menu order, Enable captions. No description, status line, icon, group heading or blank line inside it.
+- **Features section.** `ns.FEATURES` switches, two to a line, menu order, each captioned with the feature's name alone (its own panel's switch keeps Enable), with an icon where it helps. No description, status line, group heading or blank line inside it.
 - **Feature panel.** Description; its Enable switch (`Kit.FeatureSwitch`); then its sections, all hidden while it's off (`Kit.HideAllExcept`), so a switched-off feature shows only what it is and how to turn it on.
 - **Sub-panel.** A list or separate tool under its feature, titled "Feature > Sub-panel". It stays in the tree while the feature is off and opens with a silver status line naming the switch (Decision 7).
 - **Field sets.** A section is its header and summary, then its field sets, a spacer between each. A field set is one control and what belongs to it: one setting riding on the switch's line (`ToggleRow`), a helper line under the field where a player needs it before they'd hover (`Kit.Helper`), sub-rows for anything more, and last its Example, drawn as Style Guide → OPTIONS PANEL says (the `Example` label on its own line, no colon, the lines under it). Everything after the control leaves while it's off.
@@ -333,7 +333,7 @@ All decided by the maintainer; the Style Guide's OPTIONS PANEL (and SAVED VARIAB
 2. **`ns.FEATURES` in every add-on with a Features section,** in the kit's record shape; the root page, each panel's Enable switch and the menu build from it.
 3. **One Refresh in every add-on,** menu or not: the kit's `ns.RefreshSettings`.
 4. **Every panel registers through `Kit.RegisterPanel`** as its builder function; sub-panels nest by category ID; every ID is captured, so `ns:OpenOptionsPanel(key)` opens any panel.
-5. **The Features section holds only the switches:** `ns.FEATURES`, two to a line, Enable captions. Icons allowed; what each does is in its tooltip, so no description, status line, group heading or blank line. Control Freak's holds its three blocks (Monitoring, Naughty List, Tanking Tools); each child keeps its switch on its own tab. Play It Forward's three captions take feature names the maintainer words.
+5. **The Features section holds only the switches:** `ns.FEATURES`, two to a line, each captioned with the feature's name alone (its own panel's switch keeps Enable). Icons allowed; what each does is in its tooltip, so no description, status line, group heading or blank line. Control Freak's holds its three blocks (Monitoring, Naughty List, Tanking Tools); each child keeps its switch on its own tab. Play It Forward's three captions take feature names the maintainer words.
 6. **An Example sits under the control it shows, indented, and leaves while that control is off.**
 7. **A sub-panel whose feature is off stays in the tree and opens with a silver status line naming the switch.**
 8. **Sub-panel page titles read "Parent > Child"** in every add-on.

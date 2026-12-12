@@ -439,7 +439,7 @@ ADDONS.push({
 	},
 	focus: "Mail Message Text",
 	changes: [
-		["seen", "Features: pairs at 1.6 (today flat at 1.7) and Enable captions. Today's captions are verbs, so the maintainer words three feature names (Decision 5)."],
+		["seen", "Features: pairs at 1.6 (today flat at 1.7), each captioned with the feature's name. Today's captions are verbs, so the maintainer words three feature names (Decision 5)."],
 		["seen", "Mail Message Text's Restore Default becomes a Reset row that asks first: it discards the subject and the message."],
 		["seen", "Removing a guild asks first. Sub-panel titles name Recipients."],
 		["code", "One switch per feature: the panels stop re-declaring the root page's toggles, and the mail window's top bar ends in <code>ns.RefreshSettings</code>."],
@@ -498,7 +498,7 @@ ADDONS.push({
 	focus: "Dispense",
 	changes: [
 		["seen", "Dispensed Items moves under Dispense, titled Dispense &gt; Dispensed Items (Lists and separate tools get sub-panels)."],
-		["seen", "Features: pairs at 1.6 (today flat at 1.7) and Enable captions: Enable Inventory Tooltips, Enable Bag Tooltips."],
+		["seen", "Features: pairs at 1.6 (today flat at 1.7), captioned with the feature names: Inventory Tooltips, Bag Tooltips."],
 		["seen", "Dispense: Examples leave with their toggle; the Combat section hides with Dispense; the intro stops repeating the switch's tooltip."],
 		["code", "<code>ns.FEATURES</code> is new; one <code>Kit.FeatureSwitch</code> per feature ends two pairs of duplicate setters; One Refresh replaces hand repaints."],
 	],
@@ -710,7 +710,7 @@ ADDONS.push({
 	},
 	focus: "Control Freak",
 	changes: [
-		["seen", "Root Features holds what the menu holds: Enable Monitoring, Enable Naughty List, Enable Tanking Tools, two to a line. The sixteen child switches stay on their tabs (Decision 5)."],
+		["seen", "Root Features holds what the menu holds: Monitoring, Naughty List, Tanking Tools, two to a line. The sixteen child switches stay on their tabs (Decision 5)."],
 		["seen", "Enable Control Freak full width (today a lone 1.6 pair)."],
 		["seen", "The role ladder leaves with its feature's switch; the sound row ends at 3.4 with the 16-point speaker past it; the Example sits under the rows it shows and leaves when nothing would print or send."],
 		["seen", "The quiet status line stays silver throughout: no red Off word (Decision 9)."],
@@ -935,7 +935,7 @@ var CATALOG = [
 	["Kit.ToggleRow", "A switch with its one setting on the same line, and a sound's speaker past the row's end. Both leave while it's off. In game the kit measures the caption: one too long for the label column (German, French) sends the setting to the line below, still in its column.", function () {
 		return seq([K.ToggleRow(null, toggle("Play a Sound", function () { return demo.sound; }, function (v) { demo.sound = v; }), { control: select({ RAID: "Raid Warning", BELL: "Alarm Clock" }, function () { return "RAID"; }, function () {}), preview: K.SoundPreview() }), K.ToggleRow(null, toggle("Enable Auto-Vend", function () { return demo.on; }, function (v) { demo.on = v; }), { control: select({ s: "Summary", i: "Each Item" }, function () { return "s"; }, function () {}) })]);
 	}],
-	["Kit.FeatureSwitches", "The root page's Features: <code>ns.FEATURES</code>, two to a line at 1.6, in the menu's order, Enable captions. Each is the same <code>Kit.FeatureSwitch</code> its own panel draws.", function () {
+	["Kit.FeatureSwitches", "The root page's Features: <code>ns.FEATURES</code>, two to a line at 1.6, in the menu's order, each captioned with the feature's name alone. Each is the same <code>Kit.FeatureSwitch</code> its own panel draws.", function () {
 		var f = ["Enable Persistent Tracking", "Enable Farm Mode", "Enable Automatic Target Tracking", "Enable Come &amp; Get It", "Enable Free Placement Mode"].map(function (c, i) { return { caption: c, get: function () { return i !== 2; }, set: function () {} }; });
 		return seq([K.Header("Features"), K.Spacer(), K.FeatureSwitches(null, f)]);
 	}],
@@ -986,7 +986,7 @@ var DECISIONS = [
 	[2, "code", "<code>ns.FEATURES</code> in every add-on with a Features section", "In the kit's record shape. The root page, each panel's Enable switch and the menu build from it. Today: Tracking Eye only."],
 	[3, "code", "One Refresh in every add-on", "The kit's <code>ns.RefreshSettings</code>, menu or not. Today the Style Guide binds only add-ons with a menu, and eight of nine notify panels by hand or not at all."],
 	[4, "code", "Every panel through <code>Kit.RegisterPanel</code>", "As its builder function, nested by category ID, every ID kept, so <code>ns:OpenOptionsPanel(key)</code> opens any panel."],
-	[5, "seen", "The Features section holds the switches", "<code>ns.FEATURES</code>, two to a line, Enable captions. Icons allowed; what each does is in its tooltip, so no description, status line, group heading or blank line. Each add-on's band shows its own before and after on its root page (Control Freak's changes most)."],
+	[5, "seen", "The Features section holds the switches", "<code>ns.FEATURES</code>, two to a line, each captioned with the feature's name alone (its own panel's switch keeps Enable). Icons allowed; what each does is in its tooltip, so no description, status line, group heading or blank line. Each add-on's band shows its own before and after on its root page (Control Freak's changes most)."],
 	[6, "seen", "Examples close their field set: spacer, label, lines indented, and leave with their control", "Five add-ons draw them flush and tight under the control; GogoLoot keeps them while their toggle is off. Proposed: a spacer above, <code>Example:</code> on its own line, the message line or lines indented under it. Untick Print in each to compare.", function () {
 		var t = function () { return d6.print; }, s = function (v) { d6.print = v; };
 		var line = function () { return C("TITLE", "Magic Eraser") + C("SEPARATOR", " // ") + C("TEXT", "Erased ") + icon(25) + C("q:poor", "[Chipped Claw]") + C("TEXT", "."); };

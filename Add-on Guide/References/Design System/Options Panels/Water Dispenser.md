@@ -21,7 +21,7 @@
 Description, Enable Welcome Message, Enable Mini-map Button, Features, /Commands.
 
 - **Features** draws `Kit.FeatureSwitches(13)`: pairs at 1.6 (today four flat toggles at exactly 1.7, on the wrap edge, no pair rows).
-- **Captions gain Enable** (Decision 5): Show Inventory in Player Tooltips → Enable Inventory Tooltips, Show Bag Tooltips → Enable Bag Tooltips, so the menu's name for each is its caption without Enable. The two key names (`OPTIONS_WELCOME_MESSAGE`, `OPTIONS_MINIMAP`) keep their text.
+- **Captions become feature names** (Decision 5): Show Inventory in Player Tooltips → Inventory Tooltips, Show Bag Tooltips → Bag Tooltips, the same names the menu uses; each one's own panel's switch keeps Enable. The two key names (`OPTIONS_WELCOME_MESSAGE`, `OPTIONS_MINIMAP`) keep their text.
 
 ## Features
 
@@ -29,7 +29,7 @@ Description, Enable Welcome Message, Enable Mini-map Button, Features, /Commands
 
 | setting | name | caption today | block | apply |
 |---|---|---|---|---|
-| Dispense's setting | `TAB_DISPENSE` | `OPTIONS_DISPENSE_MASTER` | yes, `click = "LeftButton"` per the menu spec | `ns.SetDispense` |
+| Dispense's setting | `TAB_DISPENSE` | `OPTIONS_DISPENSE_MASTER` | yes | `ns.SetDispense` |
 | Announcements' setting | `TAB_ANNOUNCEMENTS` | `OPTIONS_ANNOUNCEMENTS_ENABLE` | | as today's setter |
 | `ShowInventoryTooltips` | | `OPTIONS_SHOW_INVENTORY` | | as today's setter |
 | `ShowBagTooltips` | | `OPTIONS_BAG_TOOLTIPS` | | as today's setter |

@@ -34,7 +34,7 @@ With All Alerts off, the three blocks give way to a red `All Alerts is off, so n
 | Header | header | `ADDON_TITLE` | version | always |
 | All Alerts | status | `KILL_SWITCH` | On / Off | always |
 | | note | `MINIMAP_ALL_ALERTS_OFF` | | All Alerts off |
-| Toggle | action | `MENU_TOGGLE` | | always; tooltip `KILL_SWITCH_ENABLE` / `KILL_SWITCH_ENABLE_DESC` |
+| Toggle | action | `MENU_TOGGLE` | | always |
 | Monitoring | status / submenu | `OPTIONS_MONITORING_LABEL` | On / Off | All Alerts on |
 | | description | `MONITORING_MINIMAP_SUMMARY` | | |
 | Toggle | action | `MENU_TOGGLE` | | |
@@ -43,11 +43,11 @@ With All Alerts off, the three blocks give way to a red `All Alerts is off, so n
 | Toggle | action | `MENU_TOGGLE` | | |
 | Tanking Tools | status | `TAB_TANKING_TOOLS` | On / Off | All Alerts on |
 | | description | `TANKING_TOOLS_MINIMAP_SUMMARY` | | |
-| Its settings, inline | toggle, C_MUTED while Tanking Tools is off | `SCOPE_GROUP_HAS_TANK`, `TANKING_TOOLS_COLD_OPENER_HEADER`, `TANKING_TOOLS_ARMOR_HEADER`, then while Armor Debuffs is on `TANKING_TOOLS_ARMOR_FAERIE_FIRE` and `TANKING_TOOLS_ARMOR_RECKLESSNESS` | On / Off | All Alerts on; tooltips are the options' own descriptions |
+| Its settings, inline | toggle, C_MUTED while Tanking Tools is off | `SCOPE_GROUP_HAS_TANK`, `TANKING_TOOLS_COLD_OPENER_HEADER`, `TANKING_TOOLS_ARMOR_HEADER`, then while Armor Debuffs is on `TANKING_TOOLS_ARMOR_FAERIE_FIRE` and `TANKING_TOOLS_ARMOR_RECKLESSNESS` | On / Off | All Alerts on |
 | Toggle | action | `MENU_TOGGLE` | | |
 | Options | action | `MENU_OPTIONS` | | always |
 
-All Alerts is the **master switch** pattern: first block, no description (its title says it), and while it's off the blocks it silences hide behind a gray note. Each Toggle's tooltip is that switch's own name and description from the options.
+All Alerts is the **master switch** pattern: first block, no description (its title says it), and while it's off the blocks it silences hide behind a gray note.
 
 **WoW Forever** builds its menu from the same `ns.FEATURES`, which there holds only Taunts and Interrupts (`profile.forever`): the header, All Alerts and its note, then a Taunts block and an Interrupts block, each a status row with its `FOREVER_TAUNTS_MINIMAP_SUMMARY` / `FOREVER_INTERRUPTS_MINIMAP_SUMMARY` description and a Toggle, no flyouts, then Options.
 
@@ -81,7 +81,7 @@ Every other click did nothing and still does nothing: the click loop matches the
 
 Style Guide → MINIMAP MENU → Features Mirror, One Refresh, Placement; MINIMAP BUTTON → Building the Button.
 
-- **Features mirror.** The root panel already draws All Alerts (the master switch), then Monitoring, Naughty List and Tanking Tools with their tool switches under each. The menu matches it. **Monitoring and Naughty List gain a flyout of their tool switches**, the same rows in the same order from `ns.FEATURE_GROUPS`: Monitoring (Taunts, Interrupts, Fears, Incapacitated, Tank Deaths, Peer Pressure), Naughty List (Bad Mages, Bad Parry Monkeys, Bad Pets, Bad Priests). A flyout is empty, and its arrow gone, while its block is off. **Tanking Tools lists its settings inline instead** (the table above): it ships off, and a flyout would hide everything a player could switch on. Inline rows are gray while it's off, as the options panel draws them, and still switch. Captions and tooltips are the options' own. No More Features: every feature is a block.
+- **Features mirror.** The root panel already draws All Alerts (the master switch), then Monitoring, Naughty List and Tanking Tools with their tool switches under each. The menu matches it. **Monitoring and Naughty List gain a flyout of their tool switches**, the same rows in the same order from `ns.FEATURE_GROUPS`: Monitoring (Taunts, Interrupts, Fears, Incapacitated, Tank Deaths, Peer Pressure), Naughty List (Bad Mages, Bad Parry Monkeys, Bad Pets, Bad Priests). A flyout is empty, and its arrow gone, while its block is off. **Tanking Tools lists its settings inline instead** (the table above): it ships off, and a flyout would hide everything a player could switch on. Inline rows are gray while it's off, as the options panel draws them, and still switch. Captions are the options' own; no row has a tooltip (Style Guide → MENUS → Rows). No More Features: every feature is a block.
 - **One refresh.** `ns:ApplyProfile` already notifies every panel and re-tests the combat-log registration; `ns.RefreshSettings()` wraps that redraw plus the menu, and every switch, row and click ends in it.
 - **Button:** a launcher keyed `ns.LOCALE_NAME`, Simple so `ns.db.profile.minimap`, shown through `ns:ApplyMinimapButton()`: already the standard.
 

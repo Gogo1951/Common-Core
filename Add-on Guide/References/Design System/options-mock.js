@@ -659,8 +659,10 @@
 			return { type: "toggle", name: feature.caption, desc: feature.desc, order: order, width: width || "full", get: feature.get, set: function (_, v) { feature.set(v); }, c: "feature" };
 		},
 		FeatureSwitches: function (order, features) {
+			// The root page captions each switch with the feature's name alone; its own panel's switch keeps Enable.
 			return kit.Pairs(order, null, features.map(function (f) {
-				return kit.FeatureSwitch(f);
+				var named = Object.assign({}, f, { caption: String(f.caption).replace(/^Enable /, "") });
+				return kit.FeatureSwitch(named);
 			}));
 		},
 		StatusLine: function (getText, order) {

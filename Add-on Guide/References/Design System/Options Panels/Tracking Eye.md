@@ -31,7 +31,7 @@ Unchanged: description, Enable Welcome Message, Enable Mini-map Button (disabled
 
 `ns.FEATURES` keeps its five records and order. One addition from the kit's record shape: `targetTracking` adds `gate = ns.KnowsHuntAbility`. No record takes `click`: Right-Click for Clear Tracking is the button's one other click (MINIMAP MENU → Button Clicks), and it belongs to no feature.
 
-With `gate` on the record, the menu's three blocks can read `ns.FEATURES` the way More Features already does, instead of being written out by hand in `BuildMainEntries` (Features Mirror: "the Features section and the menu both build from it"). That move belongs to the menu's Menu-Kit v2 step (`Mini-map Menus/Tracking Eye.md` → Code); this spec only adds the field.
+With `gate` on the record, the menu's three blocks can read `ns.FEATURES` the way More Features already does, instead of being written out by hand in `BuildMainEntries` (Features Mirror: "the Features section and the menu both build from it"). That move belongs to the menu's code (Style Guide → MINIMAP MENU → Features Mirror); this spec only adds the field.
 
 ## Panels
 

@@ -16,7 +16,7 @@ Unchanged: General; Speedy Loot; Automated Rolls (Item Overrides, Character Rule
 
 Description, Enable Welcome Message, Enable Mini-map Button, Features, /Commands.
 
-- **Features** draws `Kit.FeatureSwitches(23)`, in the menu's order: its blocks first (Automated Rolls, Automated Opening, Loot Announcements, per the menu spec), then More Features (Speedy Loot, Loot Toasts, Loot Sounds, Automated Master Looting, Roll Macro, in the menu spec's order). Today Speedy Loot leads.
+- **Features** draws `Kit.FeatureSwitches(23)`, in the menu's order: its blocks first (Automated Rolls, Automated Opening, Loot Announcements, as the live menu has them), then More Features (Speedy Loot, Loot Toasts, Loot Sounds, Automated Master Looting, Roll Macro, in the menu spec's order). Today Speedy Loot leads.
 - **Pairs at 1.6, always.** Today every switch is half the row unless any caption measures wider, and then all go full width. The kit's pair rows keep two to a line; a caption too long for 1.6 is the Localization Review's to shorten (Will It Fit, Decision 5).
 
 ## Features
@@ -34,7 +34,7 @@ Description, Enable Welcome Message, Enable Mini-map Button, Features, /Commands
 | `autoMasterLoot` | profile | `MASTER_LOOTER_AUTO_ENABLE` | the "not master looter" print |
 | `rollMacro` | global | `ROLL_MACRO_ENABLE` | `ApplyRollMacro` |
 
-`block` and `click` come from the menu spec. The mini-map tooltip's hand-written toggle functions (`Minimap-Button.lua:91-123`) go: the menu reads these records.
+`block` comes from the live menu; `click`, where kept, is its one Right-Click (Style Guide → MINIMAP MENU → Button Clicks). The mini-map tooltip's hand-written toggle functions (`Minimap-Button.lua:91-123`) go: the menu reads these records.
 
 ## Panels
 
