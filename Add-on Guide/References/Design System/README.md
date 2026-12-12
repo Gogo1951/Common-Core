@@ -41,7 +41,7 @@ The roles are `ns.PALETTE` (Style Guide → COLORS). In a menu:
 | TITLE | `FFD100` | Every heading: the header, feature titles, sections. The row highlight, at 16%. |
 | INFO | `00BBFF` | Everything you click that isn't a setting: Toggle, Open, Erase, Clear, the Options row. |
 | BODY | `FFFFFF` | Descriptions, setting names, read-out labels, choices not picked. |
-| TEXT | `FFFFFF` | A toggle's name, On or Off; the comma in More Features' count. |
+| TEXT | `FFFFFF` | A toggle's name, On or Off; the bar in More Features' count. |
 | VALUE | `FFFF99` | What a setting is set to: the value beside a picker's arrow, the picked choice inside it, counts, numbers and read-backs. Never on anything the game colors: qualities, classes, player names and items keep their own colors. |
 | ON | `33CC33` | On, Active, and a success line. |
 | MUTED | `808080` | Off, Paused, any state that isn't acting, even when it's a picked value; a toggle's Off (never its name); notes; the version. |
@@ -95,7 +95,7 @@ Menu-Kit's row kinds (Style Guide → MINIMAP MENU → Row Kinds) plus the two M
 | `toggle` | Name, TEXT whether On or Off | On ON / Off MUTED | A setting's switch |
 | `choice` | Check when picked, its empty room otherwise; then the name, VALUE when picked, BODY otherwise; an Off choice MUTED | Nothing, or the value in a list of values (same colors) | One of a set |
 | `separator`, `spacer` | — | — | A line; a line's room |
-| `item` *(Menu-Kit v2)* | Icon, name in its quality color, `x4` count | A value, count, ratio or slot | An item the add-on acts on or lists. Hover shows the item. Option indent. |
+| `item` *(Menu-Kit v2)* | Icon, name in its quality color, `x4` count | A value, count, ratio or slot | An item the add-on acts on or lists. Hovering it opens no tooltip. Option indent. |
 | `value` *(Menu-Kit v2)* | Label, BODY | Value, VALUE (Off in MUTED); with a sub-menu, then the arrow | A setting that opens a picker, or a read-out with nothing to click: a total, a setting's read-back. Option indent. |
 
 ## Patterns

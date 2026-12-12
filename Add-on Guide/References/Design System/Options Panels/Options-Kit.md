@@ -212,7 +212,7 @@ The kit reads five strings, one name in every add-on. An add-on renames its exis
 
 ## Check in Game
 
-On Classic Era, TBC Anniversary and Mainline (or the flavors the add-on ships):
+On Classic Era, WoW Forever and TBC Anniversary (or the flavors the add-on ships):
 
 - [ ] Every panel opens from the tree and from `ns:OpenOptionsPanel(key)`, docked, never as a floating window; in combat the slash command prints the refusal.
 - [ ] A switch flipped on a feature panel shows on the root panel's Features section at once, and in the mini-map menu where there is one; the same after a profile switch.

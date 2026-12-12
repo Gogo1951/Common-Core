@@ -47,7 +47,7 @@ Shift + Middle-Click
 | Protect List | status | `TAB_PROTECT_LIST` | | | this character's list has items |
 | Each item | item, click to remove | name in quality color (`LOADING_ITEM` in MUTED until cached) | delete icon, `rightOnHover` | | as above, sorted by name; 8 max, then `MENU_MORE` |
 | Clear Protect List | action | `ACTION_CLEAR_PROTECT_LIST` | Middle-Click | MiddleButton | as above; asks Yes/No first |
-| More Features | submenu | `MENU_MORE_FEATURES` | `MENU_FEATURE_COUNT_ON` in ON, `,` in TEXT, `MENU_FEATURE_COUNT_OFF` in MUTED, then the arrow | | always |
+| More Features | submenu | `MENU_MORE_FEATURES` | `MENU_FEATURE_COUNT_OFF` in MUTED, `|` in TEXT, `MENU_FEATURE_COUNT_ON` in ON, then the arrow | | always |
 | Options | action | `MENU_OPTIONS` | Shift + Middle-Click | ShiftMiddleButton | always |
 
 Order is the tooltip's: Protect List stays last of the reports because only it grows, so nothing above it moves. More Features follows it, last before Options.

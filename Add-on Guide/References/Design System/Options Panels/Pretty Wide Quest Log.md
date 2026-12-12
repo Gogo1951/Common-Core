@@ -71,6 +71,6 @@ README-Notes: Font sections carry Reset Font; Prints lead with the Short Name; P
 
 ## Check in Game
 
-- [ ] Every sub-panel nests under its parent on Classic Era, TBC Anniversary and Mainline, and `ns:OpenOptionsPanel` opens each docked.
+- [ ] Every sub-panel nests under its parent on Classic Era, WoW Forever and TBC Anniversary, and `ns:OpenOptionsPanel` opens each docked.
 - [ ] Reset Font asks first.
 - [ ] Turn the Wide Quest Log off and on: the reload line shows on its own panel and its children, not on the root page.
