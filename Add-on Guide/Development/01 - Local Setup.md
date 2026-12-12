@@ -1,6 +1,6 @@
 # Local Setup (Permissions + Session Prep)
 
-**Step 1 of every cycle, and its Prep 0 opens every code session.** It scopes the session's permissions to this add-on, pre-approves every data source the guide uses, pulls the latest `main` and libraries down, and opens the folder in Sublime Text.
+**Step 1 of every cycle, and its Prep 0 opens every code session but step 14's.** It scopes the session's permissions to this add-on, pre-approves every data source the guide uses, pulls the latest `main` and libraries down, and opens the folder in Sublime Text.
 
 **Access is scoped to the add-on being worked on.** A session writes silently only in this add-on's own folders, reads without a prompt, and reaches the open web; the guide and `WTF` are deny-listed for writes, and no write grant is ever machine-wide (What the template grants). **Access is not a reason to look:** a session never reads outside its launch folder unasked (Pass Preamble → Standing scope).
 

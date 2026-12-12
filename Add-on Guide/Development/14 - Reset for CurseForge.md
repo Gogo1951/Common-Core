@@ -15,4 +15,4 @@ Run once step 13 is done and the release is live on CurseForge. The cycle left g
 
 2. **Then one line:** in the CurseForge app, update the add-on in each client; if it offers no update, use Reinstall from the add-on's menu.
 
-No report and no next pass: step 14 ends the cycle.
+No report and no next pass, only the Guide Feedback box (Pass Preamble → Guide Feedback): step 14 ends the cycle.

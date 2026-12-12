@@ -31,7 +31,7 @@ A `Guide/` prompt runs in a session launched in `~/Common-Core` instead, read fr
 
 ## Supported clients
 
-**Every add-on ships one TOC for each of the first three clients below.** MoP Classic is an optional extra: an add-on ships that TOC only when its master-list entry lists `Mists` under Extra TOCs (Style Guide → TOC FILE FORMAT → Flavor TOCs). Each TOC loads only its own flavor's complete data folder (Style Guide → DATA → Flavor Folders). Exact versions and interface numbers for the first three live in `Development/01 - Local Setup.md` → Session Prep.
+**Every add-on ships one TOC for each of the first three clients below.** MoP Classic and Retail are optional extras: an add-on ships one of those TOCs only when its master-list entry lists it (`Mists`, `Mainline`) under Extra TOCs (Style Guide → TOC FILE FORMAT → Flavor TOCs). Each TOC loads only its own flavor's complete data folder (Style Guide → DATA → Flavor Folders). Exact versions and interface numbers for the first three, and Retail, live in `Development/01 - Local Setup.md` → Session Prep.
 
 | Client | Install folder | TOC | What it is |
 |---|---|---|---|
@@ -39,6 +39,7 @@ A `Guide/` prompt runs in a session launched in `~/Common-Core` instead, read fr
 | TBC Anniversary (2.5.x) | `_anniversary_` | `_TBC.toc` | Classic engine, TBC data |
 | WoW Forever (1.60.x) | `_forever_` | `_Camelot.toc` | **Retail engine, Classic Era data**, plus new content still being datamined: Retail for API behavior, Classic for items and spells (Style Guide → COMPATIBILITY) |
 | MoP Classic (5.5.x) | `_classic_` | `_Mists.toc` | **Optional extra.** The Mists of Pandaria Classic client, loading `Data/Mists/` |
+| Retail (12.x) | `_retail_` | `_Mainline.toc` | **Optional extra.** The current Retail client, loading `Data/Mainline/` |
 
 ## Development — the release cycle
 
