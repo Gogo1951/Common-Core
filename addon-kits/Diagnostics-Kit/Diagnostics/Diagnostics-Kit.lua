@@ -57,6 +57,10 @@ local ADDON_NAME, ns = ...
                                     place of the kit's chat-message warning.
       ns.DIAGNOSTIC_LIVE_TOOLS      { { build = fn(order, ui), reset = fn }, ... }:
                                     the add-on's own boxes on Run Tests.
+      ns.DIAGNOSTIC_SAVED_SUMMARIES { [key] = "noun" }: data the add-on fills
+                                    in itself. Saved Variables prints a table
+                                    under that key, at any depth, as
+                                    key = <N noun>.
 
     Every one is optional but ns.DIAGNOSTIC_REPORTS_OWN.settings, which holds
     at least the add-on's context probe. The kit hands the manifests what a
@@ -846,9 +850,13 @@ do
 		table.sort(keys, function(a, b)
 			return tostring(a) < tostring(b)
 		end)
+		local summaries = ns.DIAGNOSTIC_SAVED_SUMMARIES or {}
 		for _, key in ipairs(keys) do
 			local entry = value[key]
-			if type(entry) == "table" then
+			if type(entry) == "table" and summaries[key] then
+				lines[#lines + 1] =
+					string.format("%s%s = <%d %s>", indent, tostring(key), CountKeys(entry), summaries[key])
+			elseif type(entry) == "table" then
 				lines[#lines + 1] = indent .. tostring(key) .. " = {"
 				DumpTable(entry, indent .. "    ", depth + 1, lines)
 				lines[#lines + 1] = indent .. "}"
@@ -862,6 +870,8 @@ do
 	    Dumps the add-on's AceDB-managed table (profiles, profileKeys, char,
 	    global), named by ns.SAVED_VARIABLES_NAME, so a player can paste their
 	    exact configuration: every setting in each profile and every list row.
+	    A table under a key in ns.DIAGNOSTIC_SAVED_SUMMARIES is data the add-on
+	    fills in itself, printed as its key count.
 	]]
 	function ns:BuildSavedVariablesReport()
 		local name = tostring(ns.SAVED_VARIABLES_NAME)

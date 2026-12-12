@@ -126,7 +126,10 @@ function LibStub:IterateLibraries()
 	return pairs({ ["AceConfigRegistry-3.0"] = true })
 end
 
-TestAddonDB = { profiles = { Default = { enabled = true, list = { [6948] = true } } } }
+TestAddonDB = {
+	profiles = { Default = { enabled = true, list = { [6948] = true } } },
+	global = { bags = { Alice = { 1, 2 }, Bob = { 3 } } },
+}
 
 --------------------------------------------------------------------------------
 -- The add-on: its globals, then the kit, then its manifest (the TOC order)
@@ -252,6 +255,7 @@ ns.DIAGNOSTIC_NAME_LOOKUPS = {
 		end,
 	},
 }
+ns.DIAGNOSTIC_SAVED_SUMMARIES = { bags = "characters" }
 ns.DIAGNOSTIC_LIVE_TOOLS = {
 	{
 		build = function(order, ui)
@@ -296,6 +300,7 @@ check(has(settings, "---- Test Context ----\nenabled: true"), "own probe block, 
 check(has(settings, "---- Broken Probe ----\nERROR: probe exploded"), "a throwing report is written as an error")
 check(has(settings, "---- Saved Variables ----\nTestAddonDB = {"), "Saved Variables runs after the throw")
 check(has(settings, "[6948] = true") or has(settings, "6948 = true"), "Saved Variables prints list rows")
+check(has(settings, "bags = <2 characters>") and not has(settings, "Alice"), "Saved Variables summarizes a listed key")
 check(has(settings, "TestAddon v1.0.0 [loadable]") and has(settings, "OtherAddon v? [disabled]"), "Other Add-ons")
 check(select(2, ns:GetDiagnosticReportStatus("broken")) == ns.DiagnosticsStrings.REPORT_ERROR_NOTE, "error note")
 check(ns.diagnostics.running == nil, "run finished")

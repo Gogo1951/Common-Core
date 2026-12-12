@@ -35,6 +35,7 @@ Every table is optional except `ns.DIAGNOSTIC_REPORTS_OWN.settings`, which holds
 | `ns.DIAGNOSTIC_EVENT_EXAMPLES` | One sentence after the Event Log's intro: the reports it's best for. |
 | `ns.DIAGNOSTIC_EVENT_PRIVACY` | One sentence: what the log holds that a player should check before pasting it. Replaces the kit's warning about chat messages, which shows only when the add-on registers a `CHAT_MSG_*` event. |
 | `ns.DIAGNOSTIC_LIVE_TOOLS` | `{ { build = fn(order, ui), reset = fn } }`: the add-on's own boxes on Run Tests. |
+| `ns.DIAGNOSTIC_SAVED_SUMMARIES` | `{ [key] = "noun" }`: data the add-on fills in itself. Saved Variables prints a table found under that key, at any depth, as `key = <N noun>`. |
 
 ### Reports
 
@@ -78,5 +79,6 @@ The Diagnostics Review moves an add-on onto the kit the first time it runs on on
    - `D.EVENT_LOG_EXAMPLES` becomes `ns.DIAGNOSTIC_EVENT_EXAMPLES`.
    - `ns.MESSAGE_ID_FILTERED_EVENTS` and the correlation tests inside `ns:SuppressUncorrelatedMessage` become `ns.DIAGNOSTIC_MESSAGE_EVENTS` rows. A gated table becomes `ns.DIAGNOSTIC_GATED_EVENTS`.
    - A live tool's box in `Options-Diagnostics.lua` becomes a `ns.DIAGNOSTIC_LIVE_TOOLS` row, and its cleanup in `ns:SetDiagnosticsEnabled` becomes the row's `reset`.
+   - Any key of the add-on's own in the old `ns.DiagnosticsStrings` (a string feature code reads) is added to the kit's table key by key in `Manifests.lua`, since the kit replaces the table.
    - A helper the probes borrowed from the old framework is replaced by the kit's under its `ns` name (`ns.FormatDiagnosticNumber` instead of `ns:FormatCommaNumber`, `ns.DiagnosticTooltipLines`).
 4. Run the add-on's offline tests, `luac -p`, StyLua and luacheck, and add any global the kit reads to `.luacheckrc` `read_globals`.
