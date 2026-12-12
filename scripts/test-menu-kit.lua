@@ -130,6 +130,12 @@ end
 function Frame:GetBottom()
 	return self.box and self.box[4]
 end
+function Frame:GetRect()
+	local box = self.box
+	if box then
+		return box[1], box[4], box[2] - box[1], box[3] - box[4]
+	end
+end
 function Frame:SetAlpha(alpha)
 	self.alpha = alpha
 end

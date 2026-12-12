@@ -2,7 +2,7 @@ local ADDON_NAME, ns = ...
 
 -- luacheck: read globals C_Item C_Timer CreateFrame GetCursorPosition GetItemInfo GetItemQualityColor
 -- luacheck: read globals GetTime IsShiftKeyDown MenuUtil NO PlaySound SOUNDKIT StaticPopup_Show UIParent
--- luacheck: read globals UISpecialFrames YES BackdropTemplateMixin MailFrame TSM_API
+-- luacheck: read globals UISpecialFrames YES BackdropTemplateMixin MailFrame TSM_API issecretvalue
 -- luacheck: globals StaticPopupDialogs GogoMenuKitOwner GogoMenuKitSideTabs
 
 --[[
@@ -2327,13 +2327,23 @@ local function RankedAbove(other, frame)
 	return a < b
 end
 
+-- Nil for a frame anchored to a restricted region (the ping system's PingPin): measuring one is an error.
 local function ScreenBox(frame)
-	local left, top = frame:GetLeft(), frame:GetTop()
-	if not (left and top) then
+	if frame.IsAnchoringRestricted and frame:IsAnchoringRestricted() then
+		return nil
+	end
+	local ok, left, bottom, width, height = pcall(frame.GetRect, frame)
+	if not (ok and left and bottom and width and height) then
+		return nil
+	end
+	if
+		issecretvalue
+		and (issecretvalue(left) or issecretvalue(bottom) or issecretvalue(width) or issecretvalue(height))
+	then
 		return nil
 	end
 	local scale = frame:GetEffectiveScale()
-	return left * scale, top * scale, frame:GetWidth() * scale, frame:GetHeight() * scale
+	return left * scale, (bottom + height) * scale, width * scale, height * scale
 end
 
 -- Shown tab-sized frames in the column off host's right edge, flush or floating, whichever add-on made them.
