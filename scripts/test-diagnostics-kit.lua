@@ -133,7 +133,6 @@ TestAddonDB = { profiles = { Default = { enabled = true, list = { [6948] = true 
 --------------------------------------------------------------------------------
 
 local ns = {
-	ADDON_TITLE = "Test Add-on",
 	Version = "1.2.3",
 	FLAVOR = "Classic",
 	DATA_FOLDER = "Classic",

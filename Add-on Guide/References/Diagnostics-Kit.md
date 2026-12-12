@@ -6,7 +6,7 @@ Like every kit, it's copied in unchanged (`scripts/sync-addon-kits.sh`), CI's **
 
 ## What the kit reads
 
-What every add-on already defines: `ns.ADDON_TITLE`, `ns.Version`, `ns.FLAVOR`, `ns.IS_DISCOVERY`, `ns.DATA_FOLDER`, `ns.SAVED_VARIABLES_NAME`, `ns.EVENT_NAMES`, `ns.L`, `ns.GetColor`, `ns.OPTIONS_REGISTRY` (with a `Diagnostics` key) and, where it exists, `ns.OPTIONS_ROW_WIDTH`. It needs nothing from another kit. Only `ns.ADDON_TITLE` must exist when the kit loads, because the panel's copy names the add-on. Everything else is read when a report runs or the panel draws.
+What every add-on already defines: `ns.L["ADDON_TITLE"]`, `ns.Version`, `ns.FLAVOR`, `ns.IS_DISCOVERY`, `ns.DATA_FOLDER`, `ns.SAVED_VARIABLES_NAME`, `ns.EVENT_NAMES`, `ns.L`, `ns.GetColor`, `ns.OPTIONS_REGISTRY` (with a `Diagnostics` key) and, where it exists, `ns.OPTIONS_ROW_WIDTH`. It needs nothing from another kit. Only `ns.L["ADDON_TITLE"]` must exist when the kit loads, because the panel's copy names the add-on; the TOC's Locales load before Diagnostics, so it does. Everything else is read when a report runs or the panel draws.
 
 ## Files and TOC
 

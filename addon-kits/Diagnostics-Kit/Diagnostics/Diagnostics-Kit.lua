@@ -15,7 +15,7 @@ local ADDON_NAME, ns = ...
     sync it.
 
     The kit knows nothing about the add-on. It reads what every add-on already
-    defines under one name (ns.ADDON_TITLE, ns.Version, ns.FLAVOR,
+    defines under one name (ns.L["ADDON_TITLE"], ns.Version, ns.FLAVOR,
     ns.IS_DISCOVERY, ns.DATA_FOLDER, ns.SAVED_VARIABLES_NAME, ns.EVENT_NAMES,
     ns.L, ns.GetColor, ns.OPTIONS_REGISTRY and, where it exists,
     ns.OPTIONS_ROW_WIDTH), and the add-on's own Diagnostics/Manifests.lua,
@@ -103,10 +103,15 @@ ns.diagnostics = ns.diagnostics
     zero player value. Every string the panel and its shared reports show lives
     here as plain English, never in Locales/. The add-on's own reports carry
     their title and description in their manifest rows. The one exception is
-    the add-on's own display name (ns.ADDON_TITLE), which is the add-on's
-    identity, not a diagnostics string.
+    the add-on's own display name (ns.L["ADDON_TITLE"]), which is the add-on's
+    identity, not a diagnostics string. Locales load before Diagnostics, so it
+    is there when this runs; rawget skips AceLocale's missing-key handling, and
+    the folder name stands in if the key is missing.
 ]]
-local TITLE = tostring(ns.ADDON_TITLE or ADDON_NAME)
+local TITLE = type(ns.L) == "table" and rawget(ns.L, "ADDON_TITLE")
+if type(TITLE) ~= "string" or TITLE == "" then
+	TITLE = ADDON_NAME
+end
 
 ns.DiagnosticsStrings = {
 	TAB = "Diagnostic Tools",
