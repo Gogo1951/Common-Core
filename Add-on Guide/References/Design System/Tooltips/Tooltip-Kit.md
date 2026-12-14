@@ -128,7 +128,7 @@ Tip.Own(tooltip, owner, anchor) -- SetOwner, placed by Tip.Anchor unless an ANCH
 - **`Tip.Count(number, word)`**: `7 Bag`, the number white, the word gray.
 - **`Tip.Counts({ { 7, L["BAG"] }, { 18, L["BANK"] } })`**: `7 Bag, 18 Bank`, the commas gray with the words.
 - **`Tip.Color(color, text)`**: text in a palette key's color or a six-digit hex.
-- **`Tip.INDENT`** (one space, the step the add-ons' blocks already use) and **`Tip.LIST_MAX`** (8).
+- **`Tip.INDENT`** (two spaces, so rows read as sitting under their header) and **`Tip.LIST_MAX`** (8).
 
 ## The Seven Shapes
 
@@ -309,7 +309,7 @@ Titles, labels and words beside numbers are the add-on's own keys, handed in. Ti
 On each client the add-on ships for (Forever, Era, TBC Anniversary at least), with `/reload` between steps:
 
 1. **The route.** Hover an item, a player and a spell: the block shows once, under the game's lines. `/dump GameTooltip:HasScript("OnTooltipSetItem")` says which route that client took (true: scripts; false: tooltip data).
-2. **The look.** A blank line, the gold title with the gray Short Name on the right, the rows one space in, white values, a total at the bottom.
+2. **The look.** A blank line, the gold title with the gray Short Name on the right, the rows two spaces in, white values, a total at the bottom.
 3. **Once per show.** Hover a recipe, and rest the cursor on a bag item for a few seconds: one block, no flicker, no second copy.
 4. **Nothing to report.** Hover an item the add-on doesn't care about: no blank line at the bottom, no header.
 5. **`bagsOnly`.** The block shows on a carried bag item, not on the same item in the bank, at a merchant or in a chat link.

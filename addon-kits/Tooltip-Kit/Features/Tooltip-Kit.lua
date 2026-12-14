@@ -76,7 +76,7 @@ ns.TooltipKit = Tip
 local format = string.format
 local floor = math.floor
 
-local INDENT = " " -- Every row under a header sits one step in, as the add-ons' blocks already do
+local INDENT = "  " -- Every row under a header sits two spaces in, so it reads as sitting under its header
 local LIST_MAX = 8
 local SPACER = " "
 
