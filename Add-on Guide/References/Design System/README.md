@@ -1,6 +1,6 @@
 # GOGO DESIGN SYSTEM
 
-The pieces every Gogo add-on's interface is built from, named and drawn, so a menu, a panel or a window in one add-on looks and behaves like its neighbor in another. **The Style Guide holds the rules; this folder holds the pieces they describe.** Where the two disagree, the Style Guide wins until a triage reconciles them, and the disagreement is a Guide Feedback finding.
+The pieces every Gogo add-on's interface is built from, named and drawn, so a menu, a panel or a window in one add-on looks and behaves like its neighbor in another. **The Style Guide holds the rules; this folder holds the pieces they describe.** Where the two disagree, the design system wins and the Style Guide is brought into line with it; the disagreement is a Guide Feedback finding.
 
 It grows in waves, one surface at a time:
 
@@ -16,7 +16,7 @@ It grows in waves, one surface at a time:
 
 | File | What it is |
 |---|---|
-| [Gogo Add-ons design system](https://claude.ai/artifact/UFx2tBAko5dc4FSF9RLy3k) | Every foundation (colors, type, spacing, numbers, icons) and component drawn as it looks in game, one page each. The look the Style Guide's rules describe; where they differ, the Style Guide wins. |
+| [Gogo Add-ons design system](https://claude.ai/artifact/UFx2tBAko5dc4FSF9RLy3k) | Every foundation (colors, type, spacing, numbers, icons) and component drawn as it looks in game, one page each. The look the Style Guide's rules describe. |
 | `README.md` | This: foundations, components, patterns, decisions, and the order of work. Wave 1's sit under the top-level headings; Wave 2's under Wave 2: Options Panels. |
 | `Options Panels/` | `Options-Kit.md`, the kit's spec, and one spec per add-on: its panel tree, root page, `ns.FEATURES`, each panel's changes, its move onto the kit, its strings, and how to check it in game. |
 | `Options Panels.html` | The board: every add-on's Settings tree and pages drawn from its code, Today beside Proposed, clickable, with the kit's components and the decisions. Open it next to all four mock files. |
@@ -27,7 +27,7 @@ It grows in waves, one surface at a time:
 | `Chat Lines/` | `Chat-Kit.md`, the chat kit's spec: every call, what it replaces in each add-on, and how to check it in game. |
 | `Tooltips/` | `Tooltip-Kit.md`, the tooltip kit's spec: the hooks, the block shapes, what each add-on's block becomes, and how to check it in game. |
 | `Chat Lines.html` | Every chat line the Style Guide defines, in a mock chat box in its exact colors and format: prints, the welcome message, the combat refusal, sent lines, a whisper and Example lines, each naming its rule. Open it next to `menu-mock.css`. |
-| `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the Style Guide wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
+| `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the design system wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
 | `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a minimap, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
 | `Wireframe Starter.html` | The page the UX Review copies and fills in for its wireframe: tabs per window, Current beside Proposed, each change a multiple-choice card whose options show their own example on hover or click, a Try first switch, `FILL` slots marked. Self-contained. |
 

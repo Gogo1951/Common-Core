@@ -88,7 +88,7 @@ Widths are AceConfig units (170 points each), so they sit outside the Spacing Sc
 | `Kit.Section(args, keyPrefix, order, title, description, hidden)` | next order | Spacer, header, spacer, then the description and a spacer when given |
 | `Kit.Label(text, order, width, desc)` | description | A caption cell; with `desc`, the stock InteractiveLabel, so hovering the caption shows the tooltip |
 | `Kit.SubLabel(text)` | string | Silver caption text |
-| `Kit.Row(order, hidden, cells)` | inline group | Cells left to right on one pinned line |
+| `Kit.Row(order, hidden, cells, stripe)` | inline group | Cells left to right on one pinned line; `stripe` lays `row-stripe` (white at `Kit.STRIPE_ALPHA`, 4.5%) across the row, for every second row of a list or table of three or more, counted afresh after each heading |
 | `Kit.SubRow(order, hidden, cells)` | inline group | The same, indented: a sub-option |
 | `Kit.LabelRow(order, hidden, caption, control, desc, helper, title)` | inline group | A caption beside its dropdown, slider or box; `helper` adds a silver line under the field; `title` is the control's gold tooltip title, for a row whose caption is blank (`" "`) |
 | `Kit.SetTooltipTitle(control, title)` | the control | A gold tooltip title on hover for a control with no caption of its own (a dropdown beside its switch) |
@@ -164,6 +164,7 @@ ns.FEATURES = {
 | `Kit.SortItems(itemIds)` | By name, uncached last, ties by ID |
 | `Kit.WarmItems(itemIds, registryName)` | Requests cold items and repaints that panel as they land, bounded |
 | `Kit.ITEM_LINK_WIDGET` | `ADDON_NAME .. "_ItemLink"`, the AceGUI type for an item cell (`dialogControl`) |
+| `Kit.STRIPE_WIDGET` | `ADDON_NAME .. "_Stripe"`, the AceGUI type for the zero-width cell `Kit.Row` adds when striped |
 
 ### Panels
 
