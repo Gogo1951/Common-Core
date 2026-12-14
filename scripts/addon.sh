@@ -20,6 +20,14 @@
 #                Lua files, or on every changed or new Lua file outside the kits
 #                and Includes/, then Tests/Run.lua when it exists.
 #   freshness    Print each Data/*/*.lua file's Last Validated heading.
+#   same-code [file ...]
+#                Prove a comments-only edit left the code unchanged. The first run
+#                saves each file's masked bytecode listing (luac5.1 -s, then
+#                luac5.1 -l -l -p, line pairs and addresses masked) outside the
+#                add-on folder; the next run compares against it, prints each file
+#                whose code changed, and clears the saved set. Default files: every
+#                Lua file outside the kits and Includes/. Prints nothing when the
+#                code is unchanged.
 set -uo pipefail
 RAW="https://raw.githubusercontent.com/Gogo1951/Common-Core/main"
 GUIDE="$RAW/Add-on%20Guide"
@@ -87,8 +95,44 @@ case "$task" in
       grep -H -A1 '^Last Validated' "$f" || echo "$f: no Last Validated heading"
     done
     ;;
+  same-code)
+    dir="$TMP/same-code.$(basename "$PWD")"
+    listing() {
+      local b
+      b="$(mktemp "$TMP/same-code-luac.XXXXXX")" || return 1
+      luac5.1 -s -o "$b" "$1" && luac5.1 -l -l -p "$b" |
+        sed -E 's/<\?:[0-9]+,[0-9]+>/<?>/; s/0x[0-9a-f]+/0x/g'
+      local rc=$?
+      rm -f "$b"
+      return $rc
+    }
+    if [ $# -gt 0 ]; then
+      files=("$@")
+    else
+      files=()
+      while IFS= read -r f; do [ -f "$f" ] && files+=("$f"); done < <(
+        { git ls-files 2>/dev/null; git ls-files -o --exclude-standard 2>/dev/null; } |
+          grep '\.lua$' | grep -v -e '-Kit\.lua$' -e '^Includes/' | sort -u
+      )
+    fi
+    if [ ! -d "$dir" ]; then
+      mkdir -p "$dir" || exit 1
+      for f in "${files[@]}"; do
+        listing "$f" > "$dir/${f//\//%}" || echo "Not compiled: $f"
+      done
+      exit 0
+    fi
+    rc=0
+    for f in "${files[@]}"; do
+      s="$dir/${f//\//%}"
+      [ -f "$s" ] || continue
+      if ! listing "$f" | cmp -s - "$s"; then echo "Code changed: $f"; rc=1; fi
+    done
+    rm -rf "$dir"
+    exit $rc
+    ;;
   *)
-    echo "Usage: addon.sh permissions|rules|kits|adopt <Kit>|libraries|check [file ...]|freshness"
+    echo "Usage: addon.sh permissions|rules|kits|adopt <Kit>|libraries|check [file ...]|freshness|same-code [file ...]"
     exit 1
     ;;
 esac
