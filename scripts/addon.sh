@@ -13,6 +13,7 @@
 #                there) or "Template not fetched". Never writes .claude/ itself.
 #   rules        Refresh CLAUDE.local.md from References/Add-on CLAUDE.md.
 #   kits         Copy the shared kits and shared files from main over the add-on's.
+#   adopt <Kit>  Copy one kit from main into the add-on for the first time.
 #   libraries    Refresh Includes/Libraries/ from .pkgmeta.
 #   check [file ...]
 #                stylua (line endings ignored), luac -p and luacheck on the given
@@ -44,6 +45,10 @@ case "$task" in
     ;;
   kits)
     c="$(clone)" && "$c/scripts/sync-addon-kits.sh" . > /dev/null && "$c/scripts/sync-addon-files.sh" . > /dev/null && echo "Kits refreshed" || echo "Kits not refreshed"
+    ;;
+  adopt)
+    [ $# -gt 0 ] || { echo "Usage: addon.sh adopt <Kit>"; exit 1; }
+    c="$(clone)" && "$c/scripts/sync-addon-kits.sh" --adopt "$1" . && echo "$1 adopted" || echo "$1 not adopted"
     ;;
   libraries)
     c="$(clone)" && "$c/scripts/refresh-libraries.sh" . || echo "Libraries not refreshed"
@@ -83,7 +88,7 @@ case "$task" in
     done
     ;;
   *)
-    echo "Usage: addon.sh permissions|rules|kits|libraries|check [file ...]|freshness"
+    echo "Usage: addon.sh permissions|rules|kits|adopt <Kit>|libraries|check [file ...]|freshness"
     exit 1
     ;;
 esac

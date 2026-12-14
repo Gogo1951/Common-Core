@@ -71,7 +71,7 @@ A report is a table:
 
 The Diagnostics Review moves an add-on onto the kit the first time it runs on one that still has a copied framework. No other pass does.
 
-1. `scripts/sync-addon-kits.sh --adopt Diagnostics-Kit .` from the add-on folder (using Common-Core's script).
+1. `curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- adopt Diagnostics-Kit` from the add-on folder.
 2. Delete the copied framework and its TOC lines: `Diagnostics-Core.lua`, `Event-Log.lua`, `Code-Reports.lua`, `Settings-Reports.lua`, `Validate-Data.lua`, `Localization-Reports.lua`, `Report-Runner.lua` and `Options-Diagnostics.lua`. Put `Diagnostics/Diagnostics-Kit.lua` first in the Diagnostics group, and remove the Options block's `Diagnostics/Options-Diagnostics.lua` line.
 3. Move what described the add-on into its manifests:
    - Each probe's row in `Report-Runner.lua`, and its title and description in `Diagnostics-Core.lua`, become one `ns.DIAGNOSTIC_REPORTS_OWN.settings` row with the strings inline. Display Context, which `Settings-Reports.lua` built, becomes a Settings row too.
