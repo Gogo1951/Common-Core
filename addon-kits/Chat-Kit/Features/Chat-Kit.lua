@@ -22,9 +22,9 @@ local _, ns = ...
     Chat-Kit.md. Rules: Style Guide → MESSAGES and WELCOME MESSAGE.
 
     Prints, to the player only:
-      Chat.Print(body)                    Full Name // Body.
+      Chat.Print(body)                    Short Name // Body.
       Chat.PrintBlock(first, lines)       A total or title, then each line, every one branded
-      Chat.PrintAlert(body)               Body // Full Name, for a combat alert, as the group reads it
+      Chat.PrintAlert(body)               Body // Short Name, for a combat alert, as the group reads it
       Chat.PrintWarning(body, key)        A login warning (a conflict, a missing add-on): once a session
       Chat.PrintOnce(key, body)           Once a session for the key
       Chat.PrintQuiet(key, seconds, body) Not again within seconds for the key
@@ -141,10 +141,10 @@ end
 -- Prints (Player Only)
 --------------------------------------------------------------------------------
 
--- Full Name in INFO, // in SEPARATOR, the body in TEXT. Colors a body embeds (links, names) sit inside it.
+-- Short Name in INFO, // in SEPARATOR, the body in TEXT. Colors a body embeds (links, names) sit inside it.
 function Chat.PrintLine(body)
 	return Color("INFO")
-		.. FullName()
+		.. ShortName()
 		.. "|r "
 		.. Color("SEPARATOR")
 		.. SEPARATOR
@@ -178,7 +178,7 @@ function Chat.AlertLine(body)
 		.. SEPARATOR
 		.. "|r "
 		.. Color("INFO")
-		.. FullName()
+		.. ShortName()
 		.. "|r"
 end
 

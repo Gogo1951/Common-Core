@@ -116,9 +116,9 @@ Common bloat, cut on sight:
 
 Sample Messages
 
-**Back in Town, 🔊 & Self:** Good to Go // Don't forget to restock while you're in town!
+**Back in Town, 🔊 & Self:** GtG // Don't forget to restock while you're in town!
 
-**Ready Check, Self:** Good to Go // Missing Items : Healthstone, Mana Potion
+**Ready Check, Self:** GtG // Missing Items : Healthstone, Mana Potion
 ```
 
 Every README has at least one feature block; a README without one is broken.

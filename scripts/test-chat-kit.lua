@@ -142,31 +142,28 @@ end
 -- Prints
 Chat.Print("Some Message.")
 check(
-	Last(printed) == "|cff00BBFFGood to Go|r |cffAAAAAA//|r |cffFFFFFFSome Message.|r",
+	Last(printed) == "|cff00BBFFGtG|r |cffAAAAAA//|r |cffFFFFFFSome Message.|r",
 	"Print: Full Name in INFO, // in SEPARATOR, the body in TEXT"
 )
 check(Chat.PrintLine("Some Message.") == Last(printed), "PrintLine is Print's line, unprinted")
-check(Visible(Last(printed)) == "Good to Go // Some Message.", "and reads Full Name // Body.")
+check(Visible(Last(printed)) == "GtG // Some Message.", "and reads Short Name // Body.")
 local before = #printed
 Chat.Print(nil)
 check(#printed == before, "a nil body prints nothing")
 
 Clear(printed)
 Chat.PrintBlock("Sold 3 items for 12g.", { "Item one", "Item two", "Item three" })
-check(#printed == 4 and Visible(printed[1]) == "Good to Go // Sold 3 items for 12g.", "PrintBlock: the total first")
+check(#printed == 4 and Visible(printed[1]) == "GtG // Sold 3 items for 12g.", "PrintBlock: the total first")
 local allBranded = true
 for _, line in ipairs(printed) do
-	allBranded = allBranded and Visible(line):sub(1, 14) == "Good to Go // "
+	allBranded = allBranded and Visible(line):sub(1, 7) == "GtG // "
 end
-check(allBranded and Visible(printed[4]) == "Good to Go // Item three", "and every line carries the name")
+check(allBranded and Visible(printed[4]) == "GtG // Item three", "and every line carries the name")
 
 Chat.PrintAlert("{rt8} Taunted Soulflayer.")
-check(
-	Visible(Last(printed)) == "{rt8} Taunted Soulflayer. // Good to Go",
-	"PrintAlert: Body // Full Name, punctuation kept"
-)
-check(Last(printed):find("|cffAAAAAA//|r |cff00BBFFGood to Go|r$") ~= nil, "with the name in INFO at the end")
-check(Chat.AlertLine("Taunted!") == "|cffFFFFFFTaunted!|r |cffAAAAAA//|r |cff00BBFFGood to Go|r", "AlertLine unprinted")
+check(Visible(Last(printed)) == "{rt8} Taunted Soulflayer. // GtG", "PrintAlert: Body // Short Name, punctuation kept")
+check(Last(printed):find("|cffAAAAAA//|r |cff00BBFFGtG|r$") ~= nil, "with the name in INFO at the end")
+check(Chat.AlertLine("Taunted!") == "|cffFFFFFFTaunted!|r |cffAAAAAA//|r |cff00BBFFGtG|r", "AlertLine unprinted")
 
 -- Repeat suppression
 Clear(printed)
@@ -185,7 +182,7 @@ check(Chat.PrintQuiet("other", 5, "Other.") == true, "each key keeps its own tim
 Clear(printed)
 check(Chat.Welcome() == true, "Welcome prints while showWelcome is on")
 check(
-	Visible(printed[1]) == "Good to Go // Version 2026.11.20.A. Settings are under Options > AddOns > Good to Go. (=",
+	Visible(printed[1]) == "GtG // Version 2026.11.20.A. Settings are under Options > AddOns > Good to Go. (=",
 	"CHAT_LOADED with ns.Version"
 )
 check(Chat.Welcome() == true and #printed == 2, "at every login: no once-a-session flag")
@@ -215,7 +212,7 @@ ns.L.CHAT_LOADED, ns.L.CHAT_LOADED_SAVED = ns.L.CHAT_LOADED_SAVED, nil
 ns.db = { profile = { showWelcome = false }, global = {} }
 Clear(printed)
 check(Chat.PrintWarning("Turn off Other Add-on: it fights this one.") == true, "PrintWarning ignores the switch")
-check(Visible(printed[1]) == "Good to Go // Turn off Other Add-on: it fights this one.", "branded like a print")
+check(Visible(printed[1]) == "GtG // Turn off Other Add-on: it fights this one.", "branded like a print")
 check(Chat.PrintWarning("Turn off Other Add-on: it fights this one.") == false, "and says it once a session")
 
 -- Center screen
@@ -478,6 +475,6 @@ check(#oversized == 1 and #sent == 2, "SendParts skips a part too long alone and
 -- The Style Guide's names
 Clear(printed)
 ns:PrintMessage("Hi.")
-check(Visible(printed[1]) == "Good to Go // Hi.", "ns:PrintMessage")
+check(Visible(printed[1]) == "GtG // Hi.", "ns:PrintMessage")
 print = say
 print("all passed")

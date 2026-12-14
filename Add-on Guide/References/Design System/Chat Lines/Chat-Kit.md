@@ -25,12 +25,12 @@ local Chat = ns.ChatKit
 
 | Call | Prints | Notes |
 |---|---|---|
-| `Chat.Print(body)` | `Full Name // Body.` | Full Name (`L.ADDON_TITLE`) in `INFO`, `//` in `SEPARATOR`, body in `TEXT`. The body keeps its punctuation. A nil body prints nothing. |
+| `Chat.Print(body)` | `Short Name // Body.` | Short Name (`L.ADDON_SHORT_NAME`) in `INFO`, `//` in `SEPARATOR`, body in `TEXT`. The body keeps its punctuation. A nil body prints nothing. |
 | `Chat.PrintLine(body)` | nothing | `Print`'s exact line, for an options panel's Example line. |
 | `Chat.PrintBlock(first, lines)` | `first`, then each of `lines` | A report's total, a list's title or a command help's heading first; **every line carries the name**, never an unbranded continuation. |
-| `Chat.PrintAlert(body)` | `Body // Full Name` | Combat alerts only: the name at the end, as the group reads it. |
+| `Chat.PrintAlert(body)` | `Body // Short Name` | Combat alerts only: the name at the end, as the group reads it. |
 | `Chat.AlertLine(body)` | nothing | `PrintAlert`'s exact line. |
-| `Chat.PrintWarning(body, key)` | `Full Name // Body.` | A login warning for a conflict or a missing add-on this one needs. Never reads the welcome switch. Once a session per `key` (the body when nil). |
+| `Chat.PrintWarning(body, key)` | `Short Name // Body.` | A login warning for a conflict or a missing add-on this one needs. Never reads the welcome switch. Once a session per `key` (the body when nil). |
 | `Chat.PrintOnce(key, body)` | once a session per key | Returns true when it printed. |
 | `Chat.PrintQuiet(key, seconds, body)` | not again within `seconds` per key | GogoLoot's repeat window and `AnnounceItemOnce`. Returns true when it printed. |
 | `Chat.Welcome()` | `L.CHAT_LOADED` with `ns.Version` | Gated **only** by `showWelcome` (below). No once-per-session flag: it prints at every login while the switch is on. |
@@ -140,8 +140,8 @@ Every add-on already has them; the kit adds no locale key.
 
 | Key | What |
 |---|---|
-| `L["ADDON_TITLE"]` | The Full Name: every print, alert and warning. |
-| `L["ADDON_SHORT_NAME"]` | The Short Name: every sent line's sign-off and the center-screen refusal. Falls back to the Full Name. A key the locale lacks counts as missing (the kit reads the table raw, since AceLocale answers a missing key with its own name). |
+| `L["ADDON_TITLE"]` | The Full Name: the fallback when the Short Name is missing. |
+| `L["ADDON_SHORT_NAME"]` | The Short Name: every print, alert and warning, every sent line's sign-off and the center-screen refusal. Falls back to the Full Name. A key the locale lacks counts as missing (the kit reads the table raw, since AceLocale answers a missing key with its own name). |
 | `L["CHAT_LOADED"]` | The welcome message, `%s` the version (Style Guide → WELCOME MESSAGE). |
 
 And from `Data/Data.lua`: `ns.PALETTE` (`INFO`, `SEPARATOR`, `TEXT`, `OFF`, `TITLE`; a missing key falls back to the Style Guide's value), `ns.TARGET_MARKER`, `ns.CHAT_MESSAGE_MAX_LENGTH`, `ns.FLAVOR` (`Data/Flavor.lua`) and `ns.Version`.
@@ -160,8 +160,8 @@ And from `Data/Data.lua`: `ns.PALETTE` (`INFO`, `SEPARATOR`, `TEXT`, `OFF`, `TIT
 
 ## Checking It in Game
 
-1. `/reload` with the welcome switch on: one line, `Full Name // Version ...`, name blue, `//` gray, body white. Turn the switch off in Options, `/reload`: nothing. Under Per-Character, switch profiles: the switch holds (it's account-wide).
-2. Trigger a print, a report with a total (every line branded, total first) and, in a fight, an alert (`Body // Full Name`).
+1. `/reload` with the welcome switch on: one line, `Short Name // Version ...`, name blue, `//` gray, body white. Turn the switch off in Options, `/reload`: nothing. Under Per-Character, switch profiles: the switch holds (it's account-wide).
+2. Trigger a print, a report with a total (every line branded, total first) and, in a fight, an alert (`Body // Short Name`).
 3. In a party, send something: `{rtN} Body // Short Name`, links clickable. Leave the party and trigger it again: nothing is sent. In a battleground, it goes to instance chat.
 4. On WoW Forever: the party line and a whisper both carry the marker; a line sent to a numbered channel has none.
 5. Hand out or trade a dozen items with long names: several lines, each complete, none rejected.

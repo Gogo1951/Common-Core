@@ -570,8 +570,8 @@ Optional. The entry point is `Tests/Run.lua`, run from the add-on root with `lua
 
 |Name|Where it goes|Example|
 |---|---|---|
-|**Full Name**|The TOC `## Title`; the Options category and root panel; the mini-map menu's header; the front of every chat print (the end of a combat alert); anywhere the add-on is talked about: sentences, mandated copy, doc titles and prose|`Good to Go // Some Message.`|
-|**Short Name**|Window titles, shaped `Title // Short Name` (WINDOWS); the right side of every other menu's header and of a block it adds to someone else's tooltip (`Inventory Report … GtG`); every other tooltip or menu line that names the add-on; the front of a center-screen line; the end of every message sent to another player|`Restock List // GtG`, `{rtN} Some Message // GtG`|
+|**Full Name**|The TOC `## Title`; the Options category and root panel; the mini-map menu's header; anywhere the add-on is talked about: sentences, mandated copy, doc titles and prose|`# Good to Go`|
+|**Short Name**|Window titles, shaped `Title // Short Name` (WINDOWS); the right side of every other menu's header and of a block it adds to someone else's tooltip (`Inventory Report … GtG`); every other tooltip or menu line that names the add-on; the front of every chat print and center-screen line (the end of a combat alert); the end of every message sent to another player|`Restock List // GtG`, `GtG // Some Message.`, `{rtN} Some Message // GtG`|
 |**Both**|The README's H1, `Full Name (Short Name)`; the Full Name alone when the two are the same|`# Good to Go (GtG)`, `# Tracking Eye`|
 
 **They live in two locale keys, and nowhere else in code:**
@@ -796,12 +796,12 @@ Read the version from TOC metadata via `C_AddOns.GetAddOnMetadata`, and store it
 
 ## MESSAGES
 
-Two output contexts: prints to the player carry no target marker and use branded colors, and everything sent to other players shares one format. Every print leads with the Full Name, `L["ADDON_TITLE"]` (a combat alert trails it instead, below), and every sent message trails with the Short Name, `L["ADDON_SHORT_NAME"]` (ADD-ON NAMES), never the code identifier. Bodies come from `L["KEY"]`, or from the player's own saved text for an editable message (Editable Messages, below) — either way Chat-Kit adds the marker, name and separator, so the body stays clean.
+Two output contexts: prints to the player carry no target marker and use branded colors, and everything sent to other players shares one format. Every print leads with the Short Name (a combat alert trails it instead, below), and every sent message trails with it, `L["ADDON_SHORT_NAME"]` (ADD-ON NAMES), never the code identifier. Bodies come from `L["KEY"]`, or from the player's own saved text for an editable message (Editable Messages, below) — either way Chat-Kit adds the marker, name and separator, so the body stays clean.
 
 | Context | Channel | Format | Example |
 |---|---|---|---|
-| Print to the player only | `print()` | `Full Name // Message.`, in branded colors | `Good to Go // Some Message.` |
-| Combat alert to the player | `print()` | `Message // Full Name`, as the group sees it | `Taunt! Aiek used [Growl] on Hogger. // Control Freak` |
+| Print to the player only | `print()` | `Short Name // Message.`, in branded colors | `GtG // Some Message.` |
+| Combat alert to the player | `print()` | `Message // Short Name`, as the group sees it | `Taunt! Aiek used [Growl] on Hogger. // Control Freak` |
 | Answering a press, center screen | `UIErrorsFrame` | `Short Name // Message.` in C_OFF (refusal) or C_TITLE (status) | `GtG // That macro is on 3 bars. Remove it from your bars first.`, `GtG // Everyone's buffed. Good to go!` |
 | Message to other players | `WHISPER`, `PARTY`, `RAID`, `INSTANCE_CHAT`, `SAY`, `YELL` | `{rtN} Message // Short Name` | `{rtN} Some Message // GtG` |
 
@@ -813,9 +813,9 @@ The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}
 
 ### Print Outs (Player Only)
 
-Local prints use branded colors: `C_INFO` for the Full Name, `C_SEPARATOR` for the `//`, `C_TEXT` for the body (`Chat.Print`). Inside a body, a player's name takes their class color, an item is its link, money is `Chat.Money`'s colored coin letters (TONE AND COPY → Money), numbers are white and slash commands `C_INFO`. No item icons in a print: the link already shows the item. A raid mark may show as its icon in a combat alert.
+Local prints use branded colors: `C_INFO` for the Short Name, `C_SEPARATOR` for the `//`, `C_TEXT` for the body (`Chat.Print`). Inside a body, a player's name takes their class color, an item is its link, money is `Chat.Money`'s colored coin letters (TONE AND COPY → Money), numbers are white and slash commands `C_INFO`. No item icons in a print: the link already shows the item. A raid mark may show as its icon in a combat alert.
 
-- **A combat alert trails the name:** `Message // Full Name`, the same line the group sees (Control Freak's Taunt, Interrupt and Tank Down).
+- **A combat alert trails the name:** `Message // Short Name`, the same line the group sees (Control Freak's Taunt, Interrupt and Tank Down).
 - **A line that can fire in a burst prints once,** or not again within a quiet window (`Chat.PrintOnce`, `Chat.PrintQuiet`): bags full, a paused feature, a held loot.
 
 **A report with a total prints the total first, then the per-item lines, and every line carries the name.** The same holds for a list or a command help: its title line, then one branded line each. Hold the detail lines until the total is known (Magic Eraser's Auto-Vend holds each sale line until the merchant closes, then prints the summary and the sales under it). Its Example follows the same order.
@@ -886,7 +886,7 @@ L["CHAT_LOADED"] =
 	"Version %s. Settings (including the option to disable this message) are under Options > AddOns > [Add-on Name]. Enjoying this add-on? Tell a friend, Favorite it on CurseForge, or Star it on GitHub. (="
 ```
 
-The `%s` is `ns.Version`. Replace `[Add-on Name]` with the Full Name when copying into a new add-on — it is baked in literally rather than composed from `L["ADDON_TITLE"]` so it sits inline naturally across translations. Printed, it reads: `Good to Go // Version 2026.10.23.A. Settings (including the option to disable this message) are under Options > AddOns > Good to Go. ...`
+The `%s` is `ns.Version`. Replace `[Add-on Name]` with the Full Name when copying into a new add-on — it is baked in literally rather than composed from `L["ADDON_TITLE"]` so it sits inline naturally across translations. Printed, it reads: `GtG // Version 2026.10.23.A. Settings (including the option to disable this message) are under Options > AddOns > Good to Go. ...`
 
 `showWelcome` (default `true`) ships in `ns.DATABASE_DEFAULTS` as a presentation key, scoped per SAVED VARIABLES → The Two Models. The welcome prints only while it's on; the General panel's Enable Welcome Message toggle (OPTIONS PANEL → Main Page Layout) binds the same key. **Never gate it on anything else:** no stored version, no first-login or once-per-update check, no saved "already shown" flag. While the toggle is on, it prints at every login.
 
@@ -1459,7 +1459,7 @@ Live reference: **Water Dispenser** — the Dispense panel's toggles; **Thanks f
 
 |Where the line goes|Drawn as|Color|
 |---|---|---|
-|The player's own window (`print()`)|The exact string the print helper builds: Full Name, separator and body in their branded colors, player names in class colors|Body `C_TEXT`|
+|The player's own window (`print()`)|The exact string the print helper builds: Short Name, separator and body in their branded colors, player names in class colors|Body `C_TEXT`|
 |`PARTY`, `RAID` or `INSTANCE_CHAT`|`[Party] [Name]: message`, from the client's `CHAT_PARTY_GET`|`ChatTypeInfo.PARTY`, fallback `AAAAFF`|
 |`WHISPER`|`[Name] whispers: message`, from `CHAT_WHISPER_GET`: the line as the person receiving it sees it|`ChatTypeInfo.WHISPER`, fallback `FF80FF`|
 |`SAY`|`[Name] says: message`, from `CHAT_SAY_GET`|`ChatTypeInfo.SAY`, fallback `FFFFFF`|
@@ -1764,7 +1764,7 @@ The single definition of how a pass talks to the maintainer. **The maintainer is
 - **Always multiple choice.** Use the surface's question tool (a short numbered list only if it has none). 2–4 options, one decision per question, **at most 4 questions per round and one round per pass**. The UX Review's change cards, picked on its wireframe page, don't count toward either. Never a free-text question: when you need a name, a tagline or a link, offer your best 2–3 drafts as options; the maintainer can still type their own.
 - **Best option first.** End its label with `(Recommended)`. When leaving things alone is a real choice, the last option is `Keep as is`. Flag a weak option honestly rather than rubber-stamping it.
 - **Every option has an example of what a player would see.** One plain line, then the example. Like this:
-    - `Print after each vendor visit (Recommended)` — *Example: "Good to Go // Sold 3 items for 12g."*
+    - `Print after each vendor visit (Recommended)` — *Example: "GtG // Sold 3 items for 12g."*
     - `Stay quiet` — *Example: nothing in chat; the sale still happens.*
     - When the choice is between versions of a long text, each option's preview holds that version's full text, and the reply prints the recommended version in a fenced block before the question.
 - **Short and plain.** The question itself is at most two sentences: what a player notices if it's left alone. No code, function, file, path or line names, and no quoted code, even when a Live reference disagrees with a rule: describe both behaviors in player words instead. Don't explain how you checked.

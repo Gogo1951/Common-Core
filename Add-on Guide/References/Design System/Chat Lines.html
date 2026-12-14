@@ -142,8 +142,8 @@ var ME = "Aiek", ME_CLASS = "PALADIN";
 function p(text, key) { return '<span style="color:#' + C[key] + '">' + text + "</span>"; }
 var STAR = '<svg class="rt" viewBox="0 0 14 14" aria-label="target marker"><path d="M7 .8l1.8 4.1 4.4.4-3.3 2.9 1 4.3L7 10.2 3.1 12.5l1-4.3L.8 5.3l4.4-.4z" fill="#ffd84a" stroke="#7a5a00" stroke-width=".8"/></svg>';
 
-// The print helper: Full Name in C_INFO, // in C_SEPARATOR, body in C_TEXT (MESSAGES → Print Outs).
-function printed(body) { return p("Add-on Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p(body, "TEXT"); }
+// The print helper: Short Name in C_INFO, // in C_SEPARATOR, body in C_TEXT (MESSAGES → Print Outs).
+function printed(body) { return p("Short Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p(body, "TEXT"); }
 // The sent format: {rtN} Message // Short Name (MESSAGES).
 function sent(body) { return STAR + " " + body + " // Short Name"; }
 function who(name, cls) { return "[" + p(name, cls) + "]"; }
@@ -159,42 +159,42 @@ var LINES = [
 		rule: "Style Guide → WELCOME MESSAGE",
 		html: printed("Version 2026.10.23.A. Settings (including the option to disable this message) are under Options > AddOns > Add-on Name. Enjoying this add-on? Tell a friend, Favorite it on CurseForge, or Star it on GitHub. (="),
 		note: "Mandated copy, identical in every add-on but the Full Name, printed through the print helper at every login while Enable Welcome Message is on. A dev copy reads <code>Version Dev</code> (VERSION DISPLAY).",
-		colors: [sw("INFO", "Full Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
+		colors: [sw("INFO", "Short Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
 	},
 	{
 		title: "Print Out",
 		rule: "MESSAGES → Print Outs (Player Only)",
 		html: printed("Some Message."),
-		note: "<code>Full Name // Message.</code> to the player only. No target marker. The body keeps its closing period.",
-		colors: [sw("INFO", "Full Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
+		note: "<code>Short Name // Message.</code> to the player only. No target marker. The body keeps its closing period.",
+		colors: [sw("INFO", "Short Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
 	},
 	{
 		title: "Print That Names a Slash Command",
 		rule: "MESSAGES → Print Outs (Player Only)",
-		html: p("Add-on Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p("Some Message that names ", "TEXT") + p("/cmd", "INFO") + p(".", "TEXT"),
+		html: p("Short Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p("Some Message that names ", "TEXT") + p("/cmd", "INFO") + p(".", "TEXT"),
 		note: "A slash command inside a printed message is wrapped in C_INFO.",
-		colors: [sw("INFO", "Full Name, /cmd"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
+		colors: [sw("INFO", "Short Name, /cmd"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
 	},
 	{
 		title: "Print That Names a Player",
 		rule: "OPTIONS PANEL → Example Lines",
-		html: p("Add-on Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p("Some Message for ", "TEXT") + p("Spek", "HUNTER") + p(".", "TEXT"),
+		html: p("Short Name", "INFO") + " " + p("//", "SEPARATOR") + " " + p("Some Message for ", "TEXT") + p("Spek", "HUNTER") + p(".", "TEXT"),
 		note: "Player names in a print take their class color. Spek is the house roster's Hunter.",
-		colors: [sw("INFO", "Full Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body"), sw("HUNTER", "Hunter")],
+		colors: [sw("INFO", "Short Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body"), sw("HUNTER", "Hunter")],
 	},
 	{
 		title: "Report: Total First",
 		rule: "MESSAGES → Print Outs (Player Only)",
 		html: printed("Some Total: 6 Items.") + "<br>" + printed(link("Linen Cloth", "COMMON") + " x4.") + "<br>" + printed(link("Rough Stone", "COMMON") + " x2."),
 		note: "A report with a total holds its detail lines until the total is known, then prints the total first and the per-item lines under it. Item links take their quality color (COLORS).",
-		colors: [sw("INFO", "Full Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body"), sw("COMMON", "Common item")],
+		colors: [sw("INFO", "Short Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body"), sw("COMMON", "Common item")],
 	},
 	{
 		title: "Combat Refusal",
 		rule: "OPTIONS PANEL → Combat Guard",
 		html: printed("As a safety precaution, the Options Interface cannot be opened during combat."),
 		note: "Mandated copy, <code>CHAT_OPTIONS_IN_COMBAT</code>, printed every time the player asks for Options in combat, never queued. Every refusal in combat is an ordinary print like this one, never red and never center screen.",
-		colors: [sw("INFO", "Full Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
+		colors: [sw("INFO", "Short Name"), sw("SEPARATOR", "//"), sw("TEXT", "Body")],
 	},
 	{
 		title: "Sent Message (Party)",
