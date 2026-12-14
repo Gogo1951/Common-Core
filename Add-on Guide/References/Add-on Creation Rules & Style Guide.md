@@ -840,6 +840,7 @@ All cross-player chat goes through Chat-Kit, so the marker, name and separator a
 - **Tokens are `{word}` placeholders**, replaced with `gsub`, never format codes, so a player can't crash the send with a stray `%`. An add-on fills only the tokens it lists on the panel. `{name}` is always the recipient's short name (`Ambiguate(name, "short")`); a spell or item token becomes its link.
 - **Empty saved text sends nothing.** When the filled message runs past `ns.CHAT_MESSAGE_MAX_LENGTH`, the add-on sends the default text in the player's chosen language instead of being rejected, and keeps what they typed.
 - **Two builders, both in `Features/Announcements.lua`.** A fill function builds the message as typed, however long, for measuring. A build function is what sends: nil for empty text, and the default text when it's too long. The Example line, the Too Long check, Send Test to Me and the real send all go through them.
+- **An announce macro built around a list the add-on assembles keeps that list sentence as fixed text in each message language** (`Data/Message-Languages.lua`), and the player words only a closing line after it: a label row (Closing Line) in place of the message row, with no tokens line. Live: Water Dispenser's `Options/Options-Announcements.lua`.
 
 **Send Messages In** is the language other players read, separate from the UI's locale.
 
