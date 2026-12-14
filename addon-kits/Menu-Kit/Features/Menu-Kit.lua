@@ -2197,18 +2197,22 @@ local WINDOW_MIN_WIDTH = 200 -- The maintainer's number (Style Guide → WINDOWS
     The header of a window drawn on the plate (Buff Duty): the title's text
     EDGE in from the top and left, as every other side's text is, and the
     game's close button EDGE in from the right, centered on the title's line.
-    onClose replaces the button's own click, which would hide a protected
+    A title wider than the room cuts off SPACE.NEAR short of the button
+    instead of running under it. onClose replaces the button's own click, which would hide a protected
     parent. Returns the title's font string and the button; the body starts
     WINDOW_BODY_TOP down.
 ]]
 function Kit.AddWindowHeader(frame, title, onClose)
-	local text = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-	text:SetPoint("TOPLEFT", frame, "TOPLEFT", EDGE, -EDGE)
-	text:SetHeight(LINE_HEIGHT)
-	text:SetText(Kit.WindowTitle(title))
 	local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
 	close:SetSize(Kit.WINDOW_HEADER_HEIGHT, Kit.WINDOW_HEADER_HEIGHT)
 	close:SetPoint("RIGHT", frame, "TOPRIGHT", -EDGE, -(EDGE + LINE_HEIGHT / 2))
+	local text = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	text:SetPoint("TOPLEFT", frame, "TOPLEFT", EDGE, -EDGE)
+	text:SetPoint("RIGHT", close, "LEFT", -SPACE.NEAR, 0)
+	text:SetHeight(LINE_HEIGHT)
+	text:SetJustifyH("LEFT")
+	text:SetWordWrap(false)
+	text:SetText(Kit.WindowTitle(title))
 	if onClose then
 		close:SetScript("OnClick", onClose)
 	end

@@ -796,6 +796,11 @@ check(
 	cp[1] == "RIGHT" and cp[4] == -16 and cp[5] == -22,
 	"the close button sits 16 from the right, on the title's line"
 )
+check(
+	titleText.points[2][1] == "RIGHT" and titleText.points[2][2] == closeButton and titleText.points[2][3] == "LEFT"
+		and titleText.points[2][4] == -8 and titleText.wrap == false,
+	"a long title cuts off 8 short of the close button instead of running under it"
+)
 check(Kit.WINDOW_BODY_TOP == 36, "the body starts right under the title's line and a row's 8")
 local body = CreateFrame("Frame", "TestBody", UIParent)
 local amounts = Kit.AddWindowRow(body, function()
