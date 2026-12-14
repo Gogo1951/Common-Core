@@ -31,6 +31,12 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
 
 - **Desktop-app launch — folder-scoped.** The desktop app's Claude Code takes no launch flags, so there the rendered template rides in the add-on folder itself: `.claude/settings.local.json`. Session Prep's **Prep 0** below renders it when the folder has none and writes it there; Claude Code asks the maintainer to approve that one write. Current Claude Code hot-reloads settings changes, so the grants apply immediately, no relaunch. The rendered file persists in that one add-on folder only: later sessions there start prompt-free with zero approvals, and deleting the folder's `.claude/` revokes everything. The repo's `.gitignore` covers `.claude/` (Style Guide → COMMON-CORE), so the file never lands in the repo.
 
+  To seed or heal it by hand (no session needed, takes effect in any open session there), run this in Terminal from the add-on folder:
+
+  ```
+  mkdir -p .claude && curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Permission%20Template.json" | sed "s|{{ADDON}}|$(basename "$PWD")|g" > .claude/settings.local.json
+  ```
+
 - **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Session Prep's Prep 0 below, Pass Preamble → Next Pass, and the `wowclaude` lines in `~/.zshrc`. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
 
 ## What the template grants
@@ -47,7 +53,7 @@ The single source for the actual JSON is `References/Permission Template.json` �
 
 ## What a prompt means now (canonical — the passes point here)
 
-- **A prompt for any read, or an edit inside the add-on folder:** the template isn't loaded — a desktop-app session before Prep 0 has run, a session launched in the wrong folder, or a Terminal session started with plain `claude` instead of `wowclaude`. Fix the cause (run Prep 0, or relaunch via `wowclaude` from the add-on folder) — never approve your way through a pass one command at a time.
+- **A prompt for any read, or an edit inside the add-on folder:** the template isn't loaded — a desktop-app session before Prep 0 has run, a session launched in the wrong folder, or a Terminal session started with plain `claude` instead of `wowclaude`. Fix the cause (run Prep 0 or the seed command under How the template loads, or relaunch via `wowclaude` from the add-on folder) — never approve your way through a pass one command at a time.
 - **A prompt marked `dangerouslyDisableSandbox` / "Runs outside Claude's sandbox":** this folder's settings predate strict mode. Delete the folder's `.claude/settings.local.json` and Prep 0 renders it fresh.
 - **Any prompt a pass's normal work needed** (a tool, a host, a scratch folder): approve it with a plain **Yes**, and add a Guide Feedback item adding it to `References/Permission Template.json` (a routine data item: Style Guide → GUIDE FEEDBACK), so no other add-on asks for it again.
 - **A prompt for a write outside the add-on folder:** the safety rail — deny it unless the write was clearly intended.
