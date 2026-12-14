@@ -50,7 +50,7 @@ local _, ns = ...
     formatKey is an L key, or a table for more: { key = "L_KEY" } or
     { text = "a body already filled" }, plus channel (Build and BuildParts:
     which channel's line to build, "CHANNEL" for a numbered one) and
-    marker = false (a combat alert's: no marker).
+    marker = false (no marker; every sent line carries one, so nothing should pass it).
 
     The Style Guide's names keep working: ns:PrintMessage(message),
     ns:BuildAnnounceMessage(formatKey, ...), ns:Announce(channel, target,
@@ -383,10 +383,9 @@ end
 local NO_OPTIONS = {}
 
 --[[
-    {rtN} on every sent line that carries one, with two exceptions: a combat
-    alert (marker = false), whose body already carries the mark that matters,
-    and WoW Forever's numbered channels, which block raid-marker tokens;
-    its party, raid, whispers and other channels keep it.
+    {rtN} on every sent line, combat alerts included. The one exception is
+    WoW Forever's numbered channels (LFG and the rest), which block raid-marker
+    tokens; its party, raid, whispers and other channels keep it.
 ]]
 local function Marker(options, channel)
 	local marker = ns.TARGET_MARKER

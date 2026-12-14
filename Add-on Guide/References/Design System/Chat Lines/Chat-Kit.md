@@ -76,7 +76,7 @@ Each colors its value and then reopens `TEXT`, so the rest of the body stays whi
 
 - `{ key = "L_KEY" }`: the same as the bare key.
 - `{ text = body }`: a body already filled (an editable whisper after `FillTokens`). It is signed off but **never formatted**, so the player's `%` is safe.
-- `marker = false`: no marker. **Combat alerts are sent this way**: their bodies already carry the mark that matters.
+- `marker = false`: no marker. Nothing should pass it: every sent line carries the marker, combat alerts included (Style Guide → MESSAGES → Target Marker).
 - `channel`: `Build` and `BuildParts` only, which channel's line to build (on WoW Forever, `"CHANNEL"` builds a numbered channel's line). `Send` takes its channel from its argument.
 - `separator = ", "`: `BuildParts` and `SendParts` only, what joins the parts.
 
@@ -86,8 +86,8 @@ Each colors its value and then reopens `TEXT`, so the rest of the body stays whi
 -- Group chat, or nothing when solo.
 ns:Announce(ns:GetGroupChatChannel(), nil, "BUFF_DUTY_OTHERS_ASK_ONE", name, link)
 
--- A combat alert to the group: no marker.
-Chat.Send(Chat.GroupChannel(), nil, { key = "ALERT_TAUNT", marker = false }, name, spellLink)
+-- A combat alert to the group: marker and Short Name, as every sent line.
+Chat.Send(Chat.GroupChannel(), nil, "ALERT_TAUNT", name, spellLink)
 
 -- An editable whisper: the player's text, filled, signed off, queued. Empty text sends nothing;
 -- too long, the default text in the player's chosen language goes instead (Style Guide → Editable Messages).
@@ -155,7 +155,7 @@ And from `Data/Data.lua`: `ns.PALETTE` (`INFO`, `SEPARATOR`, `TEXT`, `OFF`, `TIT
 | **GogoLoot** | `ns.BuildPrintMessage`, `ns:PrintMessage`, `ns:BuildAnnounceMessage`, `ns:Announce`, `ns:AnnounceParts` (packing with `formatArguments`), `ns:GetGroupChatChannel`, `StatusPrint`'s repeat check, `AnnounceItemOnce`, the welcome reading `ns.db.global.showWelcome`. | `Chat.SendParts(channel, target, key, parts, formatArguments)`, `Chat.PrintQuiet` (keyed by the text, or the item ID), `Chat.Welcome()`. The `lootNotifications` master switch stays GogoLoot's: it checks it before calling `Chat.Send`. The loading-screen quiet window (`SetQuiet`) stays GogoLoot's. |
 | **Pretty Wide Quest Log** | `BuildSent` with the WoW Forever marker rule, `ns:BuildAnnounceMessage` (group), `ns:BuildWhisperMessage`, `ns:Announce`, `ns:GetGroupChatChannel`. Prints brand with the **Short Name** today. | `Chat.Build(key, ...)` and `Chat.Build({ key = key, channel = "WHISPER" }, ...)`; the quest-reference fitting stays. Prints move to the Full Name. |
 | **Magic Eraser** | `ns:FormatCurrency` and `ns:FormatCommaNumber` in `Features/Utilities.lua`, used in prints; Auto-Vend's held sale lines under its total. | `Chat.Money(copper)` inside a print; `Chat.PrintBlock(total, sales)`. `ns:FormatCurrency` stays for windows and menus, where the print's `TEXT` reopening has no place. |
-| **Control Freak** | `ns:PrintMessage`, `TrimClosingPeriod`, `ns.BuildAlertLine`/`ns:PrintAlert` (`Body // Control Freak`), `ns:PrintWelcome`, `ns:BuildAnnounceMessage` (no marker, period trim), `ns:Announce` with its cut-to-fit. | `Chat.PrintAlert`/`Chat.AlertLine`, `Chat.Welcome()`, `Chat.Send(channel, nil, { key = key, marker = false }, ...)`. Its raid-icon texture-to-token swap, `SafeCutLength` and the PARTY-only channel stay its own: build the body, then send `{ text = body, marker = false }`. |
+| **Control Freak** | `ns:PrintMessage`, `TrimClosingPeriod`, `ns.BuildAlertLine`/`ns:PrintAlert` (`Body // Control Freak`), `ns:PrintWelcome`, `ns:BuildAnnounceMessage` (no marker, period trim), `ns:Announce` with its cut-to-fit. | `Chat.PrintAlert`/`Chat.AlertLine`, `Chat.Welcome()`, `Chat.Send(channel, nil, key, ...)`, with its marker, Cross `{rt7}`. Its raid-icon texture-to-token swap, `SafeCutLength` and the PARTY-only channel stay its own: build the body, then send `{ text = body }`. |
 | **Tracking Eye** | Come and Get It's `ChatFrameUtil.OpenChat` draft with its own slash prefix and active-box check. | `Chat.Draft(announcement, chatType)`. |
 
 ## Checking It in Game
