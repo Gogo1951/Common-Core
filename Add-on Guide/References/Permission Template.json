@@ -14,8 +14,8 @@
     "allow": [
       "Read(//**)",
       "Read(~/**)",
-      "Edit(//Applications/World of Warcraft/*/Interface/AddOns/{{ADDON}}/**)",
-      "Write(//Applications/World of Warcraft/*/Interface/AddOns/{{ADDON}}/**)",
+      "Edit(//Applications/World of Warcraft/*/Interface/AddOns/**)",
+      "Write(//Applications/World of Warcraft/*/Interface/AddOns/**)",
       "Edit(//tmp/claude-*/**)",
       "Write(//tmp/claude-*/**)",
       "Edit(//private/tmp/claude-*/**)",
