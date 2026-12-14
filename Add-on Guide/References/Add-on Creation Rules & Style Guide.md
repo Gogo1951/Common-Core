@@ -392,7 +392,7 @@ Live reference: **GogoLoot** — `Features/Core.lua`.
 - `Title` is the Full Name (ADD-ON NAMES), as the game's AddOns list shows it.
 - **`Interface` and `X-Flavor`** — one number and one flavor name per TOC, shown here for the TBC Anniversary TOC; see Flavor TOCs and Interface Versions below.
 - `Notes` is the add-on's standard tagline, matching the README/CurseForge blurb. Single- and multi-sentence taglines are both correct.
-- `IconTexture` uses forward slashes and points into `Includes/Images/`.
+- `IconTexture` uses forward slashes and points into `Includes/Images/`. It is the add-on's avatar, the one place the avatar shows in game (MINIMAP BUTTON → Avatar, Icons and Markers).
 - **Category** — one per add-on, values copied verbatim from the wiki's canonical list (<https://warcraft.wiki.gg/wiki/Addon_Categories>), as `## Category-enUS:` plus one line per supported locale. Never CurseForge's category names: they look similar but don't match. Which category an add-on gets is the master list's Category column.
 - **Release IDs** — every TOC carries `## X-Curse-Project-ID:` (numeric) and `## X-Wago-ID:` (8-character alphanumeric); per-add-on values live in the master list. A missing or placeholder ID is a Prelaunch Blocker.
 
@@ -630,7 +630,7 @@ ns.PALETTE = {
 
 The derived prefixed table and the `ns.GetColor(key)` accessor live in `Features/Utilities.lua`. `GetColor` returns the prefixed escape string and falls back to `TEXT`; append `|r` at point of use. Every file that uses it and loads after `Features/Utilities.lua` aliases it once — `local GetColor = ns.GetColor`. When tooltip or texture APIs need numeric colors, derive a parallel `COLORS_RGB` table from the same palette rather than repeating literals.
 
-**Class colors** are a separate table, covering classes through Wrath so it stays identical across flavors:
+**Class colors** are a separate table, covering classes through Mists so it stays identical across flavors:
 
 ```lua
 local CLASS_COLORS = {
@@ -638,6 +638,7 @@ local CLASS_COLORS = {
 	DRUID = "FF7C0A",
 	HUNTER = "AAD372",
 	MAGE = "3FC7EB",
+	MONK = "00FF98",
 	PALADIN = "F48CBA",
 	PRIEST = "FFFFFF",
 	ROGUE = "FFF468",
@@ -763,6 +764,17 @@ When code compares a looked-up name with something the client shows, check that 
 - **Titles and headers are Title Case.** Window titles, panel and tab names, section headers, column headers, tooltip titles and README headings. Capitalize every word except a, an, the, and, but, or, nor, for, so, yet, as, at, by, from, in, of, off, on, per, to, up, via and with, which stay lowercase unless they open or close the title. Glossary spellings keep their own case (Add-on, Mini-map). Title Case is English-only: other locales follow their own language's convention for headers.
 - **A line that asks for something ends with "?",** never "!" or ".", "please" included ("Pretty please?", "Could someone give Aiek [Arcane Intellect], please?"). Sent messages too: the ` // Short Name` sign-off comes after the "?".
 
+### Money
+
+**Every amount of money is written one way, in every add-on:** `7c`, `77c`, `1s`, `12s 09c`, `99s 01c`, `1g`, `1g 72s 19c`, `1,123g`.
+
+- **The largest coin comes first,** with no leading zero.
+- **A whole amount of one coin stands alone:** `1s`, `40s`, `1g`, `1,123g`, never `1g 00s 00c`.
+- **Otherwise every coin below the first follows in two digits:** `12s 09c`, `1g 05s 00c`, `5g 00s 07c`.
+- **Gold of four digits or more groups its thousands with a comma:** `1,234g`.
+- **Nothing is blank:** no money is `0c`, never empty or a dash.
+- **In a window or menu,** each letter is the game's coin icon. **In a print,** each letter is colored gold, silver or copper (Chat-Kit's `Chat.Money`). Amounts line up on the right (WINDOWS → Tables).
+
 ### In-Game Rendering Rules
 
 These are technical rendering constraints, not English style, so they bind **every string the client renders, in every locale** — the TOC `## Notes:` tagline included, and with it the README pitch paragraph that syncs into it. The no-em-dash and straight-quotes rules also bind the READMEs and pass reports; the rest stop at the client.
@@ -797,11 +809,11 @@ Two output contexts: prints to the player carry no target marker and use branded
 
 ### Target Marker
 
-The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every sent message that carries one. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. Good to Go and Thanks for the Buff both sign with Star, by the maintainer's choice; no other two share one. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. An add-on defines a marker only when something it sends carries one: player-only prints carry none, nor do mid-fight alerts, whose bodies already carry the mark that matters, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
+The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every sent message that carries one. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. No two add-ons share one. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. An add-on defines a marker only when something it sends carries one: player-only prints carry none, nor do mid-fight alerts, whose bodies already carry the mark that matters, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
 
 ### Print Outs (Player Only)
 
-Local prints use branded colors: `C_INFO` for the Full Name, `C_SEPARATOR` for the `//`, `C_TEXT` for the body (`Chat.Print`). Inside a body, a player's name takes their class color, an item is its link, money shows as coins, numbers are white and slash commands `C_INFO`. No item icons in a print: the link already shows the item. A raid mark may show as its icon in a combat alert.
+Local prints use branded colors: `C_INFO` for the Full Name, `C_SEPARATOR` for the `//`, `C_TEXT` for the body (`Chat.Print`). Inside a body, a player's name takes their class color, an item is its link, money is `Chat.Money`'s colored coin letters (TONE AND COPY → Money), numbers are white and slash commands `C_INFO`. No item icons in a print: the link already shows the item. A raid mark may show as its icon in a combat alert.
 
 - **A combat alert trails the name:** `Message // Full Name`, the same line the group sees (Control Freak's Taunt, Interrupt and Tank Down).
 - **A line that can fire in a burst prints once,** or not again within a quiet window (`Chat.PrintOnce`, `Chat.PrintQuiet`): bags full, a paused feature, a held loot.
@@ -890,6 +902,21 @@ Live reference: [Tracking-Eye/Features/Minimap-Button.lua](https://github.com/Go
 
 **The button opens a menu, never a tooltip** (MINIMAP MENU, below).
 
+### Avatar, Icons and Markers
+
+Three kinds of picture, never mixed up.
+
+| Kind | What it is | Where it goes | Never |
+|---|---|---|---|
+| **Avatar** | The add-on's own painting | CurseForge, the GitHub README, and the TOC `IconTexture` (the AddOns list), its one place in game | Anywhere else in game: menus, windows, tooltips, options, the mini-map button, chat. It doesn't sit with the game's art. |
+| **Icon** | A stock game icon, by path (`Interface\Icons\…`) or file ID | Everything in game, the mini-map button included | A custom painting. Custom art only for chrome the game lacks (the plate, side tabs). |
+| **Target marker** | One of the eight raid markers, `{rt1}`–`{rt8}` | Lines sent to other players (MESSAGES → Target Marker) | Prints to the player, titles, buttons |
+
+- **Icon sizes:** 12 in a menu row, 16 inline in text and options labels, 20 in window rows, tables and the mini-map button, 32 on a side tab.
+- **Crop the frame stock icons carry:** texture coordinates 0.08 to 0.92.
+- **States use the game's own color variant** where one exists (`_green` active, `_black` paused, `_red` off); otherwise `SetDesaturated(true)` for disabled.
+- **A live icon** shows what the button will act on (the food, the next item) and falls back to one fixed stock icon.
+
 ### Building the Button
 
 One recipe in every add-on's `Features/Minimap-Button.lua`, so every button behaves the same in LibDBIcon and every LDB display (Titan Panel, ChocolateBar):
@@ -932,12 +959,14 @@ Never call `SetButtonIcon` here: its `ResetButtonIcon` calls `icon:UpdateCoord()
 - **A list of consumables shows only what the player carries.**
 - **It moves by its title bar only,** clamped to the screen, and reopens where the player left it: its position saved in the save model's presentation scope (SAVED VARIABLES → The Two Models), as the mini-map button's is, with a Reset Position that puts it back in the center.
 - **The close button and Escape close it** (its frame named and in `UISpecialFrames`). A window with buttons the game blocks in combat closes when combat starts and stays closed; any other window stays open.
-- **Its lines answer hover only while it's active.** A window that stays on screen starts inactive and becomes active on a rest or a click, as a menu opens (MENUS → Opening and Closing). Inactive, hovering it opens nothing and lights no row. Active, the window's border turns gold, and it works as a menu. A click on an inactive window's row makes it active and does that row's job, so a click mid-fight never takes two. It goes inactive on everything that closes a menu; the window itself stays.
+- **Its lines answer hover only while it's active.** A window that stays on screen starts inactive and becomes active on a rest or a click, as a menu opens (MENUS → Opening and Closing). Inactive, hovering it opens nothing and lights no row. Active, the plate's own border turns C_TITLE gold, its slanted corners and all, and it works as a menu; nothing is drawn over the plate, never a square outline. A click on an inactive window's row makes it active and does that row's job, so a click mid-fight never takes two. It goes inactive on everything that closes a menu; the window itself stays.
 - **A marker the add-on draws looks the same on every map it draws it on:** one disc, one color code, one icon set.
 
 ### Large Windows
 
 A list or editor with panes (the Restock List, the Enhanced Spellbook) sits on the menu plate like every other window (Window-Menus and Side Panels): the title at the left, a toolbar line under it, then the panes, and along the bottom any status at the left and the buttons at the right. No portrait, inset borders or resize grip.
+
+- **A content header opens the main pane:** what is picked in the side list, in `GameFontNormalLarge` C_TITLE gold, a C_HELP line under it with what it holds (`6 items · 1 short`), then one divider, white at 8%. It is the one line in a window drawn larger than the rest, and the one divider.
 
 ### Window-Menus and Side Panels
 
@@ -946,7 +975,7 @@ A window-menu (Buff Duty: MENUS → Window-Menus) and a map or info panel docked
 - **Laid out by the menus' numbers,** so every window spaces alike. Menu-Kit lays it out (below); a window never picks its own row height, gaps or margins.
 - **16 points from the plate's edge to the text on all four sides,** as in a menu. The title's text starts 16 down and 16 in. The game's close button is 16 points square (`Kit.WINDOW_HEADER_HEIGHT`, never the template's own size), its right edge 16 from the plate's right, centered on the title's line, as `Kit.AddWindowHeader` places it. This holds for every window and every panel drawn on the menu plate, whatever its header shows. The button is never tucked into the plate's corner. A row holds 8 above and below its text, so rows sit 8 in from the plate, and the window ends 8 under its last row: 16 under that row's text, or 16 under bare text when that comes last. The bottom margin never changes with what the window shows.
 - **The body starts 36 points down,** right under the title's line and the 8 every row holds under its text, so the title reads as the window's first row.
-- **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 4 in from it (`Kit.WINDOW_LINE_INDENT`), so the window stays short.
+- **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 8 in from it (`Kit.WINDOW_LINE_INDENT`, `SPACE.NEAR`), so the window stays short.
 - **The Options line follows the body directly,** with no spacer or separator above it.
 - **One type size.** Title, headings, rows and notes are the same size; they differ by color only.
 - **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout once the window is active. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
@@ -979,8 +1008,10 @@ A table of rows in a window (a list of characters, items or amounts in columns) 
 - **Number columns hold still.** Each is as wide as the widest value it can be expected to hold (Good to Go's Currency Replenish: `10,000g 99s 99c`), so the window never changes width as values change. Values sit at the column's right edge, and the head sits right-aligned over the values, not over any arrow after them.
 - **A column of text fields is sized to the values players usually type,** not the most it accepts (a longer value scrolls inside the field). Its head is left-aligned with the fields' front edge, and it sits 16 from the next column, not 32, because its border already marks it off. The room it doesn't need goes to the name column.
 - **A table whose columns fall into named groups may tint each group:** a bright label over softer captions, one hue per group, kept as the add-on's own window colors. Never INFO, ON or OFF, or an item-quality color.
-- **Money in a window or menu is written in full, with the coin icons:** `1g 00s 00c`. Under 1 gold, `28s 05c`; under 1 silver, `5c`. The first coin shown takes no leading zero; every coin after it takes two digits.
+- **Words line up on the left, numbers on the right,** in every column, list and menu: names, items and text values at the left; amounts, counts and money at the right, so the digits stack.
+- **Money follows TONE AND COPY → Money,** with the coin icons.
 - **Hovering anywhere on a row opens its flyout** once the window is active, not just its arrow, and the whole row lights, as a menu row's does.
+- **A list of three or more rows stripes,** in a window or an options panel: every second row white at 4.5%, the striping starting over under each heading. Hover lights the whole row C_TITLE gold at 16%. The picked row, where a list has one (a large window's side list), is C_TITLE gold at 18% with a 1-point gold edge at 85%. Square corners on all three. Menus don't stripe.
 - **The button line:** the button at the right; any status at the left, where the names start, on the same line. A status is a sentence with a period in C_MUTED, except that one meaning all is done is C_ON (`Everyone is full.`) and one meaning it can't be done is C_OFF (`Not enough gold.`). The window gives the status no other line.
 
 ### Controls
@@ -1025,7 +1056,7 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 - **A row that opens a picker** has the setting's name in C_BODY and, on its right in C_VALUE, what it's set to (`Stop Attack`, `Character`), then the arrow. When the picked value is Off, it's C_MUTED. A row that opens a group of rows rather than one setting's choices (a feature title, More Features) is a heading, in C_TITLE. With nothing set inside, the right side is the arrow alone.
 - **In a picker, the pick matches its row.** The picked choice is C_VALUE with the check, the same color as the value on the row that opened it. The other choices are C_BODY, not gray: an option not yet picked isn't unavailable. An Off choice stays C_MUTED, picked or not.
 - **The check sits on the left, and every row keeps its room.** The picked row shows the check; every other row carries an empty texture the same size (Menu-Kit's `Kit.CHECK_BLANK`, `|TInterface\Common\spacer:0|t`) in its place, so no row is laid out differently from the rest. That holds whether the names are on the left (a character picker: the check, a space, then the class-colored name) or the values are on the right.
-- **A list of values lines up on the right,** most to least (`1,000g` at the top, `1g` at the bottom), then a spacer, then Other Amount, then Off, last.
+- **Words line up on the left, numbers on the right.** A list of names or text values lines up on the left. **A list of values lines up on the right,** most to least (`1,000g` at the top, `1g` at the bottom), then a spacer, then Other Amount, then Off, last.
 - **A switch with options of its own keeps its switch look:** name white, On in C_ON, then the arrow (Off in C_MUTED while it's off). A click flips it; hovering opens its sub-menu (Buff Duty's Your Target opens Include NPCs, Buff Food the buff food in your bags).
 - **The arrow has its own column.** In a menu where any row has an arrow, every row's right side ends where the arrow's room begins, so an On without an arrow lines up with an On beside one.
 - **An action row** is C_INFO and does one thing: opens a window or panel, or acts. What a player should know before clicking sits on its right in C_VALUE, never in brackets in the label: what it touches (`Delete … Used on 1 Bar`). Otherwise its right side is empty.
@@ -1191,7 +1222,7 @@ Live: Tracking Eye's `FLYOUTS.farm` (status first, then sections, then a separat
 | `separator` | — | — | A thin line |
 | `spacer` | — | — | A line's room |
 
-**Choice, toggle, item and value rows sit 4 in** (`OPTION_INDENT`, `SPACE.LINE`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
+**Choice, toggle, item and value rows sit 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
 
 ### Blocks Beyond Features
 

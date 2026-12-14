@@ -16,6 +16,7 @@ It grows in waves, one surface at a time:
 
 | File | What it is |
 |---|---|
+| [Gogo Add-ons design system](https://claude.ai/artifact/UFx2tBAko5dc4FSF9RLy3k) | Every foundation (colors, type, spacing, numbers, icons) and component drawn as it looks in game, one page each. The look the Style Guide's rules describe; where they differ, the Style Guide wins. |
 | `README.md` | This: foundations, components, patterns, decisions, and the order of work. Wave 1's sit under the top-level headings; Wave 2's under Wave 2: Options Panels. |
 | `Options Panels/` | `Options-Kit.md`, the kit's spec, and one spec per add-on: its panel tree, root page, `ns.FEATURES`, each panel's changes, its move onto the kit, its strings, and how to check it in game. |
 | `Options Panels.html` | The board: every add-on's Settings tree and pages drawn from its code, Today beside Proposed, clickable, with the kit's components and the decisions. Open it next to all four mock files. |
@@ -67,7 +68,7 @@ On the Spacing Scale (Style Guide → SPACING SCALE). Menu-Kit's constants:
 | `TEXT_INSET` | 8 | A row's edge to its text |
 | `EDGE` | 16 | The plate's edge to the text, on every side |
 | `ROW_INSET` | 8 | The plate's edge to a row |
-| `OPTION_INDENT` | 4 | Choice, toggle, item and value rows sit this much further in |
+| `OPTION_INDENT` | 8 | `SPACE.NEAR`. Choice, toggle, item and value rows sit this much further in |
 | `FLYOUT_OVERLAP` | 8 | `ROW_INSET`: the flyout's edge sits this far inside its menu's, where a row's highlight ends, clear of the arrow, as the game's own sub-menus do (Style Guide → MENUS); it rises 8 (`FLYOUT_RISE`) so its first row meets the row that opened it |
 | `WINDOW_BODY_TOP` | 36 | A window's body starts here: right under the title's line and the 8 a row holds under its text. A window's text sits `EDGE` in on all four sides, the title's included (Style Guide → WINDOWS) |
 | `MIN_WIDTH` | 128 | |

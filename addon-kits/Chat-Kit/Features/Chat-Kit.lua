@@ -34,7 +34,7 @@ local _, ns = ...
       Chat.Notice(body)                   Short Name // Body, red, center screen: refusing a press
       Chat.NoticeStatus(body)             Short Name // Body, gold, center screen: why a press did nothing
       Chat.Player(name, classFile)        A name in its class color, inside a print
-      Chat.Money(copper)                  12g 05s 00c, colored, inside a print
+      Chat.Money(copper)                  12g 05s 00c, 1g, 5s, colored, inside a print
       Chat.Slash(text)                    A slash command in INFO, inside a print
 
     Sent, to other players:
@@ -343,21 +343,33 @@ local function Coin(amount, letter, colorKey)
 	return amount .. "|cff" .. COIN_COLORS[colorKey] .. letter .. "|r" .. Color("TEXT")
 end
 
--- 1,234g 05s 00c; 5s 00c; 7c. Never negative.
+--[[
+    Money as Style Guide → TONE AND COPY → Money writes it: the largest coin first, no leading
+    zero; a whole amount of it stands alone (1s, 1g, 1,123g), otherwise every
+    coin below it follows in two digits (12s 09c, 1g 72s 19c). Gold groups its
+    thousands. Never negative.
+]]
 function Chat.Money(copper)
 	local value = floor(math.max(tonumber(copper) or 0, 0))
 	local gold = floor(value / 10000)
 	local silver = floor((value % 10000) / 100)
 	local coins = value % 100
-	local parts = {}
 	if gold > 0 then
-		parts[#parts + 1] = Coin(Grouped(gold), "g", "GOLD")
-		parts[#parts + 1] = Coin(format("%02d", silver), "s", "SILVER")
+		if silver == 0 and coins == 0 then
+			return Coin(Grouped(gold), "g", "GOLD")
+		end
+		return concat({
+			Coin(Grouped(gold), "g", "GOLD"),
+			Coin(format("%02d", silver), "s", "SILVER"),
+			Coin(format("%02d", coins), "c", "COPPER"),
+		}, " ")
 	elseif silver > 0 then
-		parts[#parts + 1] = Coin(tostring(silver), "s", "SILVER")
+		if coins == 0 then
+			return Coin(tostring(silver), "s", "SILVER")
+		end
+		return Coin(tostring(silver), "s", "SILVER") .. " " .. Coin(format("%02d", coins), "c", "COPPER")
 	end
-	parts[#parts + 1] = Coin(format((gold > 0 or silver > 0) and "%02d" or "%d", coins), "c", "COPPER")
-	return concat(parts, " ")
+	return Coin(tostring(coins), "c", "COPPER")
 end
 
 function Chat.Slash(text)

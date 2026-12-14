@@ -183,7 +183,7 @@
 	white-space: nowrap; /* "before": every row on one line, so the menu grows */
 }
 .gg-row.opt .l {
-	padding-left: 4px; /* OPTION_INDENT: choice, toggle, item and value rows */
+	padding-left: 8px; /* OPTION_INDENT: choice, toggle, item and value rows */
 }
 .gg-row.wrap {
 	white-space: normal;

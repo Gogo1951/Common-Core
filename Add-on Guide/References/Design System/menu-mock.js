@@ -102,8 +102,9 @@
 	}
 
 	// Copper as money in a window or menu: white digits, a colored g / s / c after each.
-	// 1 gold or more "1g 00s 00c"; 1 silver or more "1s 00c"; under 1 silver "1c".
-	// The first coin takes no leading zero; every coin after it takes two digits.
+	// Style Guide → TONE AND COPY → Money: the largest coin first, no leading zero; a whole
+	// amount of it stands alone ("1s", "1g", "1,123g"), otherwise every coin below it
+	// follows in two digits ("12s 09c", "1g 72s 19c").
 	function money(copper) {
 		var g = Math.floor(copper / 10000);
 		var s = Math.floor((copper % 10000) / 100);
@@ -114,8 +115,8 @@
 			parts.push("<b>" + d + '</b><span class="' + cls + '">' + cls + "</span>");
 		};
 		if (g) coin(g, "g");
-		if (g || s) coin(s, "s");
-		coin(c, "c");
+		if ((g && (s || c)) || (!g && s)) coin(s, "s");
+		if (c || (g && s) || (!g && !s)) coin(c, "c");
 		return '<span class="gg-money">' + parts.join(" ") + "</span>";
 	}
 

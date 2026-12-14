@@ -56,7 +56,7 @@ Each colors its value and then reopens `TEXT`, so the rest of the body stays whi
 | Call | Gives |
 |---|---|
 | `Chat.Player(name, classFile)` | The name in its class color (Style Guide → COLORS's table, the same on every flavor); plain for an unknown class. |
-| `Chat.Money(copper)` | `1,234g 05s 00c`, `5s 00c`, `7c`: numbers white, coin letters in Magic Eraser's coin colors. Never negative. |
+| `Chat.Money(copper)` | `1,234g 05s 00c`, `1g`, `5s`, `12s 09c`, `7c` (Style Guide → TONE AND COPY → Money): numbers white, coin letters in Magic Eraser's coin colors. Never negative. |
 | `Chat.Slash(text)` | A slash command in `INFO`. |
 
 ### Sent Messages (Other Players)

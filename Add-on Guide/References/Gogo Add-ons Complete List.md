@@ -43,7 +43,7 @@ Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. Curs
 | Open Sesame | Retired → GogoLoot | Open Sesame | `Open-Sesame` | `Open-Sesame` | `830638` | `b6mvgDKP` | Inventory | — (player-only) | `/os` |
 | Play It Forward | Active | PIF | `Play-It-Forward` | `Play-It-Forward` | `1617425` | `kGryrxKy` | Other | — (player-only) | `/pif` |
 | Pretty Wide Quest Log | Active | PWQL | `Pretty-Wide-Quest-Log` | `Pretty-Wide-Quest-Log` | `1732686` | `Q6aqkj6W` | Quests | `{rt3}` Diamond | `/pwql` |
-| Thanks for the Buff | Active | TFTB | `Thanks-for-the-Buff` | `TFTB` | `1140285` | `5NR8PeK3` | Buffs & Debuffs | `{rt1}` Star | `/tftb` |
+| Thanks for the Buff | Active | TFTB | `Thanks-for-the-Buff` | `TFTB` | `1140285` | `5NR8PeK3` | Buffs & Debuffs | `{rt2}` Circle | `/tftb` |
 | Tracking Eye | Active | Tracking Eye | `Tracking-Eye` | `TrackingEye` | `1129680` | `qGZOMXNd` | Professions | — (plain player-voice line, no marker) | `/te` |
 | Water Dispenser | Active | Water Dispenser | `Water-Dispenser` | `Water-Dispenser` | `1531217` | `vNAgAgKo` | Other | `{rt6}` Square | `/wd` |
 

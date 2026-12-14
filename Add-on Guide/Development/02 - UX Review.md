@@ -4,7 +4,7 @@
 
 **Always draw before we code.** Every UX change is drawn, published and picked in the wireframe before any code is written, even when a spec exists, the request names or closes an issue, the request already shows or words the change (a screenshot, the exact text), or the change looks obvious. What the maintainer asks for decides what gets drawn, never whether. Code written before the picks is a failed pass.
 
-**Style Guide sections:** read only GLOSSARY, ADD-ON NAMES, SPACING SCALE, TONE AND COPY, MESSAGES, MINIMAP BUTTON, WINDOWS, MENUS, MINIMAP MENU, TOOLTIPS, OPTIONS PANEL, ASKING THE MAINTAINER and GUIDE FEEDBACK, not the whole file.
+**Style Guide sections:** read only GLOSSARY, ADD-ON NAMES, SPACING SCALE, TONE AND COPY, MESSAGES, MINIMAP BUTTON, WINDOWS, MENUS, MINIMAP MENU, TOOLTIPS, OPTIONS PANEL, ASKING THE MAINTAINER and GUIDE FEEDBACK, not the whole file. **The look they describe is drawn** in the [Gogo Add-ons design system](https://claude.ai/artifact/UFx2tBAko5dc4FSF9RLy3k): open the page for each surface the add-on has and draw Proposed to match it.
 
 The first review of the cycle: how the add-on looks and reads to a player, and what it could do next. Map every surface, research what similar add-ons offer, then **show it rather than describe it**: a clickable wireframe of every window, **Current** beside **Proposed**, with each change asked on the page as a multiple-choice question whose every option is drawn as its own example (Wireframe Build → Change cards). The maintainer picks from the wireframe or in chat, each pick becomes a self-contained feature prompt, followed by the Batch prompt, and `Development/03 - Code Review.md` then reviews the code with them in.
 
