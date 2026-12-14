@@ -2166,7 +2166,9 @@ end
       the title          its text WINDOW_EDGE in from the top and left, the close button
                          (WINDOW_HEADER_HEIGHT square) WINDOW_EDGE in from the right, on its line
       the body           from WINDOW_BODY_TOP: right under the title's line and the
-                         SPACE.NEAR a row holds under its text
+                         SPACE.NEAR a row holds under its text; a body that opens
+                         with buttons from WINDOW_BUTTON_BODY_TOP, SPACE.GROUP under the
+                         title's line, since a button holds no space above its text
       every line         a ROW_HEIGHT row (Kit.AddWindowRow), its highlight across the
                          window ROW_INSET in from each side, its text TEXT_INSET in from that
       between groups     nothing: groups sit edge to edge, and every line under a
@@ -2183,6 +2185,7 @@ end
 Kit.WINDOW_EDGE = EDGE
 Kit.WINDOW_HEADER_HEIGHT = SPACE.GROUP
 Kit.WINDOW_BODY_TOP = EDGE + LINE_HEIGHT + SPACE.NEAR
+Kit.WINDOW_BUTTON_BODY_TOP = EDGE + LINE_HEIGHT + SPACE.GROUP
 Kit.WINDOW_SPACER = SPACE.GROUP
 Kit.WINDOW_LINE_INDENT = SPACE.NEAR
 Kit.WINDOW_ROW_INSET = ROW_INSET
@@ -2200,7 +2203,7 @@ local WINDOW_MIN_WIDTH = 200 -- The maintainer's number (Style Guide → WINDOWS
     A title wider than the room cuts off SPACE.NEAR short of the button
     instead of running under it. onClose replaces the button's own click, which would hide a protected
     parent. Returns the title's font string and the button; the body starts
-    WINDOW_BODY_TOP down.
+    WINDOW_BODY_TOP down, or WINDOW_BUTTON_BODY_TOP when it opens with buttons.
 ]]
 function Kit.AddWindowHeader(frame, title, onClose)
 	local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")

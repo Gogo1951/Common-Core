@@ -802,6 +802,7 @@ check(
 	"a long title cuts off 8 short of the close button instead of running under it"
 )
 check(Kit.WINDOW_BODY_TOP == 36, "the body starts right under the title's line and a row's 8")
+check(Kit.WINDOW_BUTTON_BODY_TOP == 44, "a body of buttons starts a group's gap under the title's line")
 local body = CreateFrame("Frame", "TestBody", UIParent)
 local amounts = Kit.AddWindowRow(body, function()
 	return { { kind = "choice", left = "1g", selected = true, onClick = function() end } }
