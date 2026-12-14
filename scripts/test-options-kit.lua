@@ -185,12 +185,6 @@ check(
 ns.FEATURES[4] = nil
 local sub = Kit.SubRow(5, nil, { { type = "toggle" } })
 check(sub.args.indent.width == Kit.SUB_INDENT_WIDTH and sub.args.cell1.order == 1, "SubRow leads with the indent cell")
-local striped = Kit.Row(6, nil, { { type = "toggle" } }, true)
-check(
-	striped.args.stripe.dialogControl == Kit.STRIPE_WIDGET and striped.args.stripe.width == 0,
-	"a striped Row carries the zero-width stripe cell"
-)
-check(Kit.Row(7, nil, { { type = "toggle" } }).args.stripe == nil, "a plain Row carries no stripe")
 local short = Kit.ToggleRow(1, {
 	type = "toggle",
 	name = "Sound",

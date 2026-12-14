@@ -1012,7 +1012,7 @@ A table of rows in a window (a list of characters, items or amounts in columns) 
 - **Words line up on the left, numbers on the right,** in every column, list and menu: names, items and text values at the left; amounts, counts and money at the right, so the digits stack.
 - **Money follows TONE AND COPY → Money,** with the coin icons.
 - **Hovering anywhere on a row opens its flyout** once the window is active, not just its arrow, and the whole row lights, as a menu row's does.
-- **A list of three or more rows stripes,** in a window or an options panel: every second row white at 4.5%, the striping starting over under each heading. Hover lights the whole row C_TITLE gold at 16%. The picked row, where a list has one (a large window's side list), is C_TITLE gold at 18% with a 1-point gold edge at 85%. Square corners on all three. Menus don't stripe.
+- **A list of three or more rows stripes,** in a window: every second row white at 4.5%, the striping starting over under each heading. Hover lights the whole row C_TITLE gold at 16%. The picked row, where a list has one (a large window's side list), is C_TITLE gold at 18% with a 1-point gold edge at 85%. Square corners on all three. Menus and options panels don't stripe.
 - **The button line:** the button at the right; any status at the left, where the names start, on the same line. A status is a sentence with a period in C_MUTED, except that one meaning all is done is C_ON (`Everyone is full.`) and one meaning it can't be done is C_OFF (`Not enough gold.`). The window gives the status no other line.
 
 ### Controls

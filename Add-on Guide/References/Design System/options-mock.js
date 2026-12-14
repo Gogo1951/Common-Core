@@ -22,8 +22,6 @@
 
   Mock-only keys, never in the Lua:
     c         the component a widget belongs to, for the overlay
-    stripe    on a row's inline group: row-stripe across the row (the Lua's
-              Kit.Row draws it with a stripe cell)
     itemLink  on an input with an _ItemLink dialogControl: the drawn link (HTML)
 
   Widths are AceConfigDialog's: 170 points per unit, "half" 85, "normal" 170,
@@ -388,7 +386,7 @@
 	function group(opt, info, ctx) {
 		var name = call(opt.name, info) || "";
 		var g = document.createElement("div");
-		g.className = "go-group" + (name ? "" : " bare") + (opt.stripe ? " striped" : "");
+		g.className = "go-group" + (name ? "" : " bare");
 		if (name) g.innerHTML = '<span class="go-group-title">' + name + "</span>";
 		var box = document.createElement("div");
 		box.className = "go-group-box";
@@ -536,14 +534,14 @@
 	// same table back. Settings come from the board's own state, so Get / Set
 	// take getter and setter functions instead of a store and a path.
 	var GRID_PAIR = (GRID.ROW - 0.2) / 2;
-	function row(order, hidden, cells, c, stripe) {
+	function row(order, hidden, cells, c) {
 		var args = {};
 		cells.forEach(function (cell, i) {
 			if (!cell) return;
 			cell.order = i + 1;
 			args["cell" + (i + 1)] = cell;
 		});
-		return { type: "group", name: "", inline: true, order: order, hidden: hidden, args: args, c: c, stripe: !!stripe };
+		return { type: "group", name: "", inline: true, order: order, hidden: hidden, args: args, c: c };
 	}
 	var kit = {
 		GRID: GRID,
@@ -574,8 +572,8 @@
 		SubLabel: function (text) {
 			return color("HELP", text);
 		},
-		Row: function (order, hidden, cells, stripe) {
-			return row(order, hidden, cells, "row", stripe);
+		Row: function (order, hidden, cells) {
+			return row(order, hidden, cells, "row");
 		},
 		SubRow: function (order, hidden, cells) {
 			var r = row(order, hidden, cells, "sub");
