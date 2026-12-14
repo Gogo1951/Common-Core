@@ -2171,6 +2171,8 @@ end
                          window ROW_INSET in from each side, its text TEXT_INSET in from that
       between groups     nothing: groups sit edge to edge, and every line under a
                          heading sits WINDOW_LINE_INDENT in from it
+      a button           WINDOW_BUTTON_HEIGHT tall, WINDOW_BUTTON_GAP from the next in its
+                         group, WINDOW_SPACER between groups of buttons
       the foot           the Options line right under the body, no spacer or separator
                          (Kit.PlaceOptionsLine)
       the bottom         WINDOW_EDGE under the last text (Kit.WindowHeight), as on every side
@@ -2186,6 +2188,8 @@ Kit.WINDOW_LINE_INDENT = SPACE.NEAR
 Kit.WINDOW_ROW_INSET = ROW_INSET
 Kit.WINDOW_TEXT_INSET = TEXT_INSET
 Kit.ROW_HEIGHT = LINE_HEIGHT + 2 * SPACE.NEAR
+Kit.WINDOW_BUTTON_HEIGHT = 24
+Kit.WINDOW_BUTTON_GAP = SPACE.NEAR
 local WINDOW_STEP = 16
 local WINDOW_MIN_WIDTH = 200 -- The maintainer's number (Style Guide → WINDOWS)
 

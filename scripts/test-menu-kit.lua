@@ -787,6 +787,7 @@ skipLine.menu:Hide()
 
 -- A window laid out as a menu: 28-point rows lit across it, Options right under the body, 16 under the last text
 check(Kit.ROW_HEIGHT == 28 and Kit.WINDOW_SPACER == 16, "a window's rows are 28 and its spacer 16")
+check(Kit.WINDOW_BUTTON_HEIGHT == 24 and Kit.WINDOW_BUTTON_GAP == 8, "a window's buttons are 24 tall, 8 apart")
 local titled = CreateFrame("Frame", "TestTitled", UIParent)
 local titleText, closeButton = Kit.AddWindowHeader(titled, "Buff Duty")
 local tp, cp = titleText.points[1], closeButton.points[1]
