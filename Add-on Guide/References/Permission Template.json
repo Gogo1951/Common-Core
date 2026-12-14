@@ -8,7 +8,8 @@
       "/Applications/World of Warcraft/_anniversary_/Interface/AddOns/{{ADDON}}",
       "/Applications/World of Warcraft/_anniversary_/WTF",
       "/Applications/World of Warcraft/_forever_/Interface/AddOns/{{ADDON}}",
-      "/Applications/World of Warcraft/_forever_/WTF"
+      "/Applications/World of Warcraft/_forever_/WTF",
+      "/private/tmp"
     ],
     "allow": [
       "Read(//**)",
