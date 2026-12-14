@@ -34,7 +34,7 @@ Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. Curs
 |---|---|---|---|---|---|---|---|---|---|
 | Come & Get It | Retired → Tracking Eye | Come & Get It | `Come-and-Get-It` | `ComeAndGetIt` | `1128926` | `QN537vKB` | Other | — (plain player-voice line, no marker) | `/cgi` |
 | Connoisseur & Restocker | Retired → Good to Go | C & R | `Connoisseur-Restocker` | `Consumable-Connoisseur` | `1416865` | `aN0XyQNj` | Buffs & Debuffs | — (player-only) | `/foodie` |
-| Control Freak | Active | Control Freak | `Control-Freak` | `Control-Freak` | `1401345` | `mNw73LNo` | Combat | — (urgent combat notifications, no marker) | `/freak` |
+| Control Freak | Active | Control Freak | `Control-Freak` | `Control-Freak` | `1401345` | `mNw73LNo` | Combat | `{rt7}` Cross | `/freak` |
 | GDKPd | Retired | GDKPd | `GDKPd-Classic` | `GDKPd` | `397856` | — | — | — | `/gdkpd`, `/gdkp` |
 | GogoLoot | Active | GogoLoot | `GogoLoot` | `GogoLoot` | `423347` | `qGYZ3ONg` | Loot | `{rt4}` Triangle | `/gogo` |
 | Good to Go | Active | GtG | `Good-to-Go` | `Good-to-Go` | `1782775` | `mKOa1PNx` | Buffs & Debuffs | `{rt1}` Star | `/gtg` |
