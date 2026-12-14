@@ -1,6 +1,6 @@
 # GOGO DESIGN SYSTEM
 
-The pieces every Gogo add-on's interface is built from, named and drawn, so a menu, a panel or a window in one add-on looks and behaves like its neighbor in another. **The Style Guide holds the rules; this folder holds the pieces they describe.** Where the two disagree, the Style Guide wins until a triage reconciles them, and the disagreement is a Guide Feedback finding.
+The pieces every Gogo add-on's interface is built from, named and drawn, so a menu, a panel or a window in one add-on looks and behaves like its neighbor in another. **The Style Guide holds the rules; this folder holds the pieces they describe.** Where the two disagree, the design system wins and the Style Guide is brought into line with it; the disagreement is a Guide Feedback finding.
 
 It grows in waves, one surface at a time:
 
@@ -26,7 +26,7 @@ It grows in waves, one surface at a time:
 | `Chat Lines/` | `Chat-Kit.md`, the chat kit's spec: every call, what it replaces in each add-on, and how to check it in game. |
 | `Tooltips/` | `Tooltip-Kit.md`, the tooltip kit's spec: the hooks, the block shapes, what each add-on's block becomes, and how to check it in game. |
 | `Chat Lines.html` | Every chat line the Style Guide defines, in a mock chat box in its exact colors and format: prints, the welcome message, the combat refusal, sent lines, a whisper and Example lines, each naming its rule. Open it next to `menu-mock.css`. |
-| `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the Style Guide wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
+| `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the design system wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
 | `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a minimap, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
 | `Wireframe Starter.html` | The page the UX Review copies and fills in for its wireframe: tabs per window, Current beside Proposed, each change a multiple-choice card whose options show their own example on hover or click, a Try first switch, `FILL` slots marked. Self-contained. |
 
@@ -67,7 +67,7 @@ On the Spacing Scale (Style Guide → SPACING SCALE). Menu-Kit's constants:
 | `TEXT_INSET` | 8 | A row's edge to its text |
 | `EDGE` | 16 | The plate's edge to the text, on every side |
 | `ROW_INSET` | 8 | The plate's edge to a row |
-| `OPTION_INDENT` | 4 | Choice, toggle, item and value rows sit this much further in |
+| `OPTION_INDENT` | 8 | Choice, toggle, item and value rows sit this much further in |
 | `FLYOUT_OVERLAP` | 8 | `ROW_INSET`: the flyout's edge sits this far inside its menu's, where a row's highlight ends, clear of the arrow, as the game's own sub-menus do (Style Guide → MENUS); it rises 8 (`FLYOUT_RISE`) so its first row meets the row that opened it |
 | `WINDOW_BODY_TOP` | 36 | A window's body starts here: right under the title's line and the 8 a row holds under its text. A window's text sits `EDGE` in on all four sides, the title's included (Style Guide → WINDOWS) |
 | `MIN_WIDTH` | 128 | |

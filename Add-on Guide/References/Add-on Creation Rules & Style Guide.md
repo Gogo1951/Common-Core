@@ -946,7 +946,7 @@ A window-menu (Buff Duty: MENUS → Window-Menus) and a map or info panel docked
 - **Laid out by the menus' numbers,** so every window spaces alike. Menu-Kit lays it out (below); a window never picks its own row height, gaps or margins.
 - **16 points from the plate's edge to the text on all four sides,** as in a menu. The title's text starts 16 down and 16 in. The game's close button is 16 points square (`Kit.WINDOW_HEADER_HEIGHT`, never the template's own size), its right edge 16 from the plate's right, centered on the title's line, as `Kit.AddWindowHeader` places it. This holds for every window and every panel drawn on the menu plate, whatever its header shows. The button is never tucked into the plate's corner. A row holds 8 above and below its text, so rows sit 8 in from the plate, and the window ends 8 under its last row: 16 under that row's text, or 16 under bare text when that comes last. The bottom margin never changes with what the window shows.
 - **The body starts 36 points down,** right under the title's line and the 8 every row holds under its text, so the title reads as the window's first row.
-- **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 4 in from it (`Kit.WINDOW_LINE_INDENT`), so the window stays short.
+- **No lines, no gaps.** Groups sit edge to edge, with no divider under the title or between groups; a gold heading opens each group, and every line under it sits 8 in from it (`Kit.WINDOW_LINE_INDENT`), so the window stays short.
 - **The Options line follows the body directly,** with no spacer or separator above it.
 - **One type size.** Title, headings, rows and notes are the same size; they differ by color only.
 - **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout once the window is active. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
@@ -1191,7 +1191,7 @@ Live: Tracking Eye's `FLYOUTS.farm` (status first, then sections, then a separat
 | `separator` | — | — | A thin line |
 | `spacer` | — | — | A line's room |
 
-**Choice, toggle, item and value rows sit 4 in** (`OPTION_INDENT`, `SPACE.LINE`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
+**Choice, toggle, item and value rows sit 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
 
 ### Blocks Beyond Features
 

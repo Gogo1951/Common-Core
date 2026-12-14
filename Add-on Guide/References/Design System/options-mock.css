@@ -495,6 +495,9 @@
 	border: 0;
 	background: none;
 }
+.go-group.bare.striped > .go-group-box {
+	background: rgba(255, 255, 255, 0.045); /* row-stripe: Kit.Row's stripe, every second row of a list of three or more */
+}
 
 /* tabs */
 .go-tabs {
