@@ -26,7 +26,7 @@ Every table is optional except `ns.DIAGNOSTIC_REPORTS_OWN.settings`, which holds
 | Table | What it holds |
 |---|---|
 | `ns.DIAGNOSTIC_REPORTS_OWN` | The add-on's reports, by tab: `settings` (context probes and Display Context), `code` (code-health reports of its own), `localization` (Message Length). |
-| `ns.DIAGNOSTIC_API_CHECKS` | `{ label, fn }` rows for API Endpoints. `fn` returns pass, then optionally what it found, which the row prints after ` -- `; a check that throws prints its error there. The kit adds Validate Data's own rows after them, when the add-on ships data files. |
+| `ns.DIAGNOSTIC_API_CHECKS` | `{ label, fn }` rows for API Endpoints. `fn` returns pass, then optionally what it found, which the row prints after ` -- `; a check that throws prints its error there. The kit adds its own rows after them (the APIs it calls in every add-on), then Validate Data's, when the add-on ships data files. |
 | `ns.DIAGNOSTIC_DATA_SOURCES` | Validate Data's manifest (Build Reference → DIAGNOSTIC TOOLS → Validate Data). Kinds: `item`, `spell`, `quest`, `area`, `map`, `mapArt`, `other`, `value`. With no entries there's no Data tab. |
 | `ns.DIAGNOSTIC_NAME_LOOKUPS` | Game Names' rows: `{ constant, kind, id, lookup, request }`. |
 | `ns.DIAGNOSTIC_EVENT_EXCLUDE` | `{ [event] = true }`: firehoses the add-on registers that are never logged. Normally empty. |

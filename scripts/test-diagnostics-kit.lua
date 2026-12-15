@@ -316,6 +316,10 @@ check(has(code, "[PASS] C_Detail.Found -- found 3"), "a check's second return fo
 check(has(code, "[FAIL] C_Throws.Call -- call exploded"), "a throwing check shows its error")
 check(has(code, "---- Item Lookup ----\nlooked up: 19019"), "a report's input reaches build")
 check(not has(code, "(Validate Data)"), "no data files, no Validate Data API rows")
+check(
+	has(code, "[PASS] C_AddOns.GetNumAddOns (Diagnostics)") and has(code, "[PASS] SetCVar (Diagnostics)"),
+	"the kit's own API rows"
+)
 check(has(code, "[FAIL] TestAddon: TestAddon.select: missing values"), "Options Tables flags a bad panel")
 check(has(code, "[SKIP] TestAddon_Diagnostics"), "Options Tables skips an unregistered panel")
 check(select(2, ns:GetDiagnosticReportStatus("optionsTables")) == "1 failed to validate", "Options Tables note")
@@ -381,7 +385,11 @@ do
 	check(has(note, "OK") and has(note, "NOT ON CLIENT"), "Validate Data note tallies statuses")
 	dataNs:RunDiagnosticSection("code")
 	drain()
-	check(has(dataNs.diagnostics.outputs.code, "(Validate Data)"), "data files add Validate Data API rows")
+	local dataCode = dataNs.diagnostics.outputs.code
+	check(has(dataCode, "(Validate Data)"), "data files add Validate Data API rows")
+	check(has(dataCode, "C_Spell.GetSpellInfo (Validate Data)"), "item sources add the spell reader rows")
+	check(not has(dataCode, "C_QuestLog.GetQuestType (Validate Data)"), "no quest source, no quest reader rows")
+	check(has(dataCode, "GameTooltip.SetHyperlink (Validate Data)"), "the scan tooltip fallback has a row")
 end
 
 --------------------------------------------------------------------------------
