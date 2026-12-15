@@ -20,6 +20,8 @@ env:
   STYLUA_VERSION: "2.5.2"
   STYLUA_SHA256: "bcb0d855e91f102f28a370e850f8566b3b44b79e6274d806ea5246837c0fd5ab"
   COMMON_CORE: "https://github.com/Gogo1951/Common-Core.git"
+  # Kits that live in their owning add-on's repo, at <Kit>/ on its main.
+  EXTERNAL_KITS: "Buff-Duty-Kit=https://github.com/Gogo1951/Good-to-Go.git"
 
 jobs:
   check:
@@ -62,9 +64,20 @@ jobs:
           # A kit's folder mirrors the add-on's paths. An add-on that has any of a
           # kit's Lua files has adopted it, and then every file must match byte for
           # byte, art included. Art alone doesn't adopt a kit. An add-on that
-          # hasn't adopted a kit is left alone.
+          # hasn't adopted a kit is left alone. An EXTERNAL_KITS kit is read from
+          # its owning repo's main, or from this checkout when this is that repo.
           status=0
-          for kit in "$RUNNER_TEMP"/common-core/addon-kits/*/; do
+          kit_dirs=("$RUNNER_TEMP"/common-core/addon-kits/*/)
+          for entry in $EXTERNAL_KITS; do
+            name="${entry%%=*}"
+            if [ -d "$GITHUB_WORKSPACE/$name" ]; then
+              kit_dirs+=("$GITHUB_WORKSPACE/$name/")
+            else
+              git clone --quiet --depth 1 "${entry#*=}" "$RUNNER_TEMP/external-kits/$name"
+              kit_dirs+=("$RUNNER_TEMP/external-kits/$name/$name/")
+            fi
+          done
+          for kit in "${kit_dirs[@]}"; do
             [ -d "$kit" ] || continue
             name=$(basename "$kit")
             files=$(cd "$kit" && find . -type f | sed 's|^\./||')
@@ -75,7 +88,7 @@ jobs:
             [ -n "$adopted" ] || continue
             for file in $files; do
               if ! cmp -s "$kit/$file" "$GITHUB_WORKSPACE/$file"; then
-                echo "::error file=$file::$file differs from Common-Core/addon-kits/$name/$file (or is missing). Never edit a kit's copy: change Common-Core's and copy it over (Common-Core/scripts/sync-addon-kits.sh does this)."
+                echo "::error file=$file::$file differs from the $name kit's $file (or is missing). Never edit a kit's copy: change the kit where it lives and copy it over (Common-Core/scripts/sync-addon-kits.sh does this)."
                 status=1
               fi
             done

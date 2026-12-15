@@ -10,19 +10,42 @@
 # that kit in for the first time (then add its file to the TOC, as the kit's
 # spec says).
 #
+# A kit may live in its owning add-on's repo instead of addon-kits/: each
+# EXTERNAL_KITS entry names the kit and the repo whose main holds it at
+# <Kit>/. The script clones that repo's main and reads the kit from there.
+#
 # Usage: scripts/sync-addon-kits.sh [--adopt Menu-Kit] ../Magic-Eraser ../GogoLoot ...
 set -euo pipefail
 KITS="$(cd "$(dirname "$0")/../addon-kits" && pwd)"
+EXTERNAL_KITS=(
+  "Buff-Duty-Kit=https://github.com/Gogo1951/Good-to-Go.git"
+)
 adopt=""
 if [ "${1:-}" = "--adopt" ]; then
   adopt="${2:?--adopt needs a kit name}"
-  [ -d "$KITS/$adopt" ] || { echo "No kit named $adopt in addon-kits/"; exit 1; }
   shift 2
 fi
 [ $# -gt 0 ] || { echo "Usage: $0 [--adopt <Kit>] <add-on folder> [...]"; exit 1; }
+kit_dirs=("$KITS"/*/)
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+for entry in "${EXTERNAL_KITS[@]}"; do
+  name="${entry%%=*}"
+  git clone --quiet --depth 1 "${entry#*=}" "$tmp/$name"
+  if [ -d "$tmp/$name/$name" ]; then
+    kit_dirs+=("$tmp/$name/$name/")
+  else
+    echo "Note: ${entry#*=} has no $name/ on main yet"
+  fi
+done
+if [ -n "$adopt" ]; then
+  found=""
+  for kit in "${kit_dirs[@]}"; do [ "$(basename "$kit")" = "$adopt" ] && found=1; done
+  [ -n "$found" ] || { echo "No kit named $adopt"; exit 1; }
+fi
 for target in "$@"; do
   [ -f "$target/.pkgmeta" ] || { echo "Skipping $target: no .pkgmeta, so not an add-on root"; continue; }
-  for kit in "$KITS"/*/; do
+  for kit in "${kit_dirs[@]}"; do
     kit="${kit%/}"
     name="$(basename "$kit")"
     files="$(cd "$kit" && find . -type f | sed 's|^\./||')"
