@@ -359,9 +359,12 @@
 		return w;
 	}
 
-	// A group's args, flowed in rows. Inline groups draw a titled box; others
-	// become tabs (childGroups "tab") or a select-like list.
-	function flowArgs(groupOpt, info, ctx) {
+	// A group's args, flowed in rows. Inline groups draw a titled box; the
+	// rest follow the group's childGroups, as AceConfigDialog does: "tree" a
+	// list on the left with the chosen group's page beside it, "select" a
+	// dropdown above it, "tab" (or unset) tabs across the top. noSub leaves the
+	// child groups out, for a tree node whose children sit under it in the list.
+	function flowArgs(groupOpt, info, ctx, noSub) {
 		var flow = document.createElement("div");
 		flow.className = "go-flow";
 		var sub = [];
@@ -374,13 +377,104 @@
 			}
 			flow.appendChild(widget(e.opt, childInfo, ctx));
 		});
-		if (sub.length) {
+		if (sub.length && !noSub) {
 			var full = document.createElement("div");
 			full.className = "go-w full";
-			full.appendChild(tabs(groupOpt, sub, info, ctx));
+			var kind = groupOpt.childGroups;
+			if (kind === "tree") full.appendChild(treeGroup(sub, info, ctx));
+			else if (kind === "select") full.appendChild(selectGroup(sub, info, ctx));
+			else full.appendChild(tabs(groupOpt, sub, info, ctx));
 			flow.appendChild(full);
 		}
 		return flow;
+	}
+
+	// childGroups "tree": AceGUI's TreeGroup. A child group that is itself a
+	// tree lists its own children under it, indented, as AceConfigDialog does.
+	function treeGroup(sub, info, ctx) {
+		var key = info.join(".") || "_root";
+		var rows = [];
+		(function walk(list, path, depth) {
+			list.forEach(function (e) {
+				var p = path.concat([e.key]);
+				rows.push({ e: e, path: p, depth: depth });
+				if (e.opt.childGroups !== "tree") return;
+				var kids = sortedArgs(e.opt.args).filter(function (c) {
+					return c.opt.type === "group" && !c.opt.inline && !call(c.opt.hidden, info.concat(p, [c.key]));
+				});
+				walk(kids, p, depth + 1);
+			});
+		})(sub, [], 0);
+		var chosen = ctx.tabs[key];
+		var picked = rows.filter(function (r) { return r.path.join(".") === chosen; })[0] || rows[0];
+		var wrap = document.createElement("div");
+		wrap.className = "go-treegroup";
+		var list = document.createElement("div");
+		list.className = "go-treelist";
+		rows.forEach(function (r) {
+			var b = document.createElement("button");
+			b.type = "button";
+			b.className = "depth" + Math.min(r.depth, 3);
+			if (r === picked) b.setAttribute("aria-current", "true");
+			b.innerHTML = call(r.e.opt.name, info.concat(r.path));
+			b.addEventListener("click", function () {
+				ctx.tabs[key] = r.path.join(".");
+				ctx.redraw();
+			});
+			list.appendChild(b);
+		});
+		var body = document.createElement("div");
+		body.className = "go-treebody";
+		body.appendChild(flowArgs(picked.e.opt, info.concat(picked.path), ctx, picked.e.opt.childGroups === "tree"));
+		wrap.appendChild(list);
+		wrap.appendChild(body);
+		return wrap;
+	}
+
+	// childGroups "select": AceGUI's DropdownGroup, a dropdown over the chosen
+	// group's page.
+	function selectGroup(sub, info, ctx) {
+		var key = info.join(".") || "_root";
+		var chosen = ctx.tabs[key];
+		var picked = sub.filter(function (e) { return e.key === chosen; })[0] || sub[0];
+		var wrap = document.createElement("div");
+		wrap.className = "go-dropgroup";
+		var pick = document.createElement("div");
+		pick.className = "go-w go-droppick";
+		var s = document.createElement("div");
+		s.className = "go-select";
+		s.tabIndex = 0;
+		s.innerHTML = "<span>" + call(picked.opt.name, info.concat([picked.key])) + "</span>";
+		s.addEventListener("click", function (ev) {
+			ev.stopPropagation();
+			var open = pick.querySelector(".go-menu");
+			closeMenus();
+			if (open) return;
+			var m = document.createElement("div");
+			m.className = "go-menu gg";
+			sub.forEach(function (e) {
+				var b = document.createElement("button");
+				b.type = "button";
+				b.setAttribute("aria-checked", String(e === picked));
+				b.innerHTML = call(e.opt.name, info.concat([e.key]));
+				b.addEventListener("click", function (x) {
+					x.stopPropagation();
+					closeMenus();
+					ctx.tabs[key] = e.key;
+					ctx.redraw();
+				});
+				m.appendChild(b);
+			});
+			m.style.top = s.offsetTop + s.offsetHeight + 2 + "px";
+			pick.appendChild(m);
+		});
+		pick.appendChild(s);
+		var body = document.createElement("div");
+		body.className = "go-dropbody";
+		body.appendChild(flowArgs(picked.opt, info.concat([picked.key]), ctx));
+		wrap.appendChild(pick);
+		wrap.appendChild(body);
+		return wrap;
 	}
 
 	function group(opt, info, ctx) {

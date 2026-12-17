@@ -8,7 +8,8 @@
     .go-settings   The Settings window: the category tree beside one page
     .go-page       One AceConfig panel: its title, then its widgets in rows
     .go-*          One AceGUI widget each (header, description, toggle, select,
-                   range, input, execute, color, multiselect, inline group, tabs)
+                   range, input, execute, color, multiselect, inline group, tabs,
+                   tree group, dropdown group)
 
   Load after menu-mock.css: it reuses the .gg palette, the stand-in font and the
   GameTooltip look. 1 CSS px stands for 1 game point. AceConfigDialog sizes a
@@ -528,6 +529,78 @@
 }
 .go-tabbody > .go-flow {
 	width: auto;
+}
+
+/* childGroups "tree": AceGUI's TreeGroup, the list on the left (175 wide) */
+.go-treegroup {
+	display: grid;
+	grid-template-columns: 175px minmax(0, 1fr);
+	gap: 4px;
+	width: 100%;
+}
+.go-treelist,
+.go-treebody,
+.go-dropbody {
+	border: 1px solid rgba(160, 160, 170, 0.45);
+	border-radius: 6px;
+	background: rgba(24, 24, 28, 0.55);
+}
+.go-treelist {
+	padding: 8px 0;
+	overflow-y: auto;
+}
+.go-treelist button {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 3px 8px;
+	border: 0;
+	background: none;
+	color: var(--gg-title);
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.go-treelist button.depth1 {
+	padding-left: 24px;
+}
+.go-treelist button.depth2 {
+	padding-left: 40px;
+}
+.go-treelist button.depth3 {
+	padding-left: 56px;
+}
+.go-treelist button:hover {
+	background: rgba(255, 255, 255, 0.08);
+}
+.go-treelist button[aria-current="true"] {
+	background: rgba(255, 209, 0, 0.18);
+	color: var(--gg-body);
+}
+.go-treebody,
+.go-dropbody {
+	padding: 10px;
+}
+.go-treebody > .go-flow,
+.go-dropbody > .go-flow {
+	width: auto;
+}
+@media (max-width: 720px) {
+	.go-treegroup {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* childGroups "select": AceGUI's DropdownGroup, a dropdown over the page */
+.go-dropgroup {
+	width: 100%;
+}
+.go-droppick {
+	width: 170px;
+	margin-bottom: 4px;
 }
 
 /* StaticPopup: the confirm AceConfigDialog shows before a confirmed change */
