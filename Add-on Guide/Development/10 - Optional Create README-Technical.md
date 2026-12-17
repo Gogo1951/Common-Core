@@ -1,8 +1,8 @@
 # WoW Add-on README-Technical Generation (Editing, `README-Technical.md`)
 
-**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `README-Technical generation`. Write scope: **`README-Technical.md` only**, plus the comments Restore Cut Documentation puts back. Code is never touched.
+**Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `README-Technical generation`. Write scope: **`README-Technical.md` only**. Code is never touched.
 
-**This prompt is the request.** Pasted on its own, it means: run the whole pass now and run Restore Cut Documentation, then bring the launch folder's `README-Technical.md` up to date by the rules below. Never ask whether to run it.
+**This prompt is the request.** Pasted on its own, it means: run the whole pass now: bring the launch folder's `README-Technical.md` up to date by the rules below. Never ask whether to run it.
 
 **The reader is Claude.** Every pass reads this doc first as its map of the code (Pass Preamble → Read first), so write what saves the next session a cold read: where things live, how they connect, and what the code can't say for itself — the reasons behind a design and the traps a change would walk into. That *why* is drawn from the code's comments, which stay where they are (Style Guide → COMMENTS). Nothing here is for human contributors or players.
 
@@ -11,15 +11,6 @@
 **Style Guide sections, only these** (the Preamble allows it): REPOSITORY LAYOUT, DATA → Default-Settings.lua, SAVED VARIABLES, COMMENTS, LUA 5.1 → Offline Tests, OPTIONS PANEL → Combat Guard, COMMON-CORE, README-NOTES.
 
 **Code:** the files the update below needs. In `Diagnostics/`, only the add-on's own files (`Manifests.lua` and any beside it); `Diagnostics-Kit.lua` is a shared kit copy.
-
-## Restore Cut Documentation (remove after 2027-01-03)
-
-Run first, every time until the date above. Earlier passes cut real documentation; put it back:
-
-1. `git log --since=2026-11-20 -p` plus `git diff` over `README-Technical.md` and every Lua file outside `Includes/`, the shared kit copies (anything Common-Core's `addon-kits/` holds, Diagnostics-Kit included) and, on an add-on not yet on Diagnostics-Kit, the copied Diagnostics framework (only `Diagnostics/Manifests.lua` and the add-on's own parts count) finds every removed or shortened comment and every removed doc line, this release's uncommitted work included.
-2. **Comments.** Each removed or shortened comment that explains why (a trap, a coupling, a constraint, a design reason, a maintainer's choice) and still matches today's code goes back at that code as it was. Comments only, never code.
-3. **The doc.** Take the longest `README-Technical.md` from that window as the starting point for the update below, keeping every section, Pitfall and line that still holds against today's code.
-4. **Verify.** `stylua --syntax lua51`, `luac -p` and luacheck on every touched Lua file, and each file's code unchanged: run `curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- same-code` before the first edit and again after the last; it must print nothing.
 
 ## Update From the Diff
 
@@ -38,6 +29,8 @@ No pass before this one updates this doc (Pass Preamble → Standing scope), so 
 - **Usefulness sets the length, not a line count.** Keep every line that saves the next session a cold read or a mistake; remove a line only when the code has made it untrue.
 - **Point at the Style Guide, never restate it.** Record only what this add-on does on top of the rules, or where it is unusual.
 - **Only what exists.** No plans, no TODOs, and no section for something the add-on doesn't have.
+- **No code blocks** beyond a line or two of a payload's shape.
+- **No data sourcing.** How the static data is chosen lives only in each `Data/{Game}/` file's `How We Got the Data` block (`Development/05 - Data Review.md`); the File Map just lists the folders.
 
 ## Sections (in order)
 
@@ -82,16 +75,6 @@ Bullets. Each is a trap someone has hit, or plausibly could, in *this* codebase,
 
 > **Editing macros in combat**: silently fails. Always defer via the dirty flag.
 
-## What Doesn't Belong Here
-
-This governs what the pass writes new. A line already in the doc that still holds stays (Update From the Diff).
-
-- Anything for players or human contributors — `README.md`, `README-Testing.md` and GitHub cover those.
-- Values, lists and logic the code states; name where they live instead.
-- Rules the Style Guide already states, and generic Lua or WoW advice.
-- How the static data is chosen and sourced. That lives only in each `Data/{Game}/` file's `How We Got the Data` block, owned by `Development/05 - Data Review.md`; the File Map just lists the folders.
-- Code blocks beyond a line or two of a payload's shape.
-
 ## Report
 
-Briefly: how many comments and doc lines Restore Cut Documentation brought back, then which doc sections changed, or that the doc was rebuilt.
+Briefly: which doc sections changed, or that the doc was rebuilt.
