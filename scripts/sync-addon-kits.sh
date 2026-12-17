@@ -27,7 +27,7 @@ if [ "${1:-}" = "--adopt" ]; then
 fi
 [ $# -gt 0 ] || { echo "Usage: $0 [--adopt <Kit>] <add-on folder> [...]"; exit 1; }
 kit_dirs=("$KITS"/*/)
-tmp="$(mktemp -d)"
+tmp="$(mktemp -d "${TMPDIR:-/tmp}/kits.XXXXXX")" || exit 1
 trap 'rm -rf "$tmp"' EXIT
 for entry in "${EXTERNAL_KITS[@]}"; do
   name="${entry%%=*}"
