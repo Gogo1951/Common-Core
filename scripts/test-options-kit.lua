@@ -67,7 +67,7 @@ function LibStub(name)
 				statusTables[n] = statusTables[n] or {}
 				return statusTables[n]
 			end,
-			Open = function() end,
+			FeedGroup = function() end,
 		}
 		return dialog
 	else
@@ -438,56 +438,47 @@ local row = Frame({ text = Region(2), icon = Region(1) })
 function row.SetHeight(r, height)
 	r.height = height
 end
-local aceReleased
+local sidebar = 488
+local user = {}
 local tree = {
 	type = "TreeGroup",
 	buttons = { row },
-	lines = {},
-	userdata = {},
-	treeframe = setmetatable({}, { __index = {
+	lines = { 1, 2, 3 },
+	treeframe = {
 		GetHeight = function()
-			return 488
+			return sidebar
 		end,
-	} }),
-	GetUserData = function(self, key)
-		return self.userdata[key]
+	},
+	GetUserData = function(_, key)
+		return user[key]
 	end,
 	RefreshTree = function(self)
 		row.text.points[1][5] = 2 -- AceGUI re-points the name 2 above the middle every refresh
 	end,
-	OnRelease = function()
-		aceReleased = true
-	end,
 }
-for i = 1, 14 do
-	tree.lines[i] = {}
-end
-local aceRefresh, aceRelease = tree.RefreshTree, tree.OnRelease
+local aceRefresh = tree.RefreshTree
 Kit.PrepareTree("Sub", function()
 	return "Aero"
 end)
 tree.status = statusTables.T_Sub.groups
-tree.userdata.appName = "T_Sub"
-dialog:Open("Other", { children = { tree } })
+user.appName = "Other"
+dialog:FeedGroup("Other", {}, { children = { tree } })
 check(rawget(row, "height") == nil and tree.RefreshTree == aceRefresh, "another add-on's tree is left alone")
-dialog:Open("T_Sub", { children = { { children = { tree } } } })
+user.appName = "T_Sub"
+dialog:FeedGroup("T_Sub", {}, { children = { tree } })
 check(row.height == 32 and row.text.points[1][5] == 0 and row.icon.points[1][5] == 0, "tree rows 32 tall, centered")
 tree:RefreshTree()
 check(row.text.points[1][5] == 0, "recentered on every refresh")
-tree.lines[15] = {} -- 468 / 32 fits 14
+local wrapped = tree.RefreshTree
+dialog:FeedGroup("T_Sub", {}, { children = { tree } })
+check(tree.RefreshTree == wrapped, "a tree is wrapped once")
+sidebar = 20 + 3 * 32 - 1
 tree:RefreshTree()
 check(row.height == 18 and row.text.points[1][5] == 2, "a list too long to fit at 32 keeps AceGUI's 18")
-tree.lines[15] = nil
-tree.userdata.appName = "Other" -- the pooled widget, handed to another add-on unreleased
+sidebar = 488
+user.appName = "Other" -- pooled, then drawn by another add-on
 tree:RefreshTree()
-check(row.height == 18 and row.text.points[1][5] == 2, "appName checked on every refresh")
-tree.userdata.appName = "T_Sub"
-tree:RefreshTree()
-tree:OnRelease()
-check(
-	aceReleased and row.height == 18 and tree.RefreshTree == aceRefresh and tree.OnRelease == aceRelease,
-	"released: the shared widget goes back as AceGUI had it"
-)
+check(row.height == 18 and row.text.points[1][5] == 2, "another add-on's pooled tree gets its stock height back")
 InCombatLockdown = function()
 	return true
 end

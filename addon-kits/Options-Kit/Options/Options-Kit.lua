@@ -56,7 +56,7 @@ Kit.REMOVE_ICON_WIDTH = 0.25 -- a list row's remove column, sized to its icon
 Kit.TAG_WIDTH = 0.55 -- a list row's one-word silver tag
 Kit.SPEAKER_WIDTH = 0.15 -- a sound preview, past the row's end
 Kit.TREE_PIXELS = 176 -- a tree group's sidebar, in points (Spacing Scale: past 128, a multiple of 16)
-Kit.TREE_ROW_HEIGHT = 32 -- a tree row, in points: the body's row pitch, a 26-point control, 3 in its row group, 3 between rows
+Kit.TREE_ROW_HEIGHT = 32 -- a tree row, in points: the body's row pitch, a 26-point control, 3 in its row group and 3 between rows
 Kit.TREE_ROW_WIDTH = 2.5 -- what a tree group's pane has left beside its sidebar
 Kit.TREE_LABEL_WIDTH = 1.2
 Kit.TREE_CONTROL_WIDTH = Kit.TREE_ROW_WIDTH - Kit.TREE_LABEL_WIDTH
@@ -1384,17 +1384,20 @@ function Kit.SubPanelTitle(parentName, name)
 end
 
 --[[
-    Tree rows are the body's row pitch, Kit.TREE_ROW_HEIGHT, name and icon
-    centered; AceGUI's are 18 tall, the name 2 above the middle. AceGUI's
-    TreeGroup is pooled across add-ons, so only this add-on's tree has its
-    RefreshTree wrapped, and the wrapper checks appName on every call; it's put
-    back as AceGUI had it when released. AceGUI lays the rows out at 18 and
-    scrolls past floor((height - 20) / 18), so a list too long to fit at
-    TREE_ROW_HEIGHT keeps AceGUI's 18 and its scroll bar works.
+    Tree rows are the body's own row pitch, Kit.TREE_ROW_HEIGHT, name and icon
+    centered; AceGUI's are 18 tall, the name 2 above the middle. AceGUI fits
+    floor((height - 20) / 18) rows in the sidebar and scrolls by that count, so
+    a list too long to fit at our height keeps AceGUI's 18.
+
+    Post-hooked on AceConfigDialog:FeedGroup, which builds every tree: only the
+    TreeGroup it just added for this add-on's panel gets its RefreshTree
+    wrapped, never AceGUI's shared widget type or the library. AceGUI pools its
+    widgets across add-ons, so the wrapper checks the tree's appName on every
+    call, and any other add-on's tree gets its stock height back.
 ]]
 local ACE_TREE_ROW_HEIGHT = 18
+local TREE_WRAPPED = ADDON_NAME .. "_TreeRows" -- marks a tree this copy of the kit has wrapped
 local treeStatus = {} -- registry name → its tree's status table
-local styledTrees = {} -- tree widget → its own RefreshTree and OnRelease
 
 local function CenterVertically(region)
 	for i = 1, region:GetNumPoints() do
@@ -1405,51 +1408,43 @@ local function CenterVertically(region)
 	end
 end
 
-local function RefreshTallRows(tree, ...)
-	styledTrees[tree].refresh(tree, ...)
-	local fits = math.floor(((tree.treeframe:GetHeight() or 0) - 20) / Kit.TREE_ROW_HEIGHT)
-	local tall = treeStatus[tree:GetUserData("appName")] ~= nil and #tree.lines <= fits
-	for _, button in ipairs(tree.buttons) do
-		button:SetHeight(tall and Kit.TREE_ROW_HEIGHT or ACE_TREE_ROW_HEIGHT)
-		if tall then
-			CenterVertically(button.text)
-			CenterVertically(button.icon)
+local function OurTree(tree)
+	local appName = tree:GetUserData("appName")
+	return appName and treeStatus[appName] == tree.status
+end
+
+-- Whether every line fits the sidebar at our height; AceGUI re-points name and icon on every refresh.
+local function TallRowsFit(tree)
+	local height = (tree.treeframe:GetHeight() or 0) - 20
+	return #tree.lines * Kit.TREE_ROW_HEIGHT <= height
+end
+
+local function WrapRefresh(tree)
+	local refresh = tree.RefreshTree
+	tree[TREE_WRAPPED] = true
+	tree.RefreshTree = function(self, ...)
+		refresh(self, ...)
+		local tall = OurTree(self) and TallRowsFit(self)
+		for _, button in ipairs(self.buttons) do
+			button:SetHeight(tall and Kit.TREE_ROW_HEIGHT or ACE_TREE_ROW_HEIGHT)
+			if tall then
+				CenterVertically(button.text)
+				CenterVertically(button.icon)
+			end
 		end
 	end
 end
 
-local function ReleaseTallRows(tree)
-	local own = styledTrees[tree]
-	styledTrees[tree] = nil
-	tree.RefreshTree, tree.OnRelease = own.refresh, own.release
-	-- Name and icon go back to AceGUI's points on its next refresh.
-	for _, button in ipairs(tree.buttons) do
-		button:SetHeight(ACE_TREE_ROW_HEIGHT)
-	end
-	own.release(tree)
-end
-
-local function FindTree(widget, status)
-	if widget.type == "TreeGroup" and widget.status == status then
-		return widget
-	end
-	for _, child in ipairs(widget.children or {}) do
-		local tree = FindTree(child, status)
-		if tree then
-			return tree
-		end
-	end
-end
-
-local function StyleTree(_, appName, container)
-	local status = treeStatus[appName]
-	local tree = status and type(container) == "table" and FindTree(container, status)
-	if not tree or styledTrees[tree] then
+local function StyleTree(_, appName, _, container)
+	if not treeStatus[appName] or type(container) ~= "table" then
 		return
 	end
-	styledTrees[tree] = { refresh = tree.RefreshTree, release = tree.OnRelease }
-	tree.RefreshTree, tree.OnRelease = RefreshTallRows, ReleaseTallRows
-	tree:RefreshTree()
+	for _, child in ipairs(container.children or {}) do
+		if child.type == "TreeGroup" and OurTree(child) and not child[TREE_WRAPPED] then
+			WrapRefresh(child)
+			child:RefreshTree()
+		end
+	end
 end
 
 --[[
@@ -1462,7 +1457,7 @@ function Kit.PrepareTree(key, home)
 	local status = AceConfigDialog:GetStatusTable(registryName)
 	status.groups = status.groups or {}
 	if not next(treeStatus) then
-		hooksecurefunc(AceConfigDialog, "Open", StyleTree)
+		hooksecurefunc(AceConfigDialog, "FeedGroup", StyleTree)
 	end
 	treeStatus[registryName] = status.groups
 	status.groups.treewidth = Kit.TREE_PIXELS
