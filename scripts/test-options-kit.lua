@@ -479,6 +479,22 @@ sidebar = 488
 user.appName = "Other" -- pooled, then drawn by another add-on
 tree:RefreshTree()
 check(row.height == 18 and row.text.points[1][5] == 2, "another add-on's pooled tree gets its stock height back")
+-- a second add-on with its own copy of the kit draws the same pooled tree, then the first draws it again
+local ns2 = setmetatable({ OPTIONS_REGISTRY = { Sub = "U_Sub" } }, { __index = ns })
+chunk("OtherAddon", ns2)
+ns2.OptionsKit.PrepareTree("Sub", function()
+	return "Aero"
+end)
+user.appName, tree.status = "U_Sub", statusTables.U_Sub.groups
+dialog:FeedGroup("U_Sub", {}, { children = { tree } })
+check(row.height == 32 and tree.RefreshTree ~= wrapped, "a second copy of the kit wraps the pooled tree too")
+user.appName, tree.status = "T_Sub", statusTables.T_Sub.groups
+dialog:FeedGroup("T_Sub", {}, { children = { tree } })
+tree:RefreshTree()
+check(row.height == 32 and row.text.points[1][5] == 0, "the outer copy keeps the first add-on's rows 32 tall")
+user.appName = "Other"
+tree:RefreshTree()
+check(row.height == 18, "and still gives a third add-on's tree its stock height back")
 InCombatLockdown = function()
 	return true
 end

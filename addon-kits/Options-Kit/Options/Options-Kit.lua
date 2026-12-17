@@ -1393,10 +1393,15 @@ end
     TreeGroup it just added for this add-on's panel gets its RefreshTree
     wrapped, never AceGUI's shared widget type or the library. AceGUI pools its
     widgets across add-ons, so the wrapper checks the tree's appName on every
-    call, and any other add-on's tree gets its stock height back.
+    call, and any other add-on's tree gets its stock height back. Every add-on
+    with the kit embeds its own copy, and a pooled tree can carry one wrapper
+    from each, so each copy lists its trees on the widget under one shared key
+    and every wrapper reads the whole list: the outermost never resets a tree
+    another copy owns.
 ]]
 local ACE_TREE_ROW_HEIGHT = 18
 local TREE_WRAPPED = ADDON_NAME .. "_TreeRows" -- marks a tree this copy of the kit has wrapped
+local TREE_OWNERS = "OptionsKit_TreeRowOwners" -- on the widget, shared by every copy: registry name → its status table
 local treeStatus = {} -- registry name → its tree's status table
 
 local function CenterVertically(region)
@@ -1413,6 +1418,12 @@ local function OurTree(tree)
 	return appName and treeStatus[appName] == tree.status
 end
 
+-- Whether any copy of the kit owns the tree as it's drawn now.
+local function KitTree(tree)
+	local appName, owners = tree:GetUserData("appName"), tree[TREE_OWNERS]
+	return appName and owners and owners[appName] == tree.status
+end
+
 -- Whether every line fits the sidebar at our height; AceGUI re-points name and icon on every refresh.
 local function TallRowsFit(tree)
 	local height = (tree.treeframe:GetHeight() or 0) - 20
@@ -1424,7 +1435,7 @@ local function WrapRefresh(tree)
 	tree[TREE_WRAPPED] = true
 	tree.RefreshTree = function(self, ...)
 		refresh(self, ...)
-		local tall = OurTree(self) and TallRowsFit(self)
+		local tall = KitTree(self) and TallRowsFit(self)
 		for _, button in ipairs(self.buttons) do
 			button:SetHeight(tall and Kit.TREE_ROW_HEIGHT or ACE_TREE_ROW_HEIGHT)
 			if tall then
@@ -1440,9 +1451,13 @@ local function StyleTree(_, appName, _, container)
 		return
 	end
 	for _, child in ipairs(container.children or {}) do
-		if child.type == "TreeGroup" and OurTree(child) and not child[TREE_WRAPPED] then
-			WrapRefresh(child)
-			child:RefreshTree()
+		if child.type == "TreeGroup" and OurTree(child) then
+			child[TREE_OWNERS] = child[TREE_OWNERS] or {}
+			child[TREE_OWNERS][appName] = treeStatus[appName]
+			if not child[TREE_WRAPPED] then
+				WrapRefresh(child)
+				child:RefreshTree()
+			end
 		end
 	end
 end
