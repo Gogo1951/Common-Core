@@ -46,6 +46,7 @@ local menu = Kit.CreateMenu({
 	flyouts = FLYOUTS,
 	afterChange = function() ns.RefreshSettings() end, -- every row click and button click ends here (One Refresh)
 	fallback = nil, -- optional { RightButton = fn }: run when no entry's click matches
+	stayOpen = nil, -- true: a window-like menu that only its close button, Escape or combat closes
 })
 
 -- The LDB object hands the kit its events; the kit routes clicks through the click table.
@@ -70,6 +71,7 @@ OnClick = function(self, button) menu:HandleClick(self, button) end,
 - **`Kit.MoreFeatures(entries, features)`** appends the More Features `submenu` row and builds its flyout: one compact toggle per set-and-forget feature from the add-on's `ns.FEATURES`, gated and confirmed as its switch is (Features Mirror). The row's right side counts the flyout's switches, `3 Off | 4 On` (Off count MUTED, bar TEXT, On count ON), or one count alone when all match (`7 On`, `7 Off`), then the arrow; block features aren't counted.
 - **`rightOnHover = true`** on any entry shows its right side only while the row is hovered. The kit still measures it, so the menu never changes width on hover. A click-to-remove list row uses it for its delete icon (Style Guide → MINIMAP MENU → Blocks Beyond Features, Editable list).
 - **`afterChange`** calls the add-on's `ns.RefreshSettings` in every add-on (One Refresh). Wrap it, `function() ns.RefreshSettings() end`: Options-Kit defines `ns.RefreshSettings` and the Options group loads after the Features group, so `afterChange = ns.RefreshSettings`, read when this file loads, is nil and nothing refreshes after a click.
+- **`stayOpen = true`** keeps the main panel open: a click elsewhere, another Gogo menu opening or `CLOSE_DELAY` off the cursor closes only its sub-menus, and its rows still open theirs on a rest, with the safe triangle. Escape (a named menu), entering combat, its anchor hiding and `menu:Hide()` still close it. For a window built as a menu with toggles on it (GogoLoot's Quick Settings), which `Kit.AddWindowRow` can't carry.
 - **Placement** is the kit's (Placement): corner to opposite corner, 2 points apart, by screen halves, flyouts on the same side.
 - **Any LDB display works.** The anchor is whatever frame called `OnEnter`: the mini-map button, or a Titan Panel or ChocolateBar plugin.
 - **Every menu, not only the mini-map's.** `menu:Show(anchor, how, flyoutKey)` takes `how` = `"hover"` or `"click"` (off a button's corner), `"line"` (off a window's line, overlapping it by 8) or `"cursor"` (a right-click menu, at the cursor). Sub-menus go three deep, each on the side the menu opened toward. `Kit.MenuHeader(title)` is a right-click menu's header: the title gold, the add-on's Short Name (`Kit.SetText{ shortName = ... }`) gray. Pass `publish = false` to any menu but the mini-map's: the first menu without it sets `ns.ShowMenu(anchor, flyoutKey, how)`, `ns.HideMenu`, `ns.RefreshMenu` (every open menu redraws), `ns.IsMenuShown`, `ns.IsMenuFrame` and `ns.OpenFlyout(key)`, v1's names, so `ns.RefreshSettings` reaches it.

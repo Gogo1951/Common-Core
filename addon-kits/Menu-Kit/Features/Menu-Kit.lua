@@ -1061,6 +1061,8 @@ local ArmRest, CancelRest -- The rest on a button before its menu opens (Rest, F
                                         -- and loads after this file: ns.RefreshSettings here is nil
           fallback = nil,               -- optional { RightButton = fn }: when no row's click matches
           publish = nil,                -- false: don't set ns.ShowMenu and the rest
+          stayOpen = nil,               -- true: a click elsewhere, another Gogo menu opening and
+                                        -- CLOSE_DELAY off the cursor close only its sub-menus
       })
 
     A sub-menu with nothing to show doesn't open, and its row has no arrow.
@@ -1081,7 +1083,7 @@ function Kit.CreateMenu(spec)
 	menu.record = {
 		menu = true,
 		blur = function()
-			menu:Hide()
+			menu:Dismiss()
 		end,
 		isOpen = function()
 			return menu.frame:IsVisible()
@@ -1525,6 +1527,15 @@ function Menu:IsShown()
 	return self.frame:IsShown()
 end
 
+-- What a click elsewhere, another menu opening or the close timer does: hides the menu, or only its sub-menus with stayOpen.
+function Menu:Dismiss()
+	if self.spec.stayOpen then
+		self:CloseFrom(2)
+	else
+		self:Hide()
+	end
+end
+
 -- Redraws in place while open; a no-op otherwise.
 function Menu:Refresh()
 	if self.frame:IsShown() then
@@ -1776,7 +1787,7 @@ function Menu:OnUpdate(elapsed)
 	state.idle = state.idle + elapsed
 	local delay = (state.rested and not state.engaged) and UNENGAGED_CLOSE or CLOSE_DELAY
 	if state.idle >= delay then
-		self:Hide()
+		self:Dismiss()
 	end
 end
 
@@ -2159,7 +2170,7 @@ events:SetScript("OnEvent", function(_, event)
 	for _, menu in ipairs(menus) do
 		local anchor = menu.state.anchor
 		if menu:IsShown() and not menu:IsCursorOver() and not (anchor and Kit.IsCursorOver(anchor)) then
-			menu:Hide()
+			menu:Dismiss()
 		end
 	end
 end)
