@@ -56,7 +56,7 @@ Kit.REMOVE_ICON_WIDTH = 0.25 -- a list row's remove column, sized to its icon
 Kit.TAG_WIDTH = 0.55 -- a list row's one-word silver tag
 Kit.SPEAKER_WIDTH = 0.15 -- a sound preview, past the row's end
 Kit.TREE_PIXELS = 176 -- a tree group's sidebar, in points (Spacing Scale: past 128, a multiple of 16)
-Kit.TREE_ROW_HEIGHT = 28 -- a tree row, in points: Menu-Kit's ROW_HEIGHT, the 12-point text line with 8 above and 8 below
+Kit.TREE_ROW_HEIGHT = 32 -- a tree row, in points: the body's row pitch, a 26-point control, 3 in its row group, 3 between rows
 Kit.TREE_ROW_WIDTH = 2.5 -- what a tree group's pane has left beside its sidebar
 Kit.TREE_LABEL_WIDTH = 1.2
 Kit.TREE_CONTROL_WIDTH = Kit.TREE_ROW_WIDTH - Kit.TREE_LABEL_WIDTH
@@ -1384,13 +1384,13 @@ function Kit.SubPanelTitle(parentName, name)
 end
 
 --[[
-    Tree rows are the menus' line, Kit.TREE_ROW_HEIGHT, name and icon centered;
-    AceGUI's are 18 tall, the name 2 above the middle. AceGUI's TreeGroup is
-    shared by every add-on, so only the instance drawing this add-on's tree is
-    restyled, found by its status table after each repaint, and it's put back
-    as AceGUI had it when released. AceGUI fits floor((height - 20) / 18) rows
-    in the sidebar, so while it refreshes it's handed the height that fits as
-    many of ours.
+    Tree rows are the body's row pitch, Kit.TREE_ROW_HEIGHT, name and icon
+    centered; AceGUI's are 18 tall, the name 2 above the middle. AceGUI's
+    TreeGroup is pooled across add-ons, so only this add-on's tree has its
+    RefreshTree wrapped, and the wrapper checks appName on every call; it's put
+    back as AceGUI had it when released. AceGUI lays the rows out at 18 and
+    scrolls past floor((height - 20) / 18), so a list too long to fit at
+    TREE_ROW_HEIGHT keeps AceGUI's 18 and its scroll bar works.
 ]]
 local ACE_TREE_ROW_HEIGHT = 18
 local treeStatus = {} -- registry name → its tree's status table
@@ -1406,27 +1406,15 @@ local function CenterVertically(region)
 end
 
 local function RefreshTallRows(tree, ...)
-	local own = styledTrees[tree]
-	local treeframe = tree.treeframe
-	own.depth = own.depth + 1
-	if own.depth == 1 then
-		local getHeight = treeframe.GetHeight
-		treeframe.GetHeight = function(frame)
-			return ((getHeight(frame) or 0) - 20) * ACE_TREE_ROW_HEIGHT / Kit.TREE_ROW_HEIGHT + 20
-		end
-	end
-	local ok, err = pcall(own.refresh, tree, ...)
-	own.depth = own.depth - 1
-	if own.depth == 0 then
-		treeframe.GetHeight = nil
-	end
-	if not ok then
-		error(err, 0)
-	end
+	styledTrees[tree].refresh(tree, ...)
+	local fits = math.floor(((tree.treeframe:GetHeight() or 0) - 20) / Kit.TREE_ROW_HEIGHT)
+	local tall = treeStatus[tree:GetUserData("appName")] ~= nil and #tree.lines <= fits
 	for _, button in ipairs(tree.buttons) do
-		button:SetHeight(Kit.TREE_ROW_HEIGHT)
-		CenterVertically(button.text)
-		CenterVertically(button.icon)
+		button:SetHeight(tall and Kit.TREE_ROW_HEIGHT or ACE_TREE_ROW_HEIGHT)
+		if tall then
+			CenterVertically(button.text)
+			CenterVertically(button.icon)
+		end
 	end
 end
 
@@ -1459,7 +1447,7 @@ local function StyleTree(_, appName, container)
 	if not tree or styledTrees[tree] then
 		return
 	end
-	styledTrees[tree] = { refresh = tree.RefreshTree, release = tree.OnRelease, depth = 0 }
+	styledTrees[tree] = { refresh = tree.RefreshTree, release = tree.OnRelease }
 	tree.RefreshTree, tree.OnRelease = RefreshTallRows, ReleaseTallRows
 	tree:RefreshTree()
 end

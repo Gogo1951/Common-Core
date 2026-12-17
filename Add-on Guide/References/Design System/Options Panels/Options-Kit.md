@@ -73,7 +73,7 @@ Kit.SetText({
 | `TAG_WIDTH` | — | 0.55 | A list row's silver tag |
 | `SPEAKER_WIDTH` | — | 0.15 | A sound preview, past the row's end |
 | `TREE_PIXELS` | `OPTIONS_TREE_WIDTH` | 176 | A tree's sidebar, in points |
-| `TREE_ROW_HEIGHT` | — | 28 | A tree row, in points: Menu-Kit's `ROW_HEIGHT` |
+| `TREE_ROW_HEIGHT` | — | 32 | A tree row, in points: the body's row pitch (a 26-point control, 3 in its row group, 3 between rows) |
 | `TREE_ROW_WIDTH` | `OPTIONS_TREE_ROW_WIDTH` | 2.5 | A tree pane's row |
 | `TREE_LABEL_WIDTH`, `TREE_CONTROL_WIDTH` | — | 1.2, 1.3 | A tree pane's caption and control; the control matches the panel's column |
 | `NUMBER_WIDTH` | — | 0.4 | A number field (68 points), never stretched to its column |
@@ -185,7 +185,7 @@ end
 - `ns:OpenOptionsPanel(key)`: the Combat Guard first, then `Settings.OpenToCategory` with the captured ID of that panel, or the root.
 - `ns.IsOptionsPanelOpen()`: whether any of the add-on's panels is on screen, read live.
 - `Kit.SubPanelTitle(parentName, name)`: `"Farm Mode > Abilities"`, a sub-panel's page title.
-- `Kit.PrepareTree(key, home)`: a tree's 176-point sidebar, opening on `home()` every time, its rows `TREE_ROW_HEIGHT` tall with name and icon centered, on this add-on's tree only.
+- `Kit.PrepareTree(key, home)`: a tree's 176-point sidebar, opening on `home()` every time, its rows `TREE_ROW_HEIGHT` tall with name and icon centered (a list too long to fit at that keeps AceGUI's 18 so it scrolls), on this add-on's tree only, `appName` checked on every refresh.
 
 ## Strings
 
