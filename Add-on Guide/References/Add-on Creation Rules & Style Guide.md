@@ -1224,7 +1224,7 @@ Live: Tracking Eye's `FLYOUTS.farm` (status first, then sections, then a separat
 | `separator` | — | — | A thin line |
 | `spacer` | — | — | A line's room |
 
-**Choice, toggle, item and value rows sit 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), so a list under a heading reads as one. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
+**Every row listed under a heading sits 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), a level further 16, so a list under a heading reads as one. Never indent a menu row with spaces; tooltips on the game's own frames keep one space per level. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
 
 ### Blocks Beyond Features
 
