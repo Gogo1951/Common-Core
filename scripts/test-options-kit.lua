@@ -395,6 +395,11 @@ local args = Kit.ItemList({
 check(args.item6948 and args.item5 and args.foot, "ItemList draws a row per item and the foot")
 check(args.item6948.order < args.item5.order, "loaded items sort above loading ones")
 check(#timers > 0, "cold items start the warm poll")
+local timersBefore = #timers
+ns.validatingOptions = true
+Kit.WarmItems({ 7 }, "T_Validate")
+ns.validatingOptions = nil
+check(#timers == timersBefore, "no warm poll while Diagnostics validates")
 args.item5.args.cell2.func()
 check(list[5] == nil, "remove icon removes")
 -- panels

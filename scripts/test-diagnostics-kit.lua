@@ -127,7 +127,7 @@ function LibStub:IterateLibraries()
 end
 
 TestAddonDB = {
-	profiles = { Default = { enabled = true, list = { [6948] = true } } },
+	profiles = { Default = { enabled = true, list = { [6948] = true }, note = "|cffff0000red|r" } },
 	global = { bags = { Alice = { 1, 2 }, Bob = { 3 } } },
 }
 
@@ -148,7 +148,9 @@ local ns = {
 		return "|c" .. key .. "|"
 	end,
 }
+local validatingSeen
 optionsTables.TestAddon = function()
+	validatingSeen = ns.validatingOptions
 	return { broken = ns.brokenOptions }
 end
 
@@ -301,6 +303,7 @@ check(has(settings, "---- Broken Probe ----\nERROR: probe exploded"), "a throwin
 check(has(settings, "---- Saved Variables ----\nTestAddonDB = {"), "Saved Variables runs after the throw")
 check(has(settings, "[6948] = true") or has(settings, "6948 = true"), "Saved Variables prints list rows")
 check(has(settings, "bags = <2 characters>") and not has(settings, "Alice"), "Saved Variables summarizes a listed key")
+check(has(settings, "note = ||cffff0000red||r"), "Saved Variables escapes pipes")
 check(has(settings, "TestAddon v1.0.0 [loadable]") and has(settings, "OtherAddon v? [disabled]"), "Other Add-ons")
 check(select(2, ns:GetDiagnosticReportStatus("broken")) == ns.DiagnosticsStrings.REPORT_ERROR_NOTE, "error note")
 check(ns.diagnostics.running == nil, "run finished")
@@ -323,6 +326,7 @@ check(
 check(has(code, "[FAIL] TestAddon: TestAddon.select: missing values"), "Options Tables flags a bad panel")
 check(has(code, "[SKIP] TestAddon_Diagnostics"), "Options Tables skips an unregistered panel")
 check(select(2, ns:GetDiagnosticReportStatus("optionsTables")) == "1 failed to validate", "Options Tables note")
+check(validatingSeen == true and ns.validatingOptions == nil, "Options Tables flags its build as validation only")
 check(select(2, ns:GetDiagnosticReportStatus("health")) == "1 failed", "own count note")
 check(has(code, "AceConfigRegistry-3.0 (minor 21)"), "Library Versions")
 ns.brokenOptions = nil

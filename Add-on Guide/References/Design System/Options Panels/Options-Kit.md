@@ -165,7 +165,7 @@ ns.FEATURES = {
 | `Kit.ParseItem(text)` | A bare ID or an item link, refusing words and IDs the client doesn't have |
 | `Kit.ItemName(itemId)` | Icon and unbracketed colored link, or gray `Loading ID: %d` |
 | `Kit.SortItems(itemIds)` | By name, uncached last, ties by ID |
-| `Kit.WarmItems(itemIds, registryName)` | Requests cold items and repaints that panel as they land, bounded |
+| `Kit.WarmItems(itemIds, registryName)` | Requests cold items and repaints that panel as they land, bounded; does nothing while Diagnostics builds the panel to validate it (`ns.validatingOptions`) |
 | `Kit.ITEM_LINK_WIDGET` | `ADDON_NAME .. "_ItemLink"`, the AceGUI type for an item cell (`dialogControl`) |
 
 ### Panels
