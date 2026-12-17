@@ -73,8 +73,10 @@ Kit.SetText({
 | `TAG_WIDTH` | — | 0.55 | A list row's silver tag |
 | `SPEAKER_WIDTH` | — | 0.15 | A sound preview, past the row's end |
 | `TREE_PIXELS` | `OPTIONS_TREE_WIDTH` | 176 | A tree's sidebar, in points |
+| `TREE_ROW_HEIGHT` | — | 28 | A tree row, in points: Menu-Kit's `ROW_HEIGHT` |
 | `TREE_ROW_WIDTH` | `OPTIONS_TREE_ROW_WIDTH` | 2.5 | A tree pane's row |
 | `TREE_LABEL_WIDTH`, `TREE_CONTROL_WIDTH` | — | 1.2, 1.3 | A tree pane's caption and control; the control matches the panel's column |
+| `NUMBER_WIDTH` | — | 0.4 | A number field (68 points), never stretched to its column |
 
 Widths are AceConfig units (170 points each), so they sit outside the Spacing Scale by its own exception. The 0.2 of pair slack and the sub-label's −0.115 are the only derived values; everything else is the table.
 
@@ -101,6 +103,7 @@ Widths are AceConfig units (170 points each), so they sit outside the Spacing Sc
 | `Kit.Pairs(order, hidden, toggles)` | inline group | Toggles two to a line |
 | `Kit.ToggleRow(order, toggle, { control, preview, helper, title, hidden })` | inline group | A switch with its one setting beside it, a sound's speaker past the end and a helper line under the setting; all leave while it's off; a caption too long for the label column (measured) sends them to the line below; `title` is the setting's gold tooltip title |
 | `Kit.SoundPreview(play)` | execute | The speaker for `ToggleRow` |
+| `Kit.NUMBER_BOX_WIDGET` | `ADDON_NAME .. "_NumberBox"` | The AceGUI type for a number field (`dialogControl`, at `NUMBER_WIDTH`): right-aligned 8 in from both sides, a check mark in place of OKAY while typing (Style Guide → OPTIONS PANEL → Number fields) |
 | `Kit.HideAllExcept(args, isHidden, keep)` | — | Hides a page behind its switch, keeping the named args, composed with each arg's own `hidden` |
 | `Kit.Color(key, text)`, `Kit.Tint(key, text)` | string | Palette key or hex; `Tint` reopens the color only where a `\|r` closes more than the text opened, so the color stack never grows |
 
@@ -182,7 +185,7 @@ end
 - `ns:OpenOptionsPanel(key)`: the Combat Guard first, then `Settings.OpenToCategory` with the captured ID of that panel, or the root.
 - `ns.IsOptionsPanelOpen()`: whether any of the add-on's panels is on screen, read live.
 - `Kit.SubPanelTitle(parentName, name)`: `"Farm Mode > Abilities"`, a sub-panel's page title.
-- `Kit.PrepareTree(key, home)`: a tree's 176-point sidebar, opening on `home()` every time.
+- `Kit.PrepareTree(key, home)`: a tree's 176-point sidebar, opening on `home()` every time, its rows `TREE_ROW_HEIGHT` tall with name and icon centered, on this add-on's tree only.
 
 ## Strings
 

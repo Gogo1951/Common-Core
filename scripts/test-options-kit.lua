@@ -1,6 +1,29 @@
 -- Offline smoke test for addon-kits/Options-Kit: stubs the WoW and Ace APIs the kit touches,
 -- then builds every kind of piece and checks its shape. Run from Common-Core: lua5.1 scripts/test-options-kit.lua
 local notified, timers, registered, added = {}, {}, {}, {}
+local widgetTypes, statusTables, dialog = {}, {}, nil
+-- A frame: Show, Hide and scripts tracked, any other method a no-op.
+local function Frame(fields)
+	local frame = fields or {}
+	frame.scripts = {}
+	frame.Show = function(f)
+		f.shown = true
+	end
+	frame.Hide = function(f)
+		f.shown = false
+	end
+	frame.IsShown = function(f)
+		return f.shown
+	end
+	frame.SetScript = function(f, name, script)
+		f.scripts[name] = script
+	end
+	return setmetatable(frame, {
+		__index = function()
+			return function() end
+		end,
+	})
+end
 local items = { [6948] = { "Hearthstone", "|cffffffff|Hitem:6948|h[Hearthstone]|h|r", icon = 134414 } }
 local tooltip = {
 	SetText = function(self, text)
@@ -28,7 +51,7 @@ function LibStub(name)
 			end,
 		}
 	elseif name == "AceConfigDialog-3.0" then
-		return {
+		dialog = {
 			AddToBlizOptions = function(_, n, d, p)
 				added[#added + 1] = { n, d, p }
 				return {
@@ -40,14 +63,37 @@ function LibStub(name)
 					#added
 			end,
 			tooltip = tooltip,
-			GetStatusTable = function()
-				return {}
+			GetStatusTable = function(_, n)
+				statusTables[n] = statusTables[n] or {}
+				return statusTables[n]
 			end,
 			Open = function() end,
 		}
+		return dialog
 	else
 		return {
-			RegisterWidgetType = function() end,
+			RegisterWidgetType = function(_, n, constructor)
+				widgetTypes[n] = constructor
+			end,
+			WidgetRegistry = {
+				-- AceGUI's EditBox: a box and its OKAY button.
+				EditBox = function()
+					local editbox = Frame({
+						SetJustifyH = function(e, justify)
+							e.justify = justify
+						end,
+						SetTextInsets = function(e, ...)
+							e.insets = { ... }
+						end,
+						GetScript = function(e, n)
+							return function()
+								e.ran = n
+							end
+						end,
+					})
+					return { editbox = editbox, button = Frame() }
+				end,
+			},
 			RegisterAsWidget = function(_, w)
 				return w
 			end,
@@ -81,8 +127,7 @@ C_Container = {
 }
 NUM_BAG_SLOTS = 4
 CreateFrame = function()
-	return {
-		Hide = function() end,
+	return Frame({
 		CreateFontString = function()
 			return {
 				SetText = function(s, t)
@@ -93,7 +138,7 @@ CreateFrame = function()
 				end,
 			}
 		end,
-	}
+	})
 end
 UnitClass = function()
 	return "Druid", "DRUID"
@@ -359,6 +404,74 @@ Kit.RegisterPanel("Sub", function() end, "Sub", "Feature")
 check(
 	added[1][3] == nil and added[2][3] == "Test Add-on" and added[3][3] == 2,
 	"root, child by name, sub-panel by parent category ID"
+)
+-- number field
+local box = widgetTypes[Kit.NUMBER_BOX_WIDGET]()
+local insets = box.editbox.insets
+check(
+	box.type == Kit.NUMBER_BOX_WIDGET and box.editbox.justify == "RIGHT" and insets[1] == 8 and insets[2] == 8,
+	"number field: right-aligned, 8 in on both sides"
+)
+box.button:Show() -- AceGUI's ShowButton, as typing starts
+box.editbox:SetTextInsets(0, 20, 3, 3)
+check(box.button.scripts.OnClick and box.editbox.insets[2] == 28, "the check mark shows while typing, inset 28")
+box.button:Hide() -- AceGUI's HideButton, on save
+box.editbox:SetTextInsets(0, 0, 3, 3)
+check(box.editbox.insets[1] == 8 and box.editbox.insets[2] == 8, "saved: back to 8 on both sides")
+box.button.scripts.OnClick(box.button)
+check(box.editbox.ran == "OnEnterPressed", "the check mark saves as Enter does")
+-- tree rows
+local function Region(y)
+	local region = { points = { { "LEFT", nil, "LEFT", 24, y } } }
+	function region.GetNumPoints(r)
+		return #r.points
+	end
+	function region.GetPoint(r, i)
+		return unpack(r.points[i])
+	end
+	function region.SetPoint(r, ...)
+		r.points[1] = { ... }
+	end
+	return region
+end
+local row = Frame({ text = Region(2), icon = Region(1) })
+function row.SetHeight(r, height)
+	r.height = height
+end
+local fits, aceReleased
+local tree = {
+	type = "TreeGroup",
+	buttons = { row },
+	treeframe = setmetatable({}, { __index = {
+		GetHeight = function()
+			return 488
+		end,
+	} }),
+	RefreshTree = function(self)
+		fits = math.floor((self.treeframe:GetHeight() - 20) / 18)
+		row.text.points[1][5] = 2 -- AceGUI re-points the name 2 above the middle every refresh
+	end,
+	OnRelease = function()
+		aceReleased = true
+	end,
+}
+local aceRefresh, aceRelease = tree.RefreshTree, tree.OnRelease
+Kit.PrepareTree("Sub", function()
+	return "Aero"
+end)
+tree.status = statusTables.T_Sub.groups
+dialog:Open("Other", { children = { tree } })
+check(rawget(row, "height") == nil and tree.RefreshTree == aceRefresh, "another add-on's tree is left alone")
+dialog:Open("T_Sub", { children = { { children = { tree } } } })
+check(row.height == 28 and row.text.points[1][5] == 0 and row.icon.points[1][5] == 0, "tree rows 28 tall, centered")
+check(fits == math.floor(468 / 28), "the sidebar fits as many 28-point rows as its height holds")
+check(rawget(tree.treeframe, "GetHeight") == nil, "the sidebar's own height comes back after a refresh")
+tree:RefreshTree()
+check(row.text.points[1][5] == 0, "recentered on every refresh")
+tree:OnRelease()
+check(
+	aceReleased and row.height == 18 and tree.RefreshTree == aceRefresh and tree.OnRelease == aceRelease,
+	"released: the shared widget goes back as AceGUI had it"
 )
 InCombatLockdown = function()
 	return true
