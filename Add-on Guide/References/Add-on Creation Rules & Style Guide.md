@@ -810,7 +810,7 @@ Two output contexts: prints to the player carry no target marker and use branded
 
 ### Target Marker
 
-The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every message sent to other players: `{rtN} Message! // Short Name`, combat alerts included. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. No two add-ons share one. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. Every add-on that sends anything defines one. Player-only prints carry none, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
+The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every message sent to other players: `{rtN} Message! // Short Name`, combat alerts included. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. No two add-ons share one, except that add-ons sharing Buff-Duty-Kit (Good to Go, Thanks for the Buff) share one marker, so a buff ask looks the same whichever add-on sent it. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. Every add-on that sends anything defines one. Player-only prints carry none, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
 
 ### Print Outs (Player Only)
 
