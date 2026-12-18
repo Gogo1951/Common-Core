@@ -158,6 +158,17 @@ Every add-on supports every current target, one TOC each (TOC FILE FORMAT → Fl
 - **The BoP master-loot trade window is instance-wide, not raid-only.** Gates check `instanceType == "raid" or instanceType == "party"`; never "correct" that to raid-only.
 - **Arenas restrict consumables.** Ordinary food, drink, potions and scrolls are blocked there; conjured food/water and the arena-only drinks still work. Any feature that writes or rewrites a consumable macro must suppress those paths in an arena — detect live via `IsInInstance()`, never via zone-ID lists.
 
+### Character Names
+
+| Client | A player sees | `UnitName(unit)` | `GetUnitName(unit, true)` | AceDB character key |
+|---|---|---|---|---|
+| Classic Era, TBC Anniversary, Retail | `Gogohunter` (own realm), `Gogohunter-Mankrik` (other realm) | `"Gogohunter", nil` on your realm, `"Gogohunter", "Mankrik"` off it | `Gogohunter` or `Gogohunter-Mankrik` | `Gogohunter - Mankrik` |
+| WoW Forever | `Gogohunter Gogo` (no realms) | `"Gogohunter", "Gogo"`: the surname sits where the realm would | `Gogohunter-Gogo`, which no player types and `/targetexact` doesn't match | `Gogohunter Gogo` |
+
+- **On Forever, the space is the name.** Any name going into a macro, a `/target` line or a saved list is written `First Last`. Read the realm slot as the surname, or change the joining hyphen back to a space. Never send `First-Last` to the game.
+- **On realm clients, a realm in a name has no spaces or punctuation.** `GetNormalizedRealmName()` gives `AzjolNerub` where a player types `Azjol-Nerub`, so compare realms with those characters stripped.
+- **`Ambiguate(name, "short")` gives the first name on every client.** That is the form menus show (MENUS → Window-Menus, Buff Duty).
+
 -----
 
 ## DATA
