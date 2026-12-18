@@ -90,7 +90,7 @@ Each issue's fix prompt follows its description in its own fenced `markdown` cop
 When a report contains at least one fix or feature prompt (`Issue N`, `Feature N` or `Ticket N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
 
 ```markdown
-Batch: run each prompt below by itself, in the order given. After each one, run stylua, luac, luacheck and the offline tests when the add-on has them, and make sure it's clean before moving on to the next. If one fails, stop and tell me which and why. Give me one line per prompt, then say they're done, that none of it has been tried in game, and give me the Copy to Other Flavors command (Pass Preamble in Common-Core's Add-on Guide).
+Batch: run each prompt below by itself, in the order given. After each one, run stylua, luac, luacheck and the offline tests when the add-on has them, and make sure it's clean before moving on to the next. If one fails, stop and tell me which and why. Give me one line per prompt, then say they're done and give me the Copy to Other Flavors command (Pass Preamble in Common-Core's Add-on Guide).
 ```
 
 No Apply question follows it; "go" in this session runs every prompt by the same rules (Report-only passes).

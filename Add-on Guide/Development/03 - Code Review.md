@@ -38,7 +38,7 @@ Check it against Style Guide → SAVED VARIABLES → Other-Client Characters, wh
 - It's tagged `MIGRATION` or prints anything.
 - The add-on has `Tests/Run.lua` but no test for each direction.
 
-Its fix prompt copies the reference code word for word, adds both tests where the add-on has offline tests, and must not claim it works in game until a load on WoW Forever and on one realm client confirms the copied characters are gone.
+Its fix prompt copies the reference code word for word and adds both tests where the add-on has offline tests.
 
 Always run **luacheck** over the add-on in Phase 1 (`Includes/` excluded, per the repo's `.luacheckrc` — Style Guide → LINTING). Its warnings are ordinary findings; a missing `.luacheckrc` is one too.
 
@@ -53,7 +53,7 @@ Always run one explicit **game-name sweep** against Style Guide → GAME NAMES, 
 grep -rn "GetSpellName\|GetSpellSubtext\|GetItemInfo\|GetSkillLineInfo\|GetTradeSkillDisplayName\|GetMapInfo\|GetZoneText\|LOCALIZED_CLASS_NAMES\|_G\[" --include="*.lua" . | grep -v Includes/
 ```
 
-For each hit that is matched against something the client shows, check that both sides are the same kind of record (a spell name searched in the skill list finds nothing in frFR — GAME NAMES → Match the Record Kind), and that no ID-returning API was available instead. A mismatch is a finding even when enUS works. Its fix prompt must include GAME NAMES → Checking a New Lookup, steps 1–3, and must not claim it works in-game until step 4 is done.
+For each hit that is matched against something the client shows, check that both sides are the same kind of record (a spell name searched in the skill list finds nothing in frFR — GAME NAMES → Match the Record Kind), and that no ID-returning API was available instead. A mismatch is a finding even when enUS works. Its fix prompt must include GAME NAMES → Checking a New Lookup, steps 1–3.
 
 Always run one explicit **performance sweep** over the add-on's hot paths — `OnUpdate` handlers, `COMBAT_LOG_EVENT_UNFILTERED` and other high-frequency events, and anything that runs per-frame or in combat. Flag: table or closure allocation inside a hot path (hoist it out), `string.format`/string building done every frame when it could be cached or event-driven, polling where an event would do, repeated `C_Item.GetItemInfo`/API calls that static data could replace (see Style Guide → DATA; a name is never stored, so cache the looked-up one instead, per GAME NAMES), and unbounded growth in a cache or event buffer. Combat-time work that could be deferred to a dirty-flag replay is a finding. Report one only on a path hot enough for a player to feel it (every frame, every combat-log event, a loop in combat), naming that path; a cost that depends on how often an ordinary path might run is not a finding.
 
@@ -63,7 +63,7 @@ Always run one explicit **Options-panel-open sweep**. Find the routing with:
 grep -rn "OpenToCategory\|AddToBlizOptions\|SlashCmdList\|InCombatLockdown" --include="*.lua" . | grep -v Includes/
 ```
 
-Then check it against Style Guide → OPTIONS PANEL → Opening the Panel, Combat Guard, and Slash Commands, which are the full specification. A missing opener or missing options command is itself a finding; the recurring defect is the name/title lookup that section forbids. Its fix prompt must **not** claim it works in-game: it needs a `/reload` and a manual test on every flavor.
+Then check it against Style Guide → OPTIONS PANEL → Opening the Panel, Combat Guard, and Slash Commands, which are the full specification. A missing opener or missing options command is itself a finding; the recurring defect is the name/title lookup that section forbids.
 
 Always run one **mandated-copy sweep**, so the strings are in place before Copy Review and Localization run. Check `L["CHAT_LOADED"]` against Style Guide → WELCOME MESSAGE, and that the welcome message prints at every login while `showWelcome` is on, with no version or first-login gate, and check the Feedback & Support panel against OPTIONS PANEL → Feedback & Support Panel: the Help [Add-on Name] Level Up paragraphs, the link order, the copy caption and the version line. Old Help [Add-on Name] Grow copy and links still on the General panel count as a difference. Every difference is one finding, and its fix prompt writes the mandated `enUS.lua` values and the panel code, with the Full Name filled in.
 

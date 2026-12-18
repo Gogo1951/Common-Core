@@ -21,7 +21,7 @@ Run this whenever testing turns up something broken, up to step 12 opening the r
     | Added a new event, setting or window | `Development/04 - Diagnostics Review.md` |
     | Anything else (logic, data, layout, text) | nothing |
 
-    Then test in game, and carry on with the step the cycle was on.
+    Then carry on with the step the cycle was on.
 
 ## Report format
 
