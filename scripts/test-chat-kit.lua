@@ -230,7 +230,8 @@ check(
 
 -- Values inside a print
 check(Chat.Player("Katz", "DRUID") == "|cffFF7C0AKatz|r|cffFFFFFF", "Player: class color, then TEXT again")
-check(Chat.Player("Katz", "MONK") == "Katz" and Chat.Player("Katz") == "Katz", "plain for a class it doesn't hold")
+check(Chat.Player("Katz", "MONK") == "|cff00FF98Katz|r|cffFFFFFF", "Player: Monk has its color")
+check(Chat.Player("Katz", "NOTACLASS") == "Katz" and Chat.Player("Katz") == "Katz", "plain for a class it doesn't hold")
 check(Visible(Chat.Money(12345678)) == "1,234g 56s 78c", "Money: gold, silver, copper, grouped")
 check(Visible(Chat.Money(10005)) == "1g 00s 05c", "two-digit silver and copper after gold")
 check(Visible(Chat.Money(500)) == "5s", "a whole silver stands alone")

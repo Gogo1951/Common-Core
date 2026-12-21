@@ -30,7 +30,7 @@ For everything else, drop what fails:
     - Items that conflict get surfaced as a conflict, not silently resolved.
     - Items below the bar (see Style Guide → GUIDE FEEDBACK) are dropped — say which, in one line each.
 
-2. **Pasting the feedback is the go-ahead.** Don't ask whether to apply it, item by item or as a batch, and never ask whether to undo something the maintainer asked for. Ask only about a conflict between items (Style Guide → ASKING THE MAINTAINER).
+2. **Pasting the feedback is the go-ahead.** Don't ask whether to apply it, item by item or as a batch, and never ask whether to undo something the maintainer asked for. Ask only about a conflict between items or a change to what players see (Style Guide → ASKING THE MAINTAINER).
 
 3. **Apply every item that survived, in the right file.**
     - **A change that should apply to every add-on is a rule** — it goes in the Style Guide, stated absolutely, with no add-on named and no date.

@@ -7,7 +7,7 @@ Run once step 13 is done and the release is live on CurseForge. The cycle left g
 ## Workflow
 
 0. **No Session Prep, not even Prep 0**: it would put back the files this step removes.
-1. **Check the folder first:** run `git status -sb` in the launch folder. If it shows uncommitted changes or a branch ahead of its remote, say so in one line above the command so the maintainer can save them first.
+1. **Check the folder first:** run `git status -sb` in the launch folder. If it shows uncommitted changes outside `Includes/Libraries/` (step 1 refreshes those and step 12 never commits them) or a branch ahead of its remote, say so in one line above the command so the maintainer can save them first.
 2. **Give the command** below in a fenced block tagged `bash`, so the app shows a Run button, with one line above it: it removes every hidden file and folder (`.git`, `.github`, `.claude` and the rest) and `CLAUDE.local.md` from the top of this add-on's folder in every installed client it has a TOC for, and touches nothing else. Fill in the launch folder's client folder for `{Client}` and the add-on's folder for `{Folder}`. **Claude never runs it.**
 
    ```bash

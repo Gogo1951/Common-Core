@@ -137,7 +137,7 @@ Every README has at least one feature block; a README without one is broken.
 Numbered list, 4-6 steps.
 
 - Step 1 is always Install (plain text, not bolded) with **both** the CurseForge and Wago links inline — e.g. *Install the add-on, ideally using [CurseForge](URL) or [Wago](URL).* Pull both URLs from the master list (`References/Gogo Add-ons Complete List.md`).
-- When the add-on has options, step 2 opens them: the slash command, and the mini-map menu when there is a button (Tracking Eye: *Type `/te`, or pick Tracking Eye Options in the mini-map menu, to open the Options Interface.*). This is the README's one mention of a slash command.
+- When the add-on has options, step 2 opens them: the slash command, and the mini-map menu when there is a button (*Type `/cmd`, or pick [Short Name] Options in the mini-map menu, to open the Options Interface.*). This is the README's one mention of a slash command.
 - Last step is a short, funny outcome line in the user's voice, italicised with underscores and in straight quotes (`_"..."_`): a play on a movie line or meme, themed to what the add-on actually does. Examples:
   - GogoLoot // _"If you ain't first, you're last."_
   - Magic Eraser // _"But wait, there's more bag space!"_

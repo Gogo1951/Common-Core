@@ -1697,7 +1697,7 @@ Reading CVars is unrestricted. Writing one changes a game-wide setting the user 
 
 **Every add-on ships the TOC Include Paths block down to AceDBOptions-3.0**, wired identically everywhere: same `.pkgmeta` external, same include path, same slot. AceConfig-3.0 is one external; its Registry, Cmd and Dialog sub-libraries ride inside it as subdirectories and are never declared separately.
 
-**Anything else ships only with the capability that needs it**, appended after AceDBOptions-3.0 in this order: a mini-map button takes LibDataBroker-1.1 and LibDBIcon-1.0; a dropdown menu takes LibUIDropDownMenu; a font or sound picker takes LibSharedMedia-3.0. Without the capability, none of it ships: no external, no TOC line, no folder.
+**Anything else ships only with the capability that needs it**, appended after AceDBOptions-3.0 in this order: a mini-map button takes LibDataBroker-1.1 and LibDBIcon-1.0; a font or sound picker takes LibSharedMedia-3.0. Without the capability, none of it ships: no external, no TOC line, no folder.
 
 - Never use `LibStub("LibName", true)` (the silent flag) for bundled libraries. If it's in Includes, it loads; the silent flag masks load-order defects.
 - `Includes/Libraries/` is vendored third-party code: never edited by hand, never linted, never reviewed. Passes check only its wiring — the TOC include lines, and at Prelaunch the `.pkgmeta` externals.
