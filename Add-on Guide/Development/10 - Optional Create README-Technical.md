@@ -44,7 +44,7 @@ H1 `# Add-on Name // Technical Reference`, then this line verbatim (substitute t
 
 A code-fenced ASCII tree of the repo, one short annotation per non-obvious file saying what it owns — enough to know which file to open. Standard files (`.toc`, `Locales/`) get a two-word label or none, and `Diagnostics/` gets one line naming the files that hold this add-on's own parts. Call out any deprecated or dead file, so no change reintroduces it. Each annotation follows its path after two spaces.
 
-The tree is `git ls-files` plus `git ls-files --others --exclude-standard`: Session Prep points the index at `main`, so this lists the repo's files, including any the packager strips from the installed folder, plus files this session added, and leaves out local artifacts. List `.github/workflows/ci.yml` and `package.yml` as `Calls Common-Core: ...` (Style Guide → COMMON-CORE), and when `Tests/` is present, state that it runs on Lua 5.1.
+The tree is `git ls-files` plus `git ls-files --others --exclude-standard`: Session Prep points the index at `main`, so this lists the repo's files, including any the packager strips from the installed folder, plus files this session added, and leaves out local artifacts. List `.github/workflows/ci.yml`, `package.yml` and `issue-labels.yml` as `Calls Common-Core: ...` (Style Guide → COMMON-CORE), and when `Tests/` is present, state that it runs on Lua 5.1.
 
 ### 3. `## Architecture`
 

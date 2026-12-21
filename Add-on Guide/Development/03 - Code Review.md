@@ -16,6 +16,7 @@ It runs after `Development/02 - UX Review.md` and its feature prompts, so it rev
 Apply two standards together:
 1. **The Style Guide** (`References/Add-on Creation Rules & Style Guide.md`) — authoritative wherever it speaks.
 2. **Your own judgment** on what it doesn't cover — correctness, taint and secure-frame usage, event-registration efficiency, combat-time performance, in-combat reads that go secret on WoW Forever's Retail engine (Style Guide → COMPATIBILITY), frame and memory leaks, SavedVariables hygiene, deprecated/removed API for the target client, and localization patterns — held to the bar below.
+
 If your judgment conflicts with the guide on a style matter, follow the guide but flag the disagreement.
 
 **The bar: every finding is one of two kinds.** A Style Guide rule the code breaks, named by its section; or a defect with a concrete failure: what the player does, on which flavor, and what goes wrong or quietly breaks. Nothing else is a finding: not working code that could be written another way, not an edge case no player can reach, not a worry with no failure to name.

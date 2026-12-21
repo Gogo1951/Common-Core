@@ -26,7 +26,7 @@ Every add-on is **Active** or **Retired**, shown in the Status column below. Che
 
 ## Quick reference
 
-Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. CurseForge and Wago slugs are irregular for several add-ons (some carry `-revisited` / `-classic` suffixes, and Wago and CurseForge sometimes differ), so treat the detail links as authoritative rather than deriving a slug from the name.
+Full GitHub, CurseForge, and Wago links are in the per-add-on detail below. CurseForge and Wago slugs are irregular for several add-ons (some carry `-revisited` or `classic`, and Wago and CurseForge sometimes differ), so treat the detail links as authoritative rather than deriving a slug from the name.
 
 **Folder** is the installed folder name in `Interface/AddOns` — identical to `.pkgmeta`'s `package-as` and the Lua `ADDON_NAME` vararg, and the folder Claude Code sessions launch in for that add-on (see `Development/01 - Local Setup.md`). It differs from the repo name for several add-ons (taken-over add-ons keep their original folder), so never derive folder from repo or vice versa.
 
@@ -65,9 +65,9 @@ Anything else does not belong here. Where one add-on departs from the Style Guid
 - **GitHub:** <https://github.com/Gogo1951/Come-and-Get-It>
 - **CurseForge:** <https://www.curseforge.com/wow/addons/come-get-it>
 - **Wago:** <https://addons.wago.io/addons/come-and-get-it>
-- **Extra TOCs:** Mists, Mainline
-- **Retired note:** rolled into Tracking Eye, which carries its features now. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
 - **Identity note:** "Come & Get It" (with the ampersand) is the correct title everywhere it's displayed. The repo (`Come-and-Get-It`), folder (`ComeAndGetIt`), and slugs keep their release-wired spellings.
+- **Retired note:** rolled into Tracking Eye, which carries its features now. Its add-on takes it over with Handover-Kit (copies its settings, turns it off); its final release points players there with Handover-Kit's link popup.
+- **Extra TOCs:** Mists, Mainline
 
 ### Connoisseur & Restocker
 - **GitHub:** <https://github.com/Gogo1951/Connoisseur-Restocker>

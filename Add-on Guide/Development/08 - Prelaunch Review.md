@@ -61,14 +61,14 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 - `.pkgmeta` is validated against **the live `Thanks-for-the-Buff` `.pkgmeta`**, which carries the two load-bearing AceDB externals (`AceDB-3.0`, `AceDBOptions-3.0`). The checks: trailing slashes on CurseForge URLs, `package-as` matches the master list's Folder column (the installed folder — not the repo name or CurseForge slug), externals match the TOC Includes block exactly, and mini-map libraries only when there's a mini-map button, matching the live `Magic-Eraser` `.pkgmeta`'s. `enable-toc-creation` is not used — don't flag its absence.
 - `LICENSE` matches `References/Canonical Files/LICENSE.txt`, with `{{YEAR}}` as the add-on's first year; the `.pkgmeta` ignore list is correct (Style Guide → REQUIRED LIBRARIES → .pkgmeta), read against `main`'s own TOCs, never the local set.
 - `.luacheckrc` present on `main`.
-- **Shared files are Common-Core's** (`.github/workflows/`, `.gitignore`, `.gitattributes`): its CI fails any copy that differs from `addon-files/`, so this pass never compares them, and one that needs a change is changed in Common-Core and synced, never edited in the add-on (Style Guide → COMMON-CORE).
+- **Shared files are Common-Core's** (`.github/workflows/`, the issue forms, `.gitignore`, `.gitattributes`): its CI fails any copy that differs from `addon-files/`, so this pass never compares them, and one that needs a change is changed in Common-Core and synced, never edited in the add-on (Style Guide → COMMON-CORE).
 
 **Localization — all files, not just enUS:**
 - Every `Locales/*.lua` parses, registers the correct locale code for its filename, and uses the same identity literal/constant as `enUS.lua`.
 - `enUS.lua` is complete: every key referenced in code is defined, every defined key is referenced except `ADDON_SHORT_NAME` (Style Guide → LOCALIZATION).
 - **Format placeholders match enUS in count and type in every locale, in the same order unless numbered (`%2$s`), where each number must point at an enUS placeholder of the same type** — a `%s`/`%d` mismatch crashes at runtime.
 - An `enUS.lua` key missing from a locale is a finding (players see English); orphans are harmless, one-line count per file.
-- No locale value is itself the name of a spell, item, skill, zone, class or Blizzard UI label (Style Guide → GAME NAMES). One that does is a finding: the name must come from the client by ID. Match strings that GAME NAMES → Prefer IDs over names allows are not.
+- No locale value is itself the name of a spell, item, skill, zone, class or Blizzard UI label (Style Guide → GAME NAMES). Such a value is a finding: the name must come from the client by ID. Match strings that GAME NAMES → Prefer IDs over names allows are not.
 
 **Documentation:**
 - The **Feedback & Support** panel's URLs (`ns.LINKS`) — Discord, CurseForge, Wago, GitHub, in that order (see Style Guide → OPTIONS PANEL → Feedback & Support Panel) — are all present and match the add-on's master-list row, and the Help [Add-on Name] Level Up paragraphs above them and the copy caption below them are the mandated copy with the correct Full Name.

@@ -58,8 +58,8 @@ Each line broke once in sessions that followed the guide. These are tests, not r
 
 - A review's findings each come out as a self-contained prompt in its own `markdown` copy box, followed by the Batch prompt.
 - Every step ends with its plain Guide Feedback box.
-- Steps run in the diagram's order, forward only, and once step 12's release PR has passed its checks nothing is fixed or released again unless the maintainer asks.
+- Steps run in the diagram's order, forward only, and once step 12's release PR has passed its checks and its review bot's findings are settled nothing is fixed or released again unless the maintainer asks.
 - A feature the maintainer took out, tabled or asked a ticket for stays out of every pass until they ask for it by name.
-- No session's normal work stops for an approval, beyond Prep 0's one render. Add-on sessions run in Auto mode; guide sessions in `~/Common-Core` don't.
+- No session's normal work stops for an approval, beyond the one seed command Prep 0 can ask for. Add-on sessions run in Auto mode; guide sessions in `~/Common-Core` don't.
 - No pass deletes documentation or comments that still hold: no length cap, no cleanup, no rebuild over a doc that holds.
 - Replies are short, and nothing the maintainer already said is asked again.

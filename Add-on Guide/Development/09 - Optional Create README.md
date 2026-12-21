@@ -207,7 +207,7 @@ when Gogo1951 took over someone else's add-on, or
 when Gogo1951 rolled prior add-ons, WeakAuras, or an absorbed subsystem into this one. Then the ancestors:
 
 ```markdown
-* {Ancestor Author Name}'s [{Ancestor Add-On Name}]({URL})
+* {Ancestor Author Name}'s [{Ancestor Add-on Name}]({URL})
 ```
 
 **Special Thanks** — testers, translators, and anyone who played a key role. Names come from the existing README or the maintainer, never invented; no one to thank means no sub-section. Bold name, ` // `, then a sentence in the maintainer's voice on what they did:

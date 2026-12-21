@@ -37,7 +37,7 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
   mkdir -p .claude && curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Permission%20Template.json" | sed "s|{{ADDON}}|$(basename "$PWD")|g" > .claude/settings.local.json
   ```
 
-- **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Session Prep's Prep 0 below, Pass Preamble → Next Pass, and the `wowclaude` lines in `~/.zshrc`. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
+- **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Pass Preamble → Copy to Other Flavors and `Development/14 - Reset for CurseForge.md`'s command. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
 
 ## What the template grants
 
@@ -54,7 +54,7 @@ The single source for the actual JSON is `References/Permission Template.json` �
 ## What a prompt means now (canonical — the passes point here)
 
 - **A prompt for any read, or an edit inside the add-on folder:** the template isn't loaded — a desktop-app session before Prep 0 has run, a session launched in the wrong folder, or a Terminal session started with plain `claude` instead of `wowclaude`. Fix the cause (run Prep 0 or the seed command under How the template loads, or relaunch via `wowclaude` from the add-on folder) — never approve your way through a pass one command at a time.
-- **A prompt marked `dangerouslyDisableSandbox` / "Runs outside Claude's sandbox":** this folder's settings predate strict mode. Delete the folder's `.claude/settings.local.json` and Prep 0 renders it fresh.
+- **A prompt marked `dangerouslyDisableSandbox` / "Runs outside Claude's sandbox":** this folder's settings predate strict mode. Delete the folder's `.claude/settings.local.json` and run the seed command (How the template loads) to render it fresh.
 - **Any prompt a pass's normal work needed** (a tool, a host, a scratch folder): approve it with a plain **Yes**, and add a Guide Feedback item adding it to `References/Permission Template.json` (a routine data item: Style Guide → GUIDE FEEDBACK), so no other add-on asks for it again.
 - **A prompt for a write outside the `AddOns` folders:** the safety rail — deny it unless the write was clearly intended.
 - **A rare Bash edge case** (`find -exec` and friends), **or a sandboxed command's first connection to a host outside the template's `allowedDomains`:** approve it with a plain **Yes** if the pass needs it, and move on; a host is a Guide Feedback item like any other prompt above.

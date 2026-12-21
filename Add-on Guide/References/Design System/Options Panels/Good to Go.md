@@ -1,7 +1,7 @@
 # Good to Go: Options Panels
 
 **State:** live: every panel in Options/ is built on Options-Kit.lua and passes the Options Panels checks.
-**Live code:** [`Options/Options-Feature-Switches.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options-Feature-Switches.lua), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options-Utilities.lua), [`Options/Options-Item-Lists.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options-Item-Lists.lua), [`Options/Options.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options.lua).
+**Live code:** [`Options/Options-Feature-Switches.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options-Feature-Switches.lua), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options-Utilities.lua), [`Options/Macros-for-Consumables/Options-Ignore-List.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Macros-for-Consumables/Options-Ignore-List.lua), [`Options/Options.lua`](https://github.com/Gogo1951/Good-to-Go/blob/main/Options/Options.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core). Pairs with `Mini-map Menus/Good to Go.md`.
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.
 
@@ -15,7 +15,7 @@ The feature subfolders stay: they're how a large add-on keeps a panel's files to
 
 Description, Enable Welcome Message, Enable Mini-map Button, Features, Key Bindings, /Commands with `/restock` and the Rank Watch ignore command.
 
-- **Features** draws `Kit.FeatureSwitches(23)` (Decision 5): **no spacer between the two groups** (today Buff Duty … Rank Watch, a blank line, then the two reports). `ns.FEATURES` order is the menu's: its blocks first, then More Features, so the menu spec decides where the reports land.
+- **Features** draws `Kit.FeatureSwitches(23)` (Decision 5): **no spacer between the two groups** (today Buff Duty … Rank Watch, a blank line, then the two reports). `ns.FEATURES` order is the menu's: its blocks first, then More Features, so the live menu decides where the reports land.
 - **Key Bindings:** rows on the grid (Decision 13): caption 2.1, key 0.75, Set Key 0.55 (today caption 2.1, status 0.65, Set Key 0.55 = 3.3).
 
 ## Features

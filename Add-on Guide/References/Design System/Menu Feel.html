@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Menu Feel</title>
-<meta name="claude:search" content="A UX review of mini-map button menus for game add-ons, with a live playground: a mock game screen with a minimap, three buttons and their menus, where you can switch between today's hover behaviour, the decided hover-intent focus model and a click-only option, focus a Buff Duty window, enter combat, and watch replays. Shows safe triangles for sub-menus, menu-bar roll-over, close timing, and the research behind each number. Like a design review board or interaction prototype.">
+<meta name="claude:search" content="A UX review of mini-map button menus for game add-ons, with a live playground: a mock game screen with a mini-map, three buttons and their menus, where you can switch between today's hover behaviour, the decided hover-intent focus model and a click-only option, focus a Buff Duty window, enter combat, and watch replays. Shows safe triangles for sub-menus, menu-bar roll-over, close timing, and the research behind each number. Like a design review board or interaction prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Sans+Caption:wght@700&family=PT+Mono&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a design review board, decision first, then the evidence
-   IDEA the game's own screen on the review table: a minimap you can actually poke
+   IDEA the game's own screen on the review table: a mini-map you can actually poke
    PICTURE the live playground, Today vs Proposed vs Hover intent, with replays and visible safe zones
    COLOUR white page; the game band is the add-ons' own dark plate with TITLE gold and INFO blue; red for today's faults, green for the fix
    TYPE PT Sans Caption 700 + PT Sans (the design system's stand-in for the game font)
@@ -122,15 +122,15 @@ code{font-family:"PT Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:a
 <section class="band game">
 <div class="wrap">
 <h1>Menu Feel</h1>
-<p class="verdict">In a game the cursor is busy aiming at the world, so it crosses the minimap and the add-ons' windows all the time. Decided: <b>a rest or a click gives a menu or a window focus; once focused, hover works, rolls over to the next button, and reaches into flyouts through a safe triangle. One Gogo menu at a time, no tooltips, and combat closes menus without locking them.</b></p>
+<p class="verdict">In a game the cursor is busy aiming at the world, so it crosses the mini-map and the add-ons' windows all the time. Decided: <b>a rest or a click gives a menu or a window focus; once focused, hover works, rolls over to the next button, and reaches into flyouts through a safe triangle. One Gogo menu at a time, no tooltips, and combat closes menus without locking them.</b></p>
 <div class="play">
 <div>
-<div class="stagewrap" id="sw"><div id="stage" aria-label="Mock game screen with a minimap, three add-on buttons and a Buff Duty window">
+<div class="stagewrap" id="sw"><div id="stage" aria-label="Mock game screen with a mini-map, three add-on buttons and a Buff Duty window">
 <svg id="world" viewBox="0 0 760 470" aria-hidden="true"></svg>
 <div id="ui"></div>
 <svg id="ov" viewBox="0 0 760 470" aria-hidden="true"></svg>
 </div></div>
-<p class="hint">Rest on a minimap button, or on the Buff Duty window, until it lights; then hover works. Try to reach <i>Sense Undead</i> in Tracking Eye's flyout. Esc closes. Shaded areas are the safe zones.</p>
+<p class="hint">Rest on a mini-map button, or on the Buff Duty window, until it lights; then hover works. Try to reach <i>Sense Undead</i> in Tracking Eye's flyout. Esc closes. Shaded areas are the safe zones.</p>
 </div>
 <div class="ctl">
 <div class="seg" role="group" aria-label="Behaviour">
@@ -140,7 +140,7 @@ code{font-family:"PT Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:a
 </div>
 <p id="pdesc"></p>
 <div class="ghosts"><b>Watch a replay</b>
-<button id="g-sweep" data-g="sweep">Pass over the minimap to hit a mob</button>
+<button id="g-sweep" data-g="sweep">Pass over the mini-map to hit a mob</button>
 <button id="g-fly" data-g="fly">Reach into a flyout</button>
 <button id="g-hop" data-g="hop">Hop from one button to another</button>
 <button id="g-brush" data-g="brush">Brush past Buff Duty to hit a mob</button>
@@ -250,7 +250,7 @@ code{font-family:"PT Mono",ui-monospace,monospace;font-size:.9em;overflow-wrap:a
 <tr><td><a href="https://learn.microsoft.com/en-us/dotnet/api/system.windows.systemparameters.menushowdelay">Windows MenuShowDelay</a></td><td>400 ms by default between resting on a submenu item and its submenu appearing.</td><td>A delay alone works but feels slow; with a triangle, 90 ms is enough.</td></tr>
 <tr><td><a href="https://github.com/kamens/jQuery-menu-aim">jQuery-menu-aim (Amazon's mega drop-down)</a></td><td>Replaces delays with direction: a cursor heading toward the open submenu doesn't trigger the rows it crosses.</td><td>The triangle, with a rest to end it.</td></tr>
 <tr><td><a href="https://www.smashingmagazine.com/2023/08/better-context-menus-safe-triangles/">Smashing Magazine: Better Context Menus With Safe Triangles</a></td><td>The triangle from cursor to submenu edge, built as a hoverable shape; notes Radix and React Aria do the same with direction plus a timeout.</td><td>Finding 3, and the sandbox above.</td></tr>
-<tr><td>The game's own UI</td><td>The tracking, calendar and queue buttons on the minimap show a tooltip on hover and a menu on click. The game's dropdowns close on a click elsewhere; the older ones also hide 2 s after the cursor leaves (<code>UIDROPDOWNMENU_SHOW_TIME</code>).</td><td>A deliberate signal before anything opens. We take a rest as well as a click, and show no tooltip.</td></tr>
+<tr><td>The game's own UI</td><td>The tracking, calendar and queue buttons on the mini-map show a tooltip on hover and a menu on click. The game's dropdowns close on a click elsewhere; the older ones also hide 2 s after the cursor leaves (<code>UIDROPDOWNMENU_SHOW_TIME</code>).</td><td>A deliberate signal before anything opens. We take a rest as well as a click, and show no tooltip.</td></tr>
 <tr><td>Desktop menu bars (macOS, Windows)</td><td>The first menu needs a click; after that, hovering the next title switches menus at once. Esc or a click elsewhere leaves.</td><td>The model for the whole design: a signal gives focus, then hover works, menus, windows and flyouts alike.</td></tr>
 <tr><td>Other games</td><td>Menus sit behind a click or a button press; hover shows tooltips only, which vanish on leave and never block the world.</td><td>The cursor is a game tool; a menu must not take it.</td></tr>
 </tbody>
@@ -342,7 +342,7 @@ end</pre>
 <div class="wrap">
 <h2>Your calls, decided</h2>
 <div class="ask">
-<div><h3>Hover intent</h3><p>A 0.3 s rest or a click gives focus, for minimap buttons and for windows like Buff Duty alike. An unfocused window ignores hover; a focused one shows as active.</p></div>
+<div><h3>Hover intent</h3><p>A 0.3 s rest or a click gives focus, for mini-map buttons and for windows like Buff Duty alike. An unfocused window ignores hover; a focused one shows as active.</p></div>
 <div><h3>No tooltip</h3><p>Hovering a button shows nothing but its highlight until the rest opens the menu.</p></div>
 <div><h3>Combat closes, never blocks</h3><p>Entering combat closes every menu and unfocuses every window, once. A rest or a click opens them again mid-fight.</p></div>
 </div>

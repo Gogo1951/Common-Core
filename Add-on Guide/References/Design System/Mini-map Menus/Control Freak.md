@@ -1,7 +1,7 @@
 # Control Freak: Mini-map Menu
 
 **State:** tooltip.
-**Kit:** Menu-Kit v2, copied from Common-Core's `addon-kits/Menu-Kit/` (`Menu-Kit.md`; Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1). The Code section's v2 names (an entry's `click` key, `OnClick` going to `menu:HandleClick`) are the kit's own.
+**Kit:** Menu-Kit v2, copied from Common-Core's `addon-kits/Menu-Kit/` (`Menu-Kit.md`; Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1).
 **Live example:** Tracking Eye's menu: [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua) for the click table, feature blocks, flyouts and More Features; [`Features/Minimap-Button.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Button.lua) for the button.
 **Labels:** `Type: Design`, `Area: Features`.
 **Issue:** [Gogo1951/Control-Freak#25](https://github.com/Gogo1951/Control-Freak/issues/25). Close it with the PR that builds this.

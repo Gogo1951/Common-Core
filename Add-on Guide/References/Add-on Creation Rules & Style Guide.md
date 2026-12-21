@@ -35,8 +35,13 @@ The maintainer's spellings are deliberate. **Never "correct," flag, or normalize
 ```
 Repo-Name/
 ├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── config.yml              The "New issue" page's links, this add-on's own — see COMMON-CORE
+│   │   ├── defect.yml              Shared: the Defect form — see COMMON-CORE
+│   │   └── request.yml             Shared: the Request form — see COMMON-CORE
 │   └── workflows/
 │       ├── ci.yml                  Shared: calls Common-Core's CI — see COMMON-CORE
+│       ├── issue-labels.yml        Shared: calls Common-Core's issue labeling — see COMMON-CORE
 │       └── package.yml             Shared: calls Common-Core's release — see COMMON-CORE
 ├── .gitattributes                  Shared — see COMMON-CORE
 ├── .gitignore                      Shared — see COMMON-CORE
@@ -49,6 +54,7 @@ Repo-Name/
 ├── Data/
 │   ├── Flavor.lua                  see COMPATIBILITY
 │   ├── Data.lua
+│   ├── Message-Languages.lua       Optional — only with an editable message (MESSAGES → Editable Messages)
 │   ├── Default-Settings.lua
 │   └── {Game}/{Table-Name}-{Game}.lua  Optional as a set — one folder per flavor; see DATA → Flavor Folders
 ├── Diagnostics/                    Diagnostic Tools: Diagnostics-Kit plus the add-on's manifests — see DIAGNOSTIC TOOLS
@@ -100,6 +106,7 @@ Live reference: **Tracking Eye** — the folder layout, end to end, mini-map men
 |`Data/Flavor.lua`|Flavor identity (`ns.FLAVOR`, `ns.EXPANSION`, `ns.IS_DISCOVERY`) and the loaded data folder (`ns.DATA_FOLDER`). Copied byte for byte from `References/Canonical Files/Flavor.lua` — see COMPATIBILITY.|
 |`Data/Data.lua`|Locale initialization (`ns.L`), constants, enums, color tables, target marker, AceConfig registry names, URLs. No logic beyond `GetLocale`.|
 |`Data/Default-Settings.lua`|`ns.DATABASE_DEFAULTS`, the AceDB-3.0 defaults table.|
+|`Data/Message-Languages.lua`|With an editable message. Each message language's name and the default text of every editable message, one row per supported locale (MESSAGES → Editable Messages).|
 |`Data/{Game}/{Table-Name}-{Game}.lua`|Static game data, one complete set per flavor — see DATA → Flavor Folders.|
 |`Features/Core.lua`|Add-on identity, saved-variable lifecycle, central event dispatcher — every registered event routes through it (feature files never call `RegisterEvent` or create an event frame; a shared kit's own frame is the kit's), with the event list exported as `ns.EVENT_NAMES` so the dispatcher and Diagnostics can't drift. No shared utilities.|
 |`Features/Utilities.lua`|Stateless functions used by multiple files: API shims, color accessors, tooltip helpers, parsing, small game-state predicates.|
@@ -109,8 +116,8 @@ Live reference: **Tracking Eye** — the folder layout, end to end, mini-map men
 |`Features/Announcements.lua`|The add-on's own messages, built on Chat-Kit: an editable message's fill and build functions (MESSAGES → Editable Messages).|
 |`Features/{Feature-Name}.lua`|Self-contained feature module. Owns its logic, timers, caches. Exposes only what other modules need via the namespace.|
 |`Features/Minimap-Button.lua`|Optional. LDB object and button; a rest or a Left-Click on it opens the menu.|
-|`Features/Menu-Kit.lua`|With the button. The menu renderer, copied unchanged from Common-Core's `addon-kits/Menu-Kit/`; CI checks it byte for byte (MINIMAP MENU).|
-|`Features/Minimap-Menu.lua`|With the button. What goes in the menu: its feature blocks, flyouts and Options row.|
+|`Features/Menu-Kit.lua`|With a mini-map menu. The menu renderer, copied unchanged from Common-Core's `addon-kits/Menu-Kit/`; CI checks it byte for byte (MINIMAP MENU).|
+|`Features/Minimap-Menu.lua`|With a mini-map menu. What goes in the menu: its feature blocks, flyouts and Options row.|
 |`Diagnostics/Diagnostics-Kit.lua`|The Diagnostic Tools framework and panel, copied unchanged from Common-Core's `addon-kits/Diagnostics-Kit/`, first in the TOC's Diagnostics group; CI checks it byte for byte (DIAGNOSTIC TOOLS).|
 |`Diagnostics/Manifests.lua`|The add-on's own manifests and context probe, read by Diagnostics-Kit. A feature's probe or Message Length report may sit in its own `Manifests-{Feature}.lua` or `Message-Length-{Feature}.lua` beside it. Self-contained English strings. No gameplay logic.|
 |`Buff-Duty-Kit` files|In Thanks for the Buff. Buff Duty, copied unchanged from Good to Go's `Buff-Duty-Kit/` at the same paths; CI checks them byte for byte (COMMON-CORE → Shared kits).|
@@ -375,7 +382,7 @@ Live reference: **GogoLoot** — `Features/Core.lua`.
 
 ### Reset
 
-**Canonical rule. Profile reset lives on the Profiles panel and nowhere else:** the General panel carries no reset control, and the Profiles panel adds no separate account-wide reset button. **Reset Profile** is the stock AceDBOptions-3.0 control and resets only the active profile (`ns.db:ResetProfile()`) — what that clears follows from the model, per the table above. Don't hand-roll a profile reset, and don't nil the SavedVariables global directly. Beyond Reset Profile, a panel may carry a **Reset** for any setting that takes real effort to put back by hand — a text input's default, an emote or ability checklist, or an item list's defaults (**Restore defaults**, Build Reference → Item Lists) — and for keys Reset Profile cannot reach. Each is an `execute` on the panel that owns the setting, writes that setting's `ns.DATABASE_DEFAULTS` values back and nothing else, and sets `confirm = true` when it discards more than one value. It is drawn as a Reset row (OPTIONS PANEL → Widget Conventions). Every player-editable text input carries its Reset on its own row; any other is added only when requested, and one already present was requested.
+**Canonical rule. Profile reset lives on the Profiles panel and nowhere else:** the General panel carries no reset control, and the Profiles panel adds no separate account-wide reset button. **Reset Profile** is the stock AceDBOptions-3.0 control and resets only the active profile (`ns.db:ResetProfile()`) — what that clears follows from the model, per the table above. Don't hand-roll a profile reset, and don't nil the SavedVariables global directly. Beyond Reset Profile, a panel may carry a **Reset** for any setting that takes real effort to put back by hand — a text input's default, an emote or ability checklist, or an item list's defaults (**Restore Defaults**, Build Reference → Item Lists) — and for keys Reset Profile cannot reach. Each is an `execute` on the panel that owns the setting, writes that setting's `ns.DATABASE_DEFAULTS` values back and nothing else, and sets `confirm = true` when it discards more than one value. It is drawn as a Reset row (OPTIONS PANEL → Widget Conventions). Every player-editable text input carries its Reset on its own row; any other is added only when requested, and one already present was requested.
 
 -----
 
@@ -442,6 +449,7 @@ Diagnostics/Diagnostics-Kit.lua
 Diagnostics/Manifests.lua
 
 # Options
+Options/Options-Kit.lua
 Options/Options-Utilities.lua
 Options/Options-General.lua
 Options/Options-{Feature-Name}.lua
@@ -821,7 +829,7 @@ Two output contexts: prints to the player carry no target marker and use branded
 
 ### Target Marker
 
-The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every message sent to other players: `{rtN} Message! // Short Name`, combat alerts included. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. No two add-ons share one, except that add-ons sharing Buff-Duty-Kit (Good to Go, Thanks for the Buff) share one marker, so a buff ask looks the same whichever add-on sent it. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. Every add-on that sends anything defines one. Player-only prints carry none, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
+The target marker is one constant in `Data/Data.lua` (`ns.TARGET_MARKER = "{rtN}"`), used on every message sent to other players: `{rtN} Message // Short Name`, combat alerts included. Assigned markers are tracked in the master list's Target marker column — check it before choosing a new one. No two add-ons share one, except that add-ons sharing Buff-Duty-Kit (Good to Go, Thanks for the Buff) share one marker, so a buff ask looks the same whichever add-on sent it. **On WoW Forever, numbered channels (`/2`, `/4` and the rest) refuse marker tokens,** so a line sent to one carries none; the kit handles it. Every add-on that sends anything defines one. Player-only prints carry none, and a line drafted into the player's own chat box for them to send is the player's words — no marker, no add-on name, no ` // `.
 
 ### Print Outs (Player Only)
 
@@ -1112,13 +1120,13 @@ A small window drawn on the plate that stays open (Good to Go's Buff Duty) is on
 
 ## MINIMAP MENU
 
-Live reference: **Tracking Eye** — [`Features/Menu-Kit.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Menu-Kit.lua) (the renderer), [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua) (what goes in it: the click table, feature blocks, flyouts, More Features and placement), [`Features/Minimap-Button.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Button.lua) (the button handing its clicks to the menu), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-Utilities.lua) (`ns.FEATURES`) and Options-Kit's [`Options/Options-Kit.lua`](https://github.com/Gogo1951/Common-Core/blob/main/addon-kits/Options-Kit/Options/Options-Kit.lua) (`ns.RefreshSettings`). **Magic Eraser** shows what Tracking Eye doesn't: the More Features flyout and its count, click-to-remove list rows, and a Clear that asks first ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua)). The menu machinery is Menu-Kit v2 (MENUS). Where a reference's own code differs from v2, v2 and this section win; that is not a conflict to ask about. Each section below names the live code that shows it.
+Live reference: **Tracking Eye** — [`Features/Menu-Kit.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Menu-Kit.lua) (the renderer), [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua) (what goes in it: the kept click, feature blocks, flyouts and More Features), [`Features/Minimap-Button.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Button.lua) (the button handing its clicks to the menu), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-Utilities.lua) (`ns.FEATURES`) and Options-Kit's [`Options/Options-Kit.lua`](https://github.com/Gogo1951/Common-Core/blob/main/addon-kits/Options-Kit/Options/Options-Kit.lua) (`ns.RefreshSettings`). **Magic Eraser** shows what Tracking Eye doesn't: click-to-remove list rows, and a Clear that asks first ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua)). The menu machinery is Menu-Kit v2 (MENUS). Where a reference's own code differs from v2, v2 and this section win; that is not a conflict to ask about. Each section below names the live code that shows it.
 
 Drawn: `References/Design System/Mini-map Menus.html`, every row kind and pattern below, with each add-on's tooltip beside its menu. **An add-on with a conversion spec** has it in `References/Design System/Mini-map Menus/{Add-on Name}.md`, row by row with its clicks and strings, tracked by a GitHub issue in that add-on's repo. **The specs are the maintainer's work orders:** the UX Review draws one as the add-on's Proposed menu (Menus, Not Tooltips) and its feature prompt builds to it; no other pass acts on one. Once a spec's State opens with `live`, the order is done and the add-on's code is the record. Where a spec and this section disagree, this section wins.
 
 **Never edit a copy of the kit.** The one kit is Common-Core's `addon-kits/Menu-Kit/` (`Features/Menu-Kit.lua`, `Includes/Images/Menu-Plate.tga` and `Includes/Images/Menu-Arrow.tga`): a kit change is a Common-Core commit the maintainer runs, never a pass's, then `scripts/sync-addon-kits.sh` copies it unchanged into every add-on that holds the kit, and CI's **Shared kits match Common-Core** check fails a copy that differs. Every conversion copies the kit from there (Moving a Tooltip to a Menu, step 1); a v1 copy takes v2 unchanged (`Menu-Kit.md`). A pass whose menu needs a kit change puts it in Guide Feedback (Pass Preamble → Kits and the guide change only in Common-Core), builds what the kit can already draw, and leaves the rest of that row to land after the kit change.
 
-**Every action is a row the player clicks, and the button keeps its clicks.** A controller's virtual cursor reaches every row, so nothing in the menu needs a modifier key or a right or middle button. A mouse player keeps the shortcuts they know: every click the button had still does its job, and the row that does the same job names that click on its right (Button Clicks, below). Existing add-ons move from a tooltip to the menu through the UX Review's picks (Menus, Not Tooltips), never in a sweep.
+**Every action is a row the player clicks, and the button keeps at most one other click.** A controller's virtual cursor reaches every row, so nothing in the menu needs a modifier key or a right or middle button (Button Clicks, below). Existing add-ons move from a tooltip to the menu through the UX Review's picks (Menus, Not Tooltips), never in a sweep.
 
 ### Two Homes for Every Setting
 
@@ -1145,7 +1153,7 @@ Drawn: `References/Design System/Mini-map Menus.html`, every row kind and patter
 - **A spec that redraws a menu lists every click the button has today**, Shift variants and fall-throughs included (a Left-Click branch that ignores Shift answers Shift + Left-Click too), and says what each becomes: kept, or removed with the row that now does its job. A click the spec leaves out still changes when the code moves to the click table, with no one having decided it.
 - **A click redraws the open menu,** as a row's click does.
 
-The table's mechanism, live with the old six clicks: Tracking Eye's `CLICKS` table, `ns.RunButtonClick` and `ClickRow` in `Features/Minimap-Menu.lua`, and `ns.HandleLauncherClick` in `Features/Minimap-Button.lua`.
+The table's mechanism: Tracking Eye's Clear Tracking row (`click = "RightButton"` beside its `onClick`) and `ns.HandleMenuClick`, which hands the button's clicks to the kit's `menu:HandleClick`, in `Features/Minimap-Menu.lua`, and `ns.HandleLauncherClick` in `Features/Minimap-Button.lua`.
 
 ### Layout
 
@@ -1175,7 +1183,7 @@ The table's mechanism, live with the old six clicks: Tracking Eye's `CLICKS` tab
 - **A confirm is kept.** A switch that asks before turning off on the options panel asks the same from its menu row.
 - **Not everything in the menu is a feature.** Item highlights, live reports, and a setting inside a feature that players flip mid-session (Good to Go's Buff Food & Scrolls) can be blocks with no Features switch of their own. A master switch (Blocks Beyond Features) mirrors whatever the root panel draws for it.
 
-Live: Tracking Eye's `ns.FEATURES` in `Options/Options-Utilities.lua` feeds the root panel's Features section (`ns.OptionsFeatureSwitchRows`), each feature panel's Enable switch (`ns.OptionsFeatureSwitch`) and the menu's More Features rows (`BuildMainEntries` in `Features/Minimap-Menu.lua`). The flyout and its count: Magic Eraser's `FLYOUTS.features` and `AddMoreFeatures` in [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua).
+Live: Tracking Eye's `ns.FEATURES` in `Options/Options-Utilities.lua` feeds the root panel's Features section (`Kit.FeatureSwitches`), each feature panel's Enable switch (`Kit.FeatureSwitch`) and the menu's More Features flyout and its count (`Kit.MoreFeatures`, from `BuildMainEntries` in `Features/Minimap-Menu.lua`).
 
 ### One Refresh
 
@@ -1188,7 +1196,7 @@ Live: Tracking Eye's `ns.FEATURES` in `Options/Options-Utilities.lua` feeds the 
 
 A change that also has side effects (registering events, a chat line) does them first, then refreshes.
 
-Live: Tracking Eye's `ns.RefreshSettings` in `Features/Utilities.lua`, reached from the menu through `AfterChange` in `Features/Minimap-Menu.lua`. It has no live icon, so it has no `ns.UpdateMinimapIcon` call.
+Live: Tracking Eye's menu reaches `ns.RefreshSettings` through `afterChange` in `Features/Minimap-Menu.lua`. It has no live icon, so it defines no `ns.UpdateMinimapIcon`.
 
 ### Placement
 
@@ -1205,7 +1213,7 @@ Live: Tracking Eye's `ns.RefreshSettings` in `Features/Utilities.lua`, reached f
 - **The flyout opens on the same side** the menu opened toward, overlapping it by 8 points (`Kit.FLYOUT_OVERLAP`; MENUS → Sub-menus), rising 8 (`Kit.FLYOUT_RISE`) so its first row is level with the row that opened it.
 - **Clamped to the screen**, strata `DIALOG`, top-level. Any LDB display's frame is a button for this: a Titan Panel plugin along the top opens below it.
 
-Live: Tracking Eye's `PositionMenu` and `PositionFlyout` in `Features/Minimap-Menu.lua`.
+Live: Menu-Kit's `Menu:Place` and `PlaceFlyout` in `Features/Menu-Kit.lua`.
 
 ### Flyouts
 
@@ -1236,20 +1244,20 @@ Live: Tracking Eye's `FLYOUTS.farm` (status first, then sections, then a separat
 | `separator` | — | — | A thin line |
 | `spacer` | — | — | A line's room |
 
-**Every row listed under a heading sits 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), a level further 16, so a list under a heading reads as one. Never indent a menu row with spaces; tooltips on the game's own frames keep one space per level. Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
+**Every row listed under a heading sits 8 in** (`OPTION_INDENT`, `SPACE.NEAR`), a level further 16, so a list under a heading reads as one. Never indent a menu row with spaces; tooltips on the game's own frames keep Tooltip-Kit's two-space step (`Tip.INDENT`). Any row can carry a sub-menu its hover opens (keeping the row's own look, the arrow after its right side: MENUS → Rows), and a right side shown only while hovered, still measured so the menu's width never changes on hover. The entry fields (`itemID`, `submenu`, `rightOnHover` and the rest) are in `Menu-Kit.md` → API.
 
 ### Blocks Beyond Features
 
 A tooltip carries more than feature blocks. Each kind has one shape in the menu (`References/Design System/README.md` → Patterns):
 
-- **Item highlight.** The item the add-on will act on next: a gold `status` heading, its `item` row, then an `action` row for each thing you can do to it, each naming its click (Magic Eraser's Lowest-Value Item: Erase, Protect).
+- **Item highlight.** The item the add-on will act on next: a gold `status` heading, its `item` row, then an `action` row for each thing you can do to it (Magic Eraser's Lowest-Value Item: Erase, Protect).
 - **Live report.** What changes with the bags or the group, such as a total or a list of items: a gold `status` heading over `item` or `value` rows. A report that belongs to one feature sits inside that feature's block, between its description and Toggle, and the title still reads On or Off: no count beside it (Good to Go's orders in its Restocker block). A report the player can grow without limit goes last before Options, so nothing above it moves.
 - **Long lists.** A list may stop at a number of rows the add-on picks, then a `note` saying `%d more` (`MENU_MORE`).
 - **Editable list.** A list the player builds (Magic Eraser's Protect List) gets one click-to-remove `item` row per entry. Its right side is a delete icon, shown only while the row is hovered (`rightOnHover`). A Clear row after the list, and any button click doing the same job, asks Yes or No before wiping it, in the same words as the options page's Clear List; with nothing listed, it doesn't ask.
 - **Every list edit says so in chat.** The menu row, the button click and the key binding print the same sentence for the same outcome (added, moved, already there, removed). A removal reads like the line printed when the item was added. However the player asked for it, a list edit is never silent.
 - **Message line.** One wrapping line in place of a report with nothing to show: a `description` in C_ON when the news is good (bags clean, fully stocked), a `note` when it's just empty.
 - **Master switch.** A switch that silences the whole add-on gets the first block, with no description. While it's off, the blocks it silences hide and a `note` says why (Control Freak's All Alerts).
-- **Reference flyout.** Notes about another thing's clicks, such as a macro's, go in a flyout of `section` and `value` rows behind a `submenu` title in the class color (`[Class] Macros`), so the menu holds only rows you click here. Each value row names what the macro does on the left and its click on the right in C_MUTED (`Conjure … Right-Click`). It's the one place a menu names a click, and the click is the macro's, not the row's. The job is a verb, never a label: `Conjure Lower Rank … Right-Click Again`, not `Lower-Rank Backup`. The class's live items stay in the menu as `item` rows with their slot on the right.
+- **Reference flyout.** Notes about another thing's clicks, such as a macro's, go in a flyout of `section` and `value` rows behind a `submenu` title in the class color (`[Class] Macros`), so the menu holds only rows you click here. Each value row names what the macro does on the left and its click on the right in C_MUTED (`Conjure … Right-Click`). It's the one place a menu names a click that isn't the button's: the click is the macro's, not the row's. The job is a verb, never a label: `Conjure Lower Rank … Right-Click Again`, not `Lower-Rank Backup`. The class's live items stay in the menu as `item` rows with their slot on the right.
 
 ### The Pick-List Exception
 
@@ -1265,7 +1273,7 @@ When picking from a set is the feature's main job, the list lives in the block, 
 
 - **The plate is Pretty Wide Quest Log's Quest Arrow menu:** `Menu-Plate.tga`, nine-sliced at half size so the angled corners stay sharp, at 80% alpha.
 - **No boxes.** Blocks are separated by spacing and gold headings, never borders, backgrounds or `common-dropdown-bg`.
-- **The kit's art, and the game's.** The plate and the submenu arrow are the kit's own (`Menu-Plate.tga`, and `Menu-Arrow.tga`, a thin white chevron like a Mac menu's, not a solid triangle). The check is `Interface\Buttons\UI-CheckBox-Check`, a click-to-remove row's delete icon is `Interface\Buttons\UI-GroupLoot-Pass-Up`.
+- **The kit's art, and the game's.** The plate and the sub-menu arrow are the kit's own (`Menu-Plate.tga`, and `Menu-Arrow.tga`, a thin white chevron like a Mac menu's, not a solid triangle). The check is `Interface\Buttons\UI-CheckBox-Check`, a click-to-remove row's delete icon is `Interface\Buttons\UI-GroupLoot-Pass-Up`.
 - **Spacing is on the scale** (SPACING SCALE): rows are a line plus 8 above and below (`Kit.ROW_HEIGHT`), a spacer is 16, a separator is 8, and the text sits 16 points from the plate's edge on every side, as in Good to Go's Buff Duty window.
 - **The row highlight is gold** at 16%, shown only on rows you can click.
 
@@ -1296,7 +1304,7 @@ When picking from a set is the feature's main job, the list lives in the block, 
    - Escape closes it; a pick closes it; a switch doesn't.
    - The controller's cursor opens, hovers and clicks every row.
    - A cursor passing over the button opens nothing; a 0.3-second rest or a Left-Click does. Entering combat closes it, and it opens again in combat.
-   - Every click the tooltip named still does its job on the button, and its row names it.
+   - The click Button Clicks keeps still does its job on the button, and its row names it; a removed click does nothing.
 
 -----
 
@@ -1373,7 +1381,7 @@ One entry point opens the add-on's settings **inside the Blizzard Options/Settin
 
 On the kit this is the kit's `ns:OpenOptionsPanel(key)` (`Options-Kit.md` → Panels). An add-on not yet on the kit captures both at the root panel's registration inside `ns.RegisterOptionsPanels()`, as `ns.optionsFrames = { main = frame, categoryID = categoryID }`, and its `ns:OpenOptionsPanel()` runs the same chain as the kit's on `ns.optionsFrames.categoryID`, with `AceConfigDialog:Open(ns.OPTIONS_REGISTRY.General)` last.
 
-Live reference: **GogoLoot** — `Options/Options.lua`.
+Live reference: Options-Kit — `ns:OpenOptionsPanel` in [`Options/Options-Kit.lua`](https://github.com/Gogo1951/Common-Core/blob/main/addon-kits/Options-Kit/Options/Options-Kit.lua).
 
 ### Combat Guard
 
@@ -1385,7 +1393,7 @@ The refusal is a player-only print whose copy is **mandated, identical in every 
 L["CHAT_OPTIONS_IN_COMBAT"] = "As a safety precaution, the Options Interface cannot be opened during combat."
 ```
 
-Live reference: **Play It Forward** — `Options/Options.lua`.
+Live reference: Options-Kit — the first statement of `ns:OpenOptionsPanel` in [`Options/Options-Kit.lua`](https://github.com/Gogo1951/Common-Core/blob/main/addon-kits/Options-Kit/Options/Options-Kit.lua).
 
 ### Slash Commands
 
@@ -1448,7 +1456,7 @@ The /Commands section is always present on the root panel: spacer, `L["OPTIONS_C
   - Enter or the check mark saves.
   - The field is 0.4 wide (68 points), room for three digits and the check mark. A field never stretches to fill its column; in a grid it sits under its heading, with a blank cell after it.
   - AceGUI resets the insets whenever it shows or hides its button, so the widget puts them back after typing, Enter, a drop, SetText and DisableButton.
-- **Tree groups:** a 176-point sidebar (`Kit.PrepareTree`, Spacing Scale: past 128, a multiple of 16), rows at `ns.OPTIONS_TREE_ROW_WIDTH`, the description above the tree, and the pane reopening on the current character (or the scope's home) every time the panel closes. Tree rows are 32 points, the body's own row pitch (a 26-point control, 3 in its row group, 3 between rows), with name and icon centered. A list too long to fit at 32 keeps AceGUI's 18, since AceGUI's scroll math assumes 18. The kit builds this, never a library patch: it post-hooks `AceConfigDialog:FeedGroup` and wraps only the panel's own TreeGroup `RefreshTree`, checking `appName` on every call, because AceGUI pools its widgets across add-ons; any other add-on's tree gets its stock height back. Each add-on's copy of the kit lists its trees on the widget under one shared key, so a pooled tree wrapped by two copies keeps both add-ons' rows tall.
+- **Tree groups:** a 176-point sidebar (`Kit.PrepareTree`, SPACING SCALE: past 128, a multiple of 16), rows at `ns.OPTIONS_TREE_ROW_WIDTH`, the description above the tree, and the pane reopening on the current character (or the scope's home) every time the panel closes. Tree rows are 32 points, the body's own row pitch (a 26-point control, 3 in its row group, 3 between rows), with name and icon centered. A list too long to fit at 32 keeps AceGUI's 18, since AceGUI's scroll math assumes 18. The kit builds this, never a library patch: it post-hooks `AceConfigDialog:FeedGroup` and wraps only the panel's own TreeGroup `RefreshTree`, checking `appName` on every call, because AceGUI pools its widgets across add-ons; any other add-on's tree gets its stock height back. Each add-on's copy of the kit lists its trees on the widget under one shared key, so a pooled tree wrapped by two copies keeps both add-ons' rows tall.
 - **Hidden or disabled.** A setting that belongs to a switch that's off is hidden, never grayed. `disabled` is only for a control the player can't change here and now: not the group leader, a reload pending, nothing to pick, already the default. A control on the same row as the switch it belongs to (a sub-row's toggle with its dropdown beside it) stays on the row, grayed while that switch is off, so the row keeps its shape.
 - **Lines on a panel take one color each.** A status line, shown only while something elsewhere changes what the page does, is C_HELP (`Kit.StatusLine`). A warning line, shown only while the settings mean nothing will happen (every box in a must-pick set unticked, a message too long to send), is C_OFF (`Kit.WarningLine`). Nothing else on a panel is red.
 - Player-managed item lists: the shared builder — see Build Reference → Item Lists.
@@ -1464,28 +1472,27 @@ Live reference: **Control Freak** — dropdowns and toggles throughout its panel
 
 **A control explains itself in its mouseover tooltip, or on the panel only where the hover already shows an item or spell.** Every toggle and control carries its label and that one explanation, normally `desc`, which AceConfig renders as the tooltip. **A helper line under the field is allowed where the player needs it before they'd hover:** a limit or a consequence ("General reaches only your current layer."), one short silver line in the control column (`Kit.Helper`, or the `helper` argument of `Kit.LabelRow` and `Kit.ToggleRow`). It adds to the tooltip, never restates it, and most controls have none: each one is another string every locale carries. Section-level `Desc` blocks (Widget Conventions) and row captions (Build Reference → Label-Beside-Control Rows, Sub-Option Rows) are layout, not helper text. Four kinds of on-panel line aren't helper text either: a key binding row's line saying what the key does (its only control opens the game's Key Bindings list), an Example line showing what a chat-printing feature prints (Example Lines, below), a status line shown only while the current settings change what a feature does, and an editable message's tokens line and Too Long line (MESSAGES → Editable Messages).
 
-Live reference: **Water Dispenser** — the Dispense panel's toggles; **Thanks for the Buff** — the Thank You Button panel's on-panel lines; **Magic Eraser** — its Key Bindings and status lines (`ns.OptionsStatusLine`).
+Live reference: **Water Dispenser** — the Dispense panel's toggles; **Thanks for the Buff** — the Thank You Button panel's on-panel lines; **Magic Eraser** — its Key Bindings and status lines (`Kit.StatusLine`).
 
 ### Example Lines
 
 **Every feature that prints or sends a chat line shows one Example line on its panel, drawn exactly as the line will arrive with the settings the player has chosen.** An Example shows the line the player will see most often, such as a typical line from the body of a longer report, never its title or header; a feature that prints a short block together (a two-line report) may show those lines, one under the other. The player should see the finished line, colors, links and marks included, before it happens.
 
 - **As long as the line really is.** An Example may run past two rendered lines; never cut a line short to fit. Two messages that are the same message with a different reason (Magic Eraser's "can now be erased" for a completed quest and for a quest you can never take) show as one. Show several only when how they look together matters, such as a total over its detail line (MESSAGES → Print Outs).
-
 - **It closes the field set of the control it shows** (`Kit.Example`): a spacer, then the silver `Example` label on a line of its own, no colon, then the message line or lines under it, indented like a sub-option and aligned with each other, a blank line apart so each reads as its own chat line and a wrapped line never runs into the next. The kit draws the gap; never add it by hand. A tooltip Example keeps the tooltip's own rows tight. It comes after the control's helper line and sub-rows, and **leaves while that control is off**, as every setting under a switch does. When nothing would be printed or sent (Print unticked and Announce on Never), no Example shows. The label is `SAMPLE_EXAMPLE`.
 - **The Example follows the selected option.** It is drawn in the form the current setting picks: a Print setting shows the print, an Announce setting shows party chat, and nothing shows a destination the player hasn't chosen. Give it a function `name` so it redraws the moment the dropdown changes. When a feature has several rows with their own dropdowns, the Example follows the row its line belongs to: a line about the player's own cast follows the player's row, a line about someone else's follows the others' row.
 - **The label is silver, the lines are not.** `L["SAMPLE_EXAMPLE"] = "Example"`, the bare word in every locale, drawn as its own `C_HELP` line; the kit trims a trailing colon from a locale that still has one. The lines under it carry their own colors.
 - **Draw the line in the colors of where it goes:**
 
-|Where the line goes|Drawn as|Color|
-|---|---|---|
-|The player's own window (`print()`)|The exact string the print helper builds: Short Name, separator and body in their branded colors, player names in class colors|Body `C_TEXT`|
-|`PARTY`, `RAID` or `INSTANCE_CHAT`|`[Party] [Name]: message`, from the client's `CHAT_PARTY_GET`|`ChatTypeInfo.PARTY`, fallback `AAAAFF`|
-|`WHISPER`|`[Name] whispers: message`, from `CHAT_WHISPER_GET`: the line as the person receiving it sees it|`ChatTypeInfo.WHISPER`, fallback `FF80FF`|
-|`SAY`|`[Name] says: message`, from `CHAT_SAY_GET`|`ChatTypeInfo.SAY`, fallback `FFFFFF`|
-|`YELL`|`[Name] yells: message`, from `CHAT_YELL_GET`|`ChatTypeInfo.YELL`, fallback `FF4040`|
-|`GUILD`|`[Guild] [Name]: message`, from `CHAT_GUILD_GET`|`ChatTypeInfo.GUILD`, fallback `40FF40`|
-|A numbered channel (`/1` and the rest)|`[N. Channel Name] [Name]: message`|`ChatTypeInfo.CHANNELN`, fallback `FFC0C0`|
+  |Where the line goes|Drawn as|Color|
+  |---|---|---|
+  |The player's own window (`print()`)|The exact string the print helper builds: Short Name, separator and body in their branded colors, player names in class colors|Body `C_TEXT`|
+  |`PARTY`, `RAID` or `INSTANCE_CHAT`|`[Party] [Name]: message`, from the client's `CHAT_PARTY_GET`|`ChatTypeInfo.PARTY`, fallback `AAAAFF`|
+  |`WHISPER`|`[Name] whispers: message`, from `CHAT_WHISPER_GET`: the line as the person receiving it sees it|`ChatTypeInfo.WHISPER`, fallback `FF80FF`|
+  |`SAY`|`[Name] says: message`, from `CHAT_SAY_GET`|`ChatTypeInfo.SAY`, fallback `FFFFFF`|
+  |`YELL`|`[Name] yells: message`, from `CHAT_YELL_GET`|`ChatTypeInfo.YELL`, fallback `FF4040`|
+  |`GUILD`|`[Guild] [Name]: message`, from `CHAT_GUILD_GET`|`ChatTypeInfo.GUILD`, fallback `40FF40`|
+  |A numbered channel (`/1` and the rest)|`[N. Channel Name] [Name]: message`|`ChatTypeInfo.CHANNELN`, fallback `FFC0C0`|
 
   Every group channel is drawn as party chat: party is the one every group has. Read the color from `ChatTypeInfo` so a player who recolored a channel sees their own color.
 - **"You" is the character the player is on.** The sender of a party line or whisper, and every place the line names the player, is the current character (`GetUnitName("player")`) in its class color, read when the line is drawn rather than when the panel is built.
@@ -1733,9 +1740,9 @@ AceGUI-3.0 loads through its `.xml`. The last two lines ship only with a mini-ma
 
 **Every add-on is built on [Common-Core](https://github.com/Gogo1951/Common-Core), which holds the shared CI and release logic for all Gogo add-ons; its README is the source of truth wherever this section and it differ.** Nothing in it ships to players. Its `.github/workflows/package.yml` and `ci.yml` are reusable workflows: add-ons call them and never copy their logic.
 
-- **Shared files.** `addon-files/` holds the files every add-on carries an exact copy of: `.github/workflows/package.yml` and `.github/workflows/ci.yml` (thin callers), `.gitignore` and `.gitattributes`. `scripts/sync-addon-files.sh <add-on folder>` copies them in, and CI fails an add-on whose copy differs. They change only in Common-Core, then get synced to every add-on: never edit one inside an add-on.
-- **Shared kits.** `addon-kits/<Kit>/` holds code an add-on adopts whole: `Options-Kit` (OPTIONS PANEL), `Menu-Kit` (MINIMAP MENU), `Chat-Kit` (MESSAGES), `Tooltip-Kit` (TOOLTIPS), `Handover-Kit` (SAVED VARIABLES → Retired Add-ons), `Diagnostics-Kit` (DIAGNOSTIC TOOLS) and `Buff-Duty-Kit` (Good to Go's Buff Duty, shared with Thanks for the Buff). A kit's folders mirror the add-on's own paths. `scripts/sync-addon-kits.sh --adopt <Kit> <add-on folder>` copies one in the first time; a plain run refreshes every kit each add-on has adopted. An add-on holding any of a kit's files has adopted it, and CI fails it if any of them differs. They change only in Common-Core. A kit may live in its owning add-on's repo instead (Buff-Duty-Kit: Gogo1951/Good-to-Go `main`, `Buff-Duty-Kit/`). It changes only there; `scripts/sync-addon-kits.sh` and CI's Shared kits check read it from that repo.
-- **Per add-on, written by hand:** `.pkgmeta`, `.luacheckrc`, the TOCs, `LICENSE` and the README files.
+- **Shared files.** `addon-files/` holds the files every add-on carries an exact copy of: `.github/workflows/package.yml`, `ci.yml` and `issue-labels.yml` (thin callers), the Defect and Request issue forms in `.github/ISSUE_TEMPLATE/`, `.gitignore` and `.gitattributes`. `scripts/sync-addon-files.sh <add-on folder>` copies them in, and CI fails an add-on whose copy differs. They change only in Common-Core, then get synced to every add-on: never edit one inside an add-on.
+- **Shared kits.** `addon-kits/<Kit>/` holds code an add-on adopts whole: `Options-Kit` (OPTIONS PANEL), `Menu-Kit` (MINIMAP MENU), `Chat-Kit` (MESSAGES), `Tooltip-Kit` (TOOLTIPS), `Handover-Kit` (SAVED VARIABLES → Retired Add-ons), `Diagnostics-Kit` (DIAGNOSTIC TOOLS) and `Buff-Duty-Kit` (Good to Go's Buff Duty, shared with Thanks for the Buff). A kit's folders mirror the add-on's own paths. `scripts/sync-addon-kits.sh --adopt <Kit> <add-on folder>` copies one in the first time; a plain run refreshes every kit each add-on has adopted. An add-on holding any of a kit's Lua files has adopted it, and CI fails it if any of the kit's files differs. They change only in Common-Core. A kit may live in its owning add-on's repo instead (Buff-Duty-Kit: Gogo1951/Good-to-Go `main`, `Buff-Duty-Kit/`). It changes only there; `scripts/sync-addon-kits.sh` and CI's Shared kits check read it from that repo.
+- **Per add-on, written by hand:** `.pkgmeta`, `.luacheckrc`, the TOCs, `LICENSE`, the README files and `.github/ISSUE_TEMPLATE/config.yml` (started from Common-Core's `addon-starters/`).
 
 ### What CI Enforces
 
@@ -1769,7 +1776,7 @@ Each add-on's `README-Notes.md` lists its **exceptions**: the places it departs 
 - **Only what matters.** A departure matters when a player would notice the difference, or when following the rule would break something or fight a game constraint. One that doesn't (a name, an order, a helper's shape, a comment's form) is never asked about and never recorded: the Code Review's fix prompt brings it in line with the guide, unless the maintainer made it (above).
 - **An exception** is `### Short label`, then three one-sentence bullets. **Departs from:** the guide section plus the fewest words that pick out the rule, never a paraphrase of it. **Instead:** what the add-on does, scoped by the reason rather than by the symptoms seen. **Why:** the reason, stated categorically. It names nothing the add-on's code could rename.
 - **Nothing else goes here.** A choice the guide leaves open is not an exception: one about code is a comment at that code (COMMENTS), and any other isn't recorded. A feature the maintainer took out or turned down goes under `## Rejected Ideas` (the idea, the answer, why); when the idea would change something the add-on already does, name the change ("Stop Cast Next Buff from resurrecting first"), never the behavior it would change. It is written by the pass that saw it, without asking; every pass reads it, and no pass raises, proposes, builds, trims or deletes what it lists. A feature the maintainer tabled or asked a ticket for goes under `## Tabled`, one line each: the idea, plus its GitHub issue link once it has one, written at once by the session that heard it, without asking. That session files the ticket when `gh auth status` shows `Gogo1951` (`Development/12 - Create Release Notes & PR.md` → Identity binds it); otherwise step 13 files it. No pass raises, proposes, draws, builds, ships, trims or deletes what `## Tabled` lists, in any cycle; the session that builds it later, when the maintainer asks for it by name, deletes its line.
-- **Legacy `## Decisions`.** A file may still end with a `## Decisions` section from before this rule. Passes treat its entries as settled, and nothing is ever added to it. It empties as each entry finds its home: the Code Review's last fix prompt moves each choice about code into a comment at that code, and the Data Review moves every row left out of a table on purpose into that data file's How We Got the Data Notes. An entry is deleted only once its comment is confirmed in place; A `Declined:` entry moves under `## Rejected Ideas`; UI copy and layout entries stay until the maintainer says to drop them. The heading goes when the section is empty.
+- **Legacy `## Decisions`.** A file may still end with a `## Decisions` section from before this rule. Passes treat its entries as settled, and nothing is ever added to it. It empties as each entry finds its home: the Code Review's last fix prompt moves each choice about code into a comment at that code, and the Data Review moves every row left out of a table on purpose into that data file's How We Got the Data Notes. An entry is deleted only once its comment is confirmed in place; a `Declined:` entry moves under `## Rejected Ideas`; UI copy and layout entries stay until the maintainer says to drop them. The heading goes when the section is empty.
 - **Every entry stays true.** No status, no removal steps, and no date except an exception's remove-after date in its heading, after which the entry no longer applies. An edit that renames or removes something an entry names updates the entry in the same edit. An entry leaves by deletion, with no tombstone; one the guide has since adopted is no longer a departure and is deleted the same way.
 
 -----
@@ -1812,6 +1819,6 @@ How a pass proposes a change to these documents. Step 13's Guide & Kit Changes g
 
 **Never report the current state of an add-on as a doc change** — not partially converted, mid-migration, or pending anything. An add-on behind a rule is a code fix in the pass's own report.
 
-**Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticise the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`Development/01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
+**Routine data items ride here too, exempt from the bar and the cap**, because they record a durable per-add-on *fact* rather than criticize the docs: the Prelaunch's row reconciliation, a scaffold's new row, a permission the template lacks (`Development/01 - Local Setup.md` → What a prompt means now), and the like. Give each as its exact proposed edit, ready to apply. A maintainer's rule-change ruling from the pass is doc feedback, exempt from the cap.
 
 **Format.** One `markdown` copy box under a bold **Guide Feedback** heading, holding: the context stamp `Guide Feedback // {Full Name} // {Pass Name}`, then the status line, `🟢 No Changes Suggested` or `🟡 N Changes Suggested`, then one numbered item per change: the file, what it says now, what happened, and the suggested edit. The maintainer pastes it into a session in `~/Common-Core`.

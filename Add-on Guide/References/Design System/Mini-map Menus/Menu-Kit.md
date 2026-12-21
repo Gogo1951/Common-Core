@@ -2,17 +2,17 @@
 
 The shared renderer every Gogo menu is built on, in Common-Core so every add-on copies one file. **Landed:** [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit) holds `Features/Menu-Kit.lua`, `Includes/Images/Menu-Plate.tga` and `Includes/Images/Menu-Arrow.tga`, checked by StyLua, luacheck, `luac5.1 -p` and `scripts/test-menu-kit.lua` (`lua5.1 scripts/test-menu-kit.lua` from Common-Core). A change to it is the maintainer's work, in a session launched in `~/Common-Core`; a session in an add-on folder never edits it.
 
-- **Issue:** [Gogo1951/Common-Core#3](https://github.com/Gogo1951/Common-Core/issues/3), closed 2026-11-19 with the kit on `main`. Each add-on's move onto v2 is that add-on's own project, starting with Tracking Eye ([Gogo1951/Tracking-Eye#31](https://github.com/Gogo1951/Tracking-Eye/issues/31)).
-- **v2 keeps v1's names** (`Kit.CreatePanel`, `panel:Render`, `panel:SubmenuRow`, `panel.onEnterRow`, `Kit.SetToggleText`, `Kit.IsCursorOver`, `Kit.IsInside`, `Kit.SUBMENU_ARROW`, `Kit.FLYOUT_GAP`, `Kit.FLYOUT_RISE`, the `hint` kind), so syncing v2 over a v1 copy changes nothing but the look the rules already ask for: sub-menus overlap their menu (`FLYOUT_GAP` is now 0), long labels wrap at 320, and an `action` row with no colors of its own reads INFO and VALUE. Checked offline with Tracking Eye's own `Minimap-Menu.lua` on v2. `Kit.OpenContextMenu`, `Kit.AddMenuHeader` and `Kit.PlatePullout` are untested in game.
+- **Issue:** [Gogo1951/Common-Core#3](https://github.com/Gogo1951/Common-Core/issues/3), closed with the kit on `main`. Each add-on's move onto v2 is that add-on's own project.
+- **v2 keeps v1's names** (`Kit.CreatePanel`, `panel:Render`, `panel:SubmenuRow`, `panel.onEnterRow`, `Kit.SetToggleText`, `Kit.IsCursorOver`, `Kit.IsInside`, `Kit.SUBMENU_ARROW`, `Kit.FLYOUT_GAP`, `Kit.FLYOUT_RISE`, the `hint` kind), so syncing v2 over a v1 copy changes nothing but the look the rules already ask for: sub-menus overlap their menu (`FLYOUT_GAP` is now 0), long labels wrap at 320, and an `action` row with no colors of its own reads INFO and VALUE. Checked offline with Tracking Eye's own `Minimap-Menu.lua` on v2.
 - **Rules:** Style Guide → MINIMAP MENU.
 - **Pieces:** `../README.md` → Components, Patterns, Kit Changes (Menu-Kit v2).
 - **Drawn:** `../Mini-map Menus.html`.
 - **The look comes from:** Pretty Wide Quest Log's Quest Arrow menu, [`Features/Routes/Routes-Arrow-Menu-Panel.lua`](https://github.com/Gogo1951/Pretty-Wide-Quest-Log/blob/main/Features/Routes/Routes-Arrow-Menu-Panel.lua). v1 was cut from it (the same plate, nine-slice, insets, gold highlight and spacing; its `Route-Menu.tga` is byte for byte `Menu-Plate.tga`), and it has since grown four things v2 asks for, already working in game: a row's `hover` look, measured in both states so the width never moves (`rightOnHover`); an `itemID` row (`item`); a color given as `{ r, g, b }` as well as a palette key (raw colors); and `Fill`, which lays a panel out again only when what its rows say changes, with the flyout's label keeping its highlight while the flyout is open. Read it before writing those pieces. It stays PWQL's own file: the Quest Arrow and world-map menus aren't mini-map menus.
-- **Built from:** Tracking Eye's [`Features/Menu-Kit.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Menu-Kit.lua) and the generic half of its [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua), and Magic Eraser's [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua) (the More Features flyout and count, and the hover-only right side), on GitHub `main`.
+- **Built from:** Tracking Eye's [`Features/Menu-Kit.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Menu-Kit.lua) and the generic half of its [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua), and Magic Eraser's [`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua) (the More Features flyout and count, and the hover-only right side), as they were before v2.
 
 ## What Moves Where
 
-| Today, in Tracking Eye | v2 |
+| Before, in Tracking Eye | v2 |
 |---|---|
 | `Features/Menu-Kit.lua`: plate, rows, layout | `addon-kits/Menu-Kit/Features/Menu-Kit.lua` here, unchanged in spirit |
 | `Includes/Images/Menu-Plate.tga` | `addon-kits/Menu-Kit/Includes/Images/Menu-Plate.tga` here |
@@ -36,6 +36,8 @@ Kit.SetText({
 	moreFeatures = L["MENU_MORE_FEATURES"], -- "More Features"
 	featuresOn = L["MENU_FEATURE_COUNT_ON"], featuresOff = L["MENU_FEATURE_COUNT_OFF"], -- "%d On", "%d Off"
 	count = L["ITEM_QUANTITY"], -- "x%d"; optional, default "x%d"
+	loading = L["LOADING_ITEM"], -- "Loading ID: %d"
+	shortName = L["ADDON_SHORT_NAME"], -- a right-click menu's header
 	clicks = { RightButton = L["MENU_CLICK_RIGHT"] }, -- "Right-Click"; only where the button keeps a click
 })
 
@@ -56,7 +58,7 @@ OnClick = function(self, button) menu:HandleClick(self, button) end,
 ```
 
 - **`Kit.FeatureBlock(entries, { key, title, state, stateColor, description, note, rows, toggle, after })`**, where `toggle = { name, desc, flip, click, label, on, confirm }`: `click` is the button's one kept click (`"RightButton"`) or nil, `label` replaces Toggle (`MENU_OPEN`), and with `on` and `confirm` turning it off asks first.
-- **Clicks** (Style Guide → MINIMAP MENU → Button Clicks). `menu:HandleClick` gives Left-Click to the menu in every add-on: it opens the menu at once, without waiting for a rest, and closes it while it's open, whatever the entries or `fallback` say. Any other click runs the main entry whose `click` matches, then the add-on's `fallback[button]` (Magic Eraser's Right-Click erases even while its Erase row is hidden); a click with no job does nothing. Shift + Middle-Click no longer opens options.
+- **Clicks** (Style Guide → MINIMAP MENU → Button Clicks). `menu:HandleClick` gives Left-Click to the menu in every add-on: it opens the menu at once, without waiting for a rest, and closes it while it's open, whatever the entries or `fallback` say. Any other click runs the main entry whose `click` matches or, with none, the add-on's `fallback[button]` (Magic Eraser's Right-Click erases even while its Erase row is hidden); a click with no job does nothing. Shift + Middle-Click no longer opens options.
 - **Action entries** carry `click = "RightButton"` (or nil), the button's one kept click. The kit draws its name from `clicks` on the row's right in MUTED, as it does a gesture. A row answers any mouse button (`RegisterForClicks("AnyUp")`).
 - **The Options row** is `Kit.OptionsRow(entries, L["MENU_OPTIONS"])`: spacer, separator, and an action row with no click, which closes the menu and opens options.
 - **Two new kinds:**
@@ -97,13 +99,13 @@ OnClick = function(self, button) menu:HandleClick(self, button) end,
 ## Distribution
 
 1. The kit and its art live in `addon-kits/Menu-Kit/` here, in folders that mirror an add-on's (`Features/Menu-Kit.lua`, `Includes/Images/Menu-Plate.tga`, `Includes/Images/Menu-Arrow.tga`), as Options-Kit's do.
-2. **Already built, for every kit:** `scripts/sync-addon-kits.sh` copies a kit into each add-on that holds any of its files and leaves the rest alone (`--adopt Menu-Kit` the first time), and the reusable `ci.yml`'s **Shared kits match Common-Core** check fails an add-on whose copy differs, plate included. Dropping the kit's files into `addon-kits/Menu-Kit/` is all Menu-Kit needs.
-3. **An add-on holding the kit's Lua file has adopted it**, and its next CI run fails until it's synced: Tracking Eye, GogoLoot, Magic Eraser, Good to Go and Play It Forward (for its mailbox tab's hover menu), so each takes `scripts/sync-addon-kits.sh` on its next change. **Art alone doesn't adopt a kit:** the CI check and the sync script key adoption on a kit's `.lua` files.
-4. Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1, copies the kit from `addon-kits/Menu-Kit/` instead of Tracking Eye on GitHub.
+2. `scripts/sync-addon-kits.sh` copies a kit into each add-on that holds any of its Lua files and leaves the rest alone (`--adopt Menu-Kit` the first time), and the reusable `ci.yml`'s **Shared kits match Common-Core** check fails an add-on whose copy differs, plate included.
+3. **An add-on holding the kit's Lua file has adopted it**, and its CI fails while its copy differs, so each takes `scripts/sync-addon-kits.sh` when the kit changes. **Art alone doesn't adopt a kit:** the CI check and the sync script key adoption on a kit's `.lua` files.
+4. Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1, copies the kit from `addon-kits/Menu-Kit/`.
 
 ## Done When
 
-- [x] `addon-kits/Menu-Kit/` holds the kit, plate and arrow; StyLua, luacheck (under all four add-ons' configs), `luac5.1 -p` and `scripts/test-menu-kit.lua` pass on it.
+- [x] `addon-kits/Menu-Kit/` holds the kit, plate and arrow; StyLua, luacheck (under every add-on's config), `luac5.1 -p` and `scripts/test-menu-kit.lua` pass on it.
 - [x] The sync script and the CI check are in (`scripts/sync-addon-kits.sh`, built with Options-Kit).
-- [x] ~~Tracking Eye runs on v2~~: moved to Tracking Eye's own project ([Gogo1951/Tracking-Eye#31](https://github.com/Gogo1951/Tracking-Eye/issues/31), `Tracking Eye.md`), with nothing visible changed but More Features, which moves into its flyout.
+- [x] Tracking Eye runs on v2 ([Gogo1951/Tracking-Eye#34](https://github.com/Gogo1951/Tracking-Eye/pull/34), `Tracking Eye.md`).
 - [x] Style Guide → MINIMAP MENU's live references point at `addon-kits/Menu-Kit/`.

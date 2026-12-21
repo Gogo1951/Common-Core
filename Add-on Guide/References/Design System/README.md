@@ -28,7 +28,7 @@ It grows in waves, one surface at a time:
 | `Tooltips/` | `Tooltip-Kit.md`, the tooltip kit's spec: the hooks, the block shapes, what each add-on's block becomes, and how to check it in game. |
 | `Chat Lines.html` | Every chat line the Style Guide defines, in a mock chat box in its exact colors and format: prints, the welcome message, the combat refusal, sent lines, a whisper and Example lines, each naming its rule. Open it next to `menu-mock.css`. |
 | `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the design system wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
-| `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a minimap, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
+| `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a mini-map, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
 | `Wireframe Starter.html` | The page the UX Review copies and fills in for its wireframe: tabs per window, Current beside Proposed, each change a multiple-choice card whose options show their own example on hover or click, a Try first switch, `FILL` slots marked. Self-contained. |
 
 ## Foundations
@@ -102,7 +102,7 @@ Menu-Kit's row kinds (Style Guide → MINIMAP MENU → Row Kinds) plus the two M
 
 ## Patterns
 
-Built from the components, in the order a menu runs top to bottom. **See them live in Tracking Eye** ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua)): header, feature blocks, the pick list, a follow-up action, flyouts with a live status, the Options footer and both ways; **and in Magic Eraser** ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua)): the item highlight, live reports, the editable list and the More Features flyout. Style Guide → MINIMAP MENU names the function behind each.
+Built from the components, in the order a menu runs top to bottom. **See them live in Tracking Eye** ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua)): header, feature blocks, the pick list, a follow-up action, flyouts with a live status, the Options footer and the kept click; **and in Magic Eraser** ([`Features/Minimap-Menu.lua`](https://github.com/Gogo1951/Magic-Eraser/blob/main/Features/Minimap-Menu.lua)): the item highlight, live reports, the editable list and the More Features flyout. Style Guide → MINIMAP MENU names the function behind each.
 
 - **Header.** Full Name and version, then one spacer. (The tooltips used two blank lines.)
 - **Feature block.** Title with its state on the right, one description sentence, any rows of its own, the blue **Toggle**, then any follow-up action that applies right now. Every feature a player turns on and off mid-session gets one.
@@ -138,7 +138,7 @@ Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mi
 | 6 | [Magic Eraser](Mini-map%20Menus/Magic%20Eraser.md) | [Gogo1951/Magic-Eraser#51](https://github.com/Gogo1951/Magic-Eraser/issues/51) |
 | 7 | [Good to Go](Mini-map%20Menus/Good%20to%20Go.md) | [Gogo1951/Good-to-Go#18](https://github.com/Gogo1951/Good-to-Go/issues/18) |
 
-| Add-on | Today | In the menu |
+| Add-on | Before | In the menu |
 |---|---|---|
 | Tracking Eye | Clear Tracking (Right-Click), Farm Mode (Shift + Left-Click), Target Tracking (Shift + Right-Click) and Options (Shift + Middle-Click) on their rows; Left-Click opens and holds the menu; More Features | The same menu on Menu-Kit v2. |
 | Water Dispenser | Tooltip: one feature, one report, 2 clicks | One feature block and the Dispense Report. The first to convert. |
@@ -149,12 +149,12 @@ Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mi
 
 ## Kit Changes (Menu-Kit v2)
 
-**All six are in Common-Core's `addon-kits/Menu-Kit/`** (`Mini-map Menus/Menu-Kit.md` → API). The add-ons move onto it one by one, Tracking Eye first.
+**All seven are in Common-Core's `addon-kits/Menu-Kit/`** (`Mini-map Menus/Menu-Kit.md` → API).
 
 1. **The menu's machinery moves into the kit.** Opening from the button, placing away from the screen edge, the close timer, Escape, flyouts and the public `ns.ShowMenu` / `ns.HideMenu` / `ns.RefreshMenu` are about 250 lines of Tracking Eye's `Minimap-Menu.lua` that know nothing about tracking. They move into `Menu-Kit.lua` as `Kit.CreateMenu{ name, build, flyouts }`, and an add-on's `Minimap-Menu.lua` keeps only its rows.
 2. **`AddFeature` moves into the kit** as `Kit.FeatureBlock`, with the action's label as an argument (Toggle or Open).
 3. **Two row kinds:** `item` and `value` (Components). Colors take a raw six-digit hex as well as a palette key, for quality and class colors.
-4. **The click table moves into the kit.** *(Since changed: only the button's one kept click, a Right-Click, is named on its row, and Left-Click always toggles the menu. Decision 1.)* An action entry names its click, and the kit draws that click's name on the row's right in MUTED and routes the button's `OnClick` to the same function. The API is `Mini-map Menus/Menu-Kit.md` → API. `action` rows default to INFO left and MUTED right, and the `hint` kind retires: the Options row is an action row.
+4. **The click table moves into the kit.** The entry for the button's one kept click, a Right-Click, names it; the kit draws that click's name on the row's right in MUTED and routes the button's `OnClick` to the same function, and Left-Click always toggles the menu (Decision 1). The API is `Mini-map Menus/Menu-Kit.md` → API. `action` rows default to INFO left and VALUE right, and the `hint` kind retires: the Options row is an action row.
 5. **One canonical copy, in Common-Core.** The kit and its plate move to `addon-kits/Menu-Kit/` here, are copied into each add-on with a mini-map button, and CI checks every copy matches, the way `addon-files/` works today. Style Guide → MINIMAP MENU → Moving a Tooltip to a Menu, step 1, then copies it from Common-Core instead of Tracking Eye on GitHub.
 6. **Flyouts and hover-only right text.** Tracking Eye and Magic Eraser both build flyouts by hand; the kit takes them (Kit Change 1), with `Kit.MoreFeatures` drawing the More Features row, its count and its flyout, and a `rightOnHover` entry flag that shows a row's right side only on hover without changing the menu's width. The API is `Mini-map Menus/Menu-Kit.md` → API.
 7. **Menu feel** (`Menu Feel.html`; Style Guide → MENUS → Opening and Closing): open on a rest or a click, roll-over between buttons, one owner shared by every add-on's copy, the safe triangle, a window's active state, and combat closing without blocking. In the kit; `scripts/test-menu-kit.lua` checks it.
@@ -187,14 +187,11 @@ All decided by the maintainer; the Style Guide's MINIMAP MENU says each one now.
 7. **Long lists** may stop at a number of rows the add-on picks, then a gray *N more*.
 8. **A hunter's ten-row pick list** in Tracking Eye stays as it is.
 9. **Good to Go's macro notes** move to a class-colored reference flyout.
-
 10. **Every row fits every language:** short on the right, long on the left wraps, nothing past 320.
 11. **GogoLoot's Automated Master Looting is a More Features row**, and the Master Looting Window is a menu row (it was held for Shift + Right-Click before Decision 1 changed).
 12. **Control Freak's Tanking Tools lists its settings inline**, gray while it's off.
-
 13. **Control Freak's All Alerts is toggled from its row.** (It was Shift + Right-Click before Decision 1 changed.)
 14. **Good to Go's rows need no combat guard.**
-
 15. **More Features goes in a flyout**, behind one row that counts its switches On and Off.
 16. **An editable list's rows remove on click**, and its Clear asks first.
 17. **Every list edit prints a chat line**, the same sentence from the row, the button and the key binding.
@@ -318,7 +315,7 @@ Each add-on's spec in `Options Panels/` is the maintainer's work order, as Wave 
 |---|---|---|---|
 | 0 | [Options-Kit](Options%20Panels/Options-Kit.md) | (the kit) | **Done:** `addon-kits/Options-Kit/`, sync script, CI check, smoke test |
 | 1 | [Magic Eraser](Options%20Panels/Magic%20Eraser.md) | 2,313 lines | The proof; real items in its Examples |
-| 2 | [Tracking Eye](Options%20Panels/Tracking%20Eye.md) | 1,500 | `click` and `gate` on `ns.FEATURES` |
+| 2 | [Tracking Eye](Options%20Panels/Tracking%20Eye.md) | 1,500 | `gate` on `ns.FEATURES` |
 | 3 | [Play It Forward](Options%20Panels/Play%20It%20Forward.md) | 1,830 | One switch per feature; two resets ask first |
 | 4 | [Water Dispenser](Options%20Panels/Water%20Dispenser.md) | 1,885 | `ns.FEATURES`; Dispensed Items under Dispense |
 | 5 | [Pretty Wide Quest Log](Options%20Panels/Pretty%20Wide%20Quest%20Log.md) | 2,186 | Sub-panels through `AddToBlizOptions` |

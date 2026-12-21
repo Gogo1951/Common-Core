@@ -1,6 +1,6 @@
 # Control Freak: Options Panels
 
-**State:** the live reference for label-beside-control rows, dropdowns and Example lines. The deepest tree (four levels), built from one alert section builder (`ns.AddWhoseAlertSection`) whose slots every alert panel fills. No `ns.FEATURES` (Features is drawn from `FEATURE_GROUPS` plus two local tables) and no shared refresh: most sets end in nothing.
+**State:** live on the kit: every panel registers through `Options/Options-Kit.lua`, copied from Common-Core, with `ns.FEATURES` and one refresh. The live reference for label-beside-control rows, dropdowns and Example lines. The deepest tree (four levels), built from one alert section builder (`ns.AddWhoseAlertSection`) whose slots every alert panel fills.
 **Live code:** [`Options/Options-Alert-Section.lua`](https://github.com/Gogo1951/Control-Freak/blob/main/Options/Options-Alert-Section.lua), [`Options/Options-Feature-Scope.lua`](https://github.com/Gogo1951/Control-Freak/blob/main/Options/Options-Feature-Scope.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/Control-Freak/blob/main/Options/Options-General.lua), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Control-Freak/blob/main/Options/Options-Utilities.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core). Pairs with `Mini-map Menus/Control Freak.md`: both read the `ns.FEATURES` built here.
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.

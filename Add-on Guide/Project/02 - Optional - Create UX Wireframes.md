@@ -6,7 +6,7 @@ Draw a clickable wireframe of every window this add-on shows, **exactly as it is
 
 Run it whenever testers need a link. Nothing keeps the wireframe current between runs; a rerun rebuilds it from the code, at the same link.
 
-## Workflow: three phases (0–2), all required
+## Workflow — three phases (0–2), all required
 
 0. **Permissions.** Follow the preamble. Drawing and publishing the wireframe is this pass's job, already approved: never ask in chat whether to draw, publish or republish it.
 

@@ -9,7 +9,7 @@ This folder is the guide for building and maintaining Gogo1951's WoW add-ons: th
 - **`Development/`** — the release cycle, steps 01 to 14, run in the add-on's installed folder in the order the diagram shows.
 - **`Project/`** — jobs for one add-on, run in its installed folder whenever wanted: setting up or checking its GitHub repo, drawing its windows for testers, fixing a defect.
 - **`Guide/`** — the two prompts that maintain this guide, run in `~/Common-Core`: the monthly Guide Alignment and Guide Feedback Triage.
-- **`References/`** — what the steps consult or invoke: the **Pass Preamble** (the shared contract every pass prompt opens with), the Style Guide and its Build Reference (the rules), the master list (per-add-on facts), the permission template, the canonical files (`Data/Flavor.lua`, the other-client prune for `Features/Core.lua`, and a `LICENSE` template), `Add-on CLAUDE.md` (the rules every session in an add-on folder loads, which Session Prep copies in), and the Design System (the menus, options panels, chat lines and tooltips every add-on is built from, drawn and specced).
+- **`References/`** — what the steps consult or invoke: the **Pass Preamble** (the shared contract every pass prompt opens with), the Style Guide and its Build Reference (the rules), the master list (per-add-on facts), the permission template, the canonical files (`Data/Flavor.lua`, the other-client prune for `Features/Core.lua`, a `LICENSE` template and the infographic template), `Add-on CLAUDE.md` (the rules every session in an add-on folder loads, which Session Prep copies in), and the Design System (the menus, options panels, chat lines and tooltips every add-on is built from, drawn and specced).
 
 **"Step N" always means a Development step.** Anywhere in this guide, a step number on its own (step 8, steps 4–7) is the `Development/` prompt with that number. `Project/` and `Guide/` prompts reuse those numbers but are never called steps: they are named with their folder (Project 02, Guide 01).
 
@@ -17,7 +17,7 @@ Every pass prompt, in `Development/` and `Project/` alike, starts by reading `Re
 
 ## Setup
 
-Sessions read the guide straight from Common-Core `main` on GitHub (Pass Preamble → Guide paths), so it is always current and never needs pulling. The local clone at `~/Common-Core` is only for the `wowclaude` launcher, guide maintenance and the sync scripts. Clone it once:
+Sessions read the guide straight from Common-Core `main` on GitHub (Pass Preamble → Guide paths), so it is always current and never needs pulling. The local clone at `~/Common-Core` is only for guide maintenance and the sync scripts. Clone it once:
 
 ```bash
 git clone https://github.com/Gogo1951/Common-Core.git ~/Common-Core
@@ -49,9 +49,9 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 ### How the steps run
 
-**The steps run in the diagram's order, forward only.** Once step 12 opens the release PR and its checks pass, the release is closed: anything found after is a GitHub issue for the next cycle.
+**The steps run in the diagram's order, forward only.** Once step 12 opens the release PR, its checks pass and its review bot's findings are settled, the release is closed: anything found after is a GitHub issue for the next cycle.
 
-**Reviews that only report: steps 2, 3 and 8** (and `Project/02 - Optional - Create UX Wireframes.md`). They never edit code; you get findings or feature prompts, each a self-contained prompt in a copy box, then a Batch prompt that runs them one at a time, checking each is clean before the next. Code changes only when you paste them or say go. **Reviews that fix their own area: steps 4–7**, each inside the files its entry names, and nowhere else.
+**Reviews that only report: steps 2, 3 and 8** (and `Project/02 - Optional - Create UX Wireframes.md`). They never edit code; you get findings or feature prompts, each a self-contained prompt in a copy box, then a Batch prompt that runs them one at a time, checking each is clean before the next. Code changes only when you paste them or say go. **Reviews that fix their own area: steps 4–7**, each inside its prompt's write scope, and nowhere else.
 
 **Steps 2–8 end with a copy-to-other-flavors Run button once the work is done** (Pass Preamble → Copy to Other Flavors): you mirror the working folder into the add-on's other installed clients, then test.
 
@@ -65,7 +65,7 @@ Each step is one laser-focused job. Run them as the diagram shows, and skip an o
 
 Each entry says what the step is for, then what it changes.
 
-- **`Development/01 - Local Setup.md`** — **Run it to start a cycle, before anything else; it always runs in full, without asking.** Every other session (a Next Pass prompt, a plain request, Fix a Defect, steps 12 and 13) runs only its Prep 0, and step 14 runs none, since the full prep would overwrite the cycle's changes; `Project/01 - GitHub Alignment & Cleanup.md` needs only Prep 0 too. Sets the session's permissions, pulls the latest `main` and libraries down, and opens the folder in Sublime Text. *Changes:* the add-on's `.claude/settings.local.json`, its TOCs' version and interface lines, its READMEs and scaffolding files, its libraries, and its git wiring (no commits).
+- **`Development/01 - Local Setup.md`** — **Run it to start a cycle, before anything else; it always runs in full, without asking.** Every other session (a Next Pass prompt, a plain request, Fix a Defect, steps 12 and 13) runs only its Prep 0, and step 14 runs none, since the full prep would overwrite the cycle's changes; `Project/01 - GitHub Alignment & Cleanup.md` needs only Prep 0 too. Checks the session's permissions, pulls the latest `main` and libraries down, and opens the folder in Sublime Text. *Changes:* the add-on's TOCs' version and interface lines, its READMEs and scaffolding files, its libraries, and its git wiring (no commits).
 - **Paste In GitHub Issues · Address Reported Defects · Create New Features** — Optional, side by side, no prompt files: the cycle's work, asked for in plain words in a session after step 1. Paste in GitHub issues, describe a defect, or ask for a new feature. Once it's done, step 2 onward checks it was all done right. *Changes:* whatever the work needs.
 - **`Development/02 - UX Review.md`** — Reviews how the add-on looks and reads to a player. Draws every window as a clickable wireframe, Current beside Proposed. It opens by asking the scope: a Polish Pass (the usual), polish plus feature ideas, or a full competitive analysis. You approve each change on the page or in chat. *Changes:* nothing itself; approved changes come out as feature prompts, which you run before step 3.
 - **`Development/03 - Code Review.md`** — A full review of the code, step 2's features included, against the Style Guide and good judgment. You get a report of findings, each with a fix prompt, then you pick which fixes run. *Changes:* nothing itself; the fix prompts edit the code.
@@ -78,12 +78,12 @@ Each entry says what the step is for, then what it changes.
 - **`Development/10 - Optional Create README-Technical.md`** — Writes the code map every later pass reads first: where things live, how they connect, the traps. Adds to it; never cuts what still holds. *Changes:* `README-Technical.md` only.
 - **`Development/11 - Optional Create README-Testing.md`** — Writes a short, plain-English test plan for volunteer testers. A Ready-to-tag step 8 gives its prompt; run it again whenever testers need one. *Changes:* `README-Testing.md`.
 - **`Development/12 - Create Release Notes & PR.md`** — Drafts player-facing notes for everything since the last release, plus the PR title, for one approval. Then checks the GitHub identity, branches from the freshest upstream `main`, commits, pushes and opens the PR with the notes as its body. Tagging stays manual. *Changes:* git and GitHub only, as `Gogo1951`, and nothing is pushed before you approve.
-- **`Development/13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged: clean up, document, close out. Closes the release's Fixed issues and offers whatever is still open (unsettled defects and questions) as GitHub issues for the next cycle, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. Offers step 14. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve. Never code.
+- **`Development/13 - Post Merge Sanity Check.md`** — Run once step 12's PR is merged: clean up, document, close out. Closes the release's Fixed issues and offers whatever is still open (unsettled defects and questions) as GitHub issues for the next cycle, then lists every change the cycle suggests for the guide and the kits, as one block for Feedback Triage. Offers step 14. *Changes:* GitHub issues only, as `Gogo1951`, and none is created before you approve. Never code, unless you ask it to fix tickets now.
 - **`Development/14 - Reset for CurseForge.md`** — Run once the release is live on CurseForge. Gives one command that strips the git and Claude files from every installed copy, so CurseForge stops calling it a Working Copy and overwrites it with the release every player has. It ends the cycle: no next pass. *Changes:* nothing itself; you run the command.
 
 ## Project — whenever wanted
 
-Jobs for one add-on, run in its installed folder, outside the cycle's order. The diagram shows Project 01 first because a new add-on starts there.
+Jobs for one add-on, run in its installed folder, outside the cycle's order. The diagram shows Project 01 first because a new add-on starts there; a new add-on then skips step 1 until its scaffold is on `main`, since step 1 deletes whatever `main` doesn't have.
 
 - **`Project/01 - GitHub Alignment & Cleanup.md`** — Starts a new add-on, or checks an existing one. For a new add-on it builds a complete, loadable skeleton on Common-Core. For an existing one it checks GitHub for every scaffolding file and repo setting. *Changes:* the new add-on's folder; for an existing add-on nothing local, with missing settings given as Run-button commands and corrected files as blocks to paste into GitHub.
 - **`Project/02 - Optional - Create UX Wireframes.md`** — Draws every window exactly as it is now, as a clickable private page to share with testers, at step 2's link. Nothing is proposed. *Changes:* nothing.

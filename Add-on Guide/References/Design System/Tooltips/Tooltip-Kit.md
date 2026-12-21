@@ -4,7 +4,6 @@ The shared kit every Gogo add-on draws its tooltip lines with, in Common-Core so
 
 - **Built:** [`addon-kits/Tooltip-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Tooltip-Kit) holds `Features/Tooltip-Kit.lua`, checked by StyLua, luacheck, `luac5.1 -p` and `scripts/test-tooltip-kit.lua` (`lua5.1 scripts/test-tooltip-kit.lua` from Common-Core), which runs it once on a client with `TooltipDataProcessor` and once without. A change to it is the maintainer's work, in a session launched in `~/Common-Core`; a session in an add-on folder never edits it.
 - **Each add-on's move onto it is that add-on's own change** (What Each Block Becomes, below).
-- **Not yet checked in game.** Checking It in Game, below, is the list.
 - **The kit knows nothing about the add-on.** It reads only `ns.PALETTE` and four strings from `ns.L`: `ADDON_SHORT_NAME`, `MENU_ON`, `MENU_OFF` and `MENU_MORE`.
 - **Built from:** GogoLoot's `Features/Lockbox-Tooltips.lua` (the block on a lockbox), Water Dispenser's `Features/Item-Tooltips.lua` (the two hook routes and the bag-only check) and `Features/Group-Spares.lua` (the unit block), Good to Go's `Features/Utilities.lua` (`ns.AddItemTooltipPostCall`, `ns.AddSpellTooltipPostCall`, the macro route), `Features/Inventory-Report/Inventory-Report-Tooltip.lua` (the guard cleared with the tooltip) and `Features/Enhanced-Spellbook/Spell-Rank-Lines.lua`, Play It Forward's `Features/Generosity-Tooltip.lua`, and Pretty Wide Quest Log's `routes.AddClickHints` (`Features/Routes/Routes-Core.lua`).
 
@@ -31,7 +30,7 @@ Every block the kit adds to a game tooltip is:
 
 1. **A spacer**, one blank line, so the block never reads as another line of the game's or another add-on's.
 2. **A header that reads like a menu header**: the title in `PALETTE.TITLE` gold on the left, Title Case, the add-on's Short Name in `PALETTE.MUTED` gray on the right. The header adds the spacer itself, so no add-on can forget it.
-3. **Its rows, one step in** (`Tip.INDENT`). Labels are white (`BODY`), or the thing's own color: an item's quality color, a player's class color. Values are white (`TEXT`) on the right. A word beside a number on the right is gray and comes after it: `7 Bag, 18 Bank`, `25 Total`.
+3. **Its rows, one step in** (`Tip.INDENT`). Labels are white (`BODY`), or the thing's own color: an item's quality color, a player's class color. Values are white (`TEXT`) on the right. A word beside a number on the right is gray and comes after it: `7 Bag, 18 Bank`.
 4. **A total or a state at the bottom**, like a sum, never beside the title.
 
 And:
@@ -195,10 +194,10 @@ end, { tooltips = { GameTooltip, ItemRefTooltip } })
 Inventory Report                     GtG
  Gogo                        7 Bag, 18 Bank
  Altgogo                             4 Bag
-                                  29 Total
+ Total                                  29
 ```
 
-A long roster takes `block:List(rows)` with `{ name = , class = , value = }` rows, so it stops at 8.
+A long roster takes `block:List(rows, Tip.LIST_MAX)` with `{ name = , class = , value = }` rows, so it stops at 8.
 
 ### Item List
 
@@ -214,7 +213,7 @@ Tip.OnUnit(function(block, unit)
 	for index, row in ipairs(rows) do
 		list[index] = { item = row.itemID, value = ns.db.profile.ShowQuantity and row.Amount or nil }
 	end
-	block:Header(L["SPARES_TITLE"]):List(list) -- "Spares"
+	block:Header(L["SPARES_TITLE"]):List(list, Tip.LIST_MAX) -- "Spares"
 end)
 ```
 

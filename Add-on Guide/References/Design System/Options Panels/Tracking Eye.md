@@ -1,8 +1,8 @@
 # Tracking Eye: Options Panels
 
 **State:** the live reference for Features Mirror: the only add-on with `ns.FEATURES`, `ns.OptionsFeatureSwitch`, `ns.RefreshSettings` and sub-panel titles. Its registration (`Register` / `RegisterChild`, every frame and category ID kept, `ns:OpenOptionsPanel(panel)`) is the kit's. Second to convert.
-**Live code:** [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-Utilities.lua), [`Options/Options.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-General.lua), [`Features/Utilities.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Utilities.lua) (`ns.RefreshSettings`).
-**Needs first:** `Options-Kit.md` (in Common-Core).
+**Live code:** [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-Utilities.lua), [`Options/Options.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-General.lua), [`Options/Options-Kit.lua`](https://github.com/Gogo1951/Tracking-Eye/blob/main/Options/Options-Kit.lua) (`ns.RefreshSettings`).
+**Needs first:** `Options-Kit.md` (in Common-Core). Pairs with `Mini-map Menus/Tracking Eye.md`.
 **Labels:** `Type: Refactor`, `Area: Options`.
 
 ## Panel Tree

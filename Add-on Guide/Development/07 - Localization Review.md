@@ -29,6 +29,7 @@ Bring every other locale into line with `enUS.lua`, which `Development/06 - Copy
     - **Message languages** — every `Data.MESSAGE_LANGUAGES` row has the same defaults as the `enUS` row, each holding the same `{tokens}`.
     - **Rendering** — no em-dashes or curly quotes in any locale's values (Style Guide → TONE AND COPY → In-Game Rendering Rules), and no colon in a sentence where the enUS value has none, a leading `%s:` and the CJK `：` included (TONE AND COPY → Voice); labels are exempt.
     - **Parse** — every touched file still parses and registers the correct locale code.
+
     If anything fails, fix it before finishing.
 
 4. **Report.** Open with a summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself. Keep prose lean.

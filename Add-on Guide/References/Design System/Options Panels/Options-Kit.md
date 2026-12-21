@@ -42,7 +42,7 @@ One copy ends the drift the way `addon-files/` did for workflows: a fix lands on
 
 ## Load Order
 
-`Options/Options-Kit.lua` is the first file in the TOC's Options group, before `Options/Options-Utilities.lua`. It runs at file scope (it only defines functions, the grid and one AceGUI widget type) and reads `ns.db` only when a panel draws.
+`Options/Options-Kit.lua` is the first file in the TOC's Options group, before `Options/Options-Utilities.lua`. It runs at file scope (it only defines functions, the grid and two AceGUI widget types) and reads `ns.db` only when a panel draws.
 
 ## API
 
@@ -150,7 +150,7 @@ ns.FEATURES = {
 | `Kit.WarningLine(text, isWrong, order)` | Red | Only while `isWrong()`: the settings mean nothing will happen |
 | `Kit.Example(order, hidden, getLines)` | A spacer, the silver `Example` label on its own line (a trailing colon in the locale is trimmed), then the line, or each line of a list, indented, aligned and a blank line apart | Last in its control's field set, whenever that control is on |
 | `Kit.PrintedLine(printLine)` | A print in TEXT; a helper that closes its own colors passes through unchanged inside the tint | Pass the add-on's print helper's finished string |
-| `Kit.SentLine("PARTY" or "WHISPER", message)` | `[Party] [You]: …` or `[You] whispers: …` in the player's channel color, markers as icons | |
+| `Kit.SentLine(form, message, channelIndex, channelName)` | `[Party] [You]: …`, `[You] whispers: …` and the rest in the player's channel color, markers as icons. `form` is `"PARTY"`, `"WHISPER"`, `"SAY"`, `"YELL"`, `"GUILD"` or `"CHANNEL"`; a numbered channel also passes its number and name | |
 | `Kit.You()`, `Kit.ClassColor(classFile)`, `Kit.Markers(text)` | The current character in class color; a class's hex; `{rtN}` as icons | |
 
 ### Reset
@@ -203,15 +203,15 @@ The kit reads five strings, one name in every add-on. An add-on renames its exis
 
 1. The kit lives in `addon-kits/Options-Kit/`, whose folders mirror an add-on's: `Options/Options-Kit.lua`.
 2. `scripts/sync-addon-kits.sh --adopt Options-Kit ../Add-on` copies it in the first time; a plain `scripts/sync-addon-kits.sh ../Add-on` refreshes every kit an add-on has adopted.
-3. The reusable `ci.yml` checks **Shared kits match Common-Core**: an add-on holding any of a kit's files must match all of them byte for byte. Add-ons that haven't adopted a kit are untouched.
+3. The reusable `ci.yml` checks **Shared kits match Common-Core**: an add-on holding any of a kit's Lua files must match all of the kit's files byte for byte. Add-ons that haven't adopted a kit are untouched.
 4. A change to the kit is a Common-Core commit, then a sync into each add-on. Never edit an add-on's copy.
 
 ## Done When
 
 - [x] `addon-kits/Options-Kit/` holds the kit; luac 5.1, luacheck (bare config) and StyLua 2.5.2 pass on it; the smoke test passes.
 - [x] The sync script and the CI check are in.
-- [ ] Magic Eraser runs on it with nothing visible changed except what its spec says. That's the proof (`Magic Eraser.md`).
-- [ ] Style Guide → OPTIONS PANEL's live references point at `addon-kits/Options-Kit/` for every piece the kit owns.
+- [x] Magic Eraser runs on it with nothing visible changed except what its spec says. That's the proof (`Magic Eraser.md`).
+- [x] Style Guide → OPTIONS PANEL's live references point at `addon-kits/Options-Kit/` for every piece the kit owns.
 
 ## Check in Game
 

@@ -39,28 +39,28 @@ Live reference: **Magic Eraser** — Bag-Space Warnings' threshold slider for th
 
 ### Item Lists
 
-An add-on that lets the player build a list of items renders it through one shared builder: Options-Kit's `Kit.ItemList`, or `ns:BuildItemListOptions` in `Options/Options-Utilities.lua` in an add-on not yet on the kit. The panel supplies only the labels, the source table, and the `onAdd` / `onRemove` / `onRestore` callbacks. A list whose items each carry more settings than one per-row control can hold is instead a `tree` group with a page per item, and of this section only the Rules bind it. Shape, in order:
+An add-on that lets the player build a list of items renders it through one shared builder: Options-Kit's `Kit.ItemList`, or `ns:BuildItemListOptions` in `Options/Options-Utilities.lua` in an add-on not yet on the kit. The panel supplies only the labels, the source table, and the `onAdd` / `onRemove` / `onRestore` / `onClear` callbacks. A list whose items each carry more settings than one per-row control can hold is instead a `tree` group with a page per item, and of this section only the Rules bind it. Shape, in order:
 
 1. **Add from Bags** — optional; a label row whose `select` lists each distinct carried item not already on the list, since the bags close when the options open.
-2. **Add item** — a label row whose control is an `input` that parses what the player typed or dragged in, calls `onAdd`, and returns `""` from `get` so the box clears itself.
+2. **Add Item** — a label row whose control is an `input` that parses what the player typed or dragged in, calls `onAdd`, and returns `""` from `get` so the box clears itself.
 3. **One `inline` group per item**, sorted by item *name* — a list ordered by ID reads as random.
-4. **Restore defaults** — last, only for a list that ships defaults; `execute` with `confirm = true` and a `confirmText`.
+4. **Restore Defaults** and **Clear List** — last, at the foot: Restore Defaults only for a list that ships defaults, Clear List optional and shown while the list isn't empty. Each is an `execute` with `confirm = true` and a `confirmText`.
 
 Each row is up to four cells:
 
-- **The item** — an `input` with `name = ""` and `dialogControl = ns.ITEM_LINK_WIDGET_TYPE` (`ADDON_NAME .. "_ItemLink"`), the small AceGUI widget drawing the icon and colored link with a tooltip on hover.
+- **The item** — an `input` with `name = ""` and `dialogControl = Kit.ITEM_LINK_WIDGET` (`ADDON_NAME .. "_ItemLink"`), the small AceGUI widget drawing the icon and colored link with a tooltip on hover.
 - **An optional per-row control** — one control at the add-on's own column width.
 - **An optional tag** — one short silver `GetColor("HELP")` word, such as "Protected", when something else overrules the row.
 - **Remove is an icon, not a labeled button.** An `execute` carrying `image = "Interface/Buttons/UI-GroupLoot-Pass-Up"` with `imageWidth`/`imageHeight` of 16 renders as an AceGUI Icon. Keep `name = ""` so it draws no caption and put the label in `desc`. (A caption clips to a sliver in a column this narrow.)
 
 Rules:
 
-- **Confirm what takes real effort to rebuild.** An item the player can put back in seconds, by adding it again, removes on one click with no confirm. An item carrying configuration of its own confirms, as does Restore defaults.
+- **Confirm what takes real effort to rebuild.** An item the player can put back in seconds, by adding it again, removes on one click with no confirm. An item carrying configuration of its own confirms, as do Restore Defaults and Clear List.
 - **Row widths still total `ns.OPTIONS_ROW_WIDTH`** — the item cell takes the row width minus the remove icon, minus any per-row control or tag.
 - **Every mutation ends in a refresh** so the list redraws: `ns.RefreshSettings()` in an add-on with a mini-map menu or on Options-Kit (Style Guide → MINIMAP MENU → One Refresh), otherwise `AceConfigRegistry:NotifyChange` on the panel's registry key.
 - **Handle uncached items.** `C_Item.GetItemInfo` returns `nil` until the client has the item. Register a refresh watcher when any row is uncached, redraw as answers arrive, and unregister once nothing is outstanding — never leave a bare ID where an item link belongs.
 
-Live reference: **Magic Eraser** — `Options/Options-Utilities.lua`.
+Live reference: **Magic Eraser** — `Kit.ItemList` in `Options/Options-Erase-List.lua` and `Options/Options-Ignore-List.lua`.
 
 -----
 

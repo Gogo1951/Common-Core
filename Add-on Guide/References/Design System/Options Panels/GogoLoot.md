@@ -1,6 +1,6 @@
 # GogoLoot: Options Panels
 
-**State:** live on the kit on GogoLoot's `main`: every panel registers through `Options/Options-Kit.lua`, copied from Common-Core, with `ns.FEATURES` and one refresh. It is the largest options surface, the live reference for Opening the Panel, and the source of the kit's row family (`OptionsRow`, `OptionsSelectRow`, `OptionsSubSelectRow`, `OptionsSubToggleRow`, `OptionsToggleRow` with its measured captions) and its Example renderers. Its item lists keep their filter, add widget, sections by item class and New section, all under README-Notes.
+**State:** live on the kit on GogoLoot's `main`: every panel registers through `Options/Options-Kit.lua`, copied from Common-Core, with `ns.FEATURES` and one refresh. It is the largest options surface, and the source of the kit's row family (`OptionsRow`, `OptionsSelectRow`, `OptionsSubSelectRow`, `OptionsSubToggleRow`, `OptionsToggleRow` with its measured captions) and its Example renderers. Its item lists keep their filter, add widget, sections by item class and New section, all under README-Notes.
 **Live code:** [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/GogoLoot/blob/main/Options/Options-Utilities.lua), [`Options/Options-Utilities-Item-Lists.lua`](https://github.com/Gogo1951/GogoLoot/blob/main/Options/Options-Utilities-Item-Lists.lua), [`Options/Options.lua`](https://github.com/Gogo1951/GogoLoot/blob/main/Options/Options.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/GogoLoot/blob/main/Options/Options-General.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core). Pairs with `Mini-map Menus/GogoLoot.md`.
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.
@@ -16,7 +16,7 @@ Unchanged: General; Speedy Loot; Automated Rolls (Item Overrides, Character Rule
 
 Description, Enable Welcome Message, Enable Mini-map Button, Features, /Commands.
 
-- **Features** draws `Kit.FeatureSwitches(23)`, in the menu's order: its blocks first (Automated Rolls, Automated Opening, Loot Announcements, as the live menu has them), then More Features (Speedy Loot, Loot Toasts, Loot Sounds, Automated Master Looting, Roll Macro, in the menu spec's order). Today Speedy Loot leads.
+- **Features** draws `Kit.FeatureSwitches(23)`, in the menu's order: its blocks first (Automated Rolls, Automated Opening, Loot Announcements, as the live menu has them), then More Features (Speedy Loot, Loot Toasts, Loot Sounds, Automated Master Looting, Roll Macro, in the live menu's order). Today Speedy Loot leads.
 - **Pairs at 1.6, always.** Today every switch is half the row unless any caption measures wider, and then all go full width. The kit's pair rows keep two to a line; a caption too long for 1.6 is the Localization Review's to shorten (Will It Fit, Decision 5).
 
 ## Features
