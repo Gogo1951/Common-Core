@@ -582,6 +582,22 @@ WoW embeds Lua 5.1, and CI never uses a newer Lua: code or tests that only work 
 
 Optional. The entry point is `Tests/Run.lua`, run from the add-on root with `lua5.1 Tests/Run.lua`; it exits non-zero on any failure, and CI runs it whenever it exists. `.pkgmeta` ignores `Tests`, so it never ships.
 
+**Where the add-on formats names or sends chat, the tests cover non-Latin text.** They send a Hangul, a Chinese and a Cyrillic name through every place that formats a name, and the `SendChatMessage` stub raises an error on invalid UTF-8 or more than 255 bytes, as the client does. The runner replaces `string.upper` and `string.lower` with versions that change bytes over 127 the way the game can. Don't use `os.setlocale` for this: under a UTF-8 locale, CI's Linux leaves those bytes alone, so the test passes on broken code.
+
+```lua
+local upper, lower = string.upper, string.lower
+function string.upper(text)
+	return (upper(text):gsub("[\224-\246\248-\254]", function(byte)
+		return string.char(byte:byte() - 32)
+	end))
+end
+function string.lower(text)
+	return (lower(text):gsub("[\192-\214\216-\222]", function(byte)
+		return string.char(byte:byte() + 32)
+	end))
+end
+```
+
 -----
 
 ## ADD-ON NAMES
@@ -695,6 +711,7 @@ Existing add-ons move onto the scale through the UX Review's picks, never in a s
 - **Only our own words are localized.** A game name (a spell, item, skill, zone, class or Blizzard UI label) comes from the client by ID and never enters `Locales/` — see GAME NAMES.
 - **An editable message's default text lives in `Data/Message-Languages.lua`, not `Locales/`.** The player picks the language they send in, and AceLocale loads only the client's own file, so every language's default has to load everywhere (MESSAGES → Editable Messages).
 - **Every add-on ships the full supported locale set**, one file per locale code — `esES.lua` and `esMX.lua` are separate files even though the strings are usually identical. The set and order are the master list's Shared constants (`References/Gogo Add-ons Complete List.md`).
+- **Text from players and the client is UTF-8, and Lua 5.1 works on bytes.** Never run `string.upper`, `string.lower` or a letter class (`%a`, `%l`, `%u`, `%w`) on part of a name or other text: on a player's computer they can treat one byte of a Korean, Chinese or Cyrillic letter as a letter of its own, and the client rejects a message holding the broken result. Never cut text at a byte count unless a character starts there. To capitalize, use a byte range: `string.gsub(text, "^[a-z]", string.upper)`. Tests: LUA 5.1 → Offline Tests.
 - **Keep `enUS.lua` perfect:** every key it defines is referenced by code (except `ADDON_SHORT_NAME`, which ADD-ON NAMES requires even when no code reads it), every key code references is defined. Rename enUS and every call site together.
 - **Never reuse a retired key name.** Other locales keep the old key until the next Localization Review, and AceLocale falls back to enUS only for keys a locale does not define, so the stale translation would silently win.
 - Which values may stay English: `Development/07 - Localization Review.md` → When a value may stay English.

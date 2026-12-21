@@ -29,10 +29,11 @@ Bring every other locale into line with `enUS.lua`, which `Development/06 - Copy
     - **Message languages** — every `Data.MESSAGE_LANGUAGES` row has the same defaults as the `enUS` row, each holding the same `{tokens}`.
     - **Rendering** — no em-dashes or curly quotes in any locale's values (Style Guide → TONE AND COPY → In-Game Rendering Rules), and no colon in a sentence where the enUS value has none, a leading `%s:` and the CJK `：` included (TONE AND COPY → Voice); labels are exempt.
     - **Parse** — every touched file still parses and registers the correct locale code.
+    - **Non-Latin text survives the code** — search the add-on's code (kits and `Includes/` excluded) for `string.upper`/`lower`, `strupper`/`strlower`, `string.sub`/`strsub`, their `:upper()`-style method calls, and `%a`, `%l`, `%u` and `%w`, applied to a name, a link or an `L[...]` value (Style Guide → LOCALIZATION). When the add-on has offline tests, run them. Code is outside this pass's write scope, so each use that can break a non-Latin character goes in the report as a Blocker with a `Project/03 - Optional - Fix a Defect.md` prompt.
 
-    If anything fails, fix it before finishing.
+    If anything in the locale files fails, fix it before finishing.
 
-4. **Report.** Open with a summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself. Keep prose lean.
+4. **Report.** Open with a summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself, and any code Blocker with its prompt. Keep prose lean.
 
 ## When a value may stay English
 
