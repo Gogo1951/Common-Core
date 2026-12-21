@@ -196,7 +196,7 @@
 			lc = lc || "TITLE";
 		} else if (kind === "toggle") {
 			right = entry.on ? toggleText.on : toggleText.off;
-			lc = lc || (entry.on ? "TEXT" : "MUTED");
+			lc = lc || "TEXT";
 			rc = rc || (entry.on ? "ON" : "MUTED");
 		} else if (kind === "choice") {
 			// The check sits on the left and every row keeps its room, so names (or values on the right) line up.
