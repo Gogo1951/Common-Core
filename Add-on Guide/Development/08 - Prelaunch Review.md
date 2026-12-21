@@ -59,8 +59,8 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 
 **Packaging** (this pass alone owns these checks). Read each packaging file from the local copy where it differs from `main`, since step 12 commits it with the release; otherwise fetch it from the **`main` branch of the add-on's GitHub repo** (the URL in the TOC footer). If one can't be fetched, say so and mark its findings reduced-confidence rather than falling back to the local copy.
 - `.pkgmeta` is validated against **the live `Thanks-for-the-Buff` `.pkgmeta`**, which carries the two load-bearing AceDB externals (`AceDB-3.0`, `AceDBOptions-3.0`). The checks: trailing slashes on CurseForge URLs, `package-as` matches the master list's Folder column (the installed folder — not the repo name or CurseForge slug), externals match the TOC Includes block exactly, and mini-map libraries only when there's a mini-map button, matching the live `Magic-Eraser` `.pkgmeta`'s. `enable-toc-creation` is not used — don't flag its absence.
-- `LICENSE` matches `References/Canonical Files/LICENSE.txt`, with `{{YEAR}}` as the add-on's first year; the `.pkgmeta` ignore list is correct (Style Guide → REQUIRED LIBRARIES → .pkgmeta), read against `main`'s own TOCs, never the local set.
-- `.luacheckrc` present on `main`.
+- `LICENSE` matches `References/Canonical Files/LICENSE.txt`, with `{{YEAR}}` as the add-on's first year; the `.pkgmeta` ignore list is correct (Style Guide → REQUIRED LIBRARIES → .pkgmeta), read against the TOCs of the same copy.
+- `.luacheckrc` present.
 - **Shared files are Common-Core's** (`.github/workflows/`, the issue forms, `.gitignore`, `.gitattributes`): its CI fails any copy that differs from `addon-files/`, so this pass never compares them, and one that needs a change is changed in Common-Core and synced, never edited in the add-on (Style Guide → COMMON-CORE).
 
 **Localization — all files, not just enUS:**
@@ -83,7 +83,7 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 
 ## Report format
 
-**Never offer to create a PR, branch, or commit.** That is `Development/12 - Create Release Notes & PR.md`'s job, prompted only as Pass Preamble → Next Pass says. Fix prompts edit the working copy, which step 12 commits; a Packaging file, checked on `main`, gets its complete corrected contents in its own fenced code block instead, for the maintainer to paste into GitHub.
+**Never offer to create a PR, branch, or commit.** That is `Development/12 - Create Release Notes & PR.md`'s job, prompted only as Pass Preamble → Next Pass says. Fix prompts edit the working copy, which step 12 commits; a Packaging file read from `main` gets its complete corrected contents in its own fenced code block instead, for the maintainer to paste into GitHub.
 
 Open with the verdict — 🟢 **Ready to Tag** or 🔴 **Not Ready: N Blocker(s)** — and a summary. A Not Ready verdict is never a dead end: once the chosen fixes run, this session checks again and gives its new verdict (Pass Preamble → Next Pass). Then list issues grouped by checklist area, Blockers first. Include a short **Master list** line stating whether the master-list row was already current or what updates are proposed (when there are updates, the exact edits ride in Guide Feedback as routine data items). Keep prose lean.
 

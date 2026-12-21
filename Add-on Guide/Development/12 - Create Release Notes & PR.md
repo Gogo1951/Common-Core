@@ -11,7 +11,7 @@ Run after the Prelaunch Review passes — this is how a release leaves the machi
 Phase 0, before anything else:
 
 1. **Repo-local author identity, set every run:** as bare calls from the repo folder (no `cd`, pipe or redirect): `git config user.name "Gogo1951"` and `git config user.email "Gogo1951@users.noreply.github.com"`. Repo-local only — never read out, print, or modify the global git config; the repo-local value shadows it.
-2. **Acting account:** `gh auth status`, run bare, must show `Gogo1951`. Any other account: stop the pass and tell the maintainer to switch (`gh auth switch`). Never proceed with the wrong account, never "just this once."
+2. **Acting account:** `gh api user --jq .login`, run bare, must print `Gogo1951`. Any other account: stop the pass and tell the maintainer to switch (`gh auth switch`). Never proceed with the wrong account, never "just this once."
 3. **Verify after every commit:** `git log -1 --format='%an %ae / %cn %ce'` shows Gogo1951 with the noreply address as both author and committer. Anything else is amended before push.
 
 **PII sweep on everything that leaves the machine** — branch name, commit messages, PR title and body, release notes: no real names; no email address other than the Gogo1951 noreply; no absolute local paths (`/Users/...`, `C:\Users\...` — repo-relative paths only); no machine or host names; no other account handles except the Special Thanks credits the maintainer approved. Commits carry no trailers, co-author lines included.

@@ -111,7 +111,7 @@ tbody tr:hover { background: var(--panel); }
 		<div class="eyebrow">Gogo Design System · Wave 1</div>
 		<h1>Mini-map Menus</h1>
 		<p class="lede">Every add-on with a mini-map button, drawn from its code: the tooltip it shows today beside the menu it becomes. Flip a scenario and both sides follow. The menus are clickable: hover a gold title with an arrow for its flyout, click Toggle to flip a feature.</p>
-		<div class="try"><b>How to review</b><span>Every menu has its mini-map button beside it, and the menu opens to its left as it does in game. Click the menu's rows the way a controller would, or click the button with Left, Right or Middle, with or without Shift, the way a mouse player would. The line under each menu says what the click did, and both ways change the same switches. Under each menu, the options panel's Features section is wired to the same switches: tick a box and the menu follows, click a row and the box follows.</span></div>
+		<div class="try"><b>How to review</b><span>Every menu has its mini-map button beside it, and the menu opens to its left as it does in game. Every action is a row, so click the menu's rows the way a controller would. On the button, Left-Click toggles the menu, and Right-Click runs the one row that names it, where the add-on keeps one. The line under each menu says what the click did. Under each menu, the options panel's Features section is wired to the same switches: tick a box and the menu follows, click a row and the box follows.</span></div>
 		<div class="legend" id="legend"></div>
 	</header>
 
@@ -143,7 +143,7 @@ tbody tr:hover { background: var(--panel); }
 		<h2>Will It Fit?</h2>
 		<p>Every one-line menu row from all six add-ons, in all 11 languages: 682 rows, measured the way Menu-Kit sizes them. English fits a 320-point menu everywhere; <b>55 rows</b> in German, French, Spanish, Italian, Portuguese and Russian don't. Chinese and Korean fit. Two rules make every one fit:</p>
 		<ul class="plain">
-			<li><b>Short on the right.</b> A title row's right side is a state word (On, Off, Active, Paused). A row's right side is otherwise a number, money, a ratio, a game slot name or a click. Anything longer or variable goes in a note under the description, which wraps.</li>
+			<li><b>Short on the right.</b> A title row's right side is a state word (On, Off, Active, Paused). A row's right side is otherwise a number, money, a ratio, a game slot name or the button's kept click. Anything longer or variable goes in a note under the description, which wraps.</li>
 			<li><b>Long on the left wraps.</b> No row widens the menu past 320. A label too long for its row wraps onto a second line, and its right side stays level with the first.</li>
 		</ul>
 		<p>The worst cases, in their own language. Before is today's kit, which widens the menu to fit; after is the two rules. The widths are measured in the game font's proportions; the page draws in a narrower stand-in, so a before can look roomier here than it is in game.</p>
@@ -152,7 +152,7 @@ tbody tr:hover { background: var(--panel); }
 
 	<section class="band" id="components">
 		<h2>Components</h2>
-		<p>The menu pieces every add-on builds from. After the plate and spacing come Menu-Kit's row kinds today. What's marked <span class="new">proposed</span> is new: an item row, a read-out row, and the button's shortcut named on an action row.</p>
+		<p>The menu pieces every add-on builds from. After the plate and spacing come Menu-Kit's row kinds today. What's marked <span class="new">proposed</span> is new: an item row, a read-out row, and the button's one kept click named on its action row.</p>
 		<div class="catalog" id="catalog"></div>
 	</section>
 
@@ -200,11 +200,11 @@ function ttItem(hue, name, quality, extra) { return icon(hue) + paint(name, "q:"
 
 // Menu helpers, as a Minimap-Menu.lua writes them.
 function mHeader(name, ver) { return [{ kind: "header", left: name, right: ver, c: "header" }, { kind: "spacer", c: "header" }]; }
-// Today's Options row says Open; proposed, it's an action row whose right side is the button's Shift + Middle-Click.
+// Today's Options row says Open; proposed, it's an action row with nothing on its right: Options has no click of its own.
 function mFooter(short, today) {
 	var row = today
 		? { kind: "hint", left: short + " Options", right: "Open", c: "footer", onClick: function () {} }
-		: { kind: "action", left: short + " Options", right: "Shift + Middle-Click", c: "footer", onClick: function () {} };
+		: { kind: "action", left: short + " Options", c: "footer", onClick: function () {} };
 	row.tooltip = "Opens the options panel.";
 	return [{ kind: "spacer", c: "footer" }, { kind: "separator", c: "footer" }, row];
 }
@@ -220,7 +220,7 @@ function feature(o) {
 	(o.after || []).forEach(function (r) { rows.push(r); });
 	return rows;
 }
-// An action row; bind is the button click that does the same job, shown on the right.
+// An action row; bind is the button's one kept click (Right-Click), shown on the right of the row that does the same job.
 function action(label, fn, tip, bind) { return { kind: "action", left: label, right: bind, c: "action", onClick: fn || function () {}, tooltip: tip }; }
 function mItem(hue, name, quality, count, right, rc) { return { kind: "item", icon: icon(hue), left: name, quality: quality, count: count, right: right, rightColor: rc, c: "item" }; }
 
@@ -252,7 +252,7 @@ var ADDONS = [];
 	function flip(k, d) { s.flags[k] = !flag(k, d); }
 	ADDONS.push({
 		id: "te", hue: 150, name: "Tracking Eye", tag: "Menu (live)", isMenu: true, state: s, features: features,
-		blurb: "Live: Proposed is what Tracking Eye ships on main (<a href=\"https://github.com/Gogo1951/Tracking-Eye/pull/32\">Tracking-Eye#32</a>), drawn row for row from <a href=\"https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua\"><code>Features/Minimap-Menu.lua</code></a>. Today is the first draft, before the old tooltip's four button shortcuts came back on their rows.",
+		blurb: "Live: Proposed is what Tracking Eye ships on main (<a href=\"https://github.com/Gogo1951/Tracking-Eye/pull/34\">Tracking-Eye#34</a>), drawn row for row from <a href=\"https://github.com/Gogo1951/Tracking-Eye/blob/main/Features/Minimap-Menu.lua\"><code>Features/Minimap-Menu.lua</code></a>. Today is the first draft, before Clear Tracking's Right-Click came back on its row.",
 		scenarios: [
 			{ key: "cls", label: "Character", options: [["HUNTER", "Hunter"], ["DRUID", "Druid"], ["WARRIOR", "Warrior"]] },
 			{ key: "persistent", label: "Persistent", options: [[true, "On"], [false, "Off"]] },
@@ -296,11 +296,11 @@ var ADDONS = [];
 				toggle: function () { s.persistent = !s.persistent; render(); },
 				after: s.picked ? [action("Clear Tracking", function () { s.picked = null; render(); }, null, b("Right-Click"))] : [] }));
 			var farmState = s.farm === "off" ? ["Off", "MUTED"] : s.farm === "paused" ? ["Paused", "MUTED"] : ["Active", "ON"];
-			e = e.concat(feature({ key: "farm", title: "Farm Mode", state: farmState, desc: "Cycles your tracking abilities as you travel.", flyout: flyouts.farm, bind: b("Shift + Left-Click"),
+			e = e.concat(feature({ key: "farm", title: "Farm Mode", state: farmState, desc: "Cycles your tracking abilities as you travel.", flyout: flyouts.farm,
 				tip: { title: "Enable Farm Mode", body: "Pauses on its own in combat, towns, instances, and on flights. Hover the Tracking Eye button to see why." },
 				toggle: function () { s.farm = s.farm === "off" ? "active" : "off"; render(); } }));
 			if (c.hunt) {
-				e = e.concat(feature({ key: "target", title: "Automatic Target Tracking", state: onOff(s.target), desc: "Tracks whatever kind of creature you target.", bind: b("Shift + Right-Click"),
+				e = e.concat(feature({ key: "target", title: "Automatic Target Tracking", state: onOff(s.target), desc: "Tracks whatever kind of creature you target.",
 					tip: { title: "Enable Automatic Target Tracking", body: "Never switches in combat, so adds can't hijack your tracking. Looting a corpse won't switch it either." },
 					toggle: function () { s.target = !s.target; render(); } }));
 			}
@@ -308,9 +308,9 @@ var ADDONS = [];
 			return { entries: e.concat(mFooter("Tracking Eye", !proposed)), flyouts: flyouts };
 		},
 		changes: [
-			["behavior", "<b>The old clicks come back.</b> The tooltip before the menu had Right-Click for Clear Tracking, Shift + Left-Click for Farm Mode, Shift + Right-Click for Target Tracking and Shift + Middle-Click for Options. Each one returns, with its row naming it on the right. The strings (<code>RIGHT_CLICK</code>, <code>SHIFT_LEFT</code>, <code>SHIFT_RIGHT</code>, <code>SHIFT_MIDDLE</code>) come back from git with every locale's translation."],
+			["behavior", "<b>One click comes back.</b> The tooltip before the menu had Right-Click for Clear Tracking, Shift + Left-Click for Farm Mode, Shift + Right-Click for Target Tracking and Shift + Middle-Click for Options. Only Right-Click returns, as the button's one kept click, named on Clear Tracking's row (<code>MENU_CLICK_RIGHT</code>). Farm Mode, Target Tracking and Options are rows only."],
 			["layout", "<b>Features mirror.</b> The options panel's main page has no Features section today. It gains one, built from the same list as the menu: the three blocks, then Come & Get It and Free Placement Mode, which join the menu as compact rows under More Features."],
-			["behavior", "<b>Left-Click opens and holds the menu</b>, as it opened the old Tracking Menu. It's the only click with no row, because the menu is its job. Persistent Tracking's Toggle had no click before and still has none."],
+			["behavior", "<b>Left-Click toggles the menu</b>: it opens and holds it, as it opened the old Tracking Menu, and closes it while it's open. It's the only click with no row, because the menu is its job."],
 			["kit", "<b>Move the menu's machinery into the kit.</b> About 250 of Minimap-Menu.lua's 725 lines open, place, time out, and flyout the menu, and know nothing about tracking. Each add-on copying them is five copies to keep in step. Proposed: <code>Kit.CreateMenu{ build, flyouts }</code> owns all of it, and an add-on's Minimap-Menu.lua holds only its rows."],
 			["kit", "<b>Move <code>AddFeature</code> into the kit</b> with the action's label as an argument. Good to Go's Restock List and GogoLoot's loot windows need an <i>Open</i> row where Tracking Eye's blocks have Toggle."],
 			["layout", "<b>A hunter's pick list is ten rows</b> (switch Character to Hunter). It's the Pick-List Exception working as written, but it's also the longest list in any menu. Fine as is, or fold past eight into the flyout? See Decisions."],
@@ -337,7 +337,7 @@ var ADDONS = [];
 	var PROTECTED = [["Light Feather", "common", 200], ["Rough Stone", "common", 35], ["Small Venom Sac", "common", 90]];
 	ADDONS.push({
 		id: "me", hue: 280, name: "Magic Eraser", tag: "Tooltip today", state: s, features: features,
-		blurb: "An action button: Left-Click erases the lowest-value item, so the button keeps that click and the menu opens on hover. The tooltip uses five clicks across three buttons and Shift.",
+		blurb: "An action button: the tooltip uses five clicks across three buttons and Shift, with Left-Click erasing the lowest-value item. The menu keeps one, Right-Click for Erase, and Left-Click toggles the menu as on every button.",
 		scenarios: [
 			{ key: "junk", label: "Bags", options: [[true, "Junk to erase"], [false, "Bags clean"]] },
 			{ key: "vend", label: "Auto-Vend", options: [[true, "On"], [false, "Off"]] },
@@ -375,12 +375,12 @@ var ADDONS = [];
 			if (s.junk) {
 				e.push({ kind: "status", left: "Lowest-Value Item", c: "item" });
 				e.push(mItem(25, "Chipped Claw", "poor", 4, money(12)));
-				e.push(action("Erase", function () { s.junk = false; render(); }, null, "Left-Click"));
-				e.push(action("Protect", function () { s.protect = true; render(); }, { title: "Protect", body: "Adds it to this character's Protect List, so it's never erased." }, "Right-Click"));
+				e.push(action("Erase", function () { s.junk = false; render(); }, null, "Right-Click"));
+				e.push(action("Protect", function () { s.protect = true; render(); }, { title: "Protect", body: "Adds it to this character's Protect List, so it's never erased." }));
 			} else {
 				e.push({ kind: "description", left: "Congratulations, your bags are full of good stuff!", leftColor: "ON", c: "message" });
 			}
-			e = e.concat(feature({ title: "Auto-Vend", state: onOff(s.vend), desc: "Sells your junk the moment you open a merchant, cheapest first.", bind: "Shift + Right-Click", toggle: function () { s.vend = !s.vend; render(); } }));
+			e = e.concat(feature({ title: "Auto-Vend", state: onOff(s.vend), desc: "Sells your junk the moment you open a merchant, cheapest first.", toggle: function () { s.vend = !s.vend; render(); } }));
 			e.push({ kind: "status", left: "Clutter Report", c: "report" });
 			if (s.junk) e.push({ kind: "value", left: "9 Bag Slots " + paint("(27 Items)", "MUTED"), right: money(264), c: "report" });
 			else e.push({ kind: "description", left: "You'll have to manually erase something if you want to free up more space.", c: "message" });
@@ -393,18 +393,19 @@ var ADDONS = [];
 					row.onClick = function () { s.protect = false; render(); };
 					e.push(row);
 				});
-				e.push(action("Clear Protect List", function () { s.protect = false; render(); }, { title: "Clear Protect List", body: "Asks Yes or No first, in the options page's Clear List words." }, "Middle-Click"));
+				e.push(action("Clear Protect List", function () { s.protect = false; render(); }, { title: "Clear Protect List", body: "Asks Yes or No first, in the options page's Clear List words." }));
 			}
 			var flyouts = {};
 			e = e.concat(moreFeatures(features(), render, flyouts));
-			return { entries: e.concat(mFooter("Magic Eraser")), flyouts: flyouts };
+			// With clean bags there's no Erase row; Right-Click still runs the eraser, which says the bags are clean.
+			return { entries: e.concat(mFooter("Magic Eraser")), flyouts: flyouts, fallback: { "Right-Click": "Erase: nothing to erase, and a chat line says so" } };
 		},
 		changes: [
-			["layout", "Lowest-Value Item becomes a heading, an <b>item row</b> (proposed kind) with the value on the right, and <b>Erase … Left-Click</b> and <b>Protect … Right-Click</b> action rows. Every click on the button does what it does today."],
-			["layout", "Auto-Vend is a standard feature block, its Toggle row naming Shift + Right-Click."],
+			["layout", "Lowest-Value Item becomes a heading, an <b>item row</b> (proposed kind) with the value on the right, and <b>Erase</b> and <b>Protect</b> action rows. <b>Erase … Right-Click</b> is the button's one kept click: it moved from Left-Click, which toggles the menu now. Protect is a row only."],
+			["layout", "Auto-Vend is a standard feature block. Its Toggle is a row only; Shift + Right-Click is gone."],
 			["layout", "Clutter Report's slots, items and value become a <b>value row</b> (proposed kind), nothing to click."],
 			["behavior", "Protect List lists item rows; <b>click one to remove it</b>, with a chat line saying so. Its delete icon shows only while the row is hovered, and the menu keeps its width."],
-			["behavior", "<b>Clear Protect List … Middle-Click</b> asks Yes or No first, in the options page's Clear List words; with nothing listed it doesn't ask."],
+			["behavior", "<b>Clear Protect List</b> asks Yes or No first, in the options page's Clear List words; with nothing listed it doesn't ask. It's a row only; Middle-Click is gone."],
 			["copy", "Disabled in red becomes Off in gray; the bags-clean congratulation keeps its green."],
 			["layout", "<b>Features mirror.</b> The main page's other seven feature switches join the menu in the <b>More Features flyout</b>, in the same order. The More Features row counts them: <i>4 On, 3 Off</i>."],
 		],
@@ -446,7 +447,7 @@ var ADDONS = [];
 	var CLASS_NAME = { MAGE: "Mage", ROGUE: "Rogue", HUNTER: "Hunter", WARRIOR: "Warrior" };
 	ADDONS.push({
 		id: "gtg", hue: 30, name: "Good to Go", tag: "Tooltip today", state: s, features: features,
-		blurb: "The tallest tooltip: an item highlight, three feature blocks, a class section of macro notes, two live lists, and seven different clicks. Its Short Name is GtG, so the footer reads GtG Options.",
+		blurb: "The tallest tooltip: an item highlight, three feature blocks, a class section of macro notes, two live lists, and seven different clicks. The menu keeps one, Right-Click for Ignore. Its Short Name is GtG, so the footer reads GtG Options.",
 		scenarios: [
 			{ key: "cls", label: "Class", options: [["MAGE", "Mage"], ["ROGUE", "Rogue"], ["HUNTER", "Hunter"], ["WARRIOR", "Warrior"]] },
 			{ key: "buff", label: "Buff Food", options: [["on", "On"], ["wait", "Waiting"], ["off", "Off"]] },
@@ -508,8 +509,8 @@ var ADDONS = [];
 			e.push({ kind: "status", left: "Current Food", c: "item" });
 			e.push(mItem(food[1], food[0], "common", 1, null));
 			e.push(action("Ignore", function () { s.ignore = true; render(); }, { title: "Ignore", body: "Adds it to this character's Ignore List, so the macros skip it." }, "Right-Click"));
-			e = e.concat(feature({ title: "Buff Food & Scrolls", state: menuState(s.buff), desc: "Uses Well Fed food and applies missing scroll buffs before you eat.", rows: s.buff === "wait" ? [{ kind: "note", left: "Waiting for: Party, Raid", c: "feature" }] : [], bind: "Left-Click", toggle: function () { s.buff = s.buff === "off" ? "on" : "off"; render(); } }));
-			e = e.concat(feature({ title: "Buff Duty", state: onOff(s.duty), desc: "Shows who's missing your buffs. Click an icon to cast.", bind: "Shift + Left-Click", toggle: function () { s.duty = !s.duty; render(); } }));
+			e = e.concat(feature({ title: "Buff Food & Scrolls", state: menuState(s.buff), desc: "Uses Well Fed food and applies missing scroll buffs before you eat.", rows: s.buff === "wait" ? [{ kind: "note", left: "Waiting for: Party, Raid", c: "feature" }] : [], toggle: function () { s.buff = s.buff === "off" ? "on" : "off"; render(); } }));
+			e = e.concat(feature({ title: "Buff Duty", state: onOff(s.duty), desc: "Shows who's missing your buffs. Click an icon to cast.", toggle: function () { s.duty = !s.duty; render(); } }));
 			// Restock List: the Restocker Report moves into its block, as Persistent Tracking's pick list sits in its.
 			var on = s.restock !== "off";
 			var list = RESTOCK[s.cls];
@@ -527,7 +528,7 @@ var ADDONS = [];
 			}
 			e = e.concat(feature({ title: "Restocker", state: state, desc: "Buys and banks the items on your list.", rows: rows,
 				toggle: function () { s.restock = on ? "off" : "orders"; render(); },
-				after: on ? [action("Open", null, { title: "Restock List", body: "The same window /restock opens." }, "Shift + Right-Click")] : [] }));
+				after: on ? [action("Open", null, { title: "Restock List", body: "The same window /restock opens." })] : [] }));
 			var notes = classNotes(s.cls);
 			var flyouts = {};
 			if (notes) {
@@ -551,15 +552,16 @@ var ADDONS = [];
 			if (s.ignore) {
 				e.push({ kind: "status", left: "Ignore List", c: "report" });
 				IGNORED.forEach(function (p) { e.push(mItem(p[2], p[0], p[1], 1, null)); });
-				e.push(action("Clear Ignore List", function () { s.ignore = false; render(); }, null, "Middle-Click"));
+				e.push(action("Clear Ignore List", function () { s.ignore = false; render(); }));
 			}
 			e = e.concat(moreFeatures(features(), render, flyouts));
 			return { entries: e.concat(mFooter("GtG")), flyouts: flyouts };
 		},
 		changes: [
-			["layout", "Current Food is an item row with an <b>Ignore … Right-Click</b> action row under it. The item sits left like every other item row, not right-aligned on its own line."],
-			["layout", "<b>Restocker Report moves into the Restock List block</b>, between its description and Toggle, as Tracking Eye's pick list sits in Persistent Tracking. The title reads On or Off like every feature, with no order count beside it (in French that title and count ran 366 points wide); the orders themselves are the rows, capped at eight with a gray <i>3 more</i>. Open follows Toggle while the Restocker is on, and keeps Shift + Right-Click."],
-			["behavior", "Restock List gets a Toggle, with no button click of its own (all six are taken). Today, with the Restocker off, the tooltip's click says Disabled and the only way back is the options panel."],
+			["layout", "Current Food is an item row with an <b>Ignore … Right-Click</b> action row under it, the button's one kept click. The item sits left like every other item row, not right-aligned on its own line."],
+			["layout", "<b>Restocker Report moves into the Restock List block</b>, between its description and Toggle, as Tracking Eye's pick list sits in Persistent Tracking. The title reads On or Off like every feature, with no order count beside it (in French that title and count ran 366 points wide); the orders themselves are the rows, capped at eight with a gray <i>3 more</i>. Open follows Toggle while the Restocker is on."],
+			["behavior", "Restock List gets a Toggle. Today, with the Restocker off, the tooltip's click says Disabled and the only way back is the options panel."],
+			["behavior", "<b>One kept click.</b> Left-Click toggles the menu, and Right-Click still ignores the current food. Buff Food & Scrolls, Buff Duty, Open and Clear Ignore List are rows only; their old clicks are gone."],
 			["layout", "<b>Macro notes move to a flyout</b> behind a class-colored <i>Mage Macros</i> title. They explain clicks on a macro, not on this menu, so they're reference, not actions. The class's live items (poisons, pet food) stay in the menu as item rows with their slot on the right. Switch Class to see each."],
 			["layout", "<b>Features mirror.</b> Enhanced Spellbook, Consumable Macros, Rank Watch, Inventory Report and Readiness Report join the menu as compact rows under More Features. The Restock List block is titled <i>Restocker</i>, the feature's name on the main page. Buff Food & Scrolls keeps its block: it's a setting inside Consumable Macros that players flip mid-session."],
 			["copy", "Buff Food waiting on its When to Use reads <b>Paused</b> on the title, gray like Tracking Eye's, with a gray note under the description saying what it waits for (<i>Waiting for: Party, Raid</i>). That list ran 465 points wide on the title row in French; in a note it wraps."],
@@ -620,19 +622,19 @@ var ADDONS = [];
 				e.push(mItem(28, "Strong Junkbox", "common", 1, null));
 				e.push({ kind: "note", left: s.rogue ? "Pick these with Pick Lock to unlock them." : "A Rogue can pick these for you.", c: "report" });
 			}
-			e = e.concat(feature({ title: "Automated Rolls", bind: "Left-Click", state: onOff(s.rolls), desc: "Rolls for you on eligible items up to the quality you pick.",
+			e = e.concat(feature({ title: "Automated Rolls", state: onOff(s.rolls), desc: "Rolls for you on eligible items up to the quality you pick.",
 				rows: [{ kind: "value", left: "Party", right: "Greed, Uncommon & Lower", c: "feature" }, { kind: "value", left: "Raid", right: "Manual", c: "feature" }],
 				toggle: function () { s.rolls = !s.rolls; render(); } }));
 			var op = s.opening === "off" ? ["Off", "MUTED"] : s.opening === "paused" ? ["Paused", "MUTED"] : ["On", "ON"];
-			e = e.concat(feature({ title: "Automated Opening", bind: "Right-Click", state: op, desc: "Opens clams, crates, coin purses, and unlocked lockboxes in your bags.", toggle: function () { s.opening = s.opening === "off" ? "on" : "off"; render(); } }));
-			e = e.concat(feature({ title: "Loot Announcements", bind: "Shift + Left-Click", state: onOff(s.ann), desc: "Posts trade summaries and master loot hand-outs to chat.", toggle: function () { s.ann = !s.ann; render(); } }));
+			e = e.concat(feature({ title: "Automated Opening", state: op, desc: "Opens clams, crates, coin purses, and unlocked lockboxes in your bags.", toggle: function () { s.opening = s.opening === "off" ? "on" : "off"; render(); } }));
+			e = e.concat(feature({ title: "Loot Announcements", state: onOff(s.ann), desc: "Posts trade summaries and master loot hand-outs to chat.", toggle: function () { s.ann = !s.ann; render(); } }));
 			var flyouts = {};
 			e = e.concat(moreFeatures(features(), render, flyouts));
 			return { entries: e.concat(mFooter("GogoLoot")), flyouts: flyouts };
 		},
 		changes: [
-			["layout", "Three click hints become Toggle rows, each naming its click on the right, and those clicks still work on the button."],
-			["behavior", "<b>Automated Master Looting moves to More Features</b>, a compact row: it's set once per raid, not flipped mid-fight. That frees <b>Shift + Right-Click for the Master Looting Window</b> once it's built; until then that click does nothing."],
+			["layout", "Three click hints become Toggle rows. GogoLoot keeps no click: Left-Click toggles the menu, and no other click has a job."],
+			["behavior", "<b>Automated Master Looting moves to More Features</b>, a compact row: it's set once per raid, not flipped mid-fight."],
 			["layout", "The roll read-back becomes two <b>value rows</b>: Party and Raid on the left, the setting on the right, at the option indent. No more two-space padding, and the <code>%s: %s, %s</code> strings give way to the two halves."],
 			["layout", "Locked Items keeps its lead position, as item rows with the counts the kit draws, and its hint becomes a gray note."],
 			["layout", "<b>Features mirror.</b> The main page's Features reorder: the three blocks first, in menu order, then Speedy Loot, Loot Toasts, Loot Sounds, Automated Master Looting and Roll Macro, which are the menu's More Features rows."],
@@ -701,7 +703,7 @@ var ADDONS = [];
 				row("tankCoR", "Include Curse of Recklessness", true, armorOn);
 				return rows;
 			}
-			e = e.concat(feature({ title: "All Alerts", state: onOff(s.all), bind: "Shift + Right-Click", tip: { title: "Enable Control Freak", body: "Turn every Control Freak alert on or off." },
+			e = e.concat(feature({ title: "All Alerts", state: onOff(s.all), tip: { title: "Enable Control Freak", body: "Turn every Control Freak alert on or off." },
 				rows: s.all ? [] : [{ kind: "note", left: "All Alerts is off, so nothing fires.", c: "message" }],
 				toggle: function () { s.all = !s.all; render(); } }));
 			// Monitoring's and Naughty List's tools are flyouts; Tanking Tools' few sit inline (below).
@@ -715,13 +717,14 @@ var ADDONS = [];
 			});
 			if (s.all) {
 				BLOCKS.forEach(function (b) {
-					e = e.concat(feature({ key: b[0], flyout: flyouts[b[0]], title: b[1], state: onOff(s[b[0]]), desc: b[2], rows: b[0] === "tank" ? tankRows() : [], bind: b[3], toggle: function () { s[b[0]] = !s[b[0]]; render(); } }));
+					e = e.concat(feature({ key: b[0], flyout: flyouts[b[0]], title: b[1], state: onOff(s[b[0]]), desc: b[2], rows: b[0] === "tank" ? tankRows() : [], toggle: function () { s[b[0]] = !s[b[0]]; render(); } }));
 				});
 			}
 			return { entries: e.concat(mFooter("Control Freak")), flyouts: flyouts };
 		},
 		changes: [
-			["behavior", "<b>All Alerts gets a block of its own</b>, first. It had no click to spare on the button, so the tooltip couldn't offer one; a menu row costs nothing. It has no description line: its title says what it does, and its Toggle tooltip is the switch's own (Enable Control Freak). It takes <b>Shift + Right-Click</b>, the one click Control Freak had free, which works even while All Alerts is off."],
+			["behavior", "<b>All Alerts gets a block of its own</b>, first. It had no click to spare on the button, so the tooltip couldn't offer one; a menu row costs nothing. It has no description line: its title says what it does, and its Toggle tooltip is the switch's own (Enable Control Freak)."],
+			["behavior", "<b>No kept click.</b> Left-Click toggles the menu, and no other click has a job: every Toggle is a row only."],
 			["layout", "While All Alerts is off, the three blocks hide, as the options panel hides what a switched-off feature controls, and the red line becomes a gray note under the toggle."],
 			["layout", "<b>Features mirror: Monitoring's and Naughty List's flyouts are their tool switches</b>, the same ones the main page draws under them, in the same order (hover a title). No More Features: every Control Freak feature is a block."],
 			["layout", "<b>Tanking Tools shows its settings inline</b>, as On/Off rows under its description: When Group Has a Tank, Cold Openers, Armor Debuffs, and while Armor Debuffs is on, Include Faerie Fire and Include Curse of Recklessness. It ships off, so a flyout would hide everything; inline, a player sees what comes with it. While it's off the rows are gray, as on the options panel, and still switch."],
@@ -760,7 +763,7 @@ var ADDONS = [];
 		},
 		menu: function (render) {
 			var e = mHeader("Water Dispenser", "2.0.3");
-			e = e.concat(feature({ title: "Dispense", state: onOff(s.on), desc: "Automatically fills the trade window when a trade opens, based on your settings.", bind: "Left-Click", toggle: function () { s.on = !s.on; render(); } }));
+			e = e.concat(feature({ title: "Dispense", state: onOff(s.on), desc: "Automatically fills the trade window when a trade opens, based on your settings.", toggle: function () { s.on = !s.on; render(); } }));
 			if (s.on && s.carrying) {
 				e.push({ kind: "status", left: "Dispense Report", c: "report" });
 				e.push(mItem(200, "Conjured Crystal Water", "common", 1, "60"));
@@ -771,7 +774,7 @@ var ADDONS = [];
 			return { entries: e.concat(mFooter("Water Dispenser")), flyouts: flyouts };
 		},
 		changes: [
-			["layout", "Dispense is a standard feature block, its Toggle row naming Left-Click, which still flips it on the button."],
+			["layout", "Dispense is a standard feature block. Its Toggle is a row only: Left-Click toggles the menu now, and Water Dispenser keeps no other click."],
 			["layout", "<b>Features mirror.</b> Announcement Macro, Open Trade! in Player Tooltips and Inventory Tooltips join the menu as compact rows under More Features, in the main page's order. The options switches take the same names (Enable Open Trade! in Player Tooltips, Enable Inventory Tooltips)."],
 			["layout", "Dispense Report keeps its heading and lists item rows with the count on the right, shown only while Dispense is on and something's carried, as today."],
 		],
@@ -851,22 +854,24 @@ function flagFeature(s, key, caption, label, def, extra) {
 	return f;
 }
 
-// The mini-map button: each click runs the action row that names it, so the row and the button share one job.
+// The mini-map button: Left-Click toggles the menu, and Right-Click runs the one action row that names it, or the add-on's fallback.
 function strip(html) { return String(html).replace(/<[^>]*>/g, ""); }
 function clickName(button, shift) {
 	var name = { 0: "Left-Click", 1: "Middle-Click", 2: "Right-Click" }[button];
 	return name ? (shift ? "Shift + " : "") + name : null;
 }
-function addButton(host, entries, log, hue) {
+function addButton(host, entries, log, hue, fallback) {
 	var btn = document.createElement("button");
 	btn.type = "button";
 	btn.className = "mm-btn";
 	btn.style.setProperty("--h", hue || 40);
-	btn.setAttribute("aria-label", "Mini-map button: click with Left, Right or Middle, with or without Shift");
+	btn.setAttribute("aria-label", "Mini-map button: Left-Click toggles the menu, Right-Click runs the row that names it");
 	host.appendChild(btn);
 	function fire(button, shift) {
 		var name = clickName(button, shift);
 		if (!name) return;
+		// Left-Click is the menu's in every add-on, with or without Shift, whatever the rows say.
+		if (button === 0) { log.innerHTML = "<b>Left-Click</b> → toggles the menu"; return; }
 		var heading = null;
 		var hit = null;
 		entries.forEach(function (entry) {
@@ -878,8 +883,8 @@ function addButton(host, entries, log, hue) {
 			var owner = hit.heading && label.indexOf("Options") < 0 ? " (" + strip(hit.heading) + ")" : "";
 			log.innerHTML = "<b>" + name + "</b> → " + label + owner;
 			if (hit.entry.onClick) hit.entry.onClick();
-		} else if (name === "Left-Click") {
-			log.innerHTML = "<b>Left-Click</b> → opens and holds the menu";
+		} else if (fallback && fallback[name]) {
+			log.innerHTML = "<b>" + name + "</b> → " + fallback[name];
 		} else {
 			log.innerHTML = "<b>" + name + "</b> → does nothing on this button";
 		}
@@ -901,7 +906,7 @@ ADDONS.forEach(function (a) {
 		'<div class="scen"></div>' +
 		'<div class="views">' +
 		'<div class="view"><div class="label">Today: ' + (a.isMenu ? "menu" : "tooltip") + '</div><div class="gg-stage today"></div>' + (a.isMenu ? '<div class="clicklog today-log" aria-live="polite">Click the button.</div>' : "") + "</div>" +
-		'<div class="view"><div class="label">Proposed: menu</div><div class="gg-stage proposed"></div><div class="clicklog proposed-log" aria-live="polite">Click the button: Left, Right or Middle, with or without Shift.</div></div>' +
+		'<div class="view"><div class="label">Proposed: menu</div><div class="gg-stage proposed"></div><div class="clicklog proposed-log" aria-live="polite">Click the button: Left-Click toggles the menu, Right-Click runs the row that names it.</div></div>' +
 		'<div class="view wide"><div class="label">Proposed: options panel, main page Features</div><div class="gg-stage options"></div></div>' +
 		"</div>" +
 		"<h3>What Changes</h3>" +
@@ -940,7 +945,7 @@ ADDONS.forEach(function (a) {
 			tr.className = "mm-row";
 			today.appendChild(tr);
 			GG.menu(tr, t.entries, { flyouts: t.flyouts, openLeft: true });
-			addButton(tr, t.entries, band.querySelector(".today-log"), a.hue);
+			addButton(tr, t.entries, band.querySelector(".today-log"), a.hue, t.fallback);
 		}
 		var prop = band.querySelector(".proposed");
 		prop.innerHTML = "";
@@ -949,7 +954,7 @@ ADDONS.forEach(function (a) {
 		pr.className = "mm-row";
 		prop.appendChild(pr);
 		GG.menu(pr, m.entries, { flyouts: m.flyouts, openLeft: true, openFlyout: openKey, onFlyout: function (k) { openKey = k; } });
-		addButton(pr, m.entries, band.querySelector(".proposed-log"), a.hue);
+		addButton(pr, m.entries, band.querySelector(".proposed-log"), a.hue, m.fallback);
 		var op = band.querySelector(".options");
 		op.innerHTML = "";
 		optionsPanel(op, a.features(), render, band.querySelector(".proposed-log"));
@@ -963,7 +968,7 @@ ADDONS.forEach(function (a) {
 var ROWS = [
 	["Header (Full Name, version)", "all", "Kit: header"],
 	["Feature block: title, state, description", { te: 3, me: 1, gtg: 3, gl: 4, cf: 3, wd: 1 }, "Kit: status / submenu + description"],
-	["Button shortcut", { te: "0 (had 4)", me: 5, gtg: 6, gl: 5, cf: 4, wd: 2 }, "Stays on the button, named on its action row"],
+	["Button shortcut", { te: "0 (had 4)", me: 5, gtg: 6, gl: 5, cf: 4, wd: 2 }, "A row each; at most one Right-Click stays on the button, named on its row"],
 	["Item highlight (the item it'll act on)", { me: 1, gtg: "1–3" }, "Proposed: item"],
 	["Live list of items", { me: 1, gtg: 2, gl: 1, wd: 1 }, "Proposed: item"],
 	["Read-out (a total, a setting)", { me: 1, gl: 2 }, "Proposed: value"],
@@ -972,7 +977,7 @@ var ROWS = [
 	["Flyout of settings", { te: 2 }, "Kit: submenu + flyout"],
 	["Class-gated rows", { te: "yes", gtg: "yes", gl: "hint" }, "Gate on the character"],
 	["Reference notes (macro clicks)", { gtg: "1–2" }, "Flyout: section + value"],
-	["Options footer", "all", "Action row: Options … Shift + Middle-Click"],
+	["Options footer", "all", "Action row, last; no click of its own"],
 ];
 var IDS = ["te", "me", "gtg", "gl", "cf", "wd"];
 var NAMES = { te: "Tracking Eye", me: "Magic Eraser", gtg: "Good to Go", gl: "GogoLoot", cf: "Control Freak", wd: "Water Dispenser" };
@@ -995,13 +1000,13 @@ var CATALOG = [
 	["status", "A feature title with no flyout, or a heading with nothing to click. State on the right: On green, Off or Paused gray.", [{ kind: "status", left: "Buff Duty", right: "On", rightColor: "ON" }, { kind: "status", left: "Farm Mode", right: "Paused", rightColor: "MUTED" }]],
 	["submenu", "A title whose flyout has something to show. Hover or click opens it. The arrow goes when the flyout is empty.", [{ kind: "submenu", left: "Farm Mode", right: "Active", rightColor: "ON", onClick: function () {} }]],
 	["description", "What a feature does, one short white sentence. Wraps at 320.", [{ kind: "description", left: "Sells your junk the moment you open a merchant, cheapest first." }]],
-	["action", "A one-shot click: Toggle, Open, Erase, Clear, always blue. <span class=\"new\">Proposed:</span> when a click on the button does the same job, it's named on the right in gray, like a menu's shortcut column. A controller clicks the row; a mouse can skip the menu.", [{ kind: "action", left: "Toggle", right: "Shift + Right-Click", onClick: function () {} }, { kind: "action", left: "Clear Protect List", right: "Middle-Click", onClick: function () {} }, { kind: "action", left: "Toggle", onClick: function () {} }]],
+	["action", "A one-shot click: Toggle, Open, Erase, Clear, always blue. <span class=\"new\">Proposed:</span> the button's one kept click, a Right-Click, is named in gray on the right of the row that does the same job, like a menu's shortcut column. No other row names a click.", [{ kind: "action", left: "Erase", right: "Right-Click", onClick: function () {} }, { kind: "action", left: "Clear Protect List", onClick: function () {} }, { kind: "action", left: "Toggle", onClick: function () {} }]],
 	["toggle", "A setting's switch. Its name grays while off, so what's off sits back.", [{ kind: "toggle", left: "Mounted", on: true, onClick: function () {} }, { kind: "toggle", left: "Zoom Mini-map Out", on: false, onClick: function () {} }]],
 	["choice", "One of a set: the check on the left, every other row keeping its room empty; the pick light yellow, the rest white. A list of values sits on the right, most to least. A pick closes the menu.", [{ kind: "choice", left: icon(30) + "Find Minerals", selected: true, onClick: function () {} }, { kind: "choice", left: icon(48) + "Find Treasure", selected: false, onClick: function () {} }]],
 	["section", "A group's gold heading inside a flyout, with an optional state.", [{ kind: "section", left: "Farm Mode Status", right: "Active", rightColor: "ON" }]],
 	["note", "A short gray reason or helper line. Wraps at 256.", [{ kind: "note", left: "Standing still." }]],
 	["separator · spacer", "A thin line sets a few extras apart; a spacer is a line's room. The kit adds a spacer above every heading.", [{ kind: "toggle", left: "Not Mounted", on: true }, { kind: "separator" }, { kind: "toggle", left: "Zoom Mini-map Out", on: false }]],
-	["options row", "Last, after a spacer and separator. <span class=\"new\">Proposed:</span> an action row like any other, naming Shift + Middle-Click, which every add-on already uses. Menu-Kit's hint kind retires.", [{ kind: "action", left: "Water Dispenser Options", right: "Shift + Middle-Click", onClick: function () {} }]],
+	["options row", "Last, after a spacer and separator. <span class=\"new\">Proposed:</span> an action row like any other, with nothing on its right: Options is this row and the slash command, with no click of its own. Menu-Kit's hint kind retires.", [{ kind: "action", left: "Water Dispenser Options", onClick: function () {} }]],
 	["item", '<span class="new">Proposed.</span> An item: its icon at line height, the name in its quality color without brackets, a count, and a value, count, ratio or slot on the right. At the option indent. Hovering shows the item.', [mItem(25, "Chipped Claw", "poor", 4, money(12)), mItem(270, "Arcane Powder", "common", 1, "4/20", "BODY"), mItem(100, "Instant Poison VI", "common", 1, "Main Hand", "MUTED")]],
 	["value", '<span class="new">Proposed.</span> A read-out: a white label, a value on the right, nothing to click. At the option indent. For totals, read-backs and macro notes.', [{ kind: "value", left: "Party", right: "Greed, Uncommon & Lower" }, { kind: "value", left: "9 Bag Slots " + paint("(27 Items)", "MUTED"), right: money(264) }]],
 ];
@@ -1020,8 +1025,8 @@ CATALOG.forEach(function (c) {
 var FIT = [
 	["Good to Go · French · a list on the title row", 465,
 		[{ kind: "status", left: "Nourriture à amélioration et parchemins", right: "Groupe, Raid, Champ de bataille", rightColor: "MUTED" }, { kind: "action", left: "Activer/désactiver", right: "Clic gauche" }],
-		[{ kind: "status", left: "Nourriture à amélioration et parchemins", right: "En pause", rightColor: "MUTED" }, { kind: "note", left: "En attente : Groupe, Raid, Champ de bataille" }, { kind: "action", left: "Activer/désactiver", right: "Clic gauche" }],
-		"The state becomes a word; the list moves to a note. (The note's wording is a draft for the Localization Review.)"],
+		[{ kind: "status", left: "Nourriture à amélioration et parchemins", right: "En pause", rightColor: "MUTED" }, { kind: "note", left: "En attente : Groupe, Raid, Champ de bataille" }, { kind: "action", left: "Activer/désactiver" }],
+		"The state becomes a word; the list moves to a note, and Toggle names no click. (The note's wording is a draft for the Localization Review.)"],
 	["Good to Go · French · a count on the title row", 366,
 		[{ kind: "status", left: "Liste de réapprovisionnement", right: "12 commandes en attente" }, { kind: "description", left: "Achète et range à la banque les objets de votre liste." }],
 		[{ kind: "status", left: "Liste de réapprovisionnement", right: "Activé", rightColor: "ON" }, { kind: "description", left: "Achète et range à la banque les objets de votre liste." }],
@@ -1032,8 +1037,8 @@ var FIT = [
 		"The label wraps; its state stays on the first line.", { on: "Ligado", off: "Desligado" }],
 	["Control Freak · Italian · a long click", 350,
 		[{ kind: "status", left: "Monitoraggio", right: "Attivo", rightColor: "ON" }, { kind: "action", left: "Attiva/Disattiva", right: "Pulsante sinistro" }, { kind: "spacer" }, { kind: "separator" }, { kind: "action", left: "Opzioni di Control Freak", right: "MAIUSC + pulsante centrale" }],
-		[{ kind: "status", left: "Monitoraggio", right: "Attivo", rightColor: "ON" }, { kind: "action", left: "Attiva/Disattiva", right: "Pulsante sinistro" }, { kind: "spacer" }, { kind: "separator" }, { kind: "action", left: "Opzioni di Control Freak", right: "MAIUSC + pulsante centrale" }],
-		"The click keeps its line; the Options label wraps beside it."],
+		[{ kind: "status", left: "Monitoraggio", right: "Attivo", rightColor: "ON" }, { kind: "action", left: "Attiva/Disattiva" }, { kind: "spacer" }, { kind: "separator" }, { kind: "action", left: "Opzioni di Control Freak" }],
+		"Neither row names a click now: Control Freak keeps none, and Options has no click of its own."],
 	["Magic Eraser · German · a read-out", 384,
 		[{ kind: "status", left: "Ramsch-Bericht" }, { kind: "value", left: "1,234 Taschenplätze " + paint("(5,678 Gegenstände)", "MUTED"), right: money(12345678) }],
 		[{ kind: "status", left: "Ramsch-Bericht" }, { kind: "value", left: "1,234 Taschenplätze " + paint("(5,678 Gegenstände)", "MUTED"), right: money(12345678) }],
@@ -1056,16 +1061,16 @@ FIT.forEach(function (f) {
 // Decisions
 // ---------------------------------------------------------------------------
 var DECIDED = [
-	["Both ways: every action is a row, and the button keeps its clicks.", "A controller needs every action to be a row it can click. A mouse player shouldn't lose Right-Click, Middle-Click and the Shift clicks they already know. So the menu does both: an action row names, on its right in gray, the button click that does the same job. <i>Toggle … Shift + Right-Click.</i> The old tooltip's two strings, sides swapped, so nothing new to translate.", "Hover opens the menu, as it opened the tooltip. Every click the tooltip named keeps its job, and the open menu redraws. Left-Click opens and holds the menu only on a button with no Left-Click job. One table in each add-on names every action's click and its function, and both the row and the button read from it, so a row can never name a click that does something else."],
+	["Left-Click toggles the menu; at most one Right-Click.", "A controller needs every action to be a row it can click, and the old tooltips spread six clicks over three buttons and Shift. The first answer was Both ways: the button kept every click and each row named its own. Those six clicks were kept only for habit, so this replaced it.", "Every action is a row. A rest or a Left-Click opens the menu, and a Left-Click while it's open closes it, in every add-on. A button keeps at most one other click, Right-Click, for one action a player repeats all session (Magic Eraser's Erase), named on that row's right in gray: <i>Erase … Right-Click.</i> No Middle-Click, no Shift, and Options has no click of its own. A row answers any mouse button. One table in each add-on names the kept click and its function, and both the row and the button run it, so they can't drift apart."],
 ];
 DECIDED.push(
-	["Every row fits every language.", "Measured: 55 of 682 one-line rows ran past a 320-point menu outside English, worst 465 (Good to Go's Buff Food title with its waiting list, in French).", "Short on the right: a title row holds a state word, any other right side a number, money, a ratio, a slot name or a click; anything longer goes in a note. Long on the left wraps: no row widens the menu past 320, and a wrapped label keeps its right side level with its first line."],
+	["Every row fits every language.", "Measured: 55 of 682 one-line rows ran past a 320-point menu outside English, worst 465 (Good to Go's Buff Food title with its waiting list, in French).", "Short on the right: a title row holds a state word, any other right side a number, money, a ratio, a slot name or the button's kept click; anything longer goes in a note. Long on the left wraps: no row widens the menu past 320, and a wrapped label keeps its right side level with its first line."],
 	["Features mirror: the menu and the main page's Features section are one list.", "Magic Eraser showed 8 feature switches on its main page and 1 in its menu; GogoLoot 8 and 4.", "Same features, same order, same names. A feature changed mid-session is a full block; every other feature is a compact On/Off row under More Features. A feature's tool switches are its block's flyout."],
 	["One refresh: every change shows everywhere at once.", "Each add-on refreshed its own way: a panel or two by hand, a whole-profile apply, or a menu-only redraw.", "One ns.RefreshSettings() redraws every options panel, the open menu and the button's icon. Options, menu rows, button clicks, slash commands, key bindings and profile changes all end in it."],
 	["One button, hung the same way.", "Two buttons were data sources, two Simple add-ons kept the position in the wrong scope, and icons were updated three different ways.", "A launcher, one key, its position in the save model's presentation scope, one show/hide function, a live icon set on the LDB object only. The menu's corner meets the button's opposite corner, 2 points apart, flipping by screen halves, with the flyout on the same side."]
 );
 var DECISIONS = [
-	["The shortcut's color", "The old tooltips drew clicks in INFO blue. On the menu's action row, the left side is already blue and says what the row does.", "MUTED gray, like a menu's shortcut column: the row's job reads first, the click second, and a controller player can ignore it."],
+	["The kept click's color", "The old tooltips drew clicks in INFO blue. On the menu's action row, the left side is already blue and says what the row does.", "MUTED gray, like a menu's shortcut column: the row's job reads first, the click second, and a controller player can ignore it."],
 	["State words: On / Off, or Enabled / Disabled?", "Tracking Eye's menu says On / Off. The five tooltips say Enabled / Disabled, and the Style Guide's tooltip-to-menu map says to keep each add-on's words, so converting as written would leave the family split.", "On / Off everywhere, matching the toggle rows' own On / Off. Shorter in every locale, and Tracking Eye already carries the translations."],
 	["Third states: what color?", "GogoLoot's Paused and Good to Go's Party, Raid are SEPARATOR gray (AAAAAA); Tracking Eye's Paused is MUTED (808080).", "MUTED, like Off: a feature that isn't acting sits back, whatever the reason. The reason goes in a note or flyout."],
 	["Where the menu's machinery lives", "Tracking Eye's Minimap-Menu.lua holds about 250 lines of opening, placing, timing out and flyouts that every add-on would copy.", "Move it into Menu-Kit (<code>Kit.CreateMenu</code>, <code>Kit.FeatureBlock</code>), so each add-on's Minimap-Menu.lua is only its rows. Do it in Tracking Eye first, before a second add-on copies it."],

@@ -1,6 +1,6 @@
 # Play It Forward: Options Panels
 
-**State:** the live reference for the Combat Guard. No mini-map button. Its Features switches and its feature panels each declare their own toggle for the same setting, nothing calls a shared refresh, and two of its resets skip a confirm.
+**State:** live on the kit on Play It Forward's `main`: every panel registers through `Options/Options-Kit.lua`, copied from Common-Core, with `ns.FEATURES` and one refresh. The code is the record. No mini-map button.
 **Live code:** [`Options/Options.lua`](https://github.com/Gogo1951/Play-It-Forward/blob/main/Options/Options.lua), [`Options/Options-General.lua`](https://github.com/Gogo1951/Play-It-Forward/blob/main/Options/Options-General.lua), [`Options/Options-Utilities.lua`](https://github.com/Gogo1951/Play-It-Forward/blob/main/Options/Options-Utilities.lua).
 **Needs first:** `Options-Kit.md` (in Common-Core).
 **Labels:** `Type: Refactor`, `Type: Design`, `Area: Options`.
