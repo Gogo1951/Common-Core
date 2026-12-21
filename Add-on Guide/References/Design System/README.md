@@ -161,16 +161,16 @@ Drawn row for row from each add-on's `main` in the board. Each has a spec in `Mi
 
 ## Will It Fit
 
-Every one-line menu row from all six add-ons, in all 11 locales, measured the way Menu-Kit sizes them (Friz Quadrata's proportions for Latin and Cyrillic, a full 12 points per character for Chinese and Korean): **682 rows; English fits a 320-point menu everywhere, and 55 rows don't** in German, French, Spanish, Italian, Portuguese and Russian. The worst:
+Every one-line row the six menus draw, in all 11 locales, measured the way Menu-Kit sizes them (Friz Quadrata's own letter widths for Latin; for Russian, the Latin letter nearest each Cyrillic letter's shape; a full 12 points per Chinese or Korean character): **1,914 rows, 174 a locale, and 62 are too long for one line of a 320-point menu**: one in English, the rest in German, French, Spanish, Italian, Portuguese and Russian. Chinese and Korean fit. Rows carrying the game's own text (an item, spell, class or player name) aren't counted. Six of the widest, three of them right sides from the first drafts that the menus no longer carry:
 
 | Width | Row | Fix |
 |---|---|---|
-| 465 | Good to Go, French: Buff Food & Scrolls with its waiting list on the title | Paused on the title; the list in a note |
-| 454 | Tracking Eye, Portuguese: Silence Sounds From Tracking Ability Casts | The label wraps |
-| 452 | Water Dispenser, Spanish: Show Bag Tooltips for Dispensed Items | The label wraps |
-| 384 | Magic Eraser, German: Clutter Report totals | The label wraps; money stays right |
-| 366 | Good to Go, French: Restock List with its order count | No count beside the title |
-| 350 | Control Freak, Italian: Options … MAIUSC + pulsante centrale | The label wraps; the click stays right |
+| 477 | Tracking Eye, Portuguese: Silence Sounds from Tracking Ability Casts | The label wraps |
+| 454 | Good to Go, French, first draft: Buff Food & Scrolls with its waiting list on the title | Paused on the title; the list in a note |
+| 405 | Water Dispenser, Spanish: Open Trade in Player Tooltips | The label wraps |
+| 396 | Magic Eraser, German: Clutter Report with four-digit totals | The label wraps; money stays right |
+| 359 | Good to Go, French, first draft: Restock List with its order count | No count beside the title |
+| 343 | Control Freak, Italian, first draft: Options … MAIUSC + pulsante centrale | No click on the row |
 
 With the two rules (Patterns → Short right, wrapping left), every row fits. The board's Will It Fit section draws these before and after, in their own language.
 

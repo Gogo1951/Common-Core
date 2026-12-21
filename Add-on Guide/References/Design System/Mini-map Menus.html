@@ -141,12 +141,12 @@ tbody tr:hover { background: var(--panel); }
 
 	<section class="band" id="fit">
 		<h2>Will It Fit?</h2>
-		<p>Every one-line menu row from all six add-ons, in all 11 languages: 682 rows, measured the way Menu-Kit sizes them. English fits a 320-point menu everywhere; <b>55 rows</b> in German, French, Spanish, Italian, Portuguese and Russian don't. Chinese and Korean fit. Two rules make every one fit:</p>
+		<p>Every one-line row the six menus draw, in all 11 languages: 1,914 rows, measured the way Menu-Kit sizes them. <b>62 rows</b> are too long for one line of a 320-point menu: one in English, the rest in German, French, Spanish, Italian, Portuguese and Russian. Chinese and Korean fit. Two rules make every one fit:</p>
 		<ul class="plain">
 			<li><b>Short on the right.</b> A title row's right side is a state word (On, Off, Active, Paused). A row's right side is otherwise a number, money, a ratio, a game slot name or the button's kept click. Anything longer or variable goes in a note under the description, which wraps.</li>
 			<li><b>Long on the left wraps.</b> No row widens the menu past 320. A label too long for its row wraps onto a second line, and its right side stays level with the first.</li>
 		</ul>
-		<p>The worst cases, in their own language. Before is today's kit, which widens the menu to fit; after is the two rules. The widths are measured in the game font's proportions; the page draws in a narrower stand-in, so a before can look roomier here than it is in game.</p>
+		<p>Six of the widest, in their own language. Before is the row on one line; after is the two rules. The list, the count and the click are right sides from the first drafts, which the menus no longer carry; the other three are rows the menus draw now. The widths use the game font's own letter widths (for Russian, the Latin letter nearest each Cyrillic letter's shape), and rows carrying the game's own text (an item, spell, class or player name) aren't counted. The page draws in a narrower stand-in, so a before can look roomier here than it is in game.</p>
 		<div class="catalog" id="fitList"></div>
 	</section>
 
@@ -1020,33 +1020,33 @@ CATALOG.forEach(function (c) {
 });
 
 // ---------------------------------------------------------------------------
-// Will It Fit? The worst rows, before (one line, the menu grows) and after (short right side, wrapping left)
+// Will It Fit? Six of the widest rows, before (one line) and after (short right side, wrapping left)
 // ---------------------------------------------------------------------------
 var FIT = [
-	["Good to Go · French · a list on the title row", 465,
+	["Good to Go · French · a list on the title row", 454,
 		[{ kind: "status", left: "Nourriture à amélioration et parchemins", right: "Groupe, Raid, Champ de bataille", rightColor: "MUTED" }, { kind: "action", left: "Activer/désactiver", right: "Clic gauche" }],
 		[{ kind: "status", left: "Nourriture à amélioration et parchemins", right: "En pause", rightColor: "MUTED" }, { kind: "note", left: "En attente : Groupe, Raid, Champ de bataille" }, { kind: "action", left: "Activer/désactiver" }],
 		"The state becomes a word; the list moves to a note, and Toggle names no click. (The note's wording is a draft for the Localization Review.)"],
-	["Good to Go · French · a count on the title row", 366,
+	["Good to Go · French · a count on the title row", 359,
 		[{ kind: "status", left: "Liste de réapprovisionnement", right: "12 commandes en attente" }, { kind: "description", left: "Achète et range à la banque les objets de votre liste." }],
 		[{ kind: "status", left: "Liste de réapprovisionnement", right: "Activé", rightColor: "ON" }, { kind: "description", left: "Achète et range à la banque les objets de votre liste." }],
 		"No count beside the title: the orders are the rows under it, and past eight a note says how many more."],
-	["Tracking Eye · Portuguese · a long setting in a flyout", 454,
-		[{ kind: "section", left: "Status do Modo de Coleta", right: "Ativo", rightColor: "ON" }, { kind: "toggle", left: "Silenciar Sons da Conjuração de Habilidades de Rastreamento", on: true }, { kind: "toggle", left: "Afastar o Zoom do Minimapa", on: false }],
-		[{ kind: "section", left: "Status do Modo de Coleta", right: "Ativo", rightColor: "ON" }, { kind: "toggle", left: "Silenciar Sons da Conjuração de Habilidades de Rastreamento", on: true }, { kind: "toggle", left: "Afastar o Zoom do Minimapa", on: false }],
+	["Tracking Eye · Portuguese · a long setting in a flyout", 477,
+		[{ kind: "section", left: "Status do Modo de Coleta", right: "Ativo", rightColor: "ON" }, { kind: "toggle", left: "Silenciar Sons da Conjuração de Habilidades de Rastreamento", on: false }, { kind: "toggle", left: "Afastar o Zoom do Minimapa", on: true }],
+		[{ kind: "section", left: "Status do Modo de Coleta", right: "Ativo", rightColor: "ON" }, { kind: "toggle", left: "Silenciar Sons da Conjuração de Habilidades de Rastreamento", on: false }, { kind: "toggle", left: "Afastar o Zoom do Minimapa", on: true }],
 		"The label wraps; its state stays on the first line.", { on: "Ligado", off: "Desligado" }],
-	["Control Freak · Italian · a long click", 350,
+	["Control Freak · Italian · a long click", 343,
 		[{ kind: "status", left: "Monitoraggio", right: "Attivo", rightColor: "ON" }, { kind: "action", left: "Attiva/Disattiva", right: "Pulsante sinistro" }, { kind: "spacer" }, { kind: "separator" }, { kind: "action", left: "Opzioni di Control Freak", right: "MAIUSC + pulsante centrale" }],
 		[{ kind: "status", left: "Monitoraggio", right: "Attivo", rightColor: "ON" }, { kind: "action", left: "Attiva/Disattiva" }, { kind: "spacer" }, { kind: "separator" }, { kind: "action", left: "Opzioni di Control Freak" }],
 		"Neither row names a click now: Control Freak keeps none, and Options has no click of its own."],
-	["Magic Eraser · German · a read-out", 384,
+	["Magic Eraser · German · a read-out", 396,
 		[{ kind: "status", left: "Ramsch-Bericht" }, { kind: "value", left: "1,234 Taschenplätze " + paint("(5,678 Gegenstände)", "MUTED"), right: money(12345678) }],
 		[{ kind: "status", left: "Ramsch-Bericht" }, { kind: "value", left: "1,234 Taschenplätze " + paint("(5,678 Gegenstände)", "MUTED"), right: money(12345678) }],
 		"The totals wrap; the money stays on the right."],
-	["Water Dispenser · Spanish · a long More Features row", 452,
-		[{ kind: "status", left: "Más funciones" }, { kind: "toggle", left: "Mostrar descripciones de bolsa para los objetos dispensados", on: true }, { kind: "toggle", left: "Mostrar inventario en las descripciones de jugador", on: false }],
-		[{ kind: "status", left: "Más funciones" }, { kind: "toggle", left: "Mostrar descripciones de bolsa para los objetos dispensados", on: true }, { kind: "toggle", left: "Mostrar inventario en las descripciones de jugador", on: false }],
-		"Measured with the full switch caption, the longest a row can get. (More Features is a draft translation.)", { on: "Activado", off: "Desactivado" }],
+	["Water Dispenser · Spanish · a long More Features row", 405,
+		[{ kind: "status", left: "Más funciones" }, { kind: "toggle", left: '"Abre comercio" en las descripciones de jugador', on: false }, { kind: "toggle", left: "Descripciones de objetos de las bolsas", on: true }],
+		[{ kind: "status", left: "Más funciones" }, { kind: "toggle", left: '"Abre comercio" en las descripciones de jugador', on: false }, { kind: "toggle", left: "Descripciones de objetos de las bolsas", on: true }],
+		"The label wraps; its state stays on the first line.", { on: "Activado", off: "Desactivado" }],
 ];
 var fitList = document.getElementById("fitList");
 FIT.forEach(function (f) {
@@ -1064,7 +1064,7 @@ var DECIDED = [
 	["Left-Click toggles the menu; at most one Right-Click.", "A controller needs every action to be a row it can click, and the old tooltips spread six clicks over three buttons and Shift. The first answer was Both ways: the button kept every click and each row named its own. Those six clicks were kept only for habit, so this replaced it.", "Every action is a row. A rest or a Left-Click opens the menu, and a Left-Click while it's open closes it, in every add-on. A button keeps at most one other click, Right-Click, for one action a player repeats all session (Magic Eraser's Erase), named on that row's right in gray: <i>Erase … Right-Click.</i> No Middle-Click, no Shift, and Options has no click of its own. A row answers any mouse button. One table in each add-on names the kept click and its function, and both the row and the button run it, so they can't drift apart."],
 ];
 DECIDED.push(
-	["Every row fits every language.", "Measured: 55 of 682 one-line rows ran past a 320-point menu outside English, worst 465 (Good to Go's Buff Food title with its waiting list, in French).", "Short on the right: a title row holds a state word, any other right side a number, money, a ratio, a slot name or the button's kept click; anything longer goes in a note. Long on the left wraps: no row widens the menu past 320, and a wrapped label keeps its right side level with its first line."],
+	["Every row fits every language.", "Measured: the first drafts' right sides ran a row to 454 points (Good to Go's Buff Food title with its waiting list, in French), and 62 of the menus' 1,914 one-line rows are still too long for one line of a 320-point menu.", "Short on the right: a title row holds a state word, any other right side a number, money, a ratio, a slot name or the button's kept click; anything longer goes in a note. Long on the left wraps: no row widens the menu past 320, and a wrapped label keeps its right side level with its first line."],
 	["Features mirror: the menu and the main page's Features section are one list.", "Magic Eraser showed 8 feature switches on its main page and 1 in its menu; GogoLoot 8 and 4.", "Same features, same order, same names. A feature changed mid-session is a full block; every other feature is a compact On/Off row under More Features. A feature's tool switches are its block's flyout."],
 	["One refresh: every change shows everywhere at once.", "Each add-on refreshed its own way: a panel or two by hand, a whole-profile apply, or a menu-only redraw.", "One ns.RefreshSettings() redraws every options panel, the open menu and the button's icon. Options, menu rows, button clicks, slash commands, key bindings and profile changes all end in it."],
 	["One button, hung the same way.", "Two buttons were data sources, two Simple add-ons kept the position in the wrong scope, and icons were updated three different ways.", "A launcher, one key, its position in the save model's presentation scope, one show/hide function, a live icon set on the LDB object only. The menu's corner meets the button's opposite corner, 2 points apart, flipping by screen halves, with the flyout on the same side."]
