@@ -1109,6 +1109,15 @@ cursor.x, cursor.y = 100, 100
 Fire("GLOBAL_MOUSE_DOWN")
 check(not menu:IsShown(), "a click anywhere else closes it")
 menu:HandleClick(button, "LeftButton")
+cursor.x, cursor.y = 1600, 800
+button:Hide()
+Wait(0.1)
+check(menu:IsShown(), "its button hiding while the cursor is on the menu keeps it open")
+cursor.x, cursor.y = 100, 100
+Wait(0.1)
+check(not menu:IsShown(), "then the cursor leaving it closes it at once")
+button:Show()
+menu:HandleClick(button, "LeftButton")
 Fire("PLAYER_REGEN_DISABLED")
 check(not menu:IsShown(), "entering combat closes it")
 cursor.x, cursor.y = 1800, 1000
