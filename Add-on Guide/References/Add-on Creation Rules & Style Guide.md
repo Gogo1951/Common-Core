@@ -1020,12 +1020,13 @@ A window-menu (Buff Duty: MENUS → Window-Menus) and a map or info panel docked
 - **Every line is a 28-point row,** as in every menu (MENUS → Rows). A line that opens a flyout lights across the whole window, 8 in from each side, never only behind its arrow or its name, and hovering anywhere on it opens the flyout once the window is active. A line with icons on it (Buff Duty's party rows) is the same row, its icons centered on it. A line that opens a flyout keeps its icons on a plain row under it, starting where its name starts (MENUS → Sub-menus).
 - **Height is never rounded; width is a multiple of 16** (SPACING SCALE).
 - **Icons are 20 points, and a window is at least 200 wide.** These two are the maintainer's numbers (SPACING SCALE → A number the maintainer gives): never moved onto the scale.
+- **A small action window docks to a Blizzard window** when the player needs one button there and then (Magic Eraser's Erase Lowest on the loot window). It sits on the menu plate with the standard title and close X, its top left on the host's top right, or on the host's left when the right has no room. It is parented to UIParent, holds its button and nothing else, and comes and goes with the host. It doesn't move on its own, saves no position and isn't in `UISpecialFrames`. Its X puts it away until the host next opens.
 
 Drawn: `References/Design System/Windows and Tooltips.html`. Built: Menu-Kit's `Kit.WindowTitle`, `Kit.AddWindowHeader`, `Kit.AddWindowRow`, `Kit.PlaceWindowRow`, `Kit.AddOptionsLine`, `Kit.PlaceOptionsLine`, `Kit.WindowHeight` and `Kit.WindowWidth` in Common-Core's [`addon-kits/Menu-Kit/`](https://github.com/Gogo1951/Common-Core/tree/main/addon-kits/Menu-Kit).
 
 ### Side Tabs
 
-A button an add-on hangs off a Blizzard window's right edge (Play It Forward's gift on the mail window, Good to Go's Currency Replenish on the mail window, Good to Go's Enhanced Spellbook on the spellbook) looks and works the same in every add-on.
+A button that opens an add-on's window from a Blizzard window's right edge (Play It Forward's gift on the mail window, Good to Go's Currency Replenish on the mail window, Good to Go's Enhanced Spellbook on the spellbook) looks and works the same in every add-on.
 
 - **A 40-point square with a 32-point icon centered,** on a black backdrop at 90% (`Interface\Buttons\WHITE8X8`) with the tooltip border (`Interface\Tooltips\UI-Tooltip-Border`, edge 16, insets 4), so the rounded border floats round the icon. 40, 32 and 48 are the maintainer's numbers (SPACING SCALE → A number the maintainer gives).
 - **The border is C_TITLE gold:** at 55% at rest, full while its window is open. The hover light is `ButtonHilight-Square` and the lit state `CheckButtonHilight`, both additive over the icon only.
