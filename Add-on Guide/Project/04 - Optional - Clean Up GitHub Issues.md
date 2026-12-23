@@ -131,10 +131,10 @@ Then check by script that every cited ticket, PR, commit and release exists, tha
 **The Sheet is the report.** One big table with notes beats several overlapping lists, so each ticket's whole story goes in its row on Issues. It has these tabs, with these names, in this order:
 
 1. **Summary of Issues, Summary of Labels, Summary of Pull Requests, Summary of Releases** and **Summary of People:** five tabs, described under The summary tabs below.
-2. **Issues:** every open issue, newest first: issue, title, labels, type, opened, days open, opened by, assignees, comments, people, who took part, open PRs, mentioned by, links back, mentions, links out, plan, reason, notes, related issues, evidence, drafted comment.
+2. **Issues:** every open issue, newest first: issue, title, plan, reason, notes, labels, type, opened, days open, opened by, assignees, comments, people, who took part, open PRs, mentioned by, links back, mentions, links out, related issues, evidence, drafted comment.
    - **Plan** is `Close`, `Close if approved` or `Keep open`. Declined and answered tickets are `Close if approved`.
    - **Notes** say why, and hold what a duplicate carries over, how overlapping tickets differ, the dates and people behind a fix, and why a disputed close stayed open.
-3. **Mislabeled Issues:** issue, title, filed as, looks like, why, and certainty. Relabeling isn't part of the plan.
+3. **Mislabeled Issues:** issue, title, filed as, looks like, why, and certainty, the surest first. Relabeling isn't part of the plan.
 4. **Related Issues:** one row per pair: issue, state, title, relation, state, related issue, title, and what to know. Relation is `Duplicate of`, `Overlaps with` or `Mentions`, in that order.
 5. **Close Issues:** one row per bulk batch: its link, how many tickets, what to close them as, whether it needs a yes first, and which tickets.
 6. **Code:** every open issue traced to a place in the code, sorted by file and line so issues in the same place sit together: file, line, issue, title, what the code shows, the finding, the code itself, the smallest fix, certainty, plan, and how many open issues and bugs are in that file. Files link to the exact line at the commit that was read. Without the code, say so on the tab.
@@ -151,23 +151,23 @@ Each starts with its title, a one-line note and the snapshot date.
 **Summary of Issues** has four parts, top to bottom:
 
 - **Summary of Open Issues:** Open as the header row with its count, then Would close as Duplicates, Would close as Completed, Would close as Answered, Would close as Not Planned (Manual Review), and Remaining. Each close row has its bulk links beside it.
-- **Issues Opened:** a period table with Time Period, Dates, Issues Opened, Comments, People Taking Part, Assigned, With Open PR, With Closed PR, and Open at End of Period, which shows whether the backlog is growing.
+- **Issues Opened:** a period table with Time Period, Dates, Issues Opened, Comments, People Taking Part, Assigned, With Open PR, With Closed PR, Open at End of Period, and Backlog Size, which draws that number as a bar so growth is easy to see.
 - **Summary of Closed Issues:** Closed as the header row, then Closed as Completed, Closed as Not Planned, Closed as Duplicate, and Closed by Reviewed PR, which is already counted in the others.
-- **Issues Closed:** the same period table, with Closed by Reviewed PR in place of Open at End of Period.
+- **Issues Closed:** the same period table, with Closed by Reviewed PR in place of the last two.
 
 **Summary of Pull Requests** has the same four parts:
 
 - Open PRs split into `Draft`, `Ready, Reviewed` and `Ready, Not Reviewed Yet`. Closed PRs split into `Merged, Reviewed`, `Merged, Not Reviewed` and `Closed Without Merging`.
-- The period tables use With Open Issues and With Closed Issues, and add Average People per PR, Median Lines per PR, Reviewed and Percent Reviewed.
+- The period tables use With Open Issues and With Closed Issues, and add Average People per PR, Median Lines per PR, Reviewed and Percent Reviewed. The opened table ends with Open at End of Period and Backlog Size.
 
 **Summary of Releases** is a period table with Time Period, Dates, Releases and Versions. Each version gets its own linked cell, newest first, beside its quarter. Use GitHub releases, then tags, then a dated changelog, and say which. Versions with no usable date go in a row of their own.
 
-**Summary of Labels** and **Summary of People** have one row for each label or person, so they can be sorted and filtered. Their columns repeat under three headings: Quarter to Date, Year to Date and Before This Year.
+**Summary of Labels** and **Summary of People** have one row for each label or person, so they can be sorted and filtered. Their columns repeat under three headings: Quarter to Date, Year to Date and Before This Year. A shorter group comes first: Totals for labels, Open Now for people.
 
-- **Labels:** Issues Created, Median Age of Open Issues, Issues Closed, Median Age of Closed Issues, People Involved. Open and closed totals come first and the label's meaning last. Include a No label row.
-- **People:** Issues Created, PRs Created, Median PR Length, PRs Reviewed, Comments on Issues, Comments on PRs. Last Active comes first. A fourth heading, Open Now, comes last: the open issues they opened, which ones, how many they took part in, and the comments and open PRs on theirs. List everyone who ever took part, most active this quarter first.
+- **Labels:** Issues Created, Median Age of Open Issues, Issues Closed, Median Age of Closed Issues, People Involved. Totals holds Open Now and Closed Total. The label's meaning comes last. Include a No label row.
+- **People:** Issues Created, PRs Created, Median PR Length, PRs Reviewed, Comments on Issues, Comments on PRs. Last Active comes right after the name. Open Now holds how many open issues they opened, how many they took part in, and the comments and open PRs on theirs. Which issues those are comes last. List everyone who ever took part, most active this quarter first.
 
-**A period table's rows** are This Week to Date (from Monday), This Month to Date and This Quarter to Date. Then comes one block per year, newest first, back to the first year with data: the year's total in bold, then its quarters indented. The current year and quarter say *to Date*. Leave an empty row between blocks. The Dates column writes the range out, such as *January 1 to March 31, 2026*.
+**A period table's rows** are This Week to Date (from Monday), This Month to Date and This Quarter to Date. Then comes one block per year, newest first, back to the first year with data: the year's total in bold, then its quarters indented. The current year and quarter say *to Date*. The Dates column writes the range out, such as *January 1 to March 31, 2026*.
 
 **How to count:**
 
@@ -176,6 +176,19 @@ Each starts with its title, a one-line note and the snapshot date.
 - **A PR is reviewed** when anyone but its author left a review or a comment. Bots don't count, and neither do the author's own comments. An issue closed by a merged, reviewed PR was properly closed.
 - **Leave bots out** of every count of people.
 - **Totals must agree:** the years add up to every ticket, and so do the quarters.
+
+#### Make it easy to read
+
+People read this Sheet, so set it out for them, the same way on every tab:
+
+- **Year blocks alternate gray and white,** with a thin line above each year and no empty rows. Long lists alternate row by row, with a conditional format so the stripes survive sorting.
+- **Column groups get a narrow empty column between them,** and each time group keeps one header color on every tab: blue for totals and open now, purple for the quarter, teal for the year, slate for before this year. Every other header is navy.
+- **Zeros are light gray,** so the real numbers stand out. Dates in quarter rows are gray too.
+- **Number headers line up with their numbers,** and text headers sit on the left.
+- **Gridlines are off,** and code is in a fixed-width font. Google underlines every link, leading spaces included, so link the count in an indented row and leave its label plain.
+- **Color marks what needs attention:** Plan (`Close` green, `Close if approved` yellow), Certainty (green, yellow, orange), what the code shows (a bug still there in red), and Relation. Nothing else is colored.
+- **Tabs are colored by kind:** blue for the summaries, purple for the issue tabs, teal for Code and Pull Requests.
+- **Freeze the name or title column** so it stays in view when scrolling sideways.
 
 **Certainty** is always one of three words. `Confident`: the ticket or code settles it. `Neutral`: likely, with a fair case against. `Timid`: it could well be the other way.
 
