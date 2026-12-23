@@ -52,7 +52,7 @@ Record these before judging any ticket:
 
 ### 2. Take a snapshot
 
-Download every open issue and PR in full: body, all comments, labels, assignees, timeline links, linked PRs, sub-issues and `updatedAt`. For PRs, add the reviewers. Also download the titles, bodies and closing details of closed issues and merged PRs, which show what was already reported or fixed.
+Download every open issue and PR in full: body, all comments, labels, assignees, timeline links, linked PRs, sub-issues and `updatedAt`. For PRs, add the reviewers. Also download every closed issue and PR: title, body, author, labels, assignees, dates, who commented, and who reviewed. They show what was already reported or fixed, and the Summary counts them. Download the releases too.
 
 - Save it all under `issue-cleanup/{owner}-{repo}/{date}/` in the launch folder, after each batch, so an interrupted run can resume.
 - Check the saved count against phase 1, since list commands stop at a limit without warning.
@@ -128,23 +128,36 @@ Then check by script that every cited ticket, PR, commit and release exists, tha
 
 **`plan.jsonl`** has one line per action: an ID, the ticket, the action, its target, the evidence links, the exact comment text and the ticket's `updatedAt`. The maintainer approves it as written, removes lines or edits them.
 
-**The Sheet is the report.** One big table with notes beats several overlapping lists, so each ticket's whole story goes in its row on Issues. Tabs, in this order:
+**The Sheet is the report.** One big table with notes beats several overlapping lists, so each ticket's whole story goes in its row on Issues. It has these tabs, with these names, in this order:
 
-1. **Summary**
-   - The snapshot date.
-   - The outcome: open at the start, proposed closes by reason, and open afterwards, with and without the closes that need a yes. Issues and PRs are counted separately. Each close reason has its bulk links beside it.
-   - Age: last week, month, quarter, 6 months and year, then older than a year. **Each period includes the shorter ones.** For each: issues, comments, people taking part, assigned, and with an open PR. Open PRs get the same table, with their reviewers.
-   - The reasons tickets stay open, with counts, and a list of the tabs.
-2. **Decisions:** what needs the maintainer's judgment, most valuable first, then what the backlog shows (recurring problems, most-requested features), then coverage: anything that wasn't read or checked.
-3. **Bulk close:** one row per batch: its link, how many tickets, what to close them as, whether it needs a yes first, and which tickets.
+1. **Summary:** the snapshot date, then the sections under The Summary tab below.
+2. **People:** everyone who opened or commented on an open issue: how many they opened, which, how many they took part in, and the comments and open PRs on theirs.
+3. **Labels:** open and closed counts for each label and for no label, and what it means.
 4. **Issues:** every open issue, newest first: issue, title, labels, type, opened, days open, opened by, assignees, comments, people, who took part, open PRs, mentioned by, links back, mentions, links out, plan, reason, notes, related issues, evidence, drafted comment.
    - **Plan** is `Close`, `Close if approved` or `Keep open`. Declined and answered tickets are `Close if approved`.
    - **Notes** say why, and hold what a duplicate carries over, how overlapping tickets differ, the dates and people behind a fix, and why a disputed close stayed open.
-5. **Pull requests:** the same columns plus reviewers and the issues each one covers. Leave the tab out when none are open.
-6. **Mislabeled:** issue, title, filed as, looks like, why, and certainty. Relabeling isn't part of the plan. Titles still holding a form's placeholder text go below, with what each is about.
-7. **People:** everyone who opened or commented on an open ticket: how many they opened, which, how many they took part in, and the comments and open PRs on theirs.
-8. **Labels:** open and closed counts for each label and for no label, and what it means.
-9. **Mentions:** one row per pair, with both states.
+5. **Mislabeled Issues:** issue, title, filed as, looks like, why, and certainty. Relabeling isn't part of the plan.
+6. **Related Issues:** one row per pair: issue, state, title, relation, state, related issue, title, and what to know. Relation is `Duplicate of`, `Overlaps with` or `Mentions`, in that order.
+7. **Close Issues:** one row per bulk batch: its link, how many tickets, what to close them as, whether it needs a yes first, and which tickets.
+8. **Code:** every open issue traced to a place in the code, sorted by file and line so issues in the same place sit together: file, line, issue, title, what the code shows, the finding, the code itself, the smallest fix, certainty, plan, and how many open issues and bugs are in that file. Files link to the exact line at the commit that was read. Without the code, say so on the tab.
+9. **Pull Requests:** two tables.
+   - **Created:** every open PR, then every closed one, newest first: PR, title, state, opened, merged or closed, opened by, reviewed by, comments, and the issues it closes.
+   - **Reviewed:** one row per reviewer: PRs reviewed, reviews, comments, approved, changes requested, and which PRs.
+
+Keep a tab or section that has nothing to show, with one line saying why.
+
+#### The Summary tab
+
+- **Issues → Summary of Issues:** Open, Would close as Duplicates, Would close as Completed, Would close as Answered, Would close as Not Planned (Manual Review), and Remaining. Each close row has its bulk links beside it.
+- **Issues → Issues Opened vs. Closed:** a table of issues opened in each period, then one of issues closed. Columns: Time Period, Issue Count, Comments, People Taking Part, Assigned, With Open PR, With Closed PR. The closed table adds Closed by Reviewed PR.
+- **Pull Requests → Pull Requests Opened vs. Closed:** the same two tables for PRs, with With Open Issues and With Closed Issues as the last columns. The closed table adds Reviewed.
+- **Labels:** Label Name, Open Issues, then issues closed in the last week, this month, last month, this quarter, this year, last year and before this year.
+- **Releases:** releases created in each period, with the first and last version. Use GitHub releases, then tags, then a dated changelog, and say which.
+- **People:** everyone who ever opened or commented on an issue or PR: Name, Issues Created, PRs Created, Comments on Issues, Comments on PRs.
+
+**Periods are calendar dates, written out,** such as *Opened This Month: December 1 to December 31, 2026*. They are In Last Week (the 7 days up to the snapshot), This Month, Last Month, This Quarter, Last Quarter, This Year, Last Year and Before This Year. Quarters start in January, April, July and October. Closed tables leave out Before This Year. Periods overlap, so a ticket counts in every one it falls in, and This Year plus Before This Year is the total. Use UTC, as GitHub's searches do.
+
+**A properly closed issue was closed by a merged PR that someone reviewed.** A PR counts as reviewed when anyone but its author left a review or a comment. Bots don't count, and neither do the author's own comments.
 
 **Certainty** is always one of three words. `Confident`: the ticket or code settles it. `Neutral`: likely, with a fair case against. `Timid`: it could well be the other way.
 
@@ -155,8 +168,9 @@ Every ticket, person, label, date and count that GitHub can show is a link. For 
 - **A ticket** links to itself. A cell that lists several links to one search: `is:issue 2067 OR 2068`, with `state:open` when they are all open.
 - **A person:** `is:issue state:open author:{name}` for what they opened, `involves:{name}` for what they took part in. A list of one person's tickets uses the `author:` search, which is exact. A deleted account has no link, and an imported reporter is searched as the import account plus their quoted name.
 - **A label:** `is:issue state:open label:"{name}"`. Several `label:` terms find tickets that have all of them, and `no:label` finds those with none.
-- **A period:** `created:>@today-1w`, `1m`, `3m`, `6m`, `1y`, and `created:<@today-1y` for older. `@today-1q` finds nothing.
-- **Assigned:** `assignee:*`, since `-no:assignee` is ignored. **With a PR:** `linked:pr`.
+- **A period:** `created:2026-12-01..2026-12-31` or `closed:` with the same dates, and `created:<2026-01-01` for before this year. Not `@today`, which moves on after the snapshot.
+- **Assigned:** `assignee:*`, since `-no:assignee` is ignored. **With a PR:** `linked:pr` finds open and closed PRs alike, so link up to 25 tickets by number instead.
+- **A count links only to a search that shows the same number.** Comments and people have no such search, so leave them plain.
 
 #### Bulk links
 
@@ -167,19 +181,19 @@ A bulk link opens one group of tickets so a person can select them all and close
 3. Open each search on github.com and compare the ticket numbers with the batch.
 4. Remove an extra by splitting the batch around it, or with `-author:{name}` when that person opened nothing in the batch. Check again until every batch is exact.
 
-Test on the website, because the search API rejects `@today` and more than five `OR`s. Fetching the search URL from a github.com page in the browser returns the results in the page's HTML, so one script can check every batch.
+Test on the website, because the search API rejects more than five `OR`s. Fetching the search URL from a github.com page in the browser returns the results in the page's HTML, so one script can check every batch.
 
-Say these on the Bulk close tab: check that the count still matches before closing, since a new comment can add a ticket. Closing in bulk needs triage permission, posts no comments and doesn't link a duplicate to its primary. Post the drafted comments first, or use Apply, which does all of it.
+Say these on the Close Issues tab: check that the count still matches before closing, since a new comment can add a ticket. Closing in bulk needs triage permission, posts no comments and doesn't link a duplicate to its primary. Post the drafted comments first, or use Apply, which does all of it.
 
 #### Building it
 
 - **Build an `.xlsx` with a script and upload it through Drive,** which converts it. HTML and `.ods` uploads don't reliably keep links.
 - **A cell holds one link.** Google drops an ordinary link from a number, date or formula, so write those as `=HYPERLINK("{url}", {value})`. They still count and sort.
-- **Counts are formulas** over the Issues and Mentions tabs, never typed. A figure a formula can't reach, such as people counted once, gets a note saying where it came from.
-- Freeze the header row, turn on filters, and use real dates.
+- **Counts are formulas** wherever the Sheet has a row for each ticket. The Summary's period, label and people counts cover closed tickets too, so a script counts those from the full history.
+- Freeze the header row, turn on filters, and use real dates. Google drops cell indents, so indent with leading spaces.
 - **Drive can't replace a file's contents.** A new round is a new Sheet, unless the Google Sheets connector is on and can edit the old one. Name test uploads `TEST`, and offer to trash them at the end.
 
-**Check the uploaded Sheet, not only the file you built.** Export it and compare by script: every link and value matches the build, no cell shows an error, the Issues rows match the open list apart from any in `security.md`, every total agrees, the bulk batches add up to the planned closes, and the open count still matches GitHub's live count. Links with a `#` part look cut off in an `.xlsx` export, so check those in the HTML one.
+**Check the uploaded Sheet, not only the file you built.** Export it and compare by script: every link and value matches the build, no cell shows an error, the Issues rows match the open list apart from any in `security.md`, every total agrees, the bulk batches add up to the planned closes, and the open count still matches GitHub's live count. Compare every linked count with GitHub's own search: a GraphQL query can run about 40 searches at once and return only their totals. Links with a `#` part look cut off in an `.xlsx` export, so check those in the HTML one.
 
 **Report mode stops here.**
 
@@ -215,7 +229,7 @@ The Sheet holds the detail, so the reply stays short:
 
 - **First line:** 🟢 nothing to close or decide, 🟡 a plan or decisions to review, or 🔴 the run couldn't finish, then the count, such as *29 open, 25 after the plan*.
 - **What would close, and why,** in a line or two.
-- **Decisions for the maintainer,** most valuable first.
+- **Decisions for the maintainer,** most valuable first, and anything that couldn't be read or checked.
 - **Links** to the Sheet and the plan.
 - **Guide Feedback,** last.
 
