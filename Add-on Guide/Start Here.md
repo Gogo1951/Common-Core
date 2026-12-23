@@ -88,6 +88,7 @@ Jobs for one add-on, run in its installed folder, outside the cycle's order. The
 - **`Project/01 - GitHub Alignment & Cleanup.md`** — Starts a new add-on, or checks an existing one. For a new add-on it builds a complete, loadable skeleton on Common-Core. For an existing one it checks GitHub for every scaffolding file and repo setting. *Changes:* the new add-on's folder; for an existing add-on nothing local, with missing settings given as Run-button commands and corrected files as blocks to paste into GitHub.
 - **`Project/02 - Optional - Create UX Wireframes.md`** — Draws every window exactly as it is now, as a clickable private page to share with testers, at step 2's link. Nothing is proposed. *Changes:* nothing.
 - **`Project/03 - Optional - Fix a Defect.md`** — Testing found something broken? Describe it in plain words (or paste the error) and it fixes it, then tells you which passes to re-run, usually none. *Changes:* whatever the fix needs, never the READMEs.
+- **`Project/04 - Optional - Clean Up GitHub Issues.md`** — Works through a GitHub repo's whole backlog, ours or anyone's: finds duplicates and tickets already done, links related ones, and reports where the backlog stands. Run it in an ordinary folder, not an add-on's. *Changes:* nothing until you approve its plan; then comments and closes on GitHub, never an add-on file.
 
 ## Guide — maintaining this guide
 
