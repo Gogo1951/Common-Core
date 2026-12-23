@@ -100,7 +100,8 @@ For every open ticket, look for evidence that it was finished: PRs and commits t
 - **In progress:** an open PR or unmerged branch holds the work.
 - **Said to be fixed:** a maintainer said so, or said it would be in the next version, and nothing confirms it shipped.
 - **Partly done:** some of the ticket remains. Say what.
-- **Declined or working as intended:** a maintainer said so. Link the comment.
+- **Declined or working as intended:** a maintainer clearly said no, or that it works as designed, and the current code doesn't contradict it. A guess, a "maybe later" or a request for a test is not a no. Link the comment.
+- **Answered:** a question with a complete answer in the ticket that is still right for the current version, and no follow-up left open. Link the answer.
 - **No evidence.**
 
 **Look for the opposite evidence too:** the problem reported again after the release, a revert, a PR that handles only part of the ticket, or a fix for a different platform. Any of these rules out Shipped.
@@ -147,7 +148,7 @@ Work in this order, so nothing is lost if the run stops partway:
 1. **Primary tickets:** one comment that carries over everything the duplicates add: steps, versions, error text, workarounds, attachments and links. Credit each detail to its reporter and link to the original. If they add nothing, only list them.
 2. **Duplicates:** each gets its own comment, then `gh issue close {n} --duplicate-of {primary}`. Confirm GitHub shows the right primary. A duplicate PR gets its comment, then `gh pr close {n}`.
 3. **Strong overlaps:** one comment on each ticket that links the others and says how they differ. Skip links that already exist.
-4. **Finished work:** post the evidence. Close as completed only when the status is Shipped and the inputs allow it. Close a declined ticket as not planned only when the maintainer approved that line.
+4. **Finished work:** post the evidence. Close finished work as completed only when the status is Shipped and the inputs allow it. Close a declined ticket as not planned only when the maintainer approved that line. Close an answered question as completed, with a comment linking the answer, only when the maintainer approved that line.
 
 - **Pace:** one write at a time, about 8 seconds apart. GitHub allows 80 content-creating requests a minute and 500 an hour, so a large backlog takes hours. On a rate-limit error, wait as long as it says.
 - **Pilot:** after that many closes, stop, show the results, and continue when told to.
