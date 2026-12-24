@@ -54,7 +54,7 @@ Record these before judging any ticket:
 
 Download every open issue and PR in full: body, all comments, labels, assignees, timeline links, linked PRs, sub-issues and `updatedAt`. For PRs, add the reviewers. Also download every closed issue and PR: title, body, author, labels, assignees, dates, who commented, and who reviewed. They show what was already reported or fixed, and the summary tabs count them. Get the date of every comment and review, and each PR's lines added and removed. Download the releases too.
 
-- Save it all under `issue-cleanup/{owner}-{repo}/{date}/` in the launch folder, after each batch, so an interrupted run can resume.
+- Save it all under `issue-cleanup/{owner}-{repo}/{date}/` in the launch folder, after each batch, so an interrupted run can resume. If an earlier run exists, start from its records. Read again only tickets that are new, have a new `updatedAt`, or cite code or PRs that changed since. Recheck every proposed close.
 - Check the saved count against phase 1, since list commands stop at a limit without warning.
 - Large requests can fail on GitHub's side. Fetch PR files, reviews and comments separately from the PR list.
 - **Mentions:** collect which tickets mention which, once per pair, from every body and comment, open or closed, plus GitHub's own record of mentions from other public repos. Skip numbers inside code and error text, such as `argument #2`.
@@ -76,7 +76,7 @@ Read each open ticket completely, comments included. When only a screenshot show
 - whether it covers more than one problem
 - whether it is filed as the wrong kind, such as a question that reports a bug. Check the label first, then the title, then the form used. Record what it looks like, why, and how certain that is
 
-With several hundred tickets or more, split the reading among subagents in batches of about 25, and give each one these definitions.
+With several hundred tickets or more, split the reading among subagents in batches of about 25, and give each one these definitions. Run them in waves of about six. Each reader saves after every ticket. Check usage between waves, and pause before the limit. A large repo may take two days.
 
 ### 4. Find duplicates and overlaps
 
