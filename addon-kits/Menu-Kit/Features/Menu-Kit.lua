@@ -1202,17 +1202,18 @@ end
 
 --[[
     The field a dropdown hangs from: a read-only line on the plate, width wide
-    and Kit.ROW_HEIGHT tall, its value on the left and the kit's arrow on the
-    right. A click opens the kit's list under it (Kit.CreateDropdownMenu), or
-    closes it; a pick writes the entry's left text into the field before its
-    own onClick runs. entries is a list or a function returning one, read on
+    and 26 tall like Kit.CreateWindowDropdown's box, its value on the left and
+    the kit's arrow on the right. A click opens the kit's list under it
+    (Kit.CreateDropdownMenu), or closes it; a pick writes the entry's left text
+    into the field before its own onClick runs. entries is a list or a function returning one, read on
     every open so the check follows the pick. field:SetText(text) and
     field:GetText() read and write what it shows.
 ]]
+local DROPDOWN_HEIGHT = 26
 local dropdownList
 function Kit.CreateDropdownField(parent, width, entries)
 	local field = CreateFrame("Button", nil, parent)
-	field:SetSize(width, Kit.ROW_HEIGHT)
+	field:SetSize(width, DROPDOWN_HEIGHT)
 	Kit.AddPlate(field)
 	field.arrow = field:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
 	field.arrow:SetPoint("RIGHT", -TEXT_INSET, 0)
@@ -2967,10 +2968,13 @@ end
     flyout's switches, "3 Off | 4 On" (Off count gray, bar white, On count
     green), then the arrow; its flyout holds the switches. Nothing is added when
     no feature is left after the gates. features defaults to ns.FEATURES.
+    extraRows is an optional function returning entries of the add-on's own (an
+    action, say), read each time the flyout is built: when it returns any, they
+    follow the switches after a spacer and a separator, and are never counted.
 ]]
 Kit.MORE_FEATURES = "moreFeatures"
 
-function Kit.MoreFeatures(entries, features)
+function Kit.MoreFeatures(entries, features, extraRows)
 	local list = Compact(features)
 	if #list == 0 then
 		return
@@ -2998,7 +3002,16 @@ function Kit.MoreFeatures(entries, features)
 		right = right,
 		submenu = Kit.MORE_FEATURES,
 		flyout = function()
-			return MoreFeaturesRows(features)
+			local rows = MoreFeaturesRows(features)
+			local extra = extraRows and extraRows() or {}
+			if #extra > 0 then
+				rows[#rows + 1] = { kind = "spacer" }
+				rows[#rows + 1] = { kind = "separator" }
+				for _, entry in ipairs(extra) do
+					rows[#rows + 1] = entry
+				end
+			end
+			return rows
 		end,
 	}
 end

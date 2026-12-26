@@ -539,6 +539,28 @@ local function Build()
 	Kit.OptionsRow(entries, "Test Options")
 	return entries
 end
+
+-- More Features takes the add-on's own rows under its switches
+local function MoreRows(extraRows)
+	local entries = {}
+	Kit.MoreFeatures(entries, nil, extraRows)
+	return entries[1].flyout(), entries[1].right
+end
+local plainRows, plainCount = MoreRows()
+local extraEntry = { kind = "action", left = "Print Report", onClick = function() end }
+local extraRows, extraCount = MoreRows(function()
+	return { extraEntry }
+end)
+check(#extraRows == #plainRows + 3 and extraRows[#extraRows] == extraEntry, "extra rows follow the switches")
+check(
+	extraRows[#plainRows + 1].kind == "spacer" and extraRows[#plainRows + 2].kind == "separator",
+	"after a spacer and a separator"
+)
+check(extraCount == plainCount, "and aren't counted")
+check(#MoreRows(function()
+	return {}
+end) == #plainRows, "no extra rows, no separator")
+
 local menu = Kit.CreateMenu({
 	name = "TestAddonMenu",
 	build = Build,
@@ -965,6 +987,7 @@ local dropField = Kit.CreateDropdownField(UIParent, 160, function()
 	}
 end)
 dropField.cx, dropField.cy = 200, 400
+check(dropField.height == 26, "a dropdown field is 26 tall, as a window's dropdown is")
 dropField:SetText("Name")
 check(dropField:GetText() == "Name" and dropField.text.text == "Name", "a dropdown field shows its value")
 check(dropField.arrow.text == Kit.SUBMENU_ARROW and dropField.menuKitPlate, "on the plate, with the kit's arrow")
