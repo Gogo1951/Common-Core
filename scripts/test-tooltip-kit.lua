@@ -180,6 +180,23 @@ local function Load(setup)
 			end
 		end
 		function frame:UnregisterEvent() end
+		-- A proportional font: a 1 is narrower than the other digits, a space narrower still.
+		function frame:CreateFontString(_, _, font)
+			assert(font == "GameTooltipText", "measured in the tooltip's own font")
+			local text = ""
+			return {
+				SetText = function(_, value)
+					text = value
+				end,
+				GetStringWidth = function()
+					local width = 0
+					for char in text:gmatch(".") do
+						width = width + (char == " " and 3 or char == "1" and 5 or 7)
+					end
+					return width
+				end,
+			}
+		end
 		function frame:SetScript(name, fn)
 			self.scripts[name] = fn
 		end
@@ -547,6 +564,62 @@ check(
 	"Block on an empty tooltip: no spacer"
 )
 check(own.lines[1].right ~= nil, "and the header still names the add-on")
+
+-- A roster: its parts set apart, its counts in columns
+local function Counts(mail, bag, bank)
+	return { { mail, "Mail" }, { bag, "Bag" }, { bank, "Bank" } }
+end
+local function Bare(text)
+	return (text:gsub("|cff%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+-- How far a count's number ends from the line's right edge, in the stub font's widths.
+local function FromRight(text, word)
+	local width = 0
+	for char in Bare(text):match("%d( " .. word .. ".*)$"):gmatch(".") do
+		width = width + (char == " " and 3 or char == "1" and 5 or 7)
+	end
+	return width
+end
+local you = { name = "Aiek", class = "MAGE", value = Counts(3, 12, 0) }
+local others = {
+	{ name = "Spek", class = "HUNTER", value = Counts(0, 8, 140) },
+	{ name = "Ramel", class = "DRUID", value = Counts(11, 0, 1) },
+}
+local holders = NewTooltip("Roster", {})
+holders:AddLine("Conjured Crystal Water")
+Tip.Block(holders):Total("Total", 175):Header("Inventory Report"):Roster(you, others):Done()
+lines = holders.lines
+local order = {}
+for index, line in ipairs(lines) do
+	order[index] = line.left == " " and "-" or Bare(line.left):gsub("^ +", "")
+end
+check(
+	table.concat(order, "|") == "Conjured Crystal Water|-|Inventory Report|-|Aiek|-|Spek|Ramel|-|Total|-",
+	"a roster: a blank line between its parts and one after the block"
+)
+check(Bare(lines[5].right):find("3 Mail .*12 Bag .*0 Bank$"), "every place shown, zeros included")
+check(Runs(lines[5].right)[1].hex == "FFFFFF" and Runs(lines[5].right)[2].hex == "808080", "numbers white, words gray")
+for _, word in ipairs({ "Mail", "Bag", "Bank" }) do
+	local low, high = math.huge, 0
+	for _, index in ipairs({ 5, 7, 8 }) do
+		local right = FromRight(lines[index].right, word)
+		low, high = math.min(low, right), math.max(high, right)
+	end
+	check(high - low <= 3, word .. " lines up on every row, to within a space")
+end
+check(select(2, Painted(lines[10].right)) == "175", "the total is one number")
+
+holders = NewTooltip("Alone", {})
+Tip.Block(holders):Header("Inventory Report"):Roster(you, {}):Total("Total", 15):Done()
+check(#holders.lines == 6, "nobody else holding any: no doubled blank line")
+check(Bare(holders.lines[3].right) == "3 Mail    12 Bag    0 Bank", "one row needs no padding")
+holders = NewTooltip("Long", {})
+local many = {}
+for index = 1, 10 do
+	many[index] = { name = "Spek", class = "HUNTER", value = Counts(index, 0, 0) }
+end
+Tip.Block(holders):Header("Inventory Report"):Roster(you, many, 8):Total("Total", 70):Done()
+check(Bare(holders.lines[13].left) == "  2 more", "a long roster stops at its max")
 
 local source = assert(io.open(KIT)):read("*a")
 check(not source:find("NORMAL_FONT_COLOR") and not source:find("GameTooltip_Add"), "palette colors only")

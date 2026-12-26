@@ -1337,6 +1337,7 @@ Lines an add-on adds to an item's, a player's or a spell's tooltip.
 - **A spacer, a header, then the rows.** The header reads like a menu header: the title in C_TITLE on the left, the Short Name in C_MUTED on the right (`Inventory Report … GtG`). The kit's header adds the spacer itself. The block goes after every game line, so the game's own lines never move.
 - **The title is Title Case, never a sentence** (`Spares`, not `Open trade!`).
 - **Rows sit one step in.** Labels are C_BODY, or the thing's own color: quality for an item, class for a player. Values are C_TEXT on the right. A word beside a number on the right is C_MUTED, number first (`7 Bag, 18 Bank`).
+- **A roster of characters** sets its parts apart with a blank line and shows its counts in columns, zeros included (`3 Mail    12 Bag     0 Bank`).
 - **States read like a menu's:** On in C_ON, Off in C_MUTED. **Red only for a requirement the player doesn't meet** (`Requires Lockpicking … 175`), as the game's own lines are red.
 - **A total or a state goes in a row at the bottom, like a sum** (`Total … 25`), never beside the title.
 - **Nothing to report, no block.** Not even the spacer and header.

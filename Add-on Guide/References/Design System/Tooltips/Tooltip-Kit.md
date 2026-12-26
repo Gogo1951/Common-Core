@@ -30,7 +30,7 @@ Every block the kit adds to a game tooltip is:
 
 1. **A spacer**, one blank line, so the block never reads as another line of the game's or another add-on's.
 2. **A header that reads like a menu header**: the title in `PALETTE.TITLE` gold on the left, Title Case, the add-on's Short Name in `PALETTE.MUTED` gray on the right. The header adds the spacer itself, so no add-on can forget it.
-3. **Its rows, one step in** (`Tip.INDENT`). Labels are white (`BODY`), or the thing's own color: an item's quality color, a player's class color. Values are white (`TEXT`) on the right. A word beside a number on the right is gray and comes after it: `7 Bag, 18 Bank`.
+3. **Its rows, one step in** (`Tip.INDENT`). Labels are white (`BODY`), or the thing's own color: an item's quality color, a player's class color. Values are white (`TEXT`) on the right. A word beside a number on the right is gray and comes after it: `7 Bag, 18 Bank`. A roster lines its counts up in columns, zeros included: `3 Mail    12 Bag     0 Bank`.
 4. **A total or a state at the bottom**, like a sum, never beside the title.
 
 And:
@@ -90,8 +90,11 @@ Every method returns the block, so calls chain.
 | `block:Requirement(label, value, met)` | White, or red on both sides when `met` is `false`. `nil` (not known: a non-Rogue, a client that can't read the skill) reads white |
 | `block:Line(text)` | A silver (`HELP`) sentence that wraps, not indented |
 | `block:List(rows, max)` | Every row, or up to `max` when given, then `%d more` gray. Each row is `{ label, value }`, `{ label = , value = }`, `{ item = , value = }` or `{ name = , class = , value = }` |
+| `block:Roster(you, others, max)` | This character, always, then the others (all, or up to `max`), each `{ name = , class = , value = }`. A blank line sits between the header, this character, the others and the `Total`, and one after the block |
 | `block:Total(label, value)` | The bottom row, like a sum, however early it's called: `label` white on the left, `value` white on the right (`Total … 25`). `true` or `false` draws On or Off instead |
 | `block:Done()` | Draws it (hooked blocks are drawn for you). True when it drew |
+
+A value may be a list of counts, `{ { 3, L["MAIL"] }, { 12, L["BAG"] }, { 0, L["BANK"] } }`: the block lines them up in columns, the numbers right-aligned in the tooltip's own font. Name the same places in the same order on every row, zeros included.
 
 A label or value that already opens with a color escape keeps its own color: that's how a caller colors a rank by its state.
 
@@ -174,30 +177,44 @@ end)
 
 ### Roster
 
-Characters in their class colors, each with a count, and the total at the bottom.
+Characters in their class colors, each with a count for every place, zeros included, and the total at the bottom. This character is always shown, first and on its own. A blank line sits between the parts and one after the block; the kit adds them.
 
 ```lua
 Tip.OnItem(function(block, itemID)
-	local report = ns.GetInventoryReport(itemID) -- this character first, then the others holding some
+	local report = ns.GetInventoryReport(itemID) -- this character, and the others holding some
 	if not report then
 		return
 	end
-	block:Header(L["INVENTORY_REPORT_TITLE"]) -- "Inventory Report"
-	for _, holder in ipairs(report.holders) do
-		block:Player(holder.name, holder.class, Tip.Counts({ { holder.bags, L["BAG"] }, { holder.bank, L["BANK"] } }))
+	local function Holder(holder)
+		return {
+			name = holder.name,
+			class = holder.class,
+			value = { { holder.mail, L["MAIL"] }, { holder.bags, L["BAG"] }, { holder.bank, L["BANK"] } },
+		}
 	end
+	local others = {}
+	for index, holder in ipairs(report.others) do
+		others[index] = Holder(holder)
+	end
+	block:Header(L["INVENTORY_REPORT_TITLE"]) -- "Inventory Report"
+	block:Roster(Holder(report.you), others)
 	block:Total(L["TOTAL"], report.total)
 end, { tooltips = { GameTooltip, ItemRefTooltip } })
 ```
 
 ```
-Inventory Report                     GtG
- Gogo                        7 Bag, 18 Bank
- Altgogo                             4 Bag
- Total                                  29
+Inventory Report                         GtG
+
+ Aiek             3 Mail    12 Bag     0 Bank
+
+ Spek             0 Mail     8 Bag    40 Bank
+ Ramel            1 Mail     0 Bag     5 Bank
+
+ Total                                     69
+
 ```
 
-A long roster takes `block:List(rows, Tip.LIST_MAX)` with `{ name = , class = , value = }` rows, so it stops at 8.
+A long roster takes `block:Roster(you, others, Tip.LIST_MAX)`, so the others stop at 8.
 
 ### Item List
 
@@ -298,7 +315,7 @@ Titles, labels and words beside numbers are the add-on's own keys, handed in. Ti
 | **GogoLoot**, `Features/Loot-Master.lua`: the Roll List's bag tooltip (`AddBagTooltipLines`), in a file no TOC loads | **Deleted** |
 | **Water Dispenser**, `Features/Item-Tooltips.lua`: one branded `Will Dispense` line on a carried bag item | **Status line** with a state row (`block:State(L["TOOLTIP_WILL_DISPENSE"], true)`), `bagsOnly = true`. `ns.SetupItemTooltips`, `GetCarriedBagSlot` and both routes go |
 | **Water Dispenser**, `Features/Group-Spares.lua`: the branded spares header and item rows on a unit | **Item list** `Spares … Water Dispenser`, skipped in combat (the default), stopping at 8. Its own hook pair (`HookTooltip`) goes |
-| **Good to Go**, `Inventory-Report-Tooltip.lua`: `GtG // Inventory Report` with the total beside it, this character, a blank line, the others | **Roster** with the `Total` row at the bottom, no blank line inside the block. `ns.AddItemTooltipPostCall`, the `reported` guard and the five-second hook delay go (the kit hooks at login) |
+| **Good to Go**, `Inventory-Report-Tooltip.lua`: `GtG // Inventory Report` with the total beside it, this character, a blank line, the others | **Roster** with Mail added, every place shown, and the `Total` row at the bottom, a blank line between its parts. `ns.AddItemTooltipPostCall`, the `reported` guard and the five-second hook delay go (the kit hooks at login) |
 | **Good to Go**, `Spell-Rank-Lines.lua` and `Spell-Ranks-Tooltip.lua`: `GtG // Firebolt Ranks` and a line per rank | **Ranked list** `Firebolt Ranks … GtG`. `ns.AddSpellTooltipPostCall` goes; the What's Next? rows draw the same block with `Tip.Block(GameTooltip)` |
 | **Play It Forward**, `Generosity-Tooltip.lua`: the branded Badge of Generosity header and four silver rows, on your own tooltip even at all zeros | **Read-out** `Badge of Generosity … PIF` (its Short Name moves to the master list's PIF, Chat-Kit.md), white labels, **hidden until something's given** (zero gifts is nothing to report). Its route check and hook go; the town-only gate and hover ping stay in the callback |
 | **Pretty Wide Quest Log**, `routes.AddClickHints`: a blank line between each hint | `Tip.Hints`, no blank lines between hints |
@@ -308,7 +325,7 @@ Titles, labels and words beside numbers are the add-on's own keys, handed in. Ti
 On each client the add-on ships for (Forever, Era, TBC Anniversary at least), with `/reload` between steps:
 
 1. **The route.** Hover an item, a player and a spell: the block shows once, under the game's lines. `/dump GameTooltip:HasScript("OnTooltipSetItem")` says which route that client took (true: scripts; false: tooltip data).
-2. **The look.** A blank line, the gold title with the gray Short Name on the right, the rows two spaces in, white values, a total at the bottom.
+2. **The look.** A blank line, the gold title with the gray Short Name on the right, the rows two spaces in, white values, a total at the bottom. On a roster, a blank line between its parts and the counts in straight columns.
 3. **Once per show.** Hover a recipe, and rest the cursor on a bag item for a few seconds: one block, no flicker, no second copy.
 4. **Nothing to report.** Hover an item the add-on doesn't care about: no blank line at the bottom, no header.
 5. **`bagsOnly`.** The block shows on a carried bag item, not on the same item in the bank, at a merchant or in a chat link.

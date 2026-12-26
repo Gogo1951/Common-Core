@@ -89,6 +89,7 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 .annot .gg-tooltip [data-c="addon"] { position: relative; }
 .annot .gg-tooltip [data-c="addon"]::before { content: ""; position: absolute; left: -6px; top: 0; bottom: 0; width: 2px; background: var(--mark); }
 .gg-tt-line.in .l { padding-left: 8px; }
+.gg-tt-line .count { display: inline-block; min-width: 3.5ch; text-align: right; }
 [hidden] { display: none !important; }
 </style>
 
@@ -147,6 +148,7 @@ section.band { display: grid; gap: 16px; padding-block: 32px; border-bottom: 1px
 				<li><b>A spacer, a header, then the rows,</b> after every game line. The header: the title gold on the left, the Short Name gray on the right (<code>Inventory Report … GtG</code>), in Title Case.<span class="src">Style Guide → TOOLTIPS → Blocks in the Game's Tooltips</span></li>
 				<li><b>Rows one step in.</b> Labels white, or the thing's own color (quality, class); values white on the right; a word beside a number gray, number first.<span class="src">Style Guide → TOOLTIPS; COLORS</span></li>
 				<li><b>States like a menu's:</b> On green, Off gray. Red only for a requirement the player doesn't meet.<span class="src">Style Guide → TOOLTIPS</span></li>
+				<li><b>A roster's parts are set apart</b> by a blank line, its counts in columns, zeros included.<span class="src">Style Guide → TOOLTIPS</span></li>
 				<li><b>A total goes in a row at the bottom,</b> never beside the title.<span class="src">Style Guide → TOOLTIPS</span></li>
 				<li><b>No modifier keys.</b> The block is the same with Shift held or not.<span class="src">Style Guide → TOOLTIPS</span></li>
 				<li><b>On the add-on's own widget:</b> a gold title over a white body, then each click hint as <code>Action … Click</code>, blue and gray, after one spacer.<span class="src">Style Guide → TOOLTIPS → Tooltips on the Add-on's Own Widgets</span></li>
@@ -277,15 +279,25 @@ function block(titleText, rows) {
 	rows.forEach(function (row) { row.c = "addon"; row.in = true; out.push(row); });
 	return out;
 }
-function count(n, word) { return n + " " + paint(word, "MUTED"); }
+// A roster row's counts, in columns.
+function counts(mail, bag, bank) {
+	return [[mail, "Mail"], [bag, "Bag"], [bank, "Bank"]].map(function (c) {
+		return '<span class="count">' + c[0] + "</span> " + paint(c[1], "MUTED");
+	}).join("");
+}
 
 var item = [
 	{ l: "Conjured Crystal Water", lc: "q:common" },
 	{ l: "Use: Restores 7200 mana over 30 sec.", lc: "ON" },
 ].concat(block("Inventory Report", [
-	{ l: "Aiek", lc: "3FC7EB", r: count(20, "Bag") + ", " + count(40, "Bank"), rc: "TEXT" },
-	{ l: "Spek", lc: "AAD372", r: count(8, "Bag"), rc: "TEXT" },
-	{ l: "Total", lc: "BODY", r: "68", rc: "TEXT" },
+	{ blank: true },
+	{ l: "Aiek", lc: "3FC7EB", r: counts(3, 12, 0), rc: "TEXT" },
+	{ blank: true },
+	{ l: "Spek", lc: "AAD372", r: counts(0, 8, 40), rc: "TEXT" },
+	{ l: "Ramel", lc: "FF7C0A", r: counts(1, 0, 5), rc: "TEXT" },
+	{ blank: true },
+	{ l: "Total", lc: "BODY", r: "69", rc: "TEXT" },
+	{ blank: true },
 ]));
 var unit = [
 	{ l: "Spek", lc: "AAD372" },
