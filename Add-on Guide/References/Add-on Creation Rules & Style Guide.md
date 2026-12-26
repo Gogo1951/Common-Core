@@ -619,6 +619,7 @@ L["ADDON_SHORT_NAME"] = "GtG" -- Short Name
 ```
 
 - **Both keys ship in every locale, as written.** The names are proper nouns, never translated, and an add-on whose two names match still defines both.
+- **A name used as a phrase keeps its capitals.** "Everyone's buffed. Good to Go!", never "Good to go!", in every locale, README and picture.
 - **Code never types either name.** Window titles, prints, sent messages and tooltip headers read the key. A window title's key holds only the title part, and the code joins it to the Short Name in WINDOWS' colors: `title:SetText(Kit.WindowTitle(L["RESTOCK_LIST_TITLE"]))`. A locale string that names the add-on inside a sentence or label writes the name its slot calls for, as written in every locale: the welcome message's Options path carries the Full Name, the mini-map menu's `Short Name Options` row the Short Name.
 - **Internal identifiers are not names.** The AceLocale name, `ADDON_NAME`, SavedVariables, registry names, the LibDBIcon key and global function and frame names follow NAMING, never either display name.
 - **In this guide's templates, `Add-on Name` and `[Add-on Name]` stand for the Full Name.** The Short Name is spelled out wherever it goes.
@@ -839,7 +840,7 @@ Two output contexts: prints to the player carry no target marker and use branded
 |---|---|---|---|
 | Print to the player only | `print()` | `Short Name // Message.`, in branded colors | `GtG // Some Message.` |
 | Combat alert to the player | `print()` | `Message // Short Name`, as the group sees it | `Taunt! Aiek used [Growl] on Hogger. // Control Freak` |
-| Answering a press, center screen | `UIErrorsFrame` | `Short Name // Message.` in C_OFF (refusal) or C_TITLE (status) | `GtG // That macro is on 3 bars. Remove it from your bars first.`, `GtG // Everyone's buffed. Good to go!` |
+| Answering a press, center screen | `UIErrorsFrame` | `Short Name // Message.` in C_OFF (refusal) or C_TITLE (status) | `GtG // That macro is on 3 bars. Remove it from your bars first.`, `GtG // Everyone's buffed. Good to Go!` |
 | Message to other players | `WHISPER`, `PARTY`, `RAID`, `INSTANCE_CHAT`, `SAY`, `YELL` | `{rtN} Message // Short Name` | `{rtN} Some Message // GtG` |
 
 **Chat-Kit draws every line in this section.** The one kit is Common-Core's `addon-kits/Chat-Kit/` (`Features/Chat-Kit.lua`), copied unchanged into every add-on (`scripts/sync-addon-kits.sh --adopt Chat-Kit`), after `Features/Utilities.lua` in the TOC, and never edited in a copy, as MINIMAP MENU says of Menu-Kit. It keeps this section's names (`ns:PrintMessage`, `ns:BuildAnnounceMessage`, `ns:Announce`, `ns:GetGroupChatChannel`) as its public calls. Nothing else calls `print`, `SendChatMessage` or `UIErrorsFrame`. Its calls are in `References/Design System/Chat Lines/Chat-Kit.md`; drawn: `References/Design System/Chat Lines.html`.
