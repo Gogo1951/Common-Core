@@ -750,7 +750,7 @@ local line = Kit.AddOptionsLine(window, "Options", function()
 	return { { kind = "toggle", left = "Your Party", on = true, onClick = function() end } }
 end)
 window.box = { 100, 420, 600, 400 } -- left, right, top, bottom
-window.cx, window.cy = 260, 500 -- Left half: the flyout opens right
+window.cx, window.cy = 260, 500
 line.box = { 108, 412, 432, 412 } -- ROW_INSET in from the window's sides
 line.cx, line.cy = 260, 422
 cursor.x, cursor.y = 260, 422
@@ -785,6 +785,54 @@ line.menu:Hide()
 Hover(line)
 check(line.menu.frame.points[1][4] == -8, "measured from where the line really ends")
 line.menu:Hide()
+
+-- A line's flyout opens right while it fits there, whichever half the window is in, else left; its sub-menus too
+local fitWindow = CreateFrame("Frame", "TestFit", UIParent)
+local fitLine = Kit.AddOptionsLine(fitWindow, "Options", function()
+	return {
+		{
+			kind = "submenu",
+			left = "Deeper",
+			submenu = "deeper",
+			flyout = function()
+				return { { kind = "value", left = "Deep", right = "1" } }
+			end,
+		},
+	}
+end)
+local fitMenu = fitLine.menu
+-- Opens the line's flyout with the window's right edge at right, then its sub-menu off a row ending at rowRight.
+local function SidesAt(right, rowLeft, rowRight)
+	fitMenu:Hide()
+	fitWindow.box = { right - 320, right, 600, 400 }
+	fitLine.box = { right - 312, right - 8, 432, 412 }
+	fitLine.cx, fitLine.cy = right - 160, 422
+	fitMenu:Show(fitLine, "line")
+	local row = ShownRows(fitMenu.frame)[1]
+	row.box = { rowLeft, rowRight, 432, 412 }
+	fitMenu:OpenFlyout("deeper")
+	return fitMenu.frame.points[1][1], fitMenu.panels[2].points[1][1]
+end
+fitMenu:Show(fitLine, "line")
+local limit = 1920 - fitMenu.frame:GetWidth() + 8 -- The furthest right a window can end with its flyout still on the screen
+local first, second = SidesAt(limit - 300, 1300, 1500)
+check(
+	first == "TOPLEFT" and second == "TOPLEFT",
+	"a window in the right half still opens its flyout right, where it fits"
+)
+first, second = SidesAt(limit, 1700, 1912)
+check(first == "TOPLEFT", "up to the last point it fits")
+check(second == "TOPRIGHT", "a sub-menu with no room on the right opens left")
+first, second = SidesAt(limit + 1, 1300, 1500)
+check(first == "TOPRIGHT", "a point further and it opens left")
+check(second == "TOPRIGHT", "and its sub-menu goes the same way")
+first, second = SidesAt(limit + 1, 50, 250)
+check(second == "TOPLEFT", "unless only the right has room")
+fitMenu.panels[2].width = 5000
+fitMenu:Refresh()
+check(fitMenu.panels[2].points[1][1] == "TOPLEFT", "a redraw keeps its side")
+fitMenu:Hide()
+Kit.FocusWindow(window)
 
 -- A flyout with its own afterChange still redraws after a click
 local skip, afterRan = false, 0
