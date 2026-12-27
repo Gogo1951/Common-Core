@@ -58,6 +58,8 @@ For each hit that is matched against something the client shows, check that both
 
 Always run one explicit **performance sweep** over the add-on's hot paths — `OnUpdate` handlers, `COMBAT_LOG_EVENT_UNFILTERED` and other high-frequency events, and anything that runs per-frame or in combat. Flag: table or closure allocation inside a hot path (hoist it out), `string.format`/string building done every frame when it could be cached or event-driven, polling where an event would do, repeated `C_Item.GetItemInfo`/API calls that static data could replace (see Style Guide → DATA; a name is never stored, so cache the looked-up one instead, per GAME NAMES), and unbounded growth in a cache or event buffer. Combat-time work that could be deferred to a dirty-flag replay is a finding. Report one only on a path hot enough for a player to feel it (every frame, every combat-log event, a loop in combat), naming that path; a cost that depends on how often an ordinary path might run is not a finding.
 
+Always run one explicit **off-switch sweep**. For each `ns.FEATURES` row, follow every event, timer, hook, window and macro the feature owns, and check that each one stops when the switch goes off and stays stopped after a reload and a profile change (Style Guide → FILE STRUCTURE → Off means off). A part that still runs, or a second switch that keeps part of the feature going, is a finding.
+
 Always run one explicit **Options-panel-open sweep**. Find the routing with:
 
 ```
