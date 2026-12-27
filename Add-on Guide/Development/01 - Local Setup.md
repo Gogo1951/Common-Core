@@ -83,15 +83,17 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
 
    It copies every kit the add-on has adopted over its copy, unchanged, and adopts none it hasn't, then every shared file over the add-on's: no diffing, no asking, no report. The copies may then differ from `main`; that's expected, and step 12 commits them with the release, as CI's **Shared files match Common-Core** and **Shared kits match Common-Core** checks need. If it prints `Kits not refreshed`, fails or is blocked, say so in one line and move on.
 
-1. **Make the folder an exact copy of the latest `main`, merged PRs included.** The first line wires the folder as a clone of the repo and moves it onto the newest `main`. The second overwrites every file with `main`'s version and deletes files `main` doesn't have, local edits included: no diffing, no comparing, no asking, no report, no Guide Feedback. It leaves `CLAUDE.local.md` (Prep 0's rules) alone. `README-Notes.md` follows `main` like every other file, since the last release committed it; only one `main` doesn't have yet is kept. Files git ignores, like `.claude/`, are untouched. From the add-on folder, run exactly (the repo URL is in the TOC footer, and only a folder without `.git` needs it):
+1. **Make the folder an exact copy of the latest `main`, merged PRs included.** The git line moves the folder onto the newest `main`, overwrites every file with `main`'s version and deletes files `main` doesn't have, local edits included: no diffing, no comparing, no asking, no report, no Guide Feedback. It leaves `CLAUDE.local.md` (Prep 0's rules) alone. `README-Notes.md` follows `main` like every other file, since the last release committed it; only one `main` doesn't have yet is kept. Files git ignores, like `.claude/`, are untouched. From the add-on folder, run each line exactly, as its own call, and **stop if one fails** (the repo URL is in the TOC footer, and only a folder without `.git` needs it):
 
    ```
-   git fetch -q origin --tags && git symbolic-ref HEAD refs/heads/main && git reset -q origin/main; git config core.fileMode false
-   git checkout -q origin/main -- .; git clean -fdq -e README-Notes.md -e CLAUDE.local.md; git checkout-index -a -q
+   git fetch -q origin --tags && git symbolic-ref HEAD refs/heads/main && git reset -q origin/main && git config core.fileMode false && git checkout -q origin/main -- . && git clean -fdq -e README-Notes.md -e CLAUDE.local.md && git checkout-index -a -q
+   ```
+
+   ```
    rm -f CHANGELOG.md
    ```
 
-   A folder without `.git` first runs `git init -q -b main && git remote add origin https://github.com/Gogo1951/Repo-Name.git` as its own call. The first two lines stay all `git`, with no loop, `if`, `cd` or redirect, because only an all-`git` call runs outside the sandbox, and git must write `.git/`. `git checkout-index -a -q` writes back only the files missing from disk, never overwriting one. **No commits here, ever**: authorship is configured and verified only inside step 12's identity gate (`Development/12 - Create Release Notes & PR.md`). The checkout puts `main`'s kit and shared-file copies back, so run Prep 0's kit line again after it.
+   A folder without `.git` first runs `git init -q -b main && git remote add origin https://github.com/Gogo1951/Repo-Name.git` as its own call. The git line stays all `git`, with no loop, `if`, `cd` or redirect, because only an all-`git` call runs outside the sandbox, and git must write `.git/`. Its `&&`s stay too: `git clean` deletes the whole add-on if the fetch, reset or checkout before it failed. `git checkout-index -a -q` writes back only the files missing from disk, never overwriting one. **No commits here, ever**: authorship is configured and verified only inside step 12's identity gate (`Development/12 - Create Release Notes & PR.md`). The checkout puts `main`'s kit and shared-file copies back, so run Prep 0's kit line again after it.
 
 2. **Normalize the add-on's TOCs** in this working copy — every `.toc` in the folder — directly and without asking for confirmation:
 
