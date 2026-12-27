@@ -829,11 +829,11 @@ def unit(job, share=1.0, mood="happy", w=250, power=None):
     return out + place(bar, 92, -14 if power else 0, w=w - 112, share=share) + (place(bar, 92, 16, w=w - 140, share=power[1], c=power[0]) if power else "")
 
 
-def actionbar(icons, lit=None, s=.86):
+def actionbar(icons, lit=None, size=.86):
     """An action bar centered on 0,0. icons are placed parts; lit is the pressed one."""
-    step, half = 98 * s, len(icons) * 98 * s / 2
-    out = shape(box(-half - 8, -54 * s - 6, half * 2 + 16, 108 * s + 12, 16), "PLATE")
-    return out + "".join(place(slot, -half + step * (i + .5), 0, s, quality="BRASS" if i == lit else None, icon=icon or " ") for i, icon in enumerate(icons))
+    step, half = 98 * size, len(icons) * 98 * size / 2
+    out = shape(box(-half - 8, -54 * size - 6, half * 2 + 16, 108 * size + 12, 16), "PLATE")
+    return out + "".join(place(slot, -half + step * (i + .5), 0, size, quality="BRASS" if i == lit else None, icon=icon or " ") for i, icon in enumerate(icons))
 
 
 def pips(have, of=5, c="BRASS"):
