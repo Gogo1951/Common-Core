@@ -29,6 +29,8 @@ It grows in waves, one surface at a time:
 | `Chat Lines.html` | Every chat line the Style Guide defines, in a mock chat box in its exact colors and format: prints, the welcome message, the combat refusal, sent lines, a whisper and Example lines, each naming its rule. Open it next to `menu-mock.css`. |
 | `Windows and Tooltips.html` | An add-on's own window and the lines it adds to a game tooltip, drawn from the Style Guide's rules, with standard WoW behavior marked Proposed default where it has none yet. Drawn before WINDOWS and TOOLTIPS were decided: where its window title or tooltip header differs, the design system wins. Open it next to `menu-mock.css` and `menu-mock.js`. |
 | `Menu Feel.html` | How every menu and window opens, closes and hands over: a mock screen with a mini-map, three buttons and Buff Duty, the old behavior beside the decided one, replays, the safe triangle drawn, an Enter Combat switch, and the research behind each number. Self-contained. Style Guide → MENUS → Opening and Closing holds the rules. |
+| `Infographics/` | `Infographic-Kit.md`, the rules for the README infographics; `infographic_kit.py`, the kit that draws them; and `Examples/`, finished strips with their scripts. |
+| `Infographics.html` | The infographic style guide, drawn: the three frames, the palette, the cast, every part by name and the examples. `Infographics/build_page.py` redraws it. Open it next to `Infographics/`. |
 | `Wireframe Starter.html` | The page the UX Review copies and fills in for its wireframe: tabs per window, Current beside Proposed, each change a multiple-choice card whose options show their own example on hover or click, a Try first switch, `FILL` slots marked. Self-contained. |
 
 ## Foundations

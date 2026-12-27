@@ -1,0 +1,65 @@
+# INFOGRAPHIC KIT
+
+Every README infographic is a three-frame comic strip drawn with `infographic_kit.py`. The kit owns the look; a strip only picks the story, the parts and the words. `../Infographics.html` shows the palette, the cast, every part and the examples.
+
+## The story
+
+Always three frames, left to right. The frame's number sets its color, so nobody picks one.
+
+| Frame | Color | Shows |
+|---|---|---|
+| 1. The moment | Red | A problem, an action or an event the player knows from their own game. Someone is worried, bored or shocked, or something doesn't fit. |
+| 2. The add-on helps | Purple | The add-on at work: its button, its window or its chat line. No other frame shows the add-on. |
+| 3. The happy ending | Green and gold | What the player got: smiles, check marks, coins, sparkles. |
+
+- **It reads without words.** Cover the text: the three pictures alone still tell the story.
+- **Carry one thing through all three.** The bag that was bulging is the bag that's neat; the sword that didn't fit is the sword that does; the worried faces are the ones cheering.
+- **Frame 3 pays off frame 1**, not frame 2. "+1 Free Bag Slot" answers "No Room!".
+- **Make it a little funny.** "Click. Click. Click."
+
+## The picture
+
+- **Simple.** One big thing per frame, two or three at most, and a few sparkles. A player sees it at half size, while scrolling.
+- **Big.** The main thing fills at least half the picture's height. An item on its own is drawn at 0.9 or larger; inside a slot, about 0.65.
+- **On the ground.** People, bags, chests and stalls stand at `GROUND` (452) on a `shadow`. Loot, bubbles and slots float.
+- **Nothing covers a face, a word or an icon.** The cursor's tip touches the edge of what it clicks.
+- **Clear of the arrows.** Between frames, an arrow covers the 16 px at each inner edge from y 275 to 337. Keep people, badges and bubbles out of it.
+- **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot is too detailed to appear.
+- **No Blizzard art, icons or screenshots.**
+
+## Color
+
+Parts take a name from `PALETTE`, never a hex code.
+
+- **Classes:** a player wears their class color, and each class always has the same face (`hero(job="MAGE")`). Use a mix of classes.
+- **Item quality:** a slot's ring, a link, and gear drawn in its quality use the real quality color. Junk is POOR or COMMON; the drop worth having is RARE or EPIC.
+- **Money:** GOLD, SILVER and COPPER, for coin stacks and for the letters in an amount.
+- **Chat:** a line is in the colors the game draws it (Style Guide → Example Lines).
+
+## Words
+
+- **Title:** two to four words, Title Case.
+- **Caption:** either `result(big, small)`, a two to four word punch line over one short sentence, or `chat(...)`, the add-on's real line word for word, on at most three lines. One or two chat captions a strip, never three.
+- Break a chat line between phrases. A link, a name and its verb, or ` // ` with the name before it never splits.
+- Lettering in a picture is only what a button, window, key or bubble says. A bubble holds one to three words.
+
+## Drawing a strip
+
+Copy the example closest to the story from `Examples/` to the session scratchpad, point its `sys.path` line at this folder, and run it with the output path:
+
+```bash
+python3 -B README-Infographic-Erasing.py README-Infographic-Erasing.svg
+```
+
+- Inside a panel, x runs 0 to 496 and the picture is y 84 to 500. Every part goes on with `place(part, x, y, scale, turn=, flip=, ...)`, drawn back to front.
+- In a chat line, `{INFO|Magic Eraser}` colors a piece and `{MONEY|1g 23s 40c}` colors the coins. `base=` is the channel of a sent line.
+- The kit stops with a message when a line is too wide, a title too long, lettering too small, or a color isn't in the palette. Shorten the words; never work around it.
+- **Look at it before showing it**, once at 1600 wide and once at 800. Fix anything touching, clipped, covered or hard to read.
+
+**A part the kit lacks** is drawn in the strip's own script for that session, by the kit's recipe: `shape()` with two to six solids, one shade plane on the right or underneath, one light edge, `lw()` outlines, palette names. Then Guide Feedback proposes adding it here, so the next strip has it.
+
+After any change to the kit, run `python3 -B build_page.py`: it redraws the examples and `../Infographics.html`.
+
+## Lettering
+
+`Lettering.json` holds the letter shapes as outlines, so an SVG looks the same in every converter with no font installed. The shapes come from Lilita One (Copyright 2011 Juan Montoreano) and Nunito (Copyright 2014 The Nunito Project Authors), both under the [SIL Open Font License 1.1](https://openfontlicense.org).
