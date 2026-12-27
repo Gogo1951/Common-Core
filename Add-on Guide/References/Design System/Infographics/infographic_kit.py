@@ -28,6 +28,7 @@ PALETTE = {
     # Chat, as ns.PALETTE and the client draw it
     "TITLE": "#FFD100", "INFO": "#00BBFF", "TEXT": "#FFFFFF", "SEPARATOR": "#AAAAAA", "SPELL": "#71D5FF",
     "SAY": "#FFFFFF", "PARTY": "#AAAAFF", "RAID": "#FF7F00", "WHISPER": "#FF80FF", "YELL": "#FF4040", "GUILD": "#40FF40",
+    "EMOTE": "#FF8040", "CHANNEL": "#FFC0C0", "LOOT": "#00AA00", "QUEST": "#FFFF00",
     # Item quality
     "POOR": "#9D9D9D", "COMMON": "#FFFFFF", "UNCOMMON": "#1EFF00", "RARE": "#0070DD", "EPIC": "#A335EE",
     "LEGENDARY": "#FF8000", "ARTIFACT": "#E6CC80",
@@ -240,7 +241,7 @@ class Panel:
         self.art.extend(art)
 
     def chat(self, *lines, base="TEXT"):
-        """The add-on's real line, broken by hand into at most three lines. base is the channel a sent line is in."""
+        """The add-on's real line, broken by hand into at most four lines. base is the channel a sent line is in."""
         self.caption = ("chat", lines, base)
 
     def result(self, big, small):
@@ -280,13 +281,14 @@ class Panel:
             self.fits(small, 27, room)
             return words(big, PANEL_W / 2, mid + 2, size, m["text"]) + words(small, PANEL_W / 2, mid + 44, 27, "QUIET", "body")
         _, lines, base = self.caption
-        if len(lines) > 3:
-            raise SystemExit("Infographic Kit: panel %d's chat line runs past three lines." % self.number)
+        if len(lines) > 4:
+            raise SystemExit("Infographic Kit: panel %d's chat line runs past four lines." % self.number)
+        size, step = (26, 34) if len(lines) == 4 else (28, 39)
         out = ""
         for i, line in enumerate(lines):
             runs = markup(line, base)
-            self.fits("".join(t for t, _ in runs), 28, room)
-            out += lettering(runs, PANEL_W / 2, mid + 10 + (i - (len(lines) - 1) / 2) * 39, 28)
+            self.fits("".join(t for t, _ in runs), size, room)
+            out += lettering(runs, PANEL_W / 2, mid + 10 + (i - (len(lines) - 1) / 2) * step, size)
         return out
 
     def fits(self, text, size, room):
@@ -469,9 +471,38 @@ def tunic(c="UNCOMMON"):
         shape("M-25,14 H25 V26 H-25 Z", "LEATHER", line=.7) + flat(box(-8, 13, 16, 14, 3), "BRASS")
 
 
-def shield(c="BLUE"):
+def shield(c="BLUE", broken=False):
+    crack = stroke("M6,-48 L-8,-20 L12,-2 L-10,18 L2,50", "INK", 3.4) + stroke("M6,-48 L-8,-20 L12,-2 L-10,18 L2,50", "PAPER", 1.3) if broken else ""
     return shape("M0,-46 Q20,-34 40,-34 Q44,18 0,48 Q-44,18 -40,-34 Q-20,-34 0,-46 Z", "STEEL", "M0,-60 H60 V60 H0 Z") + \
-        shape("M0,-31 Q14,-23 27,-22 Q29,14 0,33 Q-29,14 -27,-22 Q-14,-23 0,-31 Z", c, "M0,-40 H40 V40 H0 Z", line=.7)
+        shape("M0,-31 Q14,-23 27,-22 Q29,14 0,33 Q-29,14 -27,-22 Q-14,-23 0,-31 Z", c, "M0,-40 H40 V40 H0 Z", line=.7) + crack
+
+
+def bow(c="UNCOMMON"):
+    return stroke("M-30,-44 L44,30", "INK", 1.6) + stroke("M-30,-44 L44,30", "WHITE", .7) + \
+        limb("M-32,-46 Q48,-50 46,32", "WOOD", 11) + limb("M14,-30 Q28,-20 32,-8", c, 13)
+
+
+def pick():
+    return limb("M-34,44 L16,-16", "WOOD", 10) + shape("M-26,-40 Q16,-48 34,-32 Q52,-12 46,30 Q34,-2 18,-16 Q4,-30 -26,-40 Z", "STEEL", "M20,-40 L4,-14 L50,40 L70,-20 Z")
+
+
+def pointer(c="LEAF"):
+    """The waypoint arrow, pointing up."""
+    return shape("M0,-54 L40,44 L0,22 L-40,44 Z", c, "M0,-60 V22 L50,60 V-60 Z", "M-4,-34 L-28,28 L-22,26 L-4,-14 Z")
+
+
+def chart(w, h, marks=""):
+    """A zone map on parchment, centered on 0,0. marks are placed parts, dotted trails and numbers."""
+    a, b = w / 2, h / 2
+    out = shape(box(-a, -b, w, h, 12), "PARCHMENT")
+    _uid[0] += 1
+    out += '<clipPath id="c%d"><path d="%s"/></clipPath><g clip-path="url(#c%d)">' % (_uid[0], box(-a + 10, -b + 10, w - 20, h - 20, 8), _uid[0])
+    k = lambda *p: " ".join("%s,%s" % (n(p[i] * a), n(p[i + 1] * b)) for i in range(0, len(p), 2))
+    out += flat(box(-a, -b, w, h), mix("LEAF", "PARCHMENT", .5)) + flat("M%s Q%s %s Q%s %s L%s Z" % (
+        k(-1, .1), k(-.5, -.1), k(-.3, .5), k(-.2, .9), k(.1, 1.1), k(-1, 1.1)), mix("WATER", "PARCHMENT", .4))
+    out += flat("M%s Q%s %s L%s Z" % (k(.2, -1.1), k(.3, -.3), k(1.1, -.2), k(1.1, -1.1)), mix("LEAF", "HIDE", .3))
+    out += "".join(stroke("M%s l14,-22 l14,22" % k(x, y), "HIDE", .9) for x, y in ((.45, -.6), (.65, -.45), (.7, -.75)))
+    return out + "</g>" + stroke(box(-a + 10, -b + 10, w - 20, h - 20, 8), "HIDE", .8) + marks
 
 
 def star(c="BRASS"):
@@ -513,10 +544,10 @@ HAIRS = {"WARRIOR": "BROWN", "PALADIN": "BLOND", "HUNTER": "PINK", "ROGUE": "RAV
          "WARLOCK": "RAVEN", "DRUID": "GINGER", "DEATHKNIGHT": "GRAY", "MONK": "RAVEN"}
 
 
-def hero(job="MAGE", mood="happy"):
-    """A player: head and shoulders, in their class color, standing on 0,0. 110 wide, 150 tall. The same class always looks the same."""
+def hero(job="MAGE", mood="happy", wave=False):
+    """A player: head and shoulders, in their class color, standing on 0,0. 110 wide, 150 tall. The same class always looks the same. wave lifts a hand."""
     skin, hair = SKINS[job], HAIRS[job]
-    out = ""
+    out = limb("M40,-22 Q70,-34 76,-72", job, 20) + shape(oval(78, -86, 14), skin) if wave else ""
     if job in ("WARLOCK", "ROGUE", "PRIEST"):       # hood behind the head
         out += shape("M-50,-40 Q-60,-138 0,-150 Q60,-138 50,-40 Z", job, "M16,-160 H70 V-30 H22 Q40,-90 16,-160 Z")
     out += shape("M-56,0 Q-56,-46 -22,-48 H22 Q56,-46 56,0 Z", job, "M20,-50 H60 V2 H26 Z")
@@ -572,6 +603,245 @@ def face(x, y, mood):
     raise SystemExit("Infographic Kit: no face for %r." % mood)
 
 
+def herb():
+    return limb("M0,44 V-6", "LEAF", 6) + shape("M0,14 Q-40,16 -44,-18 Q-8,-16 0,14 Z", "LEAF") + shape("M0,4 Q40,4 44,-30 Q8,-28 0,4 Z", "LEAF", "M0,4 L44,-30 V20 H0 Z") + \
+        "".join(shape(oval(x, y, 11), "CLOTH", line=.8) for x, y in ((-12, -26), (12, -26), (0, -42))) + shape(oval(0, -27, 8), "BRASS", line=.7)
+
+
+def ore():
+    """A vein in a rock."""
+    return shape("M-50,36 L-44,-4 L-20,-36 L14,-42 L42,-16 L50,36 Z", "STONE", "M14,-42 L20,4 L10,36 H60 V-42 Z", "M-44,-4 L-20,-36 L14,-42 L-6,-20 L-24,0 Z") + \
+        "".join(shape(d, "BRASS", line=.7) for d in ("M-26,10 l12,-12 l11,9 l-9,14 Z", "M6,-14 l14,-6 l8,11 l-13,9 Z", "M10,18 l15,-5 l8,11 l-14,6 Z"))
+
+
+def fish(c="WATER"):
+    return shape("M22,0 L50,-24 L44,0 L50,24 Z", c, "M30,0 H60 V30 H30 Z") + \
+        shape("M-48,2 Q-24,-34 28,0 Q-24,36 -48,2 Z", c, "M-50,8 Q-6,18 34,0 V40 H-50 Z", "M-34,-8 Q-14,-22 8,-12 L4,-6 Q-14,-14 -28,-2 Z") + flat(oval(-28, -2, 5), "INK")
+
+
+def meat():
+    return limb("M16,16 L40,40", "BONE", 11) + shape(oval(36, 46, 8), "BONE", line=.8) + shape(oval(46, 36, 8), "BONE", line=.8) + \
+        shape("M-42,-8 Q-40,-44 -4,-42 Q32,-38 28,2 Q24,30 -6,28 Q-40,26 -42,-8 Z", "RED", "M-46,2 Q0,22 32,-20 V40 H-46 Z", "M-30,-16 Q-26,-32 -10,-34 L-8,-26 Q-20,-24 -23,-12 Z")
+
+
+def clam(opened=False):
+    fan = "M0,34 L-50,-6 Q-56,-26 -36,-30 Q-30,-46 -12,-42 Q0,-54 12,-42 Q30,-46 36,-30 Q56,-26 50,-6 Z"
+    ribs = stroke("M0,30 L-32,-24 M0,30 L-11,-36 M0,30 L11,-36 M0,30 L32,-24", dark("PINK", .3), .7)
+    pink = mix("PINK", "PARCHMENT", .55)
+    if not opened:
+        return shape(fan, pink, "M10,-60 H70 V40 H0 Z") + ribs
+    return '<g transform="translate(0 -24)">%s</g>' % (shape(fan, light(pink, .5), "M10,-60 H70 V40 H0 Z") + ribs) + \
+        shape("M-54,2 Q0,24 54,2 Q50,42 0,44 Q-50,42 -54,2 Z", pink, "M-60,24 Q0,44 60,18 V60 H-60 Z") + \
+        shape(oval(0, 2, 15), "WHITE", "M4,-14 Q16,4 -6,18 H24 V-14 Z")
+
+
+def boar():
+    return "".join(limb("M%d,18 V40" % x, "HIDE", 11) for x in (-26, -8, 18, 34)) + \
+        shape("M-52,2 Q-50,-34 -8,-38 Q38,-42 48,-8 Q50,22 20,24 H-24 Q-46,26 -52,2 Z", "LEATHER", "M-60,8 Q0,24 60,-2 V40 H-60 Z") + \
+        shape("M-22,-34 L-6,-52 L4,-38 L18,-50 L24,-36 Z", "HIDE", line=.8) + shape(oval(-52, 6, 13, 11), "PINK", line=.8) + \
+        shape("M-42,12 Q-44,-2 -56,-10 Q-34,-8 -32,12 Z", "BONE", line=.7) + flat(oval(-32, -10, 5), "INK")
+
+
+def pet(mood="happy"):
+    """A hunter's cat, head on: 100 across."""
+    out = "".join(shape("M%d,-22 L%d,-54 L%d,-36 Z" % (42 * k, 38 * k, 8 * k), "WOOD") for k in (-1, 1))
+    out += shape("M-46,-2 Q-46,-40 0,-40 Q46,-40 46,-2 Q44,38 0,40 Q-44,38 -46,-2 Z", "WOOD", "M16,-44 Q40,0 4,44 H60 V-44 Z")
+    out += shape("M-24,18 Q-22,4 0,6 Q22,4 24,18 Q20,36 0,36 Q-20,36 -24,18 Z", "PARCHMENT", line=0)
+    out += stroke("M-14,-38 V-26 M0,-39 V-22 M14,-38 V-26", "HIDE", 1.1) + flat("M-7,8 H7 L0,16 Z", "INK") + stroke("M0,16 Q-6,26 -14,22 M0,16 Q6,26 14,22", k=.8)
+    out += flat(oval(-18, -6, 6, 8), "INK") + flat(oval(18, -6, 6, 8), "INK")
+    return out + (stroke("M-30,-22 L-10,-14 M30,-22 L10,-14", k=1.2) if mood == "angry" else "")
+
+
+def heart(c="RED"):
+    return shape("M0,40 Q-46,8 -46,-16 Q-44,-40 -22,-40 Q-6,-40 0,-24 Q6,-40 22,-40 Q44,-40 46,-16 Q46,8 0,40 Z", c, "M16,-44 Q30,0 -8,44 H60 V-44 Z", "M-34,-14 Q-34,-30 -20,-31 L-18,-24 Q-26,-22 -26,-12 Z")
+
+
+def eye():
+    """Tracking: the watching eye in its brass ring."""
+    return shape(oval(0, 0, 46), "BRASS", "M10,-50 Q48,0 -10,50 H60 V-50 Z") + shape(oval(0, 0, 35), "NIGHT", line=.8) + \
+        shape("M-28,0 Q0,-28 28,0 Q0,28 -28,0 Z", "WHITE", line=.8) + flat(oval(0, 0, 11), "HELP") + flat(oval(0, 0, 5), "INK") + flat(oval(-4, -4, 3), "WHITE")
+
+
+def fire():
+    return shape("M-4,-50 Q34,-20 36,14 Q34,44 0,44 Q-34,44 -36,14 Q-34,-6 -20,-20 Q-16,-6 -8,-6 Q4,-22 -4,-50 Z", "LEGENDARY", "M8,-40 Q30,10 4,46 H50 V-40 Z") + \
+        shape("M2,-10 Q20,6 18,22 Q16,38 0,38 Q-18,38 -18,20 Q-14,10 -8,12 Q2,6 2,-10 Z", "GOLD", line=.7)
+
+
+def frost():
+    d = " ".join("M0,0 L%s,%s M%s,%s L%s,%s M%s,%s L%s,%s" % tuple(n(v) for a in (math.radians(i * 60 + 30),) for v in (
+        42 * math.cos(a), 42 * math.sin(a), 24 * math.cos(a), 24 * math.sin(a), 38 * math.cos(a + .42), 38 * math.sin(a + .42),
+        24 * math.cos(a), 24 * math.sin(a), 38 * math.cos(a - .42), 38 * math.sin(a - .42))) for i in range(6))
+    return stroke(d, "INK", 3) + stroke(d, light("WATER", .3), 1.3)
+
+
+def heal():
+    return shape("M-14,-42 H14 V-14 H42 V14 H14 V42 H-14 V14 H-42 V-14 H-14 Z", "LEAF", "M2,-50 H60 V60 H2 Z")
+
+
+def bolt():
+    return shape("M8,-50 L-30,6 H-4 L-12,50 L32,-12 H4 L22,-50 Z", "BRASS", "M22,-50 L4,-12 H32 L-12,50 L-2,0 Z")
+
+
+def bandage():
+    return shape("M-34,-24 H26 V24 H-34 Z", "BONE", "M-40,6 H30 V30 H-40 Z") + shape(oval(26, 0, 17, 24), "BONE") + stroke("M26,-11 a8,11 0 1 0 6,14 M-16,-24 V24", "HIDE", .7)
+
+
+def arrows():
+    return "".join(limb("M%d,40 L%d,-26" % (x, x + 26), "WOOD", 5) + shape("M%d,-22 L%d,-50 L%d,-18 Z" % (x + 14, x + 35, x + 40), "STEEL", line=.8) +
+                   shape("M%d,46 l-8,-12 l6,-12 l12,6 Z" % (x + 2), "RED", line=.7) for x in (-40, -14, 10))
+
+
+def die():
+    return shape("M0,-46 L42,-24 V22 L0,46 L-42,22 V-24 Z", "WHITE", "M0,0 L42,-24 V22 L0,46 Z", depth=.2) + stroke("M-42,-24 L0,0 L42,-24 M0,0 V46", k=.7) + \
+        "".join(flat(oval(x, y, 5.5, 4.5), "INK") for x, y in ((0, -23), (-30, -2), (-13, 24), (21, 10)))
+
+
+def quest(mark="!"):
+    """The gold mark over a quest giver: '!' to pick up, '?' to hand in."""
+    return words(mark, 0, 34, 104, "TITLE", outline=6)
+
+
+def book(c="HELP"):
+    return shape("M-44,-34 Q-20,-46 0,-32 Q20,-46 44,-34 V34 Q20,24 0,38 Q-20,24 -44,34 Z", c) + \
+        shape("M-36,-34 Q-16,-42 0,-28 Q16,-42 36,-34 V24 Q16,16 0,28 Q-16,16 -36,24 Z", "PAPER", "M0,-28 Q16,-42 36,-34 V24 Q16,16 0,28 Z", line=.8, depth=.12) + \
+        stroke("M0,-28 V28 M-26,-22 Q-18,-26 -9,-20 M-26,-6 Q-18,-10 -9,-4 M26,-22 Q18,-26 9,-20 M26,-6 Q18,-10 9,-4", k=.7)
+
+
+def horn():
+    """The announcement horn."""
+    return limb("M-18,12 L-10,38", "HIDE", 10) + shape("M-44,-10 L-16,-14 L30,-40 V36 L-16,12 L-44,10 Z", "BRASS", "M-50,4 L34,14 V50 H-50 Z") + shape(oval(30, -2, 11, 38), light("BRASS", .4)) + \
+        stroke("M50,-20 L64,-28 M54,-2 H70 M50,16 L64,24", k=1.1)
+
+
+def tombstone():
+    """Standing on 0,0: 100 wide, 120 tall."""
+    return shape("M-42,-8 V-72 Q-42,-116 0,-116 Q42,-116 42,-72 V-8 Z", "STONE", "M18,-120 H60 V0 H18 Z", "M-32,-70 Q-32,-104 -6,-106 L-6,-99 Q-24,-96 -24,-70 Z") + \
+        words("RIP", 0, -52, 36, "INK") + shape(box(-54, -16, 108, 16, 6), "STONE")
+
+
+def gate():
+    """A dungeon's door, standing on 0,0: 190 wide, 220 tall."""
+    return shape("M-92,0 V-120 Q-92,-212 0,-212 Q92,-212 92,-120 V0 Z", "STONE", "M40,-216 H100 V0 H52 Q60,-120 40,-216 Z") + \
+        stroke("M-90,-60 H-58 M-90,-124 H-58 M-68,-176 L-44,-150 M0,-212 V-178 M68,-176 L44,-150 M90,-124 H58 M90,-60 H58", k=.7) + \
+        shape("M-58,0 V-116 Q-58,-176 0,-176 Q58,-176 58,-116 V0 Z", "NIGHT") + \
+        flat("M-40,0 V-104 Q-40,-154 0,-154 Q40,-154 40,-104 V0 Z", "EPIC") + flat("M-24,0 V-92 Q-24,-128 0,-128 Q24,-128 24,-92 V0 Z", light("EPIC", .45))
+
+
+def mailbox():
+    """Standing on 0,0: 150 wide, 190 tall, its mouth open on the left at -62,-130."""
+    return limb("M8,-90 V-6", "WOOD", 18) + shape("M-46,-86 V-132 Q-46,-172 -8,-172 H40 Q76,-172 76,-134 V-86 Z", "BLUE", "M-50,-104 H80 V-80 H-50 Z", "M-4,-164 H40 V-157 H-4 Z") + \
+        shape("M-74,-86 V-132 Q-74,-172 -42,-172 Q-10,-172 -10,-132 V-86 Z", light("BLUE", .3)) + shape("M-62,-94 V-132 Q-62,-160 -42,-160 Q-22,-160 -22,-132 V-94 Z", "NIGHT", line=.8) + \
+        limb("M46,-128 V-184", "STEEL", 5) + shape("M46,-190 H78 L70,-178 L78,-166 H46 Z", "RED")
+
+
+def letter():
+    return shape(box(-46, -30, 92, 62, 6), "PARCHMENT", "M-50,14 H50 V40 H-50 Z") + stroke("M-44,-28 L0,8 L44,-28", k=.9) + shape(oval(0, 8, 11), "RED", line=.8)
+
+
+def gift(opened=False):
+    """Standing on 0,0: 130 wide."""
+    out = shape(box(-56, -84, 112, 84, 6), "RED", "M20,-90 H60 V4 H20 Z") + shape("M-12,-84 H12 V0 H-12 Z", "BRASS", line=.8)
+    if opened:
+        return shape("M-56,-80 L-46,-96 H46 L56,-80 Z", dark("RED", .6)) + out
+    out += shape(box(-66, -104, 132, 32, 7), "RED", "M24,-110 H70 V-70 H24 Z") + shape("M-13,-104 H13 V-72 H-13 Z", "BRASS", line=.8)
+    return out + shape("M0,-104 Q-46,-104 -42,-132 Q-22,-146 0,-104 Z", "BRASS") + shape("M0,-104 Q46,-104 42,-132 Q22,-146 0,-104 Z", "BRASS", "M20,-150 H60 V-100 H0 Z")
+
+
+def badge(icon=""):
+    """A rosette, 120 across, with a part at about 0.5 in the middle."""
+    return shape("M-34,26 L-46,88 L-22,74 L-6,92 L4,34 Z", "HELP") + shape("M34,26 L46,88 L22,74 L6,92 L-4,34 Z", "HELP", "M10,20 H60 V100 H10 Z") + \
+        shape(oval(0, 0, 56), "BRASS", "M12,-60 Q58,0 -12,60 H70 V-60 Z") + shape(oval(0, 0, 42), "NIGHT", line=.8) + icon
+
+
+def minimap(marks=""):
+    """220 across. marks are placed parts, at about 0.4, within 72 of the middle."""
+    return shape(oval(0, 0, 108), "BRASS", "M20,-120 Q110,0 -20,120 H140 V-120 Z") + shape(oval(0, 0, 92), mix("LEAF", "PARCHMENT", .45)) + \
+        flat("M-88,18 Q-40,-6 -8,30 Q20,62 10,91 Q-70,88 -88,18 Z", mix("WATER", "PARCHMENT", .35)) + flat("M20,-88 Q34,-40 88,-26 Q74,-74 20,-88 Z", mix("LEAF", "HIDE", .35)) + \
+        stroke(oval(0, 0, 92)) + marks + shape("M0,-17 L12,13 L0,6 L-12,13 Z", "WHITE", line=.8)
+
+
+def mouse(side="right"):
+    """100 tall, the clicked button lit."""
+    d = "M-34,-10 Q-34,-52 0,-52 Q34,-52 34,-10 V16 Q34,52 0,52 Q-34,52 -34,16 Z"
+    lit = "M0,-60 H40 V-6 H0 Z" if side == "right" else "M0,-60 H-40 V-6 H0 Z"
+    _uid[0] += 1
+    return shape(d, "PAPER", line=0) + '<clipPath id="c%d"><path d="%s"/></clipPath><g clip-path="url(#c%d)">%s</g>' % (_uid[0], d, _uid[0], flat(lit, "HELP")) + \
+        stroke(d) + stroke("M-34,-6 H34 M0,-52 V-6", k=.8)
+
+
+def upgrade():
+    """The green up-arrow badge, 50 across."""
+    return shape(oval(0, 0, 24), "WIN", "M-30,8 Q0,26 30,8 V30 H-30 Z") + stroke("M0,11 V-10 M-9,-2 L0,-11 L9,-2", "WHITE", 1.4)
+
+
+def huh():
+    """A question mark, 40 wide, 90 tall."""
+    return words("?", 0, 30, 92, "WHITE", outline=6)
+
+
+def arc(dx, lift=70, c="HELP"):
+    """An arrow that leaps from 0,0 to dx,0. Put what was given (a slot at 0.7) at its top, dx/2, -lift/2."""
+    k = 1 if dx > 0 else -1
+    d = "M0,0 Q%s,%s %s,-6" % (n(dx / 2), n(-lift * 2), n(dx))
+    return swoosh(d, c) + shape("M%s,8 L%s,-26 L%s,-8 Z" % (n(dx + 5 * k), n(dx + 9 * k), n(dx - 24 * k)), light(c, .25))
+
+
+def whisper(icon="", c="WHISPER", w=150):
+    """A chat bubble holding dots, or one part at about 0.7, in its channel's color. Its tail drops to the left."""
+    out = shape("M%s,34 L%s,78 L%s,36 Z" % (n(-w * .3), n(-w * .36), n(-w * .3 + 34)), "PLATE") + shape(box(-w / 2, -46, w, 88, 24), "PLATE")
+    out += stroke(box(-w / 2 + 7, -39, w - 14, 74, 18), c, 1)
+    return out + (icon or "".join(flat(oval(x, -2, 9), c) for x in (-30, 0, 30)))
+
+
+def chatbox(w, h, lines, title="General"):
+    """A chat window, its top left at 0,0. lines are [(color, share), ...] bars, one row each: never lettering, which would be too small."""
+    out = shape(box(10, -40, width(title, 26, "title") + 36, 56, 10), "SLOT") + words(title, 28, -9, 26, "TITLE", anchor="start")
+    out += shape(box(0, 0, w, h, 12), "PLATE")
+    for i, row in enumerate(lines):
+        x = 18
+        for c, share in row:
+            out += flat(box(x, 20 + i * 30, share * (w - 46), 13, 6), c)
+            x += share * (w - 46) + 9
+    return out
+
+
+def toast(icon, text, c="WHITE", w=300):
+    """A loot toast, its left middle at 0,0, 84 tall. icon is a slot at 0.72 or so."""
+    return shape(box(0, -40, w, 80, 16), "PLATE") + '<g transform="translate(44 0)">%s</g>' % icon + words(text, 92, 10, 28, c, "body", "start")
+
+
+def tooltip(w, rows):
+    """A game tooltip, its top left at 0,0, 38 a row. rows are (left, color, right, color)."""
+    out = shape(box(0, 0, w, 30 + 38 * len(rows), 12), "PLATE") + stroke(box(6, 6, w - 12, 18 + 38 * len(rows), 8), "STEEL", .5)
+    for i, (left, lc, right, rc) in enumerate(rows):
+        out += lettering(markup(left, lc), 22, 46 + i * 38, 26, anchor="start") + (lettering(markup(right, rc), w - 22, 46 + i * 38, 26, anchor="end") if right else "")
+    return out
+
+
+def unit(job, share=1.0, mood="happy", w=250, power=None):
+    """A unit frame, its left middle at 0,0, 84 tall: face, health, and a second bar when power is (color, share)."""
+    _uid[0] += 1
+    uid = "c%d" % _uid[0]
+    out = shape(box(0, -42, w, 84, 16), "PLATE") + shape(oval(46, 0, 33), "SLOT", line=0)
+    out += '<clipPath id="%s"><path d="%s"/></clipPath><g clip-path="url(#%s)">%s</g>' % (
+        uid, oval(46, 0, 33), uid, place(hero, 46, 50, .58, job=job, mood=mood))
+    out += stroke(oval(46, 0, 33), job, 1.1)
+    return out + place(bar, 92, -14 if power else 0, w=w - 112, share=share) + (place(bar, 92, 16, w=w - 140, share=power[1], c=power[0]) if power else "")
+
+
+def actionbar(icons, lit=None, s=.86):
+    """An action bar centered on 0,0. icons are placed parts; lit is the pressed one."""
+    step, half = 98 * s, len(icons) * 98 * s / 2
+    out = shape(box(-half - 8, -54 * s - 6, half * 2 + 16, 108 * s + 12, 16), "PLATE")
+    return out + "".join(place(slot, -half + step * (i + .5), 0, s, quality="BRASS" if i == lit else None, icon=icon or " ") for i, icon in enumerate(icons))
+
+
+def pips(have, of=5, c="BRASS"):
+    """Stacks, centered on 0,0: 44 each."""
+    x = -of * 22
+    return "".join(shape(box(x + i * 44 + 3, -13, 38, 26, 8), c if i < have else "SLOT", line=.9) for i in range(of))
+
+
 def bag(full=False):
     """The player's backpack, standing on 0,0: 180 wide, 170 tall. full bulges it and pops the seams."""
     out = limb("M-28,-150 Q-28,-184 0,-184 Q28,-184 28,-150", "HIDE", 12)
@@ -612,11 +882,11 @@ def portal():
     return shape(oval(0, 0, 100, 27), "EPIC") + flat(oval(0, 2, 80, 20), light("EPIC", .5)) + flat(oval(0, 4, 62, 15), dark("EPIC", .7)) + flat(oval(0, 7, 38, 8), "INK")
 
 
-def slot(quality=None, icon="", count=""):
-    """A bag slot, 92 across, ringed in the item's quality color. icon is a placed part; an empty slot is a dashed one."""
+def slot(quality=None, icon="", count="", tint="SLOT"):
+    """A bag slot, 92 across, ringed in the item's quality color. icon is a placed part; an empty slot is a dashed one. tint is the add-on's mark on the slot."""
     if not icon:
         return flat(box(-46, -46, 92, 92, 14), "SLOT", .16) + stroke(box(-44, -44, 88, 88, 13), "WIN", 1, dash="13 11")
-    out = shape(box(-46, -46, 92, 92, 14), "SLOT") + stroke(box(-39, -39, 78, 78, 9), quality or "IRON", 1.1) + icon
+    out = shape(box(-46, -46, 92, 92, 14), tint) + stroke(box(-39, -39, 78, 78, 9), quality or "IRON", 1.1) + icon
     return out + (words(count, 38, 38, 30, "WHITE", anchor="end", outline=3.5) if count else "")
 
 

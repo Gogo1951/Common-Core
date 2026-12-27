@@ -44,6 +44,13 @@ props = "".join([
     tile("axe", (140, 140), axe, -6, 2), tile("boot", (140, 140), boot, -6, 2), tile("fishbone", (140, 140), fishbone), tile("tusk", (140, 140), tusk, 0, 4),
     tile("tunic", (140, 140), tunic, note="any quality"), tile("shield", (140, 140), shield), tile("star", (140, 140), star, 0, 4), tile("paw", (140, 140), paw),
     tile("skull", (140, 140), skull, 0, 2, .88), tile("monster", (140, 140), monster, 0, 8), tile("monster", (140, 140), monster, 0, 8, note="scared", c="LEAF", scared=True),
+    tile("shield", (140, 140), shield, note="broken", broken=True), tile("bow", (140, 140), bow, -6, 6), tile("arrows", (140, 140), arrows), tile("bandage", (140, 140), bandage),
+    tile("pick", (140, 140), pick), tile("herb", (140, 140), herb), tile("ore", (140, 140), ore), tile("fish", (140, 140), fish), tile("meat", (140, 140), meat, 0, -4),
+    tile("clam", (140, 140), clam, 0, 6), tile("clam", (140, 140), clam, 0, 14, .95, note="opened", opened=True), tile("boar", (140, 140), boar, 4, 4),
+    tile("pet", (140, 140), pet), tile("pet", (140, 140), pet, note="angry", mood="angry"), tile("heart", (140, 140), heart), tile("letter", (140, 140), letter),
+    tile("fire", (140, 140), fire), tile("frost", (140, 140), frost), tile("heal", (140, 140), heal), tile("bolt", (140, 140), bolt),
+    tile("die", (140, 140), die), tile("book", (140, 140), book), tile("horn", (140, 140), horn, -8, 0), tile("eye", (140, 140), eye, note="tracking"),
+    tile("quest", (140, 140), quest, note="! or ?"), tile("huh", (140, 140), huh), tile("pointer", (140, 140), pointer), tile("upgrade", (140, 140), upgrade, s=1.6), tile("mouse", (140, 140), mouse),
     tile("puff", (140, 140), puff), tile("key", (140, 140), key, text="F"),
     tile("slot", (140, 140), slot, note="ringed by quality", quality="EPIC", icon=place(sword, 0, 0, .66)), tile("slot", (140, 140), slot, note="with a count", icon=place(bread, 0, 0, .65), count="20"),
     tile("slot", (140, 140), slot, note="empty")])
@@ -52,7 +59,16 @@ big = "".join([
     tile("chest", (240, 230), chest, 0, 80), tile("coins", (240, 230), coins, 0, 74, note="gold, silver, copper"), tile("portal", (240, 230), portal, note="Magic Eraser's"),
     tile("bubble", (240, 230), bubble, text="Water pls?"), tile("boom", (240, 230), boom, s=.95, text="POOF!"), tile("button", (240, 230), button, text="Erase", w=170),
     tile("window", (240, 230), window, -100, -90, w=200, h=180, title="Loot"), tile("bar", (240, 230), bar, -90, 0, w=180, share=.7),
-    tile("stall", (240, 230), stall, 0, 104, .74)])
+    tile("stall", (240, 230), stall, 0, 104, .74), tile("mailbox", (240, 230), mailbox, 0, 96), tile("gift", (240, 230), gift, 0, 76), tile("gift", (240, 230), gift, 0, 50, note="opened", opened=True),
+    tile("badge", (240, 230), badge, 0, -14, 1.2, icon=place(gift, 0, 24, .44)), tile("tombstone", (240, 230), tombstone, 0, 70, 1.2), tile("gate", (240, 230), gate, 0, 106),
+    tile("minimap", (240, 230), minimap, s=.98, marks=place(herb, -42, -38, .42) + place(ore, 46, 34, .42) + place(herb, 34, -52, .42)),
+    tile("chart", (240, 230), chart, w=220, h=170, marks=place(quest, -40, -20, .45) + place(quest, 40, 36, .45, mark="?")),
+    tile("chatbox", (240, 230), chatbox, -105, -60, w=210, h=150, lines=[[("WARRIOR", .3), ("LOOT", .5)], [("PRIEST", .2), ("LOOT", .7)], [("MAGE", .35), ("LOOT", .4)]]),
+    tile("whisper", (240, 230), whisper, 0, -10, 1.2, note="dots or a part"), tile("tooltip", (240, 230), tooltip, -108, -52, w=216, rows=[("Badge", "TITLE", "", ""), ("Gifts", "QUIET", "128", "WHITE")]),
+    tile("toast", (240, 230), toast, -112, 0, w=224, icon=place(slot, 0, 0, .7, quality="RARE", icon=place(gem, 0, 0, .62, c="RARE")), text="Gem x2", c="RARE"),
+    tile("unit", (240, 230), unit, -112, 0, w=224, job="MAGE", power=("MANA", .6)),
+    tile("actionbar", (240, 230), actionbar, s=1.0, icons=[place(fire, 0, 0, .55), place(heal, 0, 0, .55)], lit=1), tile("pips", (240, 230), pips, have=3), tile("arc", (240, 230), arc, -80, 40, dx=160, note="something given"),
+    tile("hero", (240, 230), hero, -10, 88, 1.1, note="waving", job="DRUID", mood="joy", wave=True)])
 cast = "".join(tile(job.title(), (150, 190), hero, 0, 88, 1.0, note=PALETTE[job], job=job, mood="happy")
                for job in "DRUID HUNTER MAGE MONK PALADIN PRIEST ROGUE SHAMAN WARLOCK WARRIOR DEATHKNIGHT".split()).replace(">Deathknight<", ">Death Knight<")
 moods = "".join(tile(m, (150, 190), hero, 0, 88, 1.0, job="PALADIN", mood=m) for m in "worried shock angry bored happy joy".split())
@@ -104,7 +120,7 @@ small{display:block;font-size:13px;font-weight:500;color:#CFC6DC}code{font:13px 
     swatches("Money", "Coin stacks, and the g, s and c in an amount.", "GOLD SILVER COPPER"),
     swatches("Classes", "What each player wears, and their name in a line.", "DEATHKNIGHT DRUID HUNTER MAGE MONK PALADIN PRIEST ROGUE SHAMAN WARLOCK WARRIOR"),
     swatches("Moods", "Title bars. Each has a lighter partner for the big caption.", "TROUBLE HELP WIN TROUBLE_TEXT HELP_TEXT WIN_TEXT QUIET"),
-    swatches("Chat", "The add-on's prints, links, and the channel a sent line is in.", "INFO SEPARATOR TEXT TITLE SPELL PARTY RAID WHISPER YELL GUILD"),
+    swatches("Chat", "The add-on's prints, links, and the channel a sent line is in.", "INFO SEPARATOR TEXT TITLE SPELL QUEST LOOT EMOTE PARTY RAID WHISPER YELL GUILD CHANNEL"),
     swatches("Ink and paper", "Outlines, panel frames, caption plates.", "INK PAPER PLATE SLOT"),
     swatches("Materials", "What everything else is made of.", "STEEL IRON BRASS LEATHER HIDE WOOD PARCHMENT BONE STONE RED BLUE WATER LEAF CLOTH")]),
     cast, moods, props, big, "".join(strip(i) for i in range(1, 5)))

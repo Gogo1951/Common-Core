@@ -15,6 +15,9 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **It reads without words.** Cover the text: the three pictures alone still tell the story.
 - **Carry one thing through all three.** The bag that was bulging is the bag that's neat; the sword that didn't fit is the sword that does; the worried faces are the ones cheering.
 - **Frame 3 pays off frame 1**, not frame 2. "+1 Free Bag Slot" answers "No Room!".
+- **Three different pictures.** The same boss, bag or window in every frame tells no story. Squint, and no frame could be mistaken for its neighbor.
+- **Frame 3 has a face in it**, or the thing the player walked away with. A tidy grid of random items is filler.
+- **No two strips in a README share an ending.** Line up the last frames and change the twins.
 - **Make it a little funny.** "Click. Click. Click."
 
 ## The picture
@@ -22,6 +25,9 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **Simple.** One big thing per frame, two or three at most, and a few sparkles. A player sees it at half size, while scrolling.
 - **Big.** The main thing fills at least half the picture's height. An item on its own is drawn at 0.9 or larger; inside a slot, about 0.65.
 - **On the ground.** People, bags, chests and stalls stand at `GROUND` (452) on a `shadow`. Loot, bubbles and slots float.
+- **Everything is there for the story.** Fill a bag or an action bar with what this feature is about, never with the same potion, bread and gem.
+- **A player is always a `hero`:** no silhouettes, stick figures or colored dots.
+- **Text the reader isn't meant to read is bars:** `chatbox` lines, quest pages, window rows.
 - **Nothing covers a face, a word or an icon.** The cursor's tip touches the edge of what it clicks.
 - **Clear of the arrows.** Between frames, an arrow covers the 16 px at each inner edge from y 275 to 337. Keep people, badges and bubbles out of it.
 - **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot is too detailed to appear.
@@ -39,9 +45,13 @@ Parts take a name from `PALETTE`, never a hex code.
 ## Words
 
 - **Title:** two to four words, Title Case.
-- **Caption:** either `result(big, small)`, a two to four word punch line over one short sentence, or `chat(...)`, the add-on's real line word for word, on at most three lines. One or two chat captions a strip, never three.
+- **Caption:** either `result(big, small)`, a two to four word punch line over one short sentence, or `chat(...)`, the add-on's real line word for word, on at most four lines, copied from its README's Sample Messages or `enUS.lua` as it is today and never from the old picture. A line that needs more becomes a `result`. One or two chat captions a strip, never three.
 - Break a chat line between phrases. A link, a name and its verb, or ` // ` with the name before it never splits.
 - Lettering in a picture is only what a button, window, key or bubble says. A bubble holds one to three words.
+
+## What gets a strip
+
+Every feature block whose picture is an infographic, whatever its alt text says: many old ones have none, so open the image. A poster built around a screenshot (before and after, labels, arrows) is an infographic too. A plain screenshot of the add-on stays.
 
 ## Drawing a strip
 
