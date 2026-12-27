@@ -55,10 +55,10 @@ Every feature block whose picture is an infographic, whatever its alt text says:
 
 ## Drawing a strip
 
-Fetch the kit, its lettering and the examples into one folder in the session scratchpad:
+Fetch the kit, its lettering, its previewer and the examples into one folder in the session scratchpad:
 
 ```bash
-for f in infographic_kit.py Lettering.json Examples/{Magic-Eraser-Erasing,Magic-Eraser-Merchant-Bank,GogoLoot-Speedy-Loot,Good-to-Go-Buff-Duty,Water-Dispenser-Dispense}.{py,svg}; do curl -fsSLO "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Design%20System/Infographics/$f" || echo "Failed: $f"; done
+for f in infographic_kit.py Lettering.json preview.py Examples/{Magic-Eraser-Erasing,Magic-Eraser-Merchant-Bank,GogoLoot-Speedy-Loot,Good-to-Go-Buff-Duty,Water-Dispenser-Dispense}.{py,svg}; do curl -fsSLO "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Design%20System/Infographics/$f" || echo "Failed: $f"; done
 ```
 
 Look at the example SVGs, then copy the script closest to the story, beside the kit, and run it with the output path:
@@ -70,7 +70,17 @@ python3 -B README-Infographic-Erasing.py README-Infographic-Erasing.svg
 - Inside a panel, x runs 0 to 496 and the picture is y 84 to 500. Every part goes on with `place(part, x, y, scale, turn=, flip=, ...)`, drawn back to front.
 - In a chat line, `{INFO|Magic Eraser}` colors a piece and `{MONEY|1g 23s 40c}` colors the coins. `base=` is the channel of a sent line.
 - The kit stops with a message when a line is too wide, a title too long, lettering too small, or a color isn't in the palette. Shorten the words; never work around it.
-- **Look at it before showing it**, once at 1600 wide and once at 800. Fix anything touching, clipped, covered or hard to read.
+- **Look at it before showing it**, once at 1600 wide and once at 800: render both PNGs (below) and read them. The browser pane shows the strip to the maintainer, not to you. Fix anything touching, clipped, covered or hard to read.
+
+Render the two PNGs. The first line, run once, puts the renderer in `lib/` beside the kit:
+
+```bash
+python3 -m pip install -q --no-cache-dir --target lib resvg-py
+```
+
+```bash
+python3 -B preview.py README-Infographic-Erasing.svg
+```
 
 **A part the kit lacks** is drawn in the strip's own script for that session, by the kit's recipe: `shape()` with two to six solids, one shade plane on the right or underneath, one light edge, `lw()` outlines, palette names. Then Guide Feedback proposes adding it here, so the next strip has it.
 
