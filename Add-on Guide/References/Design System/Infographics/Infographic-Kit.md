@@ -45,7 +45,13 @@ Parts take a name from `PALETTE`, never a hex code.
 
 ## Drawing a strip
 
-Copy the example closest to the story from `Examples/` to the session scratchpad, point its `sys.path` line at this folder, and run it with the output path:
+Fetch the kit, its lettering and the examples into one folder in the session scratchpad:
+
+```bash
+for f in infographic_kit.py Lettering.json Examples/{Magic-Eraser-Erasing,Magic-Eraser-Merchant-Bank,GogoLoot-Speedy-Loot,Good-to-Go-Buff-Duty,Water-Dispenser-Dispense}.{py,svg}; do curl -fsSLO "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Design%20System/Infographics/$f" || echo "Failed: $f"; done
+```
+
+Look at the example SVGs, then copy the script closest to the story, beside the kit, and run it with the output path:
 
 ```bash
 python3 -B README-Infographic-Erasing.py README-Infographic-Erasing.svg
