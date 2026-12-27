@@ -30,9 +30,10 @@
   Name at the left, no lines, one type size, 16 in on every side, 20-point
   icons, at least 200 wide).
 
-  Choices: only the artifact's owner sees the option buttons, Try first and
-  notes; everyone else sees the cards read-only and still sees every option's
-  example on hover. Each card writes approvals/{data-id} as
+  Choices: everyone can pick an option and write in the notes box under every
+  question, whether or not the db connects, and Copy choices puts each note
+  after its pick. Only the owner's choices save, and Try first hides once the
+  page knows the viewer isn't the owner. Each card writes approvals/{data-id} as
   { pick, tryFirst, note }: pick is the option's data-v, so "Keep as is" saves
   as "keep", and a card with no choice has no document. Publish with
     capabilities: { db: { rules: [{ path: "approvals", read: "view", write: "owner" }] }, user: {} }
@@ -143,8 +144,7 @@ section.window { display: grid; gap: 32px; padding-block: 32px; }
 .idea { border-color: var(--try); color: var(--try); }
 .change p { font-size: 14px; }
 .change .why { color: var(--dim); }
-.change textarea[readonly] { opacity: .8; }
-.change textarea { width: 100%; box-sizing: border-box; min-height: 32px; padding: 4px 8px; font: 13px var(--body); color: var(--fg); background: #14130f; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+.change textarea { width: 100%; box-sizing: border-box; min-height: 64px; padding: 4px 8px; font: 13px var(--body); color: var(--fg); background: #14130f; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
 .stays { margin: 0; padding-left: 16px; display: grid; gap: 4px; color: var(--dim); font-size: 14px; }
 
 /* Choices bar */
@@ -159,7 +159,7 @@ section.window { display: grid; gap: 32px; padding-block: 32px; }
 		<h1>Add-on Name UX Wireframes</h1>
 		<!-- FILL: one or two plain sentences for testers, who are players: what the add-on does and what this page shows. No file paths, symbols or code. -->
 		<p class="lede">How Add-on Name looks today beside the changes being considered. Pick a window above, try it on both sides, and read why each change is suggested.</p>
-		<div class="how"><b>How to review</b><span>Each tab is one window. <b>Current</b> is the game today; <b>Proposed</b> numbers every change. Each change is a question under the windows: hover an option to see it drawn, click to pick it, and add a note if you'd word it differently. Tick <b>Try first</b> to show testers before anything is built. Only the page's owner can pick; everyone else can look at every option.</span></div>
+		<div class="how"><b>How to review</b><span>Each tab is one window. <b>Current</b> is the game today; <b>Proposed</b> numbers every change. Each change is a question under the windows: hover an option to see it drawn, click to pick it, and write anything you'd change in the notes box under it. Tick <b>Try first</b> to show testers before anything is built. <b>Copy choices</b> copies every pick with its notes, ready to paste. Only the page owner's choices save to the page.</span></div>
 	</header>
 
 	<nav class="tabs" role="tablist" id="tabs"></nav>
@@ -426,17 +426,19 @@ cards.forEach(function (card) {
 	left.appendChild(trying);
 
 	var note = document.createElement("textarea");
-	note.placeholder = "Note (optional): how you'd change it";
+	note.rows = 3;
+	note.placeholder = "Your notes on this question. Copy choices includes them.";
 	var noteTimer = null;
 	note.addEventListener("input", function () {
 		(state.choices[id] = state.choices[id] || {}).note = note.value;
 		clearTimeout(noteTimer);
-		noteTimer = setTimeout(function () { writeChoice(id); }, 800);
+		noteTimer = setTimeout(function () { noteTimer = null; writeChoice(id); }, 800);
 	});
 	left.appendChild(note);
 
-	// Draw this card from the saved choice and who is looking: the owner gets the controls, everyone else reads.
+	// Draw this card from the saved choice. The notes box always shows; Try first hides once we know the viewer isn't the owner.
 	redraws.push(function () {
+		if (noteTimer) (state.choices[id] = state.choices[id] || {}).note = note.value; // still typing: a save landing now never drops it
 		var rec = state.choices[id] || {};
 		picks.forEach(function (p) {
 			var input = p.querySelector("input");
@@ -444,12 +446,10 @@ cards.forEach(function (card) {
 		});
 		if (rec.pick) card.dataset.choice = kind(rec.pick); else delete card.dataset.choice;
 		box.checked = !!rec.tryFirst;
-		box.disabled = !owner;
-		trying.hidden = !owner && !rec.tryFirst;
+		box.disabled = owner === false;
+		trying.hidden = owner === false && !rec.tryFirst;
 		if (rec.tryFirst) card.setAttribute("data-try", ""); else card.removeAttribute("data-try");
 		if (document.activeElement !== note) note.value = rec.note || "";
-		note.readOnly = !owner;
-		note.hidden = !owner && !rec.note;
 		shown = null;
 		show(resting());
 	});
@@ -469,7 +469,8 @@ function lines() {
 		var rec = state.choices[c.dataset.id] || {};
 		var pick = rec.pick ? c.querySelector('.pick[data-v="' + rec.pick + '"] b').firstChild.textContent : "no pick";
 		var t = c.dataset.n + ". " + c.querySelector("h3").textContent + " (" + c.dataset.id + "): " + pick + (rec.tryFirst ? ", try first" : "");
-		return rec.note ? t + ". Note: " + rec.note : t;
+		var note = (rec.note || "").replace(/\s*[\r\n]+\s*/g, " ").trim(); // one line per question
+		return note ? t + ". Note: " + note : t;
 	});
 }
 function tally() {
