@@ -83,6 +83,9 @@ end
 function Frame:GetFrameLevel()
 	return self.level or 0
 end
+function Frame:SetFrameStrata(strata)
+	self.strata = strata
+end
 function Frame:EnableMouse(on)
 	self.mouse = on and true or false
 end
@@ -1273,6 +1276,7 @@ local lower = Kit.CreateSideTab({
 })
 check(lower.frame.width == 40 and lower.icon.width == 32, "a side tab is a 40 square round a 32 icon")
 check(lower.frame.parent == UIParent, "parented to UIParent, never to its window")
+check(lower.frame.strata == "HIGH", "above its window, so a UI that widens the window can't cover it")
 check(not lower.frame:IsShown(), "hidden until synced")
 upper:Sync()
 local p = upper.frame.points[1]

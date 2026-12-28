@@ -2568,6 +2568,8 @@ function Kit.CreateSideTab(spec)
 	sideTabs.ranks[frame] = sideTabs.seq
 
 	frame:SetSize(Kit.SIDE_TAB_SIZE, Kit.SIDE_TAB_SIZE)
+	-- Above its window: a UI that widens the mail window (GW2 UI's Send Mail pane) covers the tab and takes its clicks.
+	frame:SetFrameStrata("HIGH")
 	if frame.SetBackdrop then
 		frame:SetBackdrop({
 			bgFile = "Interface\\Buttons\\WHITE8X8",
