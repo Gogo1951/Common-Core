@@ -1032,7 +1032,7 @@ A button that opens an add-on's window from a Blizzard window's right edge (Play
 
 - **A 40-point square with a 32-point icon centered,** on a black backdrop at 90% (`Interface\Buttons\WHITE8X8`) with the tooltip border (`Interface\Tooltips\UI-Tooltip-Border`, edge 16, insets 4), so the rounded border floats round the icon. 40, 32 and 48 are the maintainer's numbers (SPACING SCALE → A number the maintainer gives).
 - **The border is C_TITLE gold:** at 55% at rest, full while its window is open. The hover light is `ButtonHilight-Square` and the lit state `CheckButtonHilight`, both additive over the icon only.
-- **Anchored TOPLEFT to the host's TOPRIGHT, 48 down,** parented to UIParent, never to the Blizzard window. It stacks under any tab already in that column with 4 between, rechecked while the host is up.
+- **Anchored TOPLEFT to the host's TOPRIGHT, 48 down,** parented to UIParent, never to the Blizzard window. It stacks under any tab already in that column with 4 between, rechecked while the host is up, and never moves back up until the host closes.
 - **A count, when it has one,** is `NumberFontNormal` in C_TEXT at the icon's bottom-right, 2 in, hidden at 0.
 - **Click toggles its window; hover opens its menu** (header, Open or Close, then Options: MENUS).
 

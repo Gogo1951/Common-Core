@@ -2451,7 +2451,9 @@ end
     protected for good, and anything written to the panel taints it. While
     shown it asks host again every SIDE_TAB_RECHECK seconds, since a mail
     add-on can put its window up late or swap it for Blizzard's, and another
-    add-on's tab can arrive, without an event saying so.
+    add-on's tab can arrive, without an event saying so. Until its window
+    closes or changes it only ever moves down, so a frame that comes and goes
+    beside the window can't bounce it.
 ]]
 Kit.SIDE_TAB_SIZE = 40 -- The maintainer's numbers (Style Guide → WINDOWS → Side Tabs)
 Kit.SIDE_TAB_TOP = 48
@@ -2507,6 +2509,7 @@ local function ScreenBox(frame)
 end
 
 -- Shown tab-sized frames in the column off host's right edge, flush or floating, whichever add-on made them.
+-- Only ones that take the mouse: a tab is clicked, and a cursor ring passing by isn't one.
 local function TabsInColumn(frame, host, edge, scale)
 	local found = {}
 	local columnRight = edge + Kit.SIDE_TAB_SIZE * frame:GetEffectiveScale()
@@ -2516,7 +2519,7 @@ local function TabsInColumn(frame, host, edge, scale)
 			local shown = not child:IsForbidden() and child:IsShown()
 			-- Then issecretvalue: testing a secret boolean is an error too.
 			local secret = issecretvalue and issecretvalue(shown)
-			if not secret and shown and child ~= frame and RankedAbove(child, frame) then
+			if not secret and shown and child ~= frame and child:IsMouseEnabled() and RankedAbove(child, frame) then
 				local left, top, width, height = ScreenBox(child)
 				if
 					left
@@ -2671,6 +2674,9 @@ function SideTab:Sync()
 	end
 	local appearing = not frame:IsShown()
 	local top = StackTop(frame, host)
+	if self.anchoredTo == host then
+		top = math.max(top, self.anchoredTop)
+	end
 	if self.anchoredTo ~= host or self.anchoredTop ~= top then
 		frame:ClearAllPoints()
 		frame:SetPoint("TOPLEFT", host, "TOPRIGHT", 0, -top)

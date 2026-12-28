@@ -198,8 +198,9 @@ function Frame:CreateFontString()
 end
 
 local named, frames = {}, {}
-function CreateFrame(_, name, parent)
+function CreateFrame(kind, name, parent)
 	local frame = setmetatable({ shown = true, scripts = {}, points = {}, name = name, parent = parent }, Frame)
+	frame.mouse = kind == "Button" or kind == "CheckButton" -- As the game makes them
 	if name then
 		named[name] = frame
 	end
@@ -1286,6 +1287,13 @@ check(lower.frame.points[1][5] == -(48 + 40 + 4), "a tab made later steps under 
 Lay(lower.frame)
 upper:Sync()
 check(upper.frame.points[1][5] == -48, "the tab made first ignores the one under it, so they never swap")
+-- The window closed and opened again: a tab looks for its place afresh.
+local function Reopen()
+	hostShown = false
+	upper:Sync()
+	hostShown = true
+	upper:Sync()
+end
 local foreign = CreateFrame("Button", "SomeOtherTab", UIParent)
 foreign.width, foreign.height = 32, 32
 foreign.box = { 502, 534, 852, 820 }
@@ -1304,19 +1312,27 @@ end
 foreign.GetEffectiveScale = function()
 	return SECRET
 end
-upper:Sync()
+Reopen()
 check(upper.frame.points[1][5] == -48, "a frame whose scale is secret is skipped")
 foreign.GetEffectiveScale = nil
 foreign.IsShown = function()
 	return SECRET
 end
-upper:Sync()
+Reopen()
 check(upper.frame.points[1][5] == -48, "and so is one whose shown state is secret")
 foreign.IsShown = nil
 issecretvalue = nil
+foreign:EnableMouse(false)
+Reopen()
+check(upper.frame.points[1][5] == -48, "and so is one that takes no mouse, a cursor ring say")
+foreign:EnableMouse(true)
+upper:Sync()
+check(upper.frame.points[1][5] == -(48 + 32 + 4), "a tab that arrives late is still stepped under")
 foreign:Hide()
 upper:Sync()
-check(upper.frame.points[1][5] == -48, "and when it goes, the tab moves back up")
+check(upper.frame.points[1][5] == -(48 + 32 + 4), "and when it goes the tab stays, so a blinking frame can't bounce it")
+Reopen()
+check(upper.frame.points[1][5] == -48, "until its window opens again")
 lower:SetCount(15)
 check(lower.count:IsShown() and lower.count.text == 15, "a count shows at the icon's corner")
 lower:SetCount(0)
