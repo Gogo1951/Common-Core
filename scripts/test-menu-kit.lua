@@ -198,8 +198,9 @@ function Frame:CreateFontString()
 end
 
 local named, frames = {}, {}
-function CreateFrame(_, name, parent)
+function CreateFrame(kind, name, parent)
 	local frame = setmetatable({ shown = true, scripts = {}, points = {}, name = name, parent = parent }, Frame)
+	frame.mouse = kind == "Button" or kind == "CheckButton" -- As the game makes them
 	if name then
 		named[name] = frame
 	end
@@ -1317,6 +1318,40 @@ issecretvalue = nil
 foreign:Hide()
 upper:Sync()
 check(upper.frame.points[1][5] == -48, "and when it goes, the tab moves back up")
+foreign:Show()
+foreign:EnableMouse(false)
+upper:Sync()
+check(upper.frame.points[1][5] == -48, "a frame that takes no mouse, a buff icon say, isn't a tab to step under")
+foreign:EnableMouse(true)
+foreign:Hide()
+now = now + 5
+foreign:Show()
+upper:Sync()
+check(upper.frame.points[1][5] == -48, "a second after it shows the tab stays put, whatever comes by")
+hostShown = false
+upper:Sync()
+hostShown = true
+upper:Sync()
+check(upper.frame.points[1][5] == -(48 + 32 + 4), "and looks again the next time its window opens")
+foreign:Hide()
+local column = {}
+for i = 1, 12 do
+	local top = 892 - (i - 1) * 40
+	column[i] = CreateFrame("Button", "ColumnTab" .. i, UIParent)
+	column[i].width, column[i].height = 32, 40
+	column[i].box = { 502, 534, top, top - 40 }
+end
+hostShown = false
+upper:Sync()
+hostShown = true
+upper:Sync()
+check(
+	upper.frame.points[1][5] == -48,
+	"a column full to the window's bottom leaves it at the top, not below the window"
+)
+for _, tab in ipairs(column) do
+	tab:Hide()
+end
 lower:SetCount(15)
 check(lower.count:IsShown() and lower.count.text == 15, "a count shows at the icon's corner")
 lower:SetCount(0)

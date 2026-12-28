@@ -2451,7 +2451,9 @@ end
     protected for good, and anything written to the panel taints it. While
     shown it asks host again every SIDE_TAB_RECHECK seconds, since a mail
     add-on can put its window up late or swap it for Blizzard's, and another
-    add-on's tab can arrive, without an event saying so.
+    add-on's tab can arrive, without an event saying so. It steps under other
+    tabs only for its first SIDE_TAB_SETTLE seconds on a window, then keeps its
+    place, so a frame that comes and goes beside the window can't make it jump.
 ]]
 Kit.SIDE_TAB_SIZE = 40 -- The maintainer's numbers (Style Guide → WINDOWS → Side Tabs)
 Kit.SIDE_TAB_TOP = 48
@@ -2463,6 +2465,7 @@ local SIDE_TAB_REST_DIM = 0.55 -- The border at rest: the title gold, dimmed, so
 local SIDE_TAB_COUNT_INSET = 2
 local SIDE_TAB_GAP = SPACE.LINE -- Between a tab and the one above it
 local SIDE_TAB_RECHECK = 0.5
+local SIDE_TAB_SETTLE = 1 -- Seconds after it shows or changes window that a tab still steps under others
 local SIDE_TAB_EDGE_SLOP = 2 -- In screen pixels: a frame this far inside the host's right edge still hangs off it
 local SIDE_TAB_MAX = 64 -- Wider or taller than this, a frame beside the host is a window, not a tab
 local SIDE_TAB_NUDGE = 0.5
@@ -2507,6 +2510,7 @@ local function ScreenBox(frame)
 end
 
 -- Shown tab-sized frames in the column off host's right edge, flush or floating, whichever add-on made them.
+-- Only ones that take the mouse: a tab is clicked, and a buff icon or cursor ring passing by isn't one.
 local function TabsInColumn(frame, host, edge, scale)
 	local found = {}
 	local columnRight = edge + Kit.SIDE_TAB_SIZE * frame:GetEffectiveScale()
@@ -2524,6 +2528,7 @@ local function TabsInColumn(frame, host, edge, scale)
 					and left < columnRight
 					and width <= SIDE_TAB_MAX * scale
 					and height <= SIDE_TAB_MAX * scale
+					and child:IsMouseEnabled()
 				then
 					found[#found + 1] = { top = top, bottom = top - height }
 				end
@@ -2534,8 +2539,9 @@ local function TabsInColumn(frame, host, edge, scale)
 end
 
 -- Down from host's top: SIDE_TAB_TOP, or just under the last tab already in the way.
+-- SIDE_TAB_TOP again when that would put it below the host.
 local function StackTop(frame, host)
-	local hostLeft, hostTop, hostWidth = ScreenBox(host)
+	local hostLeft, hostTop, hostWidth, hostHeight = ScreenBox(host)
 	if not hostLeft then
 		return Kit.SIDE_TAB_TOP
 	end
@@ -2553,6 +2559,9 @@ local function StackTop(frame, host)
 				moved = true
 			end
 		end
+	end
+	if top - height < hostTop - hostHeight then
+		return Kit.SIDE_TAB_TOP
 	end
 	return (hostTop - top) / scale
 end
@@ -2670,7 +2679,14 @@ function SideTab:Sync()
 		return
 	end
 	local appearing = not frame:IsShown()
-	local top = StackTop(frame, host)
+	local now = GetTime()
+	if appearing or self.anchoredTo ~= host then
+		self.settledAt = now + SIDE_TAB_SETTLE
+	end
+	local top = self.anchoredTop
+	if self.anchoredTo ~= host or now <= self.settledAt then
+		top = StackTop(frame, host)
+	end
 	if self.anchoredTo ~= host or self.anchoredTop ~= top then
 		frame:ClearAllPoints()
 		frame:SetPoint("TOPLEFT", host, "TOPRIGHT", 0, -top)
