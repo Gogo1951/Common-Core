@@ -172,7 +172,7 @@ Every add-on supports every current target, one TOC each (TOC FILE FORMAT → Fl
 | Classic Era, TBC Anniversary, Retail | `Gogohunter` (own realm), `Gogohunter-Mankrik` (other realm) | `"Gogohunter", nil` on your realm, `"Gogohunter", "Mankrik"` off it | `Gogohunter` or `Gogohunter-Mankrik` | `Gogohunter - Mankrik` |
 | WoW Forever | `Gogohunter Gogo` (no realms) | `"Gogohunter", "Gogo"`, for `"player"` too: the surname sits where the realm would, so the first value alone is only the first name | `Gogohunter Gogo` | `Gogohunter Gogo` |
 
-- **On Forever, the space is the name.** Any name going into a macro, a `/target` line or a saved list is written `First Last`. Read the realm slot as the surname, or change the joining hyphen back to a space. Never send `First-Last` to the game.
+- **On Forever, the space is the name.** Any name going into a macro, a `/target` line or a saved list is written `First Last`. Read the realm slot as the surname, or change the joining hyphen back to a space. Never send `First-Last` to the game. A `CHAT_MSG_ADDON` sender already arrives as `First Last`, so names built from `UnitName` are joined with a space before they're compared with it.
 - **On realm clients, a realm in a name has no spaces or punctuation.** `GetNormalizedRealmName()` gives `AzjolNerub` where a player types `Azjol-Nerub`, so compare realms with those characters stripped.
 - **`Ambiguate(name, "short")` gives the first name on every client.** That is the form menus show (MENUS → Window-Menus, Buff Duty).
 
