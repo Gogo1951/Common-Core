@@ -877,6 +877,7 @@ All cross-player chat goes through Chat-Kit, so the marker, name and separator a
 - **The wire format doesn't change.** It is still `{rtN} Message // Short Name`. The marker and sign-off are added to whatever the player typed and are never part of the saved text, so they can't be deleted.
 - **Tokens are `{word}` placeholders**, replaced with `gsub`, never format codes, so a player can't crash the send with a stray `%`. An add-on fills only the tokens it lists on the panel. `{name}` is always the recipient's short name (`Ambiguate(name, "short")`); a spell or item token becomes its link.
 - **Empty saved text sends nothing.** When the filled message runs past `ns.CHAT_MESSAGE_MAX_LENGTH`, the add-on sends the default text in the player's chosen language instead of being rejected, and keeps what they typed.
+- **A mailed letter is not chat.** It carries no marker or sign-off, an item token becomes the item's plain name, and a filled subject or body past the mail limit is cut with `...`, never replaced by the default.
 - **Two builders, both in `Features/Announcements.lua`.** A fill function builds the message as typed, however long, for measuring. A build function is what sends: nil for empty text, and the default text when it's too long. The Example line, the Too Long check, Send Test to Me and the real send all go through them.
 - **An announce macro built around a list the add-on assembles keeps that list sentence as fixed text in each message language** (`Data/Message-Languages.lua`), and the player words only a closing line after it: a label row (Closing Line) in place of the message row, with no tokens line. Live: Water Dispenser's `Options/Options-Announcements.lua`.
 
@@ -1057,7 +1058,7 @@ A table of rows in a window (a list of characters, items or amounts in columns) 
 
 ### Controls
 
-A window's text field, dropdown, button and checkbox are the options panel's: AceGUI's sizes (field 20, dropdown 26 with no label, button 24, checkbox 24), and a window's dropdown is AceGUI's own closed box opening the kit's list (Menu-Kit's `Kit.CreateWindowDropdown`). A band or row that holds controls is its tallest control plus 8 above and 8 below. Controls that do different jobs sit 16 apart; a field and its own button sit 8 apart. A text field's text sits 8 in from its border on both sides (`SetTextInsets`), and a field sized to its content counts that inset.
+A window's text field, dropdown, button and checkbox are the options panel's: AceGUI's sizes (field 20, dropdown 26 with no label, button 24, checkbox 24), and a window's dropdown is AceGUI's own closed box opening the kit's list (Menu-Kit's `Kit.CreateWindowDropdown`). A list with a dropdown on every row, and the toolbar above it, use plain value fields instead: the value, the kit's arrow and no box, 20 high, opening the same list. A band or row that holds controls is its tallest control plus 8 above and 8 below. Controls that do different jobs sit 16 apart; a field and its own button sit 8 apart. A text field's text sits 8 in from its border on both sides (`SetTextInsets`), and a field sized to its content counts that inset.
 
 -----
 
