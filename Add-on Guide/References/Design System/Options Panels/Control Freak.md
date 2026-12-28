@@ -36,7 +36,7 @@ The menu's spec reads these records for its blocks; its master switch reads the 
   - the sound row becomes `Kit.ToggleRow` with the sound select as `control` and `Kit.SoundPreview` as `preview`. Its cells total 3.4 plus the speaker past the end, the same as GogoLoot's (today 3.55, by design; the kit keeps the over-the-edge speaker);
   - the sample becomes `Kit.Example`, indented under the rows it shows (Decision 6), built with `Kit.PrintedLine` and `Kit.SentLine`;
   - the whisper cooldown select hides with its whisper switch (today it stays: `Options-Alert-Section.lua:236-247`).
-- **The Example follows Print, not only Announce.** With Announce on Never and Print unticked, nothing is printed or sent, so no Example shows (today it shows the print form: `Options-Alert-Section.lua:442-444`).
+- **The Example follows Print, not only Announce.** With Announce on Never and Print unchecked, nothing is printed or sent, so no Example shows (today it shows the print form: `Options-Alert-Section.lua:442-444`).
 - **Tank Deaths:** its class Example's `name` becomes a function, so it follows the settings (`Options-Tank-Deaths.lua:121-130`).
 - **Bad Parry Monkeys:** the message row's Reset becomes `Kit.ResetRow` under the box, keeping its "gray while it's the default" (Decision 10).
 - **Tracked Abilities:** `ns.BuildAbilityToggles` and the `SpellToggle` widget stay Control Freak's.
@@ -58,6 +58,6 @@ README-Notes: Enable Control Freak under Master Switch; Group pages in the setti
 
 ## Check in Game
 
-- [ ] Untick Print and set Announce to Never on any alert: the Example leaves.
+- [ ] Uncheck Print and set Announce to Never on any alert: the Example leaves.
 - [ ] Turn a feature off: its role ladder and whisper cooldown leave with it.
 - [ ] Flip Monitoring in the menu with the root page open: the switch follows.

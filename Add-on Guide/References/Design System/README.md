@@ -249,7 +249,7 @@ Nine add-ons, about 28,000 lines of options code, one shared idea and nine copie
 | BODY | Descriptions, captions, labels. |
 | HELP | Sub-option captions, status lines, the `Example` label, a list's one-word tag, the copy caption, a key binding's what-it-does line. |
 | INFO | Slash commands, click names, an editable message's tokens. |
-| OFF | Only a warning line: the settings mean nothing will happen (none ticked, too long to send). |
+| OFF | Only a warning line: the settings mean nothing will happen (none checked, too long to send). |
 | MUTED | Not bound, Loading, a disabled caption. |
 
 Class names in their class color; items in their quality color.

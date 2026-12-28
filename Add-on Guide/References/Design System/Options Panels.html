@@ -96,7 +96,7 @@ tbody tr:hover { background: var(--panel); }
 	<header class="top">
 		<div class="eyebrow">Gogo Design System · Wave 2</div>
 		<h1>Options Panels</h1>
-		<p class="lede">Every Active add-on's options panels, drawn from its code on GitHub <code>main</code>, in the Settings window as the game draws it. Flip <b>Today</b> and <b>Proposed</b> to see the same page before and after Options-Kit. The switches work: tick one on the root page and its panel follows.</p>
+		<p class="lede">Every Active add-on's options panels, drawn from its code on GitHub <code>main</code>, in the Settings window as the game draws it. Flip <b>Today</b> and <b>Proposed</b> to see the same page before and after Options-Kit. The switches work: check one on the root page and its panel follows.</p>
 		<div class="try"><b>How to review</b><span>Each add-on's window shows its whole tree. The root page and the panels that change most are drawn in full; the rest name what changes and point at the spec. Turn on <b>Show components</b> to see which kit piece draws each row, and which rows today break a rule (red). Profiles, Feedback &amp; Support and Diagnostic Tools are inherited or templated: they sit in every tree and nothing here touches them. Decisions 5 to 13 change what players see; all sixteen are decided, and the Style Guide says each one now.</span></div>
 		<div class="legend" id="legend"></div>
 	</header>
@@ -940,7 +940,7 @@ var CATALOG = [
 		return seq([K.Header("Features"), K.Spacer(), K.FeatureSwitches(null, f)]);
 	}],
 	["Kit.StatusLine · Kit.WarningLine", "Silver: something elsewhere changes what this page does (a parent switched off, a reload pending, slots held back). Red, only: the settings mean nothing will happen. Both show only while true.", function () {
-		return seq([K.StatusLine(function () { return C("TITLE", "Automated Rolls") + C("HELP", " is off, so nothing on this page runs. Its switch is on the GogoLoot page."); }), K.Spacer(), K.WarningLine("Tick at least one kind of junk, or nothing will be erased.", function () { return true; })]);
+		return seq([K.StatusLine(function () { return C("TITLE", "Automated Rolls") + C("HELP", " is off, so nothing on this page runs. Its switch is on the GogoLoot page."); }), K.Spacer(), K.WarningLine("Check at least one kind of junk, or nothing will be erased.", function () { return true; })]);
 	}],
 	["Kit.Example (several lines)", "A feature that prints a short report shows its lines one under the other, aligned under the same label.", function () {
 		return seq([toggle("Print the Clutter Report", function () { return true; }, function () {}), K.Example(null, null, function () {
@@ -987,7 +987,7 @@ var DECISIONS = [
 	[3, "code", "One Refresh in every add-on", "The kit's <code>ns.RefreshSettings</code>, menu or not. Today the Style Guide binds only add-ons with a menu, and eight of nine notify panels by hand or not at all."],
 	[4, "code", "Every panel through <code>Kit.RegisterPanel</code>", "As its builder function, nested by category ID, every ID kept, so <code>ns:OpenOptionsPanel(key)</code> opens any panel."],
 	[5, "seen", "The Features section holds the switches", "<code>ns.FEATURES</code>, two to a line, each captioned with the feature's name alone (its own panel's switch keeps Enable). Icons allowed; what each does is in its tooltip, so no description, status line, group heading or blank line. Each add-on's band shows its own before and after on its root page (Control Freak's changes most)."],
-	[6, "seen", "Examples close their field set: spacer, label, lines indented, and leave with their control", "Five add-ons draw them flush and tight under the control; GogoLoot keeps them while their toggle is off. Proposed: a spacer above, <code>Example:</code> on its own line, the message line or lines indented under it. Untick Print in each to compare.", function () {
+	[6, "seen", "Examples close their field set: spacer, label, lines indented, and leave with their control", "Five add-ons draw them flush and tight under the control; GogoLoot keeps them while their toggle is off. Proposed: a spacer above, <code>Example:</code> on its own line, the message line or lines indented under it. Uncheck Print in each to compare.", function () {
 		var t = function () { return d6.print; }, s = function (v) { d6.print = v; };
 		var line = function () { return C("TITLE", "Magic Eraser") + C("SEPARATOR", " // ") + C("TEXT", "Erased ") + icon(25) + C("q:poor", "[Chipped Claw]") + C("TEXT", "."); };
 		var ex = K.Desc(C("HELP", "Example: ") + line()); ex.c = "drift";
@@ -998,7 +998,7 @@ var DECISIONS = [
 		return ba(seq([red, K.Spacer(), toggle("Enable Item Overrides", function () { return true; }, function () {})]), seq([K.StatusLine(function () { return C("TITLE", "Automated Rolls") + C("HELP", " is off, so these settings aren't being used. Its switch is on the GogoLoot page."); }), K.Spacer(), toggle("Enable Item Overrides", function () { return true; }, function () {})]));
 	}],
 	[8, "seen", "Sub-panel titles read \"Parent &gt; Child\"", "Tracking Eye, Control Freak and Good to Go do; six don't, so Thanks for the Buff's page reads a bare \"Tracked Abilities\". Every band's tree shows the proposed titles."],
-	[9, "seen", "Red only for a warning line", "Status lines, the parent-off line included, are silver. Red means nothing will happen: none ticked, too long to send."],
+	[9, "seen", "Red only for a warning line", "Status lines, the parent-off line included, are silver. Red means nothing will happen: none checked, too long to send."],
 	[10, "seen", "One Reset shape", "Today four: a right-aligned 1.25 button (PWQL), a label beside its button (PWQL's arrow), a lone normal-width button (Play It Forward), a double-width one (Good to Go). Proposed: a row of its own, the button in the control column, gray at default, asking first when it discards more than one value.", function () {
 		var f = select({ Arial: "Arial Narrow", Friz: "Friz Quadrata" }, function () { return d10.face; }, function (v) { d10.face = v; });
 		var f2 = select({ Arial: "Arial Narrow", Friz: "Friz Quadrata" }, function () { return d10.face; }, function (v) { d10.face = v; });

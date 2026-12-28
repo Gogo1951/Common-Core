@@ -73,4 +73,4 @@ README-Notes: Sound toggles carry a speaker; Item lists open with an add line an
 
 - [ ] Root Features: blocks first, then More Features, two to a line in German and French.
 - [ ] Turn Automated Rolls off: Item Overrides and Character Rules open with a silver line naming it.
-- [ ] Untick Print Item on Automated Rolls: its Example leaves.
+- [ ] Uncheck Print Item on Automated Rolls: its Example leaves.

@@ -33,7 +33,7 @@ The caption keys mix three families today (`BUFF_DUTY_ENABLE`, `OPTIONS_RESTOCKE
 
 ## Panels
 
-- **Buff Duty:** the "no buffs" status line becomes `Kit.StatusLine`; the "none ticked" line `Kit.WarningLine` (it is `OptionsGroupContextNone` today, which stays as the builder of that line). The When rows become `Kit.ToggleRow` with their Where select. The favor switch and its duration become `Kit.ToggleRow`. The party Example becomes `Kit.Example` with `Kit.SentLine`.
+- **Buff Duty:** the "no buffs" status line becomes `Kit.StatusLine`; the "none checked" line `Kit.WarningLine` (it is `OptionsGroupContextNone` today, which stays as the builder of that line). The When rows become `Kit.ToggleRow` with their Where select. The favor switch and its duration become `Kit.ToggleRow`. The party Example becomes `Kit.Example` with `Kit.SentLine`.
 - **Tracked, Self-Buffs, Weapon Buffs:** class- and category-grouped boxes stay Good to Go's. `OptionsAbilityLabel` becomes `Kit.Label` with a `desc`, or stays where it needs a spell hyperlink tooltip (InteractiveLabel with `tooltipHyperlink`).
 - **Restocker:** the sound row becomes `Kit.ToggleRow` with `Kit.SoundPreview`. Every Example becomes `Kit.Example`.
 - **Enhanced Spellbook:** the two delete-macros buttons keep their confirm; width moves from 1.5 to `Kit.CONTROL_WIDTH` beside a caption (`Kit.ResetRow` shape without the gray, Decision 10).

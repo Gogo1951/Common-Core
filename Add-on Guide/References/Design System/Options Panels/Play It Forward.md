@@ -67,6 +67,6 @@ README-Notes: One mail reset (its "no confirm" reading ends), Spec Restore Defau
 
 ## Check in Game
 
-- [ ] Untick Distribute Gear on the mail window's top bar with options open: the root page and What to Give Away follow at once.
+- [ ] Uncheck Distribute Gear on the mail window's top bar with options open: the root page and What to Give Away follow at once.
 - [ ] Mail Message Text's Restore Default asks first; so does removing a guild.
 - [ ] My Alts opens on the current character every time.
