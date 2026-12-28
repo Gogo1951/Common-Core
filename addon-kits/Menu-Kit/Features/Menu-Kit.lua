@@ -2500,6 +2500,9 @@ local function ScreenBox(frame)
 		return nil
 	end
 	local scale = frame:GetEffectiveScale()
+	if issecretvalue and issecretvalue(scale) then
+		return nil
+	end
 	return left * scale, (bottom + height) * scale, width * scale, height * scale
 end
 
@@ -2510,7 +2513,10 @@ local function TabsInColumn(frame, host, edge, scale)
 	for _, parent in ipairs({ UIParent, host }) do
 		for _, child in ipairs({ parent:GetChildren() }) do
 			-- IsForbidden first: any other call on a frame the game locks away is an error.
-			if child ~= frame and not child:IsForbidden() and child:IsShown() and RankedAbove(child, frame) then
+			local shown = not child:IsForbidden() and child:IsShown()
+			-- Then issecretvalue: testing a secret boolean is an error too.
+			local secret = issecretvalue and issecretvalue(shown)
+			if not secret and shown and child ~= frame and RankedAbove(child, frame) then
 				local left, top, width, height = ScreenBox(child)
 				if
 					left
