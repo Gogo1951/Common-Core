@@ -2516,19 +2516,21 @@ local function TabsInColumn(frame, host, edge, scale)
 	for _, parent in ipairs({ UIParent, host }) do
 		for _, child in ipairs({ parent:GetChildren() }) do
 			-- IsForbidden first: any other call on a frame the game locks away is an error.
-			local shown = not child:IsForbidden() and child:IsShown()
-			-- Then issecretvalue: testing a secret boolean is an error too.
-			local secret = issecretvalue and issecretvalue(shown)
-			if not secret and shown and child ~= frame and child:IsMouseEnabled() and RankedAbove(child, frame) then
-				local left, top, width, height = ScreenBox(child)
-				if
-					left
-					and left >= edge - SIDE_TAB_EDGE_SLOP
-					and left < columnRight
-					and width <= SIDE_TAB_MAX * scale
-					and height <= SIDE_TAB_MAX * scale
-				then
-					found[#found + 1] = { top = top, bottom = top - height }
+			if child ~= frame and not child:IsForbidden() then
+				local shown, mouse = child:IsShown(), child:IsMouseEnabled()
+				-- Then issecretvalue: testing a secret boolean is an error too.
+				local secret = issecretvalue and (issecretvalue(shown) or issecretvalue(mouse))
+				if not secret and shown and mouse and RankedAbove(child, frame) then
+					local left, top, width, height = ScreenBox(child)
+					if
+						left
+						and left >= edge - SIDE_TAB_EDGE_SLOP
+						and left < columnRight
+						and width <= SIDE_TAB_MAX * scale
+						and height <= SIDE_TAB_MAX * scale
+					then
+						found[#found + 1] = { top = top, bottom = top - height }
+					end
 				end
 			end
 		end

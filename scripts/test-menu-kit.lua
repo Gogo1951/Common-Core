@@ -1300,7 +1300,7 @@ foreign.box = { 502, 534, 852, 820 }
 upper:Sync()
 check(upper.frame.points[1][5] == -(48 + 32 + 4), "any other add-on's tab in the column is stepped under")
 -- WoW Forever's secret values: a stand-in that errors on any math, as the game does. Lua can't make testing one
--- an error, so the shown case checks that a frame whose shown state is secret is skipped.
+-- an error, so the shown and mouse cases check that a frame whose state is secret is skipped.
 local SECRET = setmetatable({}, {
 	__mul = function()
 		error("math on a secret value")
@@ -1321,6 +1321,12 @@ end
 Reopen()
 check(upper.frame.points[1][5] == -48, "and so is one whose shown state is secret")
 foreign.IsShown = nil
+foreign.IsMouseEnabled = function()
+	return SECRET
+end
+Reopen()
+check(upper.frame.points[1][5] == -48, "and so is one whose mouse state is secret")
+foreign.IsMouseEnabled = nil
 issecretvalue = nil
 foreign:EnableMouse(false)
 Reopen()
