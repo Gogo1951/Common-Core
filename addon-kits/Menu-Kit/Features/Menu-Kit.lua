@@ -2536,17 +2536,18 @@ local function TabsInColumn(frame, host, edge, scale)
 	return found
 end
 
--- Down from host's top: SIDE_TAB_TOP, or just under the last tab already in the way.
-local function StackTop(frame, host)
+-- Down from host's top: from (SIDE_TAB_TOP when nil), or just under the last tab already in the way.
+local function StackTop(frame, host, from)
+	from = from or Kit.SIDE_TAB_TOP
 	local hostLeft, hostTop, hostWidth = ScreenBox(host)
 	if not hostLeft then
-		return Kit.SIDE_TAB_TOP
+		return from
 	end
 	local scale = host:GetEffectiveScale()
 	local others = TabsInColumn(frame, host, hostLeft + hostWidth, scale)
 	local height = Kit.SIDE_TAB_SIZE * frame:GetEffectiveScale()
 	local gap = SIDE_TAB_GAP * scale
-	local top = hostTop - Kit.SIDE_TAB_TOP * scale
+	local top = hostTop - from * scale
 	local moved = true
 	while moved do
 		moved = false
@@ -2673,10 +2674,8 @@ function SideTab:Sync()
 		return
 	end
 	local appearing = not frame:IsShown()
-	local top = StackTop(frame, host)
-	if self.anchoredTo == host then
-		top = math.max(top, self.anchoredTop)
-	end
+	-- From where it already sits, so it only moves down.
+	local top = StackTop(frame, host, self.anchoredTo == host and self.anchoredTop or nil)
 	if self.anchoredTo ~= host or self.anchoredTop ~= top then
 		frame:ClearAllPoints()
 		frame:SetPoint("TOPLEFT", host, "TOPRIGHT", 0, -top)

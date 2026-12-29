@@ -127,7 +127,10 @@ function LibStub:IterateLibraries()
 end
 
 TestAddonDB = {
-	profiles = { Default = { enabled = true, list = { [6948] = true }, note = "|cffff0000red|r" } },
+	profiles = {
+		Default = { enabled = true, list = { [6948] = true }, note = "|cffff0000red|r" },
+		bags = { scale = 7, bags = { Carol = { 4 } } }, -- A profile named like a summarized key
+	},
 	global = { bags = { Alice = { 1, 2 }, Bob = { 3 } } },
 }
 
@@ -303,6 +306,10 @@ check(has(settings, "---- Broken Probe ----\nERROR: probe exploded"), "a throwin
 check(has(settings, "---- Saved Variables ----\nTestAddonDB = {"), "Saved Variables runs after the throw")
 check(has(settings, "[6948] = true") or has(settings, "6948 = true"), "Saved Variables prints list rows")
 check(has(settings, "bags = <2 characters>") and not has(settings, "Alice"), "Saved Variables summarizes a listed key")
+check(
+	has(settings, "scale = 7") and has(settings, "bags = <1 characters>") and not has(settings, "Carol"),
+	"a profile named like a listed key prints in full, the listed key inside it still summarized"
+)
 check(has(settings, "note = ||cffff0000red||r"), "Saved Variables escapes pipes")
 check(has(settings, "TestAddon v1.0.0 [loadable]") and has(settings, "OtherAddon v? [disabled]"), "Other Add-ons")
 check(select(2, ns:GetDiagnosticReportStatus("broken")) == ns.DiagnosticsStrings.REPORT_ERROR_NOTE, "error note")

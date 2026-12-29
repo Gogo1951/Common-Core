@@ -35,7 +35,7 @@ Every table is optional except `ns.DIAGNOSTIC_REPORTS_OWN.settings`, which holds
 | `ns.DIAGNOSTIC_EVENT_EXAMPLES` | One sentence after the Event Log's intro: the reports it's best for. |
 | `ns.DIAGNOSTIC_EVENT_PRIVACY` | One sentence: what the log holds that a player should check before pasting it. Replaces the kit's warning about chat messages, which shows only when the add-on registers a `CHAT_MSG_*` event. |
 | `ns.DIAGNOSTIC_LIVE_TOOLS` | `{ { build = fn(order, ui), reset = fn } }`: the add-on's own boxes on Run Tests. |
-| `ns.DIAGNOSTIC_SAVED_SUMMARIES` | `{ [key] = "noun" }`: data the add-on fills in itself. Saved Variables prints a table found under that key, at any depth, as `key = <N noun>`. |
+| `ns.DIAGNOSTIC_SAVED_SUMMARIES` | `{ [key] = "noun" }`: data the add-on fills in itself. Saved Variables prints a table found under that key, at any depth, as `key = <N noun>`. A profile's own name never counts as a key, since a player types those. |
 
 ### Reports
 
