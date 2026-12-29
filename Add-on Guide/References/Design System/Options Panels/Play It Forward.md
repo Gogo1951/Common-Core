@@ -15,8 +15,7 @@
 | 3a | My Alts | Recipients | function, tree | title **Recipients > My Alts** (Decision 8) |
 | 3b | My Guilds | Recipients | function, tree | title **Recipients > My Guilds** |
 | 4 | Mail Message Text | root | table | builder function |
-| 5 | Badge of Generosity | root | table | builder function |
-| 6–8 | Profiles, Feedback & Support, Diagnostic Tools | root | | unchanged |
+| 5–7 | Profiles, Feedback & Support, Diagnostic Tools | root | | unchanged |
 
 `ns:OptionsPanelRoute()`, which both the opener and the Diagnostics manifest read, stays: the kit's `ns:OpenOptionsPanel` routes the same way, and Diagnostics keeps reading the route. Point `OptionsPanelRoute` at the kit's captured ID.
 
@@ -24,8 +23,8 @@
 
 Description, Enable Welcome Message, Features, /Commands. No mini-map toggle (no button).
 
-- **Features** draws `Kit.FeatureSwitches(23)` (pairs at 1.6; today three flat toggles at exactly 1.7, on the wrap edge).
-- **Captions become feature names** (Decision 5): each is the feature's name alone, as every other add-on's are, and its own panel's switch keeps Enable. Today's captions are verbs (Distribute Gear, Share Badge of Generosity), so the maintainer words the three feature names (a noun each, such as Gear Giving), and the panels keep their own titles.
+- **Features** draws `Kit.FeatureSwitches(23)` (pairs at 1.6; two features).
+- **Captions become feature names** (Decision 5): each is the feature's name alone, as every other add-on's are, and its own panel's switch keeps Enable. Today's captions are verbs (Distribute Gear), so the maintainer words the two feature names (a noun each, such as Gear Giving), and the panels keep their own titles.
 
 ## Features
 
@@ -35,9 +34,8 @@ Description, Enable Welcome Message, Features, /Commands. No mini-map toggle (no
 |---|---|---|
 | `includeGear` | `OPTIONS_DISTRIBUTE_GEAR` | `ns.RefreshMailWindow` |
 | `includeConsumables` | `OPTIONS_DISTRIBUTE_CONSUMABLES` | `ns.RefreshMailWindow` |
-| `shareStats` | `OPTIONS_SHARE_STATS` | — |
 
-- **One switch, two places.** What to Give Away and Badge of Generosity draw `Kit.FeatureSwitch(setting)` instead of re-declaring the toggle (`Options-Give-Away.lua:81,114`, `Options-Generosity.lua:152`). Distribute Gear's rarity select rides with it as `Kit.ToggleRow`.
+- **One switch, two places.** What to Give Away draws `Kit.FeatureSwitch(setting)` instead of re-declaring the toggle (`Options-Give-Away.lua:81,114`). Distribute Gear's rarity select rides with it as `Kit.ToggleRow`.
 - The mail window's top bar writes the same settings: it calls `ns.RefreshSettings()` instead of notifying General and What to Give Away by hand (`UI-Top-Bar.lua:79-85`).
 
 ## Panels
@@ -47,7 +45,6 @@ Description, Enable Welcome Message, Features, /Commands. No mini-map toggle (no
 - **My Alts, My Guilds:** `Kit.PrepareTree` replaces `PrepareListTree` (sidebar 176, today 180, Decision 12). Gear Levels become `Kit.Row` pairs on `Kit.TREE_LABEL_WIDTH` / `TREE_CONTROL_WIDTH`, so they stop laying out flat. Forget keeps its confirm.
 - **Guild remove asks first:** a guild carries per-member settings, so its remove icon confirms (Build Reference → Item Lists: confirm what takes real effort to rebuild). Today it removes on one click.
 - **Mail Message Text:** the editor widget stays. Restore Default becomes `Kit.ResetRow` and **asks first**: it discards two values, subject and body (Style Guide → SAVED VARIABLES → Reset). README-Notes "One mail reset" still holds: one button resets both.
-- **Badge of Generosity:** unchanged.
 
 ## Onto the Kit
 
@@ -55,11 +52,11 @@ Description, Enable Welcome Message, Features, /Commands. No mini-map toggle (no
 - `Options-Utilities.lua`: delete the four standard helpers, `OptionsProfileToggle` (becomes `Kit.Get` / `Kit.Set`), `OptionsHelp`. Keep `RefreshMailWindow`, `OptionsProfileOff`, `OptionsClassIcon`.
 - `Options.lua`: `ns:RegisterOptionsPanels` (colon) becomes `ns.RegisterOptionsPanels` (dot), a list of `Kit.RegisterPanel` calls; `ns.GeneralPanel` and `ns.GeneralCategoryID` go.
 - **One Refresh:** every `set` ends in `ns.RefreshSettings()`; delete the per-panel `NotifyChange` calls (`Alts.lua:58`, `Guilds.lua:35`, `Mail.lua:277`).
-- Widget type names become `ADDON_NAME .. "_MailEditor"` and `ADDON_NAME .. "_BadgePreview"`, constants in `Data/Data.lua` (Item Lists' `ns.ITEM_LINK_WIDGET_TYPE` convention).
+- The widget type name becomes `ADDON_NAME .. "_MailEditor"`, a constant in `Data/Data.lua` (Item Lists' `ns.ITEM_LINK_WIDGET_TYPE` convention).
 
 ## Strings
 
-New: `OPTIONS_RESET` "Reset", `OPTIONS_GUILD_REMOVE_CONFIRM`, `OPTIONS_MAIL_RESET_CONFIRM`, `OPTIONS_ENABLE_*` captions for the three features (or reword the existing three; one key each either way).
+New: `OPTIONS_RESET` "Reset", `OPTIONS_GUILD_REMOVE_CONFIRM`, `OPTIONS_MAIL_RESET_CONFIRM`, `OPTIONS_ENABLE_*` captions for the two features (or reword the existing two; one key each either way).
 
 ## Keeps
 
