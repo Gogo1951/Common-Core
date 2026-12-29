@@ -18,16 +18,15 @@ p.result("Click. Click. Click.", "Your group is already pulling.")
 
 p = strip.panel("No Loot Window")
 p.add(shadow(108, 456, 90), shadow(378, 456, 110),
-      swoosh("M130,330 Q200,96 372,236"), swoosh("M150,350 Q236,180 360,250"),
       place(skull, 108, 400, 1.15),
       place(sack, 378, 456, 1.25),
+      swoosh("M130,330 Q190,60 364,268"),
       place(tunic, 166, 234, .95, turn=-14), place(gem, 262, 166, .95, c="RARE", turn=10), place(potion, 358, 186, .9, turn=24),
       place(coin, 250, 268, .72), place(spark, 60, 200, 1.1), place(spark, 446, 130, .9), place(spark, 250, 400, .8))
 p.result("Zoom!", "It's all in your bags already.")
 
 p = strip.panel("Pull the Next Pack")
 p.add(shadow(166, 456, 88), shadow(396, 456, 92),
-      place(rush, 52, 398, .95),
       place(hero, 166, 456, 1.45, job="ROGUE", mood="joy"), place(sword, 250, 372, 1.3, turn=8, c="EPIC"),
       place(monster, 356, 208, 1.05, c="MANA", scared=True), place(monster, 366, 404, 1.0, c="RED", scared=True),
       place(monster, 428, 302, 1.0, c="LEAF", scared=True),

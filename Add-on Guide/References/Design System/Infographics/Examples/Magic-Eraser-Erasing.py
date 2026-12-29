@@ -16,8 +16,8 @@ p.result("No Room!", "And look what just dropped.")
 
 p = strip.panel("Pick Erase")
 p.add(place(portal, 248, 430, 1.7),
-      swoosh("M176,296 Q184,370 218,418"), swoosh("M320,296 Q312,370 278,418"),
-      place(tusk, 248, 304, 1.25, turn=8),
+      swoosh("M248,326 L248,424"),
+      place(tusk, 272, 296, 1.25, turn=8),
       place(button, 248, 168, 1.3, text="Erase", w=200),
       place(cursor, 338, 190, 1.1),
       place(spark, 84, 290, 1.2), place(spark, 414, 330, 1.0), place(spark, 146, 370, .7), place(spark, 372, 384, .7))

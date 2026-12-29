@@ -38,7 +38,7 @@ for path in sorted(glob.glob(os.path.join(HERE, "Examples", "*.py"))):
 
 props = "".join([
     tile("spark", (140, 140), spark, s=1.8), tile("check", (140, 140), check, s=1.6), tile("cross", (140, 140), cross, s=1.6),
-    tile("alert", (140, 140), alert), tile("rush", (140, 140), rush), tile("cursor", (140, 140), cursor, -24, -38), tile("click", (140, 140), click, 16, 28, 1.3),
+    tile("alert", (140, 140), alert), tile("cursor", (140, 140), cursor, -24, -38), tile("click", (140, 140), click, 16, 28, 1.3),
     tile("coin", (140, 140), coin, s=1.1), tile("gem", (140, 140), gem, note="any quality", c="RARE"), tile("potion", (140, 140), potion, 0, 4),
     tile("bottle", (140, 140), bottle, 0, 2, .95), tile("bread", (140, 140), bread, s=1.1), tile("scroll", (140, 140), scroll), tile("sword", (140, 140), sword, -4, 4, note="any quality"),
     tile("axe", (140, 140), axe, -6, 2), tile("boot", (140, 140), boot, -6, 2), tile("fishbone", (140, 140), fishbone), tile("tusk", (140, 140), tusk, 0, 4),
@@ -68,7 +68,8 @@ big = "".join([
     tile("toast", (240, 230), toast, -112, 0, w=224, icon=place(slot, 0, 0, .7, quality="RARE", icon=place(gem, 0, 0, .62, c="RARE")), text="Gem x2", c="RARE"),
     tile("unit", (240, 230), unit, -112, 0, w=224, job="MAGE", power=("MANA", .6)),
     tile("actionbar", (240, 230), actionbar, s=1.0, icons=[place(fire, 0, 0, .55), place(heal, 0, 0, .55)], lit=1), tile("pips", (240, 230), pips, have=3), tile("arc", (240, 230), arc, -80, 40, dx=160, note="something given"),
-    tile("hero", (240, 230), hero, -10, 88, 1.1, note="waving", job="DRUID", mood="joy", wave=True)])
+    tile("hero", (240, 230), hero, -10, 88, 1.1, note="waving", job="DRUID", mood="joy", wave=True), tile("hero", (240, 230), hero, 0, 88, 1.1, note="wearing the tunic, any quality", job="HUNTER", mood="joy", wear="UNCOMMON"),
+    tile("swoosh", (240, 230), swoosh, note="something moving", d="M-80,50 Q-30,-70 70,20")])
 cast = "".join(tile(job.title(), (150, 190), hero, 0, 88, 1.0, note=PALETTE[job], job=job, mood="happy")
                for job in "DRUID HUNTER MAGE MONK PALADIN PRIEST ROGUE SHAMAN WARLOCK WARRIOR DEATHKNIGHT".split()).replace(">Deathknight<", ">Death Knight<")
 moods = "".join(tile(m, (150, 190), hero, 0, 88, 1.0, job="PALADIN", mood=m) for m in "worried shock angry bored happy joy".split())

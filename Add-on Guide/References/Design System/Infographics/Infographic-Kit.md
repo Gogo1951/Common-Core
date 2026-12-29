@@ -17,6 +17,7 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **Frame 3 pays off frame 1**, not frame 2. "+1 Free Bag Slot" answers "No Room!".
 - **Three different pictures.** The same boss, bag or window in every frame tells no story. Squint, and no frame could be mistaken for its neighbor.
 - **Frame 3 has a face in it**, or the thing the player walked away with. A tidy grid of random items is filler.
+- **Gear that finds an owner is worn in frame 3** (`hero(wear="UNCOMMON")`), never floating beside them.
 - **No two strips in a README share an ending.** Line up the last frames and change the twins.
 - **Make it a little funny.** "Click. Click. Click."
 
@@ -29,6 +30,7 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **A player is always a `hero`:** no silhouettes, stick figures or colored dots.
 - **Text the reader isn't meant to read is bars:** `chatbox` lines, quest pages, window rows.
 - **Nothing covers a face, a word or an icon.** The cursor's tip touches the edge of what it clicks.
+- **Movement is one arrow** (`swoosh`) from the thing to where it lands. No bare lines, no stacked speed lines, and no loose symbol beside a picture that already says it.
 - **Clear of the arrows.** Between frames, an arrow covers the 16 px at each inner edge from y 275 to 337. Keep people, badges and bubbles out of it.
 - **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot is too detailed to appear.
 - **No Blizzard art, icons or screenshots.**

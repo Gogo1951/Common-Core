@@ -377,12 +377,6 @@ def alert():
     return shape("M-13,-42 Q0,-50 13,-42 L7,10 Q0,15 -7,10 Z", "TROUBLE", "M3,-50 H20 V20 H0 Z") + shape(oval(0, 30, 10), "TROUBLE")
 
 
-def rush(c="WHITE"):
-    """Speed lines trailing off to the left, 100 wide."""
-    return "".join(stroke("M%d,%d H%d" % (x, y, x + w), "INK", 2.8) + stroke("M%d,%d H%d" % (x, y, x + w), c, 1.3)
-                   for x, y, w in ((-50, -30, 78), (-24, 0, 62), (-50, 30, 88)))
-
-
 def cursor():
     """The tip is at 0,0."""
     return shape("M0,0 L0,66 L16,52 L27,78 L41,72 L30,47 L51,46 Z", "WHITE", "M0,66 L51,46 L51,90 H0 Z", depth=.16)
@@ -544,14 +538,21 @@ HAIRS = {"WARRIOR": "BROWN", "PALADIN": "BLOND", "HUNTER": "PINK", "ROGUE": "RAV
          "WARLOCK": "RAVEN", "DRUID": "GINGER", "DEATHKNIGHT": "GRAY", "MONK": "RAVEN"}
 
 
-def hero(job="MAGE", mood="happy", wave=False):
-    """A player: head and shoulders, in their class color, standing on 0,0. 110 wide, 150 tall. The same class always looks the same. wave lifts a hand."""
+def hero(job="MAGE", mood="happy", wave=False, wear=""):
+    """A player: head and shoulders, in their class color, standing on 0,0. 110 wide, 150 tall. The same class always looks the same.
+    wave lifts a hand. wear="UNCOMMON" puts the tunic on them, in that quality."""
     skin, hair = SKINS[job], HAIRS[job]
-    out = limb("M40,-22 Q70,-34 76,-72", job, 20) + shape(oval(78, -86, 14), skin) if wave else ""
+    out = limb("M40,-22 Q70,-34 76,-72", skin if wear else job, 20) + shape(oval(78, -86, 14), skin) if wave else ""
     if job in ("WARLOCK", "ROGUE", "PRIEST"):       # hood behind the head
         out += shape("M-50,-40 Q-60,-138 0,-150 Q60,-138 50,-40 Z", job, "M16,-160 H70 V-30 H22 Q40,-90 16,-160 Z")
-    out += shape("M-56,0 Q-56,-46 -22,-48 H22 Q56,-46 56,0 Z", job, "M20,-50 H60 V2 H26 Z")
-    out += shape("M-15,-50 L0,-28 L15,-50 Z", light(job, .55) if job != "PRIEST" else "BRASS", line=.7)
+    if wear:
+        out += shape("M-56,0 Q-56,-46 -22,-48 H22 Q56,-46 56,0 Z", skin, "M20,-50 H60 V2 H26 Z", depth=.18)
+        out += shape("M-22,-48 H22 Q50,-46 57,-18 L38,-11 L36,0 H-36 L-38,-11 L-57,-18 Q-50,-46 -22,-48 Z", wear, "M14,-50 H60 V2 H18 Z")
+        out += shape("M-15,-50 L0,-31 L15,-50 Z", skin, line=.7)
+        out += shape("M-36,-16 H36 V-5 H-36 Z", "LEATHER", line=.7) + flat(box(-7, -17, 14, 13, 3), "BRASS")
+    else:
+        out += shape("M-56,0 Q-56,-46 -22,-48 H22 Q56,-46 56,0 Z", job, "M20,-50 H60 V2 H26 Z")
+        out += shape("M-15,-50 L0,-28 L15,-50 Z", light(job, .55) if job != "PRIEST" else "BRASS", line=.7)
     if job in ("HUNTER", "ROGUE", "SHAMAN"):
         for k in (-1, 1):
             out += shape("M%d,-94 L%d,-112 L%d,-76 Z" % (36 * k, 72 * k, 38 * k), skin)
@@ -781,9 +782,7 @@ def huh():
 
 def arc(dx, lift=70, c="HELP"):
     """An arrow that leaps from 0,0 to dx,0. Put what was given (a slot at 0.7) at its top, dx/2, -lift/2."""
-    k = 1 if dx > 0 else -1
-    d = "M0,0 Q%s,%s %s,-6" % (n(dx / 2), n(-lift * 2), n(dx))
-    return swoosh(d, c) + shape("M%s,8 L%s,-26 L%s,-8 Z" % (n(dx + 5 * k), n(dx + 9 * k), n(dx - 24 * k)), light(c, .25))
+    return swoosh("M0,0 Q%s,%s %s,-6" % (n(dx / 2), n(-lift * 2), n(dx)), light(c, .25))
 
 
 def whisper(icon="", c="WHISPER", w=150):
@@ -920,7 +919,7 @@ def bubble(text, tail=-1, c="INK"):
 
 
 def boom(text, c="BRASS"):
-    """A comic sound effect on a burst: one word."""
+    """A comic sound effect on a burst: one to three words."""
     half = width(text, 46, "title") / 2 + 34
     pts = " L".join("%s,%s" % (n(half * r * math.cos(math.radians(i * 15))), n(half * .62 * r * math.sin(math.radians(i * 15))))
                     for i, r in enumerate([1.22, .92] * 12))
@@ -938,9 +937,12 @@ def puff(c="WHITE"):
                  "M-70,12 Q0,30 70,4 V50 H-70 Z", depth=.14)
 
 
-def swoosh(d, c="HELP"):
-    """The path something flew along: ink under color."""
-    return stroke(d, "INK", 3.2) + stroke(d, light(c, .25), 1.7)
+def swoosh(d, c="WHITE"):
+    """An arrow along the path something flies, its tip where it lands. d ends in an absolute L, Q or C."""
+    ax, ay, bx, by = [float(v) for v in re.findall(r"-?[\d.]+", d)[-4:]]
+    turn = math.degrees(math.atan2(by - ay, bx - ax))
+    return stroke(d, "INK", 3.2) + stroke(d, c, 1.7) + '<g transform="translate(%s %s) rotate(%s)">%s</g>' % (
+        n(bx), n(by), n(turn), shape("M16,0 L-14,-18 V18 Z", c))
 
 
 def stall(roof="RED", keeper="MONK"):
