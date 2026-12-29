@@ -67,9 +67,8 @@ big = "".join([
     tile("whisper", (240, 230), whisper, 0, -10, 1.2, note="dots or a part"), tile("tooltip", (240, 230), tooltip, -108, -52, w=216, rows=[("Badge", "TITLE", "", ""), ("Gifts", "QUIET", "128", "WHITE")]),
     tile("toast", (240, 230), toast, -112, 0, w=224, icon=place(slot, 0, 0, .7, quality="RARE", icon=place(gem, 0, 0, .62, c="RARE")), text="Gem x2", c="RARE"),
     tile("unit", (240, 230), unit, -112, 0, w=224, job="MAGE", power=("MANA", .6)),
-    tile("actionbar", (240, 230), actionbar, s=1.0, icons=[place(fire, 0, 0, .55), place(heal, 0, 0, .55)], lit=1), tile("pips", (240, 230), pips, have=3), tile("arc", (240, 230), arc, -80, 40, dx=160, note="something given"),
-    tile("hero", (240, 230), hero, -10, 88, 1.1, note="waving", job="DRUID", mood="joy", wave=True), tile("hero", (240, 230), hero, 0, 88, 1.1, note="wearing the tunic, any quality", job="HUNTER", mood="joy", wear="UNCOMMON"),
-    tile("swoosh", (240, 230), swoosh, note="something moving", d="M-80,50 Q-30,-70 70,20")])
+    tile("actionbar", (240, 230), actionbar, s=1.0, icons=[place(fire, 0, 0, .55), place(heal, 0, 0, .55)], lit=1), tile("pips", (240, 230), pips, have=3),
+    tile("hero", (240, 230), hero, -10, 88, 1.1, note="waving", job="DRUID", mood="joy", wave=True), tile("hero", (240, 230), hero, 0, 88, 1.1, note="wearing the tunic, any quality", job="HUNTER", mood="joy", wear="UNCOMMON")])
 cast = "".join(tile(job.title(), (150, 190), hero, 0, 88, 1.0, note=PALETTE[job], job=job, mood="happy")
                for job in "DRUID HUNTER MAGE MONK PALADIN PRIEST ROGUE SHAMAN WARLOCK WARRIOR DEATHKNIGHT".split()).replace(">Deathknight<", ">Death Knight<")
 moods = "".join(tile(m, (150, 190), hero, 0, 88, 1.0, job="PALADIN", mood=m) for m in "worried shock angry bored happy joy".split())

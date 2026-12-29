@@ -30,7 +30,7 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **A player is always a `hero`:** no silhouettes, stick figures or colored dots.
 - **Text the reader isn't meant to read is bars:** `chatbox` lines, quest pages, window rows.
 - **Nothing covers a face, a word or an icon.** The cursor's tip touches the edge of what it clicks.
-- **Movement is one arrow** (`swoosh`) from the thing to where it lands. No bare lines, no stacked speed lines, and no loose symbol beside a picture that already says it.
+- **Show the thing arriving, not its path.** A shirt going into the mailbox needs no line, arrow or speed lines. Leave out any person or symbol the story still works without.
 - **Clear of the arrows.** Between frames, an arrow covers the 16 px at each inner edge from y 275 to 337. Keep people, badges and bubbles out of it.
 - **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot is too detailed to appear.
 - **No Blizzard art, icons or screenshots.**
@@ -48,6 +48,7 @@ Parts take a name from `PALETTE`, never a hex code.
 
 - **Title:** two to four words, Title Case.
 - **Caption:** either `result(big, small)`, a two to four word punch line over one short sentence, or `chat(...)`, the add-on's real line word for word, on at most four lines, copied from its README's Sample Messages or `enUS.lua` as it is today and never from the old picture. A line that needs more becomes a `result`. One or two chat captions a strip, never three.
+- **Player names come from the house roster** (Style Guide → Example Lines), in the class of the hero drawn. Check a strip the maintainer hands over for this too.
 - Break a chat line between phrases. A link, a name and its verb, or ` // ` with the name before it never splits.
 - Lettering in a picture is only what a button, window, key or bubble says. A bubble holds one to three words.
 

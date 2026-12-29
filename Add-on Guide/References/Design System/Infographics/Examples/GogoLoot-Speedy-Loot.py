@@ -20,9 +20,8 @@ p = strip.panel("No Loot Window")
 p.add(shadow(108, 456, 90), shadow(378, 456, 110),
       place(skull, 108, 400, 1.15),
       place(sack, 378, 456, 1.25),
-      swoosh("M130,330 Q190,60 364,268"),
-      place(tunic, 166, 234, .95, turn=-14), place(gem, 262, 166, .95, c="RARE", turn=10), place(potion, 358, 186, .9, turn=24),
-      place(coin, 250, 268, .72), place(spark, 60, 200, 1.1), place(spark, 446, 130, .9), place(spark, 250, 400, .8))
+      place(tunic, 206, 204, .95, turn=-14), place(potion, 306, 164, .9, turn=24), place(gem, 380, 244, .95, c="RARE", turn=8),
+      place(coin, 146, 288, .72), place(spark, 60, 200, 1.1), place(spark, 446, 130, .9), place(spark, 250, 400, .8))
 p.result("Zoom!", "It's all in your bags already.")
 
 p = strip.panel("Pull the Next Pack")

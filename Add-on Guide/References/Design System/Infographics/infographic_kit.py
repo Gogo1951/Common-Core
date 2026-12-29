@@ -780,11 +780,6 @@ def huh():
     return words("?", 0, 30, 92, "WHITE", outline=6)
 
 
-def arc(dx, lift=70, c="HELP"):
-    """An arrow that leaps from 0,0 to dx,0. Put what was given (a slot at 0.7) at its top, dx/2, -lift/2."""
-    return swoosh("M0,0 Q%s,%s %s,-6" % (n(dx / 2), n(-lift * 2), n(dx)), light(c, .25))
-
-
 def whisper(icon="", c="WHISPER", w=150):
     """A chat bubble holding dots, or one part at about 0.7, in its channel's color. Its tail drops to the left."""
     out = shape("M%s,34 L%s,78 L%s,36 Z" % (n(-w * .3), n(-w * .36), n(-w * .3 + 34)), "PLATE") + shape(box(-w / 2, -46, w, 88, 24), "PLATE")
@@ -935,14 +930,6 @@ def puff(c="WHITE"):
     """A cloud of dust or a poof, 120 across."""
     return shape("M-48,22 Q-66,10 -52,-8 Q-52,-32 -26,-28 Q-8,-50 14,-32 Q40,-38 44,-12 Q66,0 48,20 Q36,36 12,28 Q-10,40 -26,28 Q-40,32 -48,22 Z", c,
                  "M-70,12 Q0,30 70,4 V50 H-70 Z", depth=.14)
-
-
-def swoosh(d, c="WHITE"):
-    """An arrow along the path something flies, its tip where it lands. d ends in an absolute L, Q or C."""
-    ax, ay, bx, by = [float(v) for v in re.findall(r"-?[\d.]+", d)[-4:]]
-    turn = math.degrees(math.atan2(by - ay, bx - ax))
-    return stroke(d, "INK", 3.2) + stroke(d, c, 1.7) + '<g transform="translate(%s %s) rotate(%s)">%s</g>' % (
-        n(bx), n(by), n(turn), shape("M16,0 L-14,-18 V18 Z", c))
 
 
 def stall(roof="RED", keeper="MONK"):

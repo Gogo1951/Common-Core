@@ -17,9 +17,8 @@ p.result("Bags and Bank", "Stuffed with stuff you never use.")
 p = strip.panel("Visit a Merchant")
 p.add(shadow(330, 458, 150),
       place(stall, 338, 456, 1.05),
-      swoosh("M70,360 Q80,214 214,330"),
-      place(fishbone, 84, 386, .95, turn=-30), place(boot, 78, 286, .88, turn=-14), place(axe, 150, 226, .88, turn=20),
-      place(coin, 256, 326, .6), place(coin, 420, 326, .6),
+      place(fishbone, 74, 350, .95, turn=-30), place(axe, 146, 262, .88, turn=20), place(boot, 244, 306, .88, turn=-6),
+      place(coin, 420, 326, .6),
       place(spark, 56, 176, 1.1), place(spark, 116, 134, .8))
 p.chat("{INFO|Magic Eraser} {SEPARATOR|//} Sold 6 items", "(4 bag slots), worth {MONEY|1g 23s 40c}.")
 
