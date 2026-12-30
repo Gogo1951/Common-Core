@@ -906,10 +906,19 @@ def bubble(text, tail=-1, c="INK"):
     """A speech bubble centered on 0,0. The tail drops to the left (-1) or right (1)."""
     lines = text.split("\n")
     w, h = max(width(t, 32, "title") for t in lines) + 48, len(lines) * 36 + 28
-    k = tail * w * .22
-    d = box(-w / 2, -h / 2, w, h, min(28, h / 2))
-    out = shape("M%s,%s L%s,%s L%s,%s Z" % tuple(n(v) for v in (k - 14, h / 2 - 6, k + tail * 22, h / 2 + 32, k + 14, h / 2 - 6)), "WHITE")
-    out += shape(d, "WHITE") + flat("M%s,%s h28 v7 h-28 Z" % (n(k - 14), n(h / 2 - 9)), "WHITE")
+    b, r, k = h / 2, min(28, h / 2), w * .22
+    x, y = w / 2 - r, b - r
+    # up is how far along the tail's outer edge the body begins: at its flat bottom, or on the round corner when the bubble is narrow.
+    up = 6 / 38
+    if k + 14 + 8 * up > x:
+        dx, dy = k + 14 - x, r - 6
+        m = (8 * dx + 38 * dy) / 1508
+        up = math.sqrt(m * m - (dx * dx + dy * dy - r * r) / 1508) - m
+    mouth = k + 14 + 8 * up
+    arc = "A%s,%s 0 0 %d " % (n(r), n(r), tail < 0)
+    path = [("M", k - 14 + 36 * 6 / 38, b), ("L", k + 22, b + 32), ("L", mouth, b - 6 + 38 * up)] + ([("L", x, b)] if mouth < x else [])
+    path += [(arc, w / 2, y), ("L", w / 2, -y), (arc, x, -b), ("L", -x, -b), (arc, -w / 2, -y), ("L", -w / 2, y), (arc, -x, b)]
+    out = shape(" ".join("%s%s,%s" % (c, n(tail * px), n(py)) for c, px, py in path) + " Z", "WHITE")
     return out + "".join(words(t, 0, -h / 2 + 44 + i * 36, 32, c) for i, t in enumerate(lines))
 
 
