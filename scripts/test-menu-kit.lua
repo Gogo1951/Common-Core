@@ -787,6 +787,30 @@ Hover(line)
 check(line.menu.frame.points[1][4] == -8, "measured from where the line really ends")
 line.menu:Hide()
 
+-- A focus row may be a clickable action (as in Buff Duty) with no flyout of its own.
+do
+	local action = Kit.AddWindowRow(window)
+	action.box = { 108, 412, 470, 450 }
+	action.highlight:Show()
+	action:EnableMouse(true)
+	local focusRows = window.menuKitFocus.rows
+	focusRows[#focusRows + 1] = action
+	local other = CreateFrame("Frame", "TestActionOther", UIParent)
+	Kit.FocusWindow(other)
+	cursor.x, cursor.y = 260, 460
+	Wait(0.4)
+	check(Kit.IsWindowActive(window) and action.highlight.alpha == 1, "a focus row without a flyout can light safely")
+	local entered = false
+	action:SetScript("OnEnter", function(self)
+		entered = self == action
+	end)
+	Kit.FocusWindow(other)
+	Wait(0.4)
+	check(entered, "activation replays the row's own hover handler")
+	action:Hide()
+	cursor.x, cursor.y = 260, 422
+end
+
 -- A line's flyout opens right while it fits there, whichever half the window is in, else left; its sub-menus too
 local fitWindow = CreateFrame("Frame", "TestFit", UIParent)
 local fitLine = Kit.AddOptionsLine(fitWindow, "Options", function()
