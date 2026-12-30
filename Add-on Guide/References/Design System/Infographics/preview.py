@@ -8,8 +8,12 @@ sys.path.insert(0, os.path.join(HERE, "lib"))
 import resvg_py  # noqa: E402
 
 for path in sys.argv[1:]:
-    for width in (1600, 800):
+    with open(path, encoding="utf-8") as handle:
+        svg = handle.read()
+    for width, height in ((1600, 720), (800, 360)):
         out = "%s-%d.png" % (os.path.splitext(path)[0], width)
+        # Sized in the SVG itself: older resvg-py keeps the full canvas when only asked for a width.
+        sized = svg.replace('width="1600" height="720"', 'width="%d" height="%d"' % (width, height), 1)
         with open(out, "wb") as handle:
-            handle.write(bytes(resvg_py.svg_to_bytes(svg_path=os.path.abspath(path), width=width)))
+            handle.write(bytes(resvg_py.svg_to_bytes(svg_string=sized)))
         print("Drew %s" % out)

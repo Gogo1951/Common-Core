@@ -78,7 +78,7 @@ python3 -B README-Infographic-Erasing.py README-Infographic-Erasing.svg
 Render the two PNGs. The first line, run once, puts the renderer in `lib/` beside the kit:
 
 ```bash
-python3 -m pip install -q --no-cache-dir --target lib resvg-py
+python3 -m pip install -q --no-cache-dir --only-binary=:all: --target lib resvg-py
 ```
 
 ```bash
