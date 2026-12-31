@@ -759,20 +759,23 @@
 				return kit.FeatureSwitch(named);
 			}));
 		},
-		StatusLine: function (getText, order) {
-			return {
+		StatusLine: function (getText, order, spaced) {
+			var hidden = function () {
+				return getText() == null;
+			};
+			var line = {
 				type: "description",
 				name: function () {
 					var t = getText();
 					return t ? color("HELP", t) : "";
 				},
 				fontSize: "medium",
-				order: order,
-				hidden: function () {
-					return getText() == null;
-				},
+				order: spaced ? 2 : order,
+				hidden: hidden,
 				c: "status",
 			};
+			if (!spaced) return line;
+			return { type: "group", name: "", inline: true, order: order, hidden: hidden, args: { space: kit.Spacer(1), line: line } };
 		},
 		WarningLine: function (text, isWrong, order) {
 			return {

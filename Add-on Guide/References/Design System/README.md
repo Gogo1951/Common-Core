@@ -273,7 +273,7 @@ Options-Kit's pieces (`Options Panels/Options-Kit.md` → API), each drawn in th
 | Switch and its setting | `Kit.ToggleRow` | A switch with its one setting beside it, a sound's speaker past the row's end; a caption too long sends them to the line below |
 | Pairs | `Kit.Pairs`, `Kit.FeatureSwitches` | Short switches two to a line (1.6 each) |
 | Feature switch | `Kit.FeatureSwitch` | One Enable switch from `ns.FEATURES`, drawn on the root page and atop its panel |
-| Status line | `Kit.StatusLine` | Silver, shown only while something elsewhere changes this page |
+| Status line | `Kit.StatusLine` | Silver, shown only while something elsewhere changes this page, or always, under a set of controls, saying what they add up to |
 | Warning line | `Kit.WarningLine` | Red, shown only while nothing will happen |
 | Example | `Kit.Example` | A spacer, the silver `Example` label on its own line, then the finished line or lines in their own colors, indented and aligned |
 | Reset row | `Kit.ResetRow` | A caption and a Reset button in the control column, gray at default |
@@ -284,10 +284,10 @@ Options-Kit's pieces (`Options Panels/Options-Kit.md` → API), each drawn in th
 
 ### Patterns
 
-- **Root page.** Description, Enable Welcome Message, Enable Mini-map Button (with a button), Features, any tool rows, Key Bindings, /Commands. Nothing else (Style Guide → Main Page Layout).
+- **Root page.** Description, Enable Welcome Message, Enable Mini-map Button (with a button), Features, any tool rows, Key Bindings, /Commands (unless the maintainer took it off). Nothing else (Style Guide → Main Page Layout).
 - **Features section.** `ns.FEATURES` switches, two to a line, menu order, each captioned with the feature's name alone (its own panel's switch keeps Enable), with an icon where it helps. No description, status line, group heading or blank line inside it.
 - **Feature panel.** Description; its Enable switch (`Kit.FeatureSwitch`); then its sections, all hidden while it's off (`Kit.HideAllExcept`), so a switched-off feature shows only what it is and how to turn it on.
-- **Sub-panel.** A list or separate tool under its feature, titled "Feature > Sub-panel". It stays in the tree while the feature is off and opens with a silver status line naming the switch (Decision 7).
+- **Sub-panel.** A list or separate tool under its feature, titled "Feature > Sub-panel". It stays in the tree while the feature is off and opens with a silver status line naming the switch, a spacer between it and the page's intro (Decision 7).
 - **Field sets.** A section is its header and summary, then its field sets, a spacer between each. A field set is one control and what belongs to it: one setting riding on the switch's line (`ToggleRow`), a helper line under the field where a player needs it before they'd hover (`Kit.Helper`), sub-rows for anything more, and last its Example, drawn as Style Guide → OPTIONS PANEL says (the `Example` label on its own line, no colon, the lines under it). Everything after the control leaves while it's off.
 
   ```

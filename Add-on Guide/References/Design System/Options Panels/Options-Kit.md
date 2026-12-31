@@ -146,7 +146,7 @@ ns.FEATURES = {
 
 | Call | Draws | When |
 |---|---|---|
-| `Kit.StatusLine(getText, order)` | Silver | Only while `getText()` returns text: something elsewhere changes what this page does |
+| `Kit.StatusLine(getText, order, spaced)` | Silver; `spaced` puts a spacer above it that leaves with it, for a line under a page's intro | Only while `getText()` returns text: something elsewhere changes what this page does, or what the controls above it add up to |
 | `Kit.WarningLine(text, isWrong, order)` | Red | Only while `isWrong()`: the settings mean nothing will happen |
 | `Kit.Example(order, hidden, getLines)` | A spacer, the silver `Example` label on its own line (a trailing colon in the locale is trimmed), then the line, or each line of a list, indented, aligned and a blank line apart | Last in its control's field set, whenever that control is on |
 | `Kit.PrintedLine(printLine)` | A print in TEXT; a helper that closes its own colors passes through unchanged inside the tint | Pass the add-on's print helper's finished string |

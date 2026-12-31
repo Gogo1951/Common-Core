@@ -78,7 +78,7 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 - Diagnostics enable gate defaults off and persists nothing.
 - Welcome message string is the mandated copy (Style Guide → WELCOME MESSAGE), with the `%s` version token and the correct Full Name, printed at every login while Enable Welcome Message is on, with no version or first-login gate.
 - Target marker matches the add-on's master-list row (the Target marker column) — no collision with another add-on.
-- The options command exists, its literal(s) match the master-list row (the Slash command column) with no collision, its `/Commands` description is the mandated copy, and `ns:OpenOptionsPanel` opens with the `InCombatLockdown()` gate (Style Guide → OPTIONS PANEL → Slash Commands and Combat Guard).
+- The options command exists, its literal(s) match the master-list row (the Slash command column) with no collision, its `/Commands` description, where the root page has that section, is the mandated copy, and `ns:OpenOptionsPanel` opens with the `InCombatLockdown()` gate (Style Guide → OPTIONS PANEL → Slash Commands and Combat Guard).
 - `TODO: Add SQL Query` under a data file's SQL (CMaNGOS) heading is sanctioned and never blocks release; any other TODO/FIXME gets reported.
 
 ## Report format

@@ -252,6 +252,26 @@ check(
 	long.args.toggle.width == "full" and long.args.below.args.control.width == Kit.CONTROL_WIDTH,
 	"long caption drops its setting to the line below"
 )
+local statusText = "Off"
+local function StatusText()
+	return statusText
+end
+local plain, spaced = Kit.StatusLine(StatusText, 5), Kit.StatusLine(StatusText, 5, true)
+check(
+	plain.type == "description" and plain.order == 5 and plain.name():find("Off", 1, true) and not plain.hidden(),
+	"StatusLine: one silver line, shown while it has text"
+)
+check(
+	spaced.type == "group"
+		and spaced.inline
+		and spaced.order == 5
+		and spaced.args.space.order < spaced.args.line.order
+		and spaced.args.line.name() == plain.name()
+		and not spaced.hidden(),
+	"StatusLine spaced: a spacer, then the line"
+)
+statusText = nil
+check(plain.hidden() and spaced.hidden(), "StatusLine leaves with its text, spacer included")
 local ex = Kit.Example(3, nil, function()
 	return Kit.SentLine("PARTY", "Hi {rt4}")
 end)
