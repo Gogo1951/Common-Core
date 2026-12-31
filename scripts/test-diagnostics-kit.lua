@@ -320,6 +320,14 @@ ns.diagnostics.lookupItem = "19019"
 local code = run("code")
 check(has(code, "[FAIL] CHAT_MSG_WHISPER (IsEventValid: INVALID)"), "Event Registration flags a bad event")
 check(select(2, ns:GetDiagnosticReportStatus("events")) == "1 failed to register", "events note")
+check(not has(code, "listening now"), "no ns.IsListeningFor, no listening state")
+ns.IsListeningFor = function(event)
+	return event == "PLAYER_LOGIN"
+end
+local events = ns:RunEventChecks()
+check(has(events, "[PASS] PLAYER_LOGIN (IsEventValid: valid), listening now: yes"), "a held event says yes")
+check(has(events, "[PASS] UNIT_AURA (IsEventValid: valid), listening now: no"), "a released event says no")
+ns.IsListeningFor = nil
 check(has(code, "[PASS] C_Item.GetItemInfo") and has(code, "[FAIL] C_Missing.Function"), "API Endpoints")
 check(has(code, "[PASS] C_Item.GetItemInfo\n"), "a check with no detail prints its row alone")
 check(has(code, "[PASS] C_Detail.Found -- found 3"), "a check's second return follows its row")
