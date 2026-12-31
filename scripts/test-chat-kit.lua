@@ -260,6 +260,11 @@ check(Chat.Build({ key = "ALERT", marker = false }) == "{rt8} Taunted Soulflayer
 local link = "|cffa335ee|Hitem:19019::::::::60:::::|h[Thunderfury]|h|r"
 check(Chat.Build("BUFF_ASK", link):find(link, 1, true) ~= nil, "pipes stay: links survive")
 check(
+	Chat.Build({ text = link .. " // No Reserves, Roll Now!", signOff = false })
+		== "{rt1} " .. link .. " // No Reserves, Roll Now!",
+	"signOff = false: no Short Name"
+)
+check(
 	Chat.Build({ text = "Got 100% of it, {name}!" }) == "{rt1} Got 100% of it, {name}! // GtG",
 	"a { text } body is never formatted: a stray % can't break it"
 )
@@ -288,6 +293,8 @@ check(
 )
 ns:Announce("RAID", nil, { key = "ALERT", marker = false })
 check(Last(sent).message == "{rt8} Taunted Soulflayer. // GtG" and Last(sent).channel == "RAID", "an alert: no marker")
+Chat.Send("RAID_WARNING", nil, { text = "Roll Now!", signOff = false })
+check(Last(sent).message == "{rt1} Roll Now!" and Last(sent).channel == "RAID_WARNING", "a roll warning: no Short Name")
 local sendChat = C_ChatInfo.SendChatMessage
 C_ChatInfo.SendChatMessage = nil
 Chat.Send("SAY", nil, "RUSSIAN")

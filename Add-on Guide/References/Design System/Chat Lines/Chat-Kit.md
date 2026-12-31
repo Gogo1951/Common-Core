@@ -77,6 +77,7 @@ Each colors its value and then reopens `TEXT`, so the rest of the body stays whi
 - `{ key = "L_KEY" }`: the same as the bare key.
 - `{ text = body }`: a body already filled (an editable whisper after `FillTokens`). It is signed off but **never formatted**, so the player's `%` is safe.
 - `marker = false`: no marker. Nothing should pass it: every sent line carries the marker, combat alerts included (Style Guide → MESSAGES → Target Marker).
+- `signOff = false`: no ` // Short Name`, only for a raid warning that calls for rolls (Style Guide → MESSAGES → Sent Messages).
 - `channel`: `Build` and `BuildParts` only, which channel's line to build (on WoW Forever, `"CHANNEL"` builds a numbered channel's line). `Send` takes its channel from its argument.
 - `separator = ", "`: `BuildParts` and `SendParts` only, what joins the parts.
 

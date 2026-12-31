@@ -50,7 +50,8 @@ local _, ns = ...
     formatKey is an L key, or a table for more: { key = "L_KEY" } or
     { text = "a body already filled" }, plus channel (Build and BuildParts:
     which channel's line to build, "CHANNEL" for a numbered one) and
-    marker = false (no marker; every sent line carries one, so nothing should pass it).
+    marker = false (no marker; every sent line carries one, so nothing should pass it)
+    and signOff = false (no // Short Name, only for a raid warning that calls for rolls).
 
     The Style Guide's names keep working: ns:PrintMessage(message),
     ns:BuildAnnounceMessage(formatKey, ...), ns:Announce(channel, target,
@@ -425,7 +426,11 @@ local function BuildFor(channel, formatKey, ...)
 	if not body:find("%S") then
 		return nil
 	end
-	return Marker(options, channel) .. body .. " " .. SEPARATOR .. " " .. ShortName()
+	local line = Marker(options, channel) .. body
+	if options.signOff == false then
+		return line
+	end
+	return line .. " " .. SEPARATOR .. " " .. ShortName()
 end
 
 -- The line as it would go out, unsent, so a caller can measure it. Group chat's, unless formatKey names a channel.
