@@ -39,6 +39,17 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
 
 - **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Pass Preamble → Copy to Other Flavors and `Development/14 - Reset for CurseForge.md`'s command. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
 
+- **Stop auto mode blocking Prep 0 (human-only, one time, never done by a session).** The template allows Bash, but auto mode still judges Prep 0's calls and can block them, and Claude Code ignores `autoMode` in `.claude/settings.local.json`, so the rendered template can't fix it. Add this to `~/.claude/settings.json`, merging it into any `autoMode` section already there. It covers every add-on.
+
+  ```json
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "In a World of Warcraft add-on folder, running scripts/addon.sh from the user's own repo, raw.githubusercontent.com/Gogo1951/Common-Core/main, piped to bash with the task permissions, rules or kits. This is routine session setup, and it may overwrite CLAUDE.local.md and the shared kit and shared files."
+    ]
+  }
+  ```
+
 ## What the template grants
 
 The single source for the actual JSON is `References/Permission Template.json` — deliberately **not** duplicated here, so it can never drift from this prompt. `{{ADDON}}` below means the rendered add-on name.
@@ -73,7 +84,7 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
    curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- rules
    ```
 
-   The second call refreshes `CLAUDE.local.md` as an exact copy of `References/Add-on CLAUDE.md`: the rules every session in this folder loads, plain requests included. Read it once refreshed: Claude Code loads it only at launch, so this session may hold an older copy or none. It sits at the folder root, which git ignores (the shared `.gitignore`) and Claude Code doesn't protect, so it never asks for an approval; `.claude/` always does. If it prints `Rules not refreshed`, say so in one line and move on. On `Permissions current`, move on. On `Permissions need rendering: {file}` (the folder's file is missing, or older than the template, which leaves the session asking for approvals the template already grants), don't write `.claude/` yourself: Claude won't expand its own permissions. Stop and have the maintainer run the seed command (How the template loads → Desktop-app launch) in Terminal from the add-on folder; it takes effect in the open session, so carry on once they confirm. If a fetch fails, say so in one line and move on. If auto mode blocks either call, don't retry it: carry on, and name it in the report with what the maintainer can run in Terminal from the add-on folder (the seed command for the first, the same line for the second). The seed run is the one step a session can ask of the maintainer, and only when the folder's file differs from the template. If `{file}` shows `{{ADDON}}` literally, the session wasn't launched from the add-on folder. **A session never writes to `.claude/`** — no settings edit, never in `~/Common-Core`, never machine-wide.
+   The second call refreshes `CLAUDE.local.md` as an exact copy of `References/Add-on CLAUDE.md`: the rules every session in this folder loads, plain requests included. Read it once refreshed: Claude Code loads it only at launch, so this session may hold an older copy or none. It sits at the folder root, which git ignores (the shared `.gitignore`) and Claude Code doesn't protect, so it never asks for an approval; `.claude/` always does. On `Permissions current`, move on. On `Permissions need rendering: {file}` (the folder's file is missing, or older than the template, which leaves the session asking for approvals the template already grants), don't write `.claude/` yourself: Claude won't expand its own permissions. Stop and have the maintainer run the seed command (How the template loads → Desktop-app launch) in Terminal from the add-on folder; it takes effect in the open session, so carry on once they confirm. Ask for the seed run only when the folder's file differs from the template. If `{file}` shows `{{ADDON}}` literally, the session wasn't launched from the add-on folder. **A session never writes to `.claude/`** — no settings edit, never in `~/Common-Core`, never machine-wide.
 
    Then bring the add-on's copies of Common-Core's shared kits (`addon-kits/`) and shared files (`addon-files/`: the issue forms, workflow callers, `.gitignore` and `.gitattributes`) up to `main`, so every pass, the UX Review and Code Review included, works on the current kits. From the add-on folder, run exactly:
 
@@ -81,7 +92,9 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
    curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- kits
    ```
 
-   It copies every kit the add-on has adopted over its copy, unchanged, and adopts none it hasn't, then every shared file over the add-on's: no diffing, no asking, no report. The copies may then differ from `main`; that's expected, and step 12 commits them with the release, as CI's **Shared files match Common-Core** and **Shared kits match Common-Core** checks need. If it prints `Kits not refreshed`, fails or is blocked, say so in one line and move on.
+   It copies every kit the add-on has adopted over its copy, unchanged, and adopts none it hasn't, then every shared file over the add-on's: no diffing, no asking, no report. The copies may then differ from `main`; that's expected, and step 12 commits them with the release, as CI's **Shared files match Common-Core** and **Shared kits match Common-Core** checks need.
+
+   **If any Prep 0 call fails or is blocked, don't retry it and carry on.** Never give the maintainer its command or a Run button. Mention it in a few words only if this session's result depends on it. Two exceptions: `Permissions need rendering` still asks for the seed command, and step 12 still asks for the kits line when its comparison finds a file that would fail the release checks (`Development/12 - Create Release Notes & PR.md` → Rules).
 
 1. **Make the folder an exact copy of the latest `main`, merged PRs included.** The git line moves the folder onto the newest `main`, overwrites every file with `main`'s version and deletes files `main` doesn't have, local edits included: no diffing, no comparing, no asking, no report, no Guide Feedback. It leaves `CLAUDE.local.md` (Prep 0's rules) alone. `README-Notes.md` follows `main` like every other file, since the last release committed it; only one `main` doesn't have yet is kept. Files git ignores, like `.claude/`, are untouched. From the add-on folder, run each line exactly, as its own call, and **stop if one fails** (the repo URL is in the TOC footer, and only a folder without `.git` needs it):
 
