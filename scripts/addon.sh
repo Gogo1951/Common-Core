@@ -18,7 +18,9 @@
 #   check [file ...]
 #                stylua (line endings ignored), luac -p and luacheck on the given
 #                Lua files, or on every changed or new Lua file outside the kits
-#                and Includes/, then Tests/Run.lua when it exists.
+#                and Includes/, then Tests/Run.lua when it exists. Also fails on
+#                a panel key Options/ registers that ns.OPTIONS_REGISTRY in
+#                Data/Data.lua lacks, which errors at login on every client.
 #   freshness    Print each Data/*/*.lua file's Last Validated heading.
 set -uo pipefail
 RAW="https://raw.githubusercontent.com/Gogo1951/Common-Core/main"
@@ -30,6 +32,29 @@ clone() {
   t="$(mktemp -d "$TMP/common-core.XXXXXX")" || return 1
   git clone -q --depth 1 https://github.com/Gogo1951/Common-Core.git "$t" || return 1
   echo "$t"
+}
+
+# The given Lua files on one line, without comments.
+lua_code() { cat "$@" | tr -d '\r' | sed 's/--.*$//' | tr '\n' ' '; }
+
+# Names each literal Kit.RegisterPanel("Key") in Options/ whose key isn't in
+# ns.OPTIONS_REGISTRY; a key held in a variable can't be checked here.
+check_panel_keys() {
+  local used known key bad=0
+  [ -d Options ] || return 0
+  used="$(lua_code Options/*.lua | grep -oE 'Kit\.RegisterPanel\([[:space:]]*"[^"]+"' | sed 's/^[^"]*"//; s/"$//' | sort -u)"
+  [ -n "$used" ] || return 0
+  known="$(lua_code Data/Data.lua | sed 's/\["\([^"]*\)"\]/ \1/g' |
+    grep -oE 'OPTIONS_REGISTRY[[:space:]]*=[[:space:]]*\{[^}]*\}|OPTIONS_REGISTRY\.[A-Za-z0-9_]+[[:space:]]*=' |
+    sed 's/OPTIONS_REGISTRY[[:space:]]*=//; s/OPTIONS_REGISTRY\.//' |
+    grep -oE '[A-Za-z0-9_]+[[:space:]]*=' | tr -d '= \t')"
+  for key in $used; do
+    printf '%s\n' "$known" | grep -qxF -- "$key" || {
+      echo "Options panel \"$key\" is registered in Options/ but missing from ns.OPTIONS_REGISTRY in Data/Data.lua"
+      bad=1
+    }
+  done
+  return $bad
 }
 
 task="${1:-}"
@@ -77,6 +102,7 @@ case "$task" in
     done
     luacheck "${files[@]}" --no-color -q 2>&1 | tail -20
     [ "${PIPESTATUS[0]}" -eq 0 ] || rc=1
+    check_panel_keys || rc=1
     if [ -f Tests/Run.lua ]; then lua5.1 Tests/Run.lua || rc=1; fi
     [ $rc -eq 0 ] && echo "All checks pass (${#files[@]} files)" || echo "Checks failed"
     exit $rc
