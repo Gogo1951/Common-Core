@@ -1083,7 +1083,7 @@ Live reference: **Pretty Wide Quest Log's Quest Arrow menu** for the plate and r
 
 ### The Header
 
-- **It names what was clicked.** The first row is the thing's name in C_TITLE on the left and the add-on's Short Name in C_MUTED on the right (`Quest Arrow … PWQL`, `Attack … GtG`, `Settings … GtG`), then a spacer.
+- **It names what was clicked.** The first row is the thing's name in C_TITLE on the left and the add-on's Short Name in C_MUTED on the right (`Quest Arrow … PWQL`, `Attack … GtG`, `Settings … GtG`), then a spacer. A thing the game colors keeps its own color there instead of C_TITLE: a quest its level color, an item its quality color, a player their class color.
 - **A mini-map menu's header** stays the Full Name and version (MINIMAP MENU → Layout).
 - **A window-menu's header is a window title** (WINDOWS): `Buff Duty // GtG`, with the close button.
 - **A flyout or a dropdown's list needs none.** It opens from a row, a window's line or a field that already names it, so it starts with its first row or section (Buff Duty's Options flyout opens on Show in Window).
