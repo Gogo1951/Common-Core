@@ -39,7 +39,7 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
 
 - **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Pass Preamble → Copy to Other Flavors and `Development/14 - Reset for CurseForge.md`'s command. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
 
-- **Stop auto mode blocking Prep 0 (human-only, one time, never done by a session).** The template allows Bash, but auto mode still judges Prep 0's calls and can block them, and Claude Code ignores `autoMode` in `.claude/settings.local.json`, so the rendered template can't fix it. Add this to `~/.claude/settings.json`, merging it into any `autoMode` section already there. It covers every add-on.
+- **If auto mode still blocks Prep 0 (human-only, one time, never done by a session).** Auto mode drops the template's blanket `Bash` rule but keeps exact ones, so the template names each Prep 0 command exactly, both sides of the pipe; a Prep 0 command that changes changes there too. If a freshly seeded folder is still blocked, add this to `~/.claude/settings.json`, merging it into any `autoMode` section already there. It covers every add-on.
 
   ```json
   "autoMode": {
