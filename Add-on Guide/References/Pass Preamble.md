@@ -123,14 +123,15 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 | `Development/07 - Localization Review.md` | `Development/08 - Prelaunch Review.md`, with one line: start it once any Data Review session has finished too |
 | `Development/08 - Prelaunch Review.md`, verdict **Not Ready** | Nothing: once its chosen fixes have run, it checks again **in this same session** and gives its new verdict |
 | `Project/03 - Optional - Fix a Defect.md` | the pass its report names to re-run, else nothing: the cycle carries on from the step it was on |
-| `Development/08 - Prelaunch Review.md`, verdict **Ready to Tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, then `Development/12 - Create Release Notes & PR.md` with one line: run it once 9–11 have finished |
+| `Development/08 - Prelaunch Review.md`, verdict **Ready to Tag** | `Development/09 - Optional Create README.md`, `Development/10 - Optional Create README-Technical.md` and `Development/11 - Optional Create README-Testing.md`, side by side |
+| `Development/11 - Optional Create README-Testing.md` | `Development/12 - Create Release Notes & PR.md`, with one line: start it once 9 and 10 have finished too |
 | `Development/12 - Create Release Notes & PR.md` | `Development/13 - Post Merge Sanity Check.md`, with one line: start it once the PR is merged |
 | `Development/13 - Post Merge Sanity Check.md` | `Development/14 - Reset for CurseForge.md`, with one line: start it once the release is live on CurseForge |
 | `Development/14 - Reset for CurseForge.md` | Nothing, ever: the cycle is done |
 
 **After step 3 the work runs in two branches, side by side:** 4 then 5, and 6 then 7, meeting at 8. `Development/05 - Data Review.md` reads each client's tables from wago.tools and QuestieDB, so it needs no in-game test first; step 4 says whether it is worth running (`Development/04 - Diagnostics Review.md` → phase 4).
 
-**Only a pass in the table's left column offers a prompt.** 05, 09, 10 and 11 offer none: the pass that started them already offered what comes next.
+**Only a pass in the table's left column offers a prompt.** 05, 09 and 10 offer none: the pass beside them offers what comes next.
 
 **Offer each next pass as a card with a Start button** (Next Pass cards, below), titled `Step {NN} - {Prompt Name}` from the prompt file's name without its folder or `.md` (`Development/06 - Copy Review.md` → `Step 06 - Copy Review`), with the prompt opening with that title on its own line (so the session is named after it, card or copy box), then exactly: `Run the pass in Common-Core's Add-on Guide/Development/{Prompt file} on GitHub main: fetch it and treat it as the request. Session Prep already ran in this folder; run only its Prep 0.` Step 14's card ends `Run no Session Prep, not even Prep 0.` in place of that last sentence.
 
