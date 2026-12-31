@@ -432,6 +432,12 @@ def scroll():
         shape(box(-36, -46, 72, 18, 9), "PARCHMENT") + shape(box(-36, 28, 72, 18, 9), "PARCHMENT")
 
 
+def sheet():
+    """A blank scroll, for rows of icons."""
+    return shape("M-26,-34 H26 V34 H-26 Z", "PARCHMENT", "M18,-34 H30 V34 H18 Z") + \
+        shape(box(-36, -46, 72, 14, 7), "PARCHMENT") + shape(box(-36, 32, 72, 14, 7), "PARCHMENT")
+
+
 def sword(c="EPIC"):
     """Points up and right. c is the hilt, usually the item's quality."""
     return shape("M-20,8 L36,-50 L52,-52 L50,-36 L-8,20 Z", "STEEL", "M52,-52 L50,-36 L-8,20 L-14,14 Z") + \
@@ -634,6 +640,11 @@ def clam(opened=False):
     return '<g transform="translate(0 -24)">%s</g>' % (shape(fan, light(pink, .5), "M10,-60 H70 V40 H0 Z") + ribs) + \
         shape("M-54,2 Q0,24 54,2 Q50,42 0,44 Q-50,42 -54,2 Z", pink, "M-60,24 Q0,44 60,18 V60 H-60 Z") + \
         shape(oval(0, 2, 15), "WHITE", "M4,-14 Q16,4 -6,18 H24 V-14 Z")
+
+
+def pearl():
+    """A pearl, 100 across."""
+    return shape(oval(0, 0, 46), "WHITE", "M14,-50 Q48,4 -26,46 H60 V-60 Z", depth=.2) + flat(oval(-17, -17, 11, 8), "PINK", .35)
 
 
 def boar():
