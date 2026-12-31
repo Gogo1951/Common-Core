@@ -24,6 +24,8 @@
       "Bash(git symbolic-ref HEAD refs/heads/main)",
       "Bash(git reset -q origin/main)",
       "Bash(git config core.fileMode false)",
+      "Bash(git config user.name \"Gogo1951\")",
+      "Bash(git config user.email \"Gogo1951@users.noreply.github.com\")",
       "Bash(git checkout -q origin/main -- .)",
       "Bash(git clean -fdq -e README-Notes.md -e CLAUDE.local.md)",
       "Bash(git checkout-index -a -q)",
