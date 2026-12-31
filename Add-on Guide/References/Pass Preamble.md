@@ -136,11 +136,11 @@ When a pass's work is done, it offers the next pass's prompt, which the maintain
 
 ## Next Pass cards
 
-**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per next pass; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session in this folder with the prompt already running), context `fresh`, the `title`, a `background` of at least 80 characters saying which pass just finished in this folder and which pass the card runs, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out. If `start_session` won't load or errors, make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Only if both error, give the prompt in a fenced `markdown` copy box and say in one line that the card couldn't be made. The reply then names the cards in one line (*Step 04 and Step 06 are ready to start, side by side.*). The app allows three cards a turn, so after a Ready to Tag verdict step 12 always gets a card, with steps 09 and 10, and step 11's prompt goes in a `markdown` copy box under a bold **Step 11** heading, after that line. Step 12 is never a copy box unless its card can't be made.
+**How to make one.** Just before the final reply, call `mcp__ccd_session__start_session` once per next pass; if it isn't loaded, load it with `ToolSearch` first. Pass initiation `own_initiative` (it waits as a card; Start opens a new session in this folder with the prompt already running), context `fresh`, the `title`, a `background` of at least 80 characters saying which pass just finished in this folder and which pass the card runs, and the `prompt`. Never `user_asked`, which starts the session at once. Leave `repository` out. If `start_session` won't load or errors, make it with `mcp__ccd_session__spawn_task` instead (same title and prompt, a one-sentence `tldr`). Only if both error, give the prompt in a fenced `markdown` copy box and say in one line that the card couldn't be made. The reply then names the cards in one line (*Step 04 and Step 06 are ready to start, side by side.*).
 
 ## Copy blocks
 
-**Everything else the maintainer copies is in its own fenced `markdown` copy box**, with a bold heading line above it naming it: every fix and feature prompt, the Batch prompt, and Guide Feedback. Only the next pass is a card, except step 11's prompt after a Ready to Tag verdict.
+**Everything else the maintainer copies is in its own fenced `markdown` copy box**, with a bold heading line above it naming it: every fix and feature prompt, the Batch prompt, and Guide Feedback. Only the next pass is a card.
 
 ## Guide Feedback
 
