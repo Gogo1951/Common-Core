@@ -83,6 +83,7 @@ header.top { display: grid; gap: 16px; padding-bottom: 32px; border-bottom: 1px 
 .tabs { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tabs button { font: 14px var(--body); color: var(--dim); background: none; border: 1px solid transparent; border-radius: 4px; padding: 4px 16px; cursor: pointer; }
 .tabs button[aria-selected="true"] { color: var(--gold); border-color: var(--gold); }
+.tabs .open { display: inline-block; min-width: 16px; height: 16px; padding: 0 4px; margin-left: 8px; box-sizing: border-box; border-radius: 8px; background: #4a443a; color: var(--fg); font: 600 11px/16px var(--body); text-align: center; vertical-align: 1px; }
 .tabs button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 section.window { display: grid; gap: 32px; padding-block: 32px; }
@@ -316,7 +317,7 @@ var sections = Array.prototype.slice.call(document.querySelectorAll("section.win
 var tabs = document.getElementById("tabs");
 function openTab(name) {
 	sections.forEach(function (s) { s.hidden = s.dataset.tab !== name; });
-	tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.textContent === name)); });
+	tabs.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.tab === name)); });
 	state.tab = name;
 	saveTab();
 }
@@ -324,7 +325,9 @@ sections.forEach(function (s) {
 	var b = document.createElement("button");
 	b.type = "button";
 	b.setAttribute("role", "tab");
+	b.dataset.tab = s.dataset.tab;
 	b.textContent = s.dataset.tab;
+	b.insertAdjacentHTML("beforeend", '<span class="open" hidden></span>');
 	b.addEventListener("click", function () { openTab(s.dataset.tab); });
 	tabs.appendChild(b);
 });
@@ -482,6 +485,17 @@ function tally() {
 	});
 	document.getElementById("tally").innerHTML = "<b>" + n.picked + "</b> Picked · <b>" + n.try + "</b> Try first · <b>" + n.drop + "</b> Keep as is · <b>" + n.none + "</b> open";
 	document.getElementById("saved").textContent = status;
+	// Each tab's badge counts its open questions, by the tally's rule, and hides at none.
+	sections.forEach(function (s, i) {
+		var open = cards.filter(function (c) {
+			var r = state.choices[c.dataset.id] || {};
+			return s.contains(c) && !r.pick && !r.tryFirst;
+		}).length;
+		var badge = tabs.children[i].querySelector(".open");
+		badge.textContent = open;
+		badge.title = open + (open === 1 ? " open question" : " open questions");
+		badge.hidden = !open;
+	});
 }
 document.getElementById("copy").addEventListener("click", function () {
 	var text = lines().join("\n");
