@@ -26,6 +26,7 @@ The maintainer's spellings are deliberate. **Never "correct," flag, or normalize
 | GitHub | Github, github | — |
 | Wago | wago, WAGO | Site addresses (`addons.wago.io`, `wago.tools`) stay lowercase. |
 | WoW | Wow, WOW | — |
+| Battleground, Arena, Dungeon, Raid | battleground, arena, dungeon, raid | Player-facing text, when it names the kind of place the player is in. Other locales follow their own language's capitals. |
 | `(=` | =), :), 🙂 | The house smiley, used verbatim. |
 
 -----
