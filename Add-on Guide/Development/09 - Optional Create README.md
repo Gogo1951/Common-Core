@@ -2,7 +2,7 @@
 
 **Read `References/Pass Preamble.md` first; it governs everything below.** Pass Name: `README generation`. Write scope: **`README.md` only** — plus `README-Infographic-{Feature-Name}.svg` in the session scratchpad (Infographic), and the pitch-sync surfaces (every TOC's `## Notes` and `OPTIONS_DESCRIPTION` in every locale) when the pitch changes.
 
-**This prompt is the request.** Pasted on its own, it means: run the whole pass now and regenerate the launch folder's `README.md` by the rules below. Never ask whether to run it or how much of it; the only questions are Phase 2's.
+**This prompt is the request.** Pasted on its own, it means: run the whole pass now and regenerate the launch folder's `README.md` by the rules below. Never ask whether to run it or how much of it; the only questions are Phase 2's and the one card about new pictures.
 
 ## Workflow — five phases (0–4), all required
 
@@ -10,7 +10,7 @@
 1. **Research** — the Pairs With candidates (section 9).
 2. **Clarify** — only what the record doesn't answer (Style Guide → ASKING THE MAINTAINER). A synced pitch is left alone unless the maintainer asked for a new one (Sync duty). An empty phase is normal.
 3. **Write** — `README.md` in the section order below, the pitch last; an infographic for each feature block without an image, and a new one for each due a redraw (Infographic → Redraw); every copy of the pitch when it changed.
-4. **Report** — a few lines in chat: what changed, any infographic to convert and upload, and the pitch surfaces rewritten, if any. Then Guide Feedback.
+4. **Hand over and report** — the one card about new pictures, when any were drawn (Infographic → Output). Then one or two lines in chat: what changed, and the pitch surfaces rewritten, if any. Then Guide Feedback.
 
 ## Voice & Tone
 
@@ -129,7 +129,7 @@ Every README has at least one feature block; a README without one is broken.
 
 - **Style** — read `References/Design System/Infographics/Infographic-Kit.md` and draw with the kit it fetches. It holds the story, picture, color and wording rules, and its `Examples/` are the bar. Never draw one by hand or invent a new look.
 - **Story** — a three-frame comic strip: the moment the player knows, the add-on helping, the happy ending. Anything the player does that isn't the add-on (casting the spell, finishing the quest) belongs in frame 1.
-- **Output** — write each to `README-Infographic-{Feature-Name}.svg` in the session scratchpad, its script beside it (`/tmp/claude-*`, outside the repo, so it never ships or commits, and the template already allows the write; `.claude/` always prompts), render it with the kit's `preview.py` and read both PNGs to check it, and show it to the maintainer. The maintainer converts it to PNG and uploads it; this pass never fabricates the URL. Until the maintainer pastes back the `<img width="800" src="..." />` tag, that block goes without an image, or keeps its old one when this is a redraw.
+- **Output** — write each to `README-Infographic-{Feature-Name}.svg` in the session scratchpad, its script beside it (`/tmp/claude-*`, outside the repo, so it never ships or commits, and the template already allows the write; `.claude/` always prompts), render it with the kit's `preview.py` and read both PNGs to check it, and show it to the maintainer. The maintainer converts it to PNG and uploads it; this pass never fabricates the URL. **Then ask once, in a card, whether the new pictures go in this release** (Style Guide → ASKING THE MAINTAINER), even when Clarify used the pass's round, and wait. Yes: the maintainer pastes back each `<img width="800" src="..." />` tag, and it goes in as given. No: each block keeps its old image, or goes without one, and nothing is left waiting on the maintainer.
 
 ### 4. `## Setup`
 

@@ -47,7 +47,7 @@ For everything else, drop what fails:
     - `git log -1 --format='%an %ae / %cn %ce'` shows Gogo1951 with the noreply address as both author and committer; amend anything else before pushing.
     - `git push origin main`. If it is rejected because `main` moved, `git pull --rebase -q` and push again. Never force-push.
 
-6. **Report.** Changes applied, items dropped below the bar, the net line change across the docs, and the pushed commit's link.
+6. **Report**, as the repo's `CLAUDE.md` says: 🚀 and nothing else when every item landed as asked. Otherwise one line for each item dropped or left open, and the pushed commit's link.
 
 ## Rules
 

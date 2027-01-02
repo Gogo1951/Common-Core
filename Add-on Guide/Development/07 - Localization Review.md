@@ -33,7 +33,7 @@ Bring every other locale into line with `enUS.lua`, which `Development/06 - Copy
 
     If anything in the locale files fails, fix it before finishing.
 
-4. **Report.** Open with a summary and the Phase 3 result. Then, per locale, how many keys were translated this pass (new, renamed, and retranslated combined), confirming each is now fully aligned with `enUS.lua`. Then any issue about the English itself, and any code Blocker with its prompt. Keep prose lean.
+4. **Report.** One line: how many lines were translated this pass, across how many languages, and that every locale now matches `enUS.lua`. Then any issue about the English itself, and any code Blocker with its prompt.
 
 ## When a value may stay English
 
