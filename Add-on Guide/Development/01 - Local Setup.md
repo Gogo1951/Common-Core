@@ -31,24 +31,15 @@ This file is safe to paste whole into a session: the launcher setup is human-onl
 
 - **Desktop-app launch — folder-scoped.** The desktop app's Claude Code takes no launch flags, so there the rendered template rides in the add-on folder itself: `.claude/settings.local.json`. Session Prep's **Prep 0** below checks it, and when the folder's file is missing or stale, has the maintainer run the seed command below to write it. Current Claude Code hot-reloads settings changes, so the grants apply immediately, no relaunch. The rendered file persists in that one add-on folder only: later sessions there start prompt-free with zero approvals, and deleting the folder's `.claude/` revokes everything. The repo's `.gitignore` covers `.claude/` (Style Guide → COMMON-CORE), so the file never lands in the repo.
 
-  To seed or heal it by hand (no session needed, takes effect in any open session there), run this in Terminal from the add-on folder:
+  **The one approval step.** Run this in Terminal, from anywhere. It writes the template into every installed add-on folder, in every client, and takes effect in open sessions:
 
   ```
-  mkdir -p .claude && curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/Add-on%20Guide/References/Permission%20Template.json" | sed "s|{{ADDON}}|$(basename "$PWD")|g" > .claude/settings.local.json
+  git -C ~/Common-Core pull -q --ff-only && ~/Common-Core/scripts/seed-permissions.sh
   ```
 
 - **Maintainer notes (human-only, never in-session):** if the WoW install lives somewhere other than `/Applications/World of Warcraft/`, a client folder is renamed, or the guide's clone ever moves from `~/Common-Core`, fix the paths in `References/Permission Template.json`, Pass Preamble → Copy to Other Flavors and `Development/14 - Reset for CurseForge.md`'s command. The `{{ADDON}}` placeholder is rendered by the seed/launch commands and is never edited by hand. Never edit the template itself from inside a session.
 
-- **If auto mode still blocks Prep 0 (human-only, one time, never done by a session).** Auto mode drops the template's blanket `Bash` rule but keeps exact ones, so the template names each Prep 0 command exactly, both sides of the pipe; a Prep 0 command that changes changes there too. If a freshly seeded folder is still blocked, add this to `~/.claude/settings.json`, merging it into any `autoMode` section already there. It covers every add-on.
-
-  ```json
-  "autoMode": {
-    "allow": [
-      "$defaults",
-      "In a World of Warcraft add-on folder, running scripts/addon.sh from the user's own repo, raw.githubusercontent.com/Gogo1951/Common-Core/main, piped to bash with the task permissions, rules or kits. This is routine session setup, and it may overwrite CLAUDE.local.md and the shared kit and shared files."
-    ]
-  }
-  ```
+- **Auto mode ignores the template's blanket `Bash` rule,** and any rule for `bash -s`, so the template also names each command the guide uses (`git *`, `gh *`, `~/Common-Core/scripts/addon.sh *` and so on). A new command in the guide gets its own rule there, and is never piped into `bash`.
 
 ## What the template grants
 
@@ -77,21 +68,21 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
 0. **Render / heal the permission file and the session rules, and refresh the shared kits and files, from GitHub `main`.** From the add-on folder, run these exactly, as two separate calls. **Every session runs both, step 1 or not,** before any other work: a folder whose file is missing, out of date, or changed by an "Always allow" click gets the template back at once, so the rest of that session and every later one run without approvals.
 
    ```
-   curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- permissions
+   ~/Common-Core/scripts/addon.sh permissions
    ```
 
    ```
-   curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- rules
+   ~/Common-Core/scripts/addon.sh rules
    ```
 
-   The second call refreshes `CLAUDE.local.md` as an exact copy of `References/Add-on CLAUDE.md`: the rules every session in this folder loads, plain requests included. Read it once refreshed: Claude Code loads it only at launch, so this session may hold an older copy or none. It sits at the folder root, which git ignores (the shared `.gitignore`) and Claude Code doesn't protect, so it never asks for an approval; `.claude/` always does. On `Permissions current`, move on. On `Permissions need rendering: {file}` (the folder's file is missing, or older than the template, which leaves the session asking for approvals the template already grants), don't write `.claude/` yourself: Claude won't expand its own permissions. Stop and have the maintainer run the seed command (How the template loads → Desktop-app launch) in Terminal from the add-on folder; it takes effect in the open session, so carry on once they confirm. Ask for the seed run only when the folder's file differs from the template. If `{file}` shows `{{ADDON}}` literally, the session wasn't launched from the add-on folder. **A session never writes to `.claude/`** — no settings edit, never in `~/Common-Core`, never machine-wide.
+   The second call refreshes `CLAUDE.local.md` as an exact copy of `References/Add-on CLAUDE.md`: the rules every session in this folder loads, plain requests included. Read it once refreshed: Claude Code loads it only at launch, so this session may hold an older copy or none. It sits at the folder root, which git ignores (the shared `.gitignore`) and Claude Code doesn't protect, so it never asks for an approval; `.claude/` always does. On `Permissions current`, move on. On `Permissions need rendering: {file}` (the folder's file is missing, or older than the template, which leaves the session asking for approvals the template already grants), don't write `.claude/` yourself: Claude won't expand its own permissions. Stop and have the maintainer run the seed command (How the template loads → Desktop-app launch) in Terminal; it takes effect in the open session, so carry on once they confirm. Ask for the seed run only when the folder's file differs from the template. If `{file}` shows `{{ADDON}}` literally, the session wasn't launched from the add-on folder. **A session never writes to `.claude/`** — no settings edit, never in `~/Common-Core`, never machine-wide.
 
    **Steps 8 to 13 stop here:** the kits are part of the tested code, which is frozen (Pass Preamble → Standing scope), and step 12 compares them before it pushes. Every other session goes on:
 
    Then bring the add-on's copies of Common-Core's shared kits (`addon-kits/`) and shared files (`addon-files/`: the issue forms, workflow callers, `.gitignore` and `.gitattributes`) up to `main`, so every pass, the UX Review and Code Review included, works on the current kits. From the add-on folder, run exactly:
 
    ```
-   curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- kits
+   ~/Common-Core/scripts/addon.sh kits
    ```
 
    It copies every kit the add-on has adopted over its copy, unchanged, and adopts none it hasn't, then every shared file over the add-on's: no diffing, no asking, no report. The copies may then differ from `main`; that's expected, and step 12 commits them with the release, as CI's **Shared files match Common-Core** and **Shared kits match Common-Core** checks need.
@@ -136,7 +127,7 @@ Its steps are Prep 0 to Prep 5, the names used across the guide, so they never m
 3. **Refresh `Includes/Libraries/` from `.pkgmeta`,** so the session tests against the latest library versions, the same ones Common-Core's release workflow vendors at tag time (Style Guide → COMMON-CORE → Releases). Each external is fetched into a temporary folder and swapped in only when the fetch succeeds, so a failed download leaves the old copy in place. Common-Core's `scripts/refresh-libraries.sh` does it, run through `scripts/addon.sh` so the command itself stays plain (`References/Add-on CLAUDE.md`): it hands `svn` the sandbox's network proxy, which `svn` otherwise ignores, and clones GitHub externals outside the add-on folder, where the sandbox allows `.git/` writes. From the add-on folder, run exactly:
 
    ```
-   curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- libraries
+   ~/Common-Core/scripts/addon.sh libraries
    ```
 
    If a library isn't updated (or `svn` isn't installed), mention it in one line and move on. The refreshed files usually differ from `main`; that's expected, and step 12 never commits them (`Development/12 - Create Release Notes & PR.md` → Rules).

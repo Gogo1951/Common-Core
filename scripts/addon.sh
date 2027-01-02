@@ -4,7 +4,11 @@
 # any command with a loop, a variable, $(...) or a heredoc, whatever the
 # permission file allows. Run from the add-on folder as:
 #
-#   curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- <task> [args]
+#   ~/Common-Core/scripts/addon.sh <task> [args]
+#
+# It runs from the clone, never piped from curl: auto mode ignores allow rules for
+# "bash -s", but keeps the template's rule for this path. It then runs main's copy
+# of itself, so an old clone never matters.
 #
 # Tasks:
 #   permissions  Render the permission template for this folder and compare it
@@ -26,6 +30,11 @@ set -uo pipefail
 RAW="https://raw.githubusercontent.com/Gogo1951/Common-Core/main"
 GUIDE="$RAW/Add-on%20Guide"
 TMP="${TMPDIR:-/tmp}"
+
+if [ -z "${ADDON_SH_LIVE:-}" ] && [ -f "$0" ]; then
+  live="$(mktemp "$TMP/addon.XXXXXX")" && curl -fsSL "$RAW/scripts/addon.sh" -o "$live" &&
+    ADDON_SH_LIVE=1 exec bash "$live" "$@"
+fi
 
 clone() {
   local t
