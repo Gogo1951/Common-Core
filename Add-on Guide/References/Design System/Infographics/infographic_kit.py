@@ -79,6 +79,7 @@ def light(c, t=.45):
 # ---------------------------------------------------------------- drawing
 
 LINE = 5            # the one outline weight, on the finished strip
+FINE = .55          # the share of it a small icon inside a bigger part gets
 _scale = [1.0]      # the scale parts are being drawn at, so outlines never thin out
 _uid = [0]
 
@@ -615,6 +616,24 @@ def herb():
         "".join(shape(oval(x, y, 11), "CLOTH", line=.8) for x, y in ((-12, -26), (12, -26), (0, -42))) + shape(oval(0, -27, 8), "BRASS", line=.7)
 
 
+def lotus(mood=None, rooted=True):
+    """A Black Lotus, standing on 0,0: 150 wide, 190 tall. With a mood it is Come & Get It's mascot. rooted=False takes away its dirt."""
+    deep, rich = dark("EPIC", .42), dark("EPIC", .22)
+    petal = lambda angle, c: '<g transform="translate(0 -112) rotate(%d)">%s</g>' % (angle, shape(
+        "M0,4 C-46,-16 -36,-52 0,-72 C36,-52 46,-16 0,4 Z", c, "M2,-76 Q20,-34 0,6 H50 V-76 Z", "M-5,-60 Q-25,-44 -25,-28 L-19,-29 Q-18,-42 -4,-54 Z"))
+    with at(1 / .75):                           # its petals sit close together, so a lighter outline
+        out = limb("M0,-4 Q5,-40 0,-90", "LEAF", 11)
+        out += shape("M-2,-8 Q-34,-52 -72,-38 Q-54,0 -2,-8 Z", "LEAF", "M-72,-34 Q-36,-22 -2,-6 L-40,10 Z")
+        out += shape("M2,-8 Q34,-52 72,-38 Q54,0 2,-8 Z", "LEAF", "M72,-34 Q36,-22 2,-6 L40,10 Z")
+        out += "".join(petal(a, deep) for a in (160, 200, 120, 240, 80, 280)) + "".join(petal(a, rich) for a in (40, 320, 0))
+        out += shape(oval(0, -112, 31), mix("CLOTH", "WHITE", .35), "M10,-150 Q34,-112 -4,-78 H50 V-150 Z", depth=.16)
+        if rooted:
+            out += shape("M-58,6 Q-60,-10 -38,-12 Q-26,-24 -8,-16 Q10,-26 26,-14 Q54,-16 58,6 Q0,16 -58,6 Z", "LEATHER", "M-60,2 Q0,10 60,-4 V20 H-60 Z")
+        if mood:
+            return out + place(lambda: face(0, 0, mood), 0, -113, .72)
+        return out + "".join(shape(oval(x, y, 5), "BRASS", line=.6) for x, y in ((0, -112), (-13, -119), (13, -119), (-9, -100), (9, -100)))
+
+
 def ore():
     """A vein in a rock."""
     return shape("M-50,36 L-44,-4 L-20,-36 L14,-42 L42,-16 L50,36 Z", "STONE", "M14,-42 L20,4 L10,36 H60 V-42 Z", "M-44,-4 L-20,-36 L14,-42 L-6,-20 L-24,0 Z") + \
@@ -725,6 +744,28 @@ def horn():
         stroke("M50,-20 L64,-28 M54,-2 H70 M50,16 L64,24", k=1.1)
 
 
+def megaphone():
+    """Points right, calling out: 140 wide."""
+    return limb("M-20,10 L-14,42", "BRASS", 11) + \
+        shape("M-34,-12 L34,-40 V36 L-34,12 Z", "WHITE", "M-40,6 L40,14 V50 H-40 Z", depth=.18) + \
+        shape(box(-50, -15, 22, 30, 6), "BRASS", "M-54,4 H-20 V20 H-54 Z") + \
+        shape(oval(34, -2, 14, 42), "BRASS") + shape(oval(36, -2, 8, 31), mix("STONE", "WHITE", .45), line=.7) + \
+        shape("M56,-32 L76,-50 L84,-38 L60,-24 Z", "BRASS", line=.8) + shape("M62,-8 L88,-12 V6 L62,4 Z", "BRASS", line=.8) + \
+        shape("M60,20 L84,32 L76,44 L56,28 Z", "BRASS", line=.8)
+
+
+def stopwatch():
+    """Its hand a hair past the top: done fast."""
+    return shape(box(-9, -62, 18, 18, 4), "STEEL") + limb("M32,-36 L40,-44", "STEEL", 9) + \
+        shape(oval(0, 0, 44), "BRASS", "M10,-50 Q46,0 -10,48 H60 V-50 Z") + shape(oval(0, 0, 32), "PAPER", line=.8) + \
+        flat("M0,0 V-32 A32,32 0 0 1 22,-23 Z", "WIN") + stroke("M0,0 L17,-18", k=1.1) + flat(oval(0, 0, 5), "INK")
+
+
+def dash(w=60):
+    """A speed line behind a runner, from 0,0 to the left. Never the path of a thing arriving."""
+    return stroke("M0,0 H%s" % n(-w), "INK", 2.6) + stroke("M0,0 H%s" % n(-w), "WHITE", 1.2)
+
+
 def tombstone():
     """Standing on 0,0: 100 wide, 120 tall."""
     return shape("M-42,-8 V-72 Q-42,-116 0,-116 Q42,-116 42,-72 V-8 Z", "STONE", "M18,-120 H60 V0 H18 Z", "M-32,-70 Q-32,-104 -6,-106 L-6,-99 Q-24,-96 -24,-70 Z") + \
@@ -765,8 +806,13 @@ def badge(icon=""):
         shape(oval(0, 0, 56), "BRASS", "M12,-60 Q58,0 -12,60 H70 V-60 Z") + shape(oval(0, 0, 42), "NIGHT", line=.8) + icon
 
 
-def minimap(marks=""):
-    """220 across. marks are placed parts, at about 0.4, within 72 of the middle."""
+def minimap(marks=()):
+    """220 across. marks are (part, x, y, scale) or (part, x, y, scale, options), at about 0.45, within 72 of the middle.
+    They are drawn here, not placed by the strip, so their outlines stay light whatever size the map is."""
+    if isinstance(marks, str):
+        raise SystemExit("Infographic Kit: minimap takes its marks as (part, x, y, scale), not placed.")
+    with at(1 / FINE):
+        marks = "".join(place(*mark[:4], **(mark[4] if len(mark) > 4 else {})) for mark in marks)
     return shape(oval(0, 0, 108), "BRASS", "M20,-120 Q110,0 -20,120 H140 V-120 Z") + shape(oval(0, 0, 92), mix("LEAF", "PARCHMENT", .45)) + \
         flat("M-88,18 Q-40,-6 -8,30 Q20,62 10,91 Q-70,88 -88,18 Z", mix("WATER", "PARCHMENT", .35)) + flat("M20,-88 Q34,-40 88,-26 Q74,-74 20,-88 Z", mix("LEAF", "HIDE", .35)) + \
         stroke(oval(0, 0, 92)) + marks + shape("M0,-17 L12,13 L0,6 L-12,13 Z", "WHITE", line=.8)

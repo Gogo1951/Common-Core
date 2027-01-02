@@ -29,10 +29,11 @@ Always three frames, left to right. The frame's number sets its color, so nobody
 - **Everything is there for the story.** Fill a bag or an action bar with what this feature is about, never with the same potion, bread and gem.
 - **A player is always a `hero`:** no silhouettes, stick figures or colored dots.
 - **Text the reader isn't meant to read is bars:** `chatbox` lines, quest pages, window rows.
+- **Small icons get a lighter outline.** `minimap(marks=[(herb, -42, -38, .42), ...])` draws its marks at about half the house outline, whatever the map's size.
 - **Nothing covers a face, a word or an icon.** The cursor's tip touches the edge of what it clicks.
 - **Show the thing arriving, not its path.** A shirt going into the mailbox needs no line, arrow or speed lines. Leave out any person or symbol the story still works without.
 - **Clear of the arrows.** Between frames, an arrow covers the 16 px at each inner edge from y 275 to 337. Keep people, badges and bubbles out of it.
-- **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot is too detailed to appear.
+- **The avatars lend touches, not themselves:** the ink outline, the gold sparkle, GogoLoot's purple sack, Magic Eraser's portal. A mascot appears only when the maintainer asks, redrawn simply from the kit's shapes.
 - **No Blizzard art, icons or screenshots.**
 
 ## Color
