@@ -16,7 +16,7 @@ Governs every pass prompt in this guide, in `Development/` and `Project/` alike.
 2. Add it as an item in this step's Guide Feedback (below), naming the file under `addon-kits/` or `Add-on Guide/`.
 3. Leave the add-on's kit copy matching Common-Core, and build what the kit can already do.
 
-**Session Prep's Prep 0 copies Common-Core's kits over the add-on's at the start of every session but step 14's** (`Development/01 - Local Setup.md`), so a pass always works on the current kits and never asks the maintainer to sync one.
+**Session Prep's Prep 0 copies Common-Core's kits over the add-on's at the start of every session before step 8** (`Development/01 - Local Setup.md`), so a pass always works on the current kits and never asks the maintainer to sync one. Steps 8 to 13 leave the kits as they were tested.
 
 ## Read first
 
@@ -51,6 +51,7 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 ## Standing scope — true in every pass
 
 - **The steps run in the diagram's order, forward only.** Never jump back to an earlier step, offer one, or re-run one the Next Pass table doesn't name. Once step 12 has opened the release PR, its checks pass and its review bot's findings are settled (phase 4), the release is closed: whatever turns up after goes in a GitHub issue for the next cycle, never a fix, a re-review or a second release, unless the maintainer asks for one in so many words.
+- **Once step 8 starts, the tested code is frozen.** The maintainer has tested it by hand in every game version, and a change after that costs them the testing again. From then on only a Blocker (it breaks for players, or stops the release or its checks) changes a file the game loads, and its fix names the one thing to retest. Everything else waits for the next cycle, neither fixed nor offered in this one. A pitch change in step 9 is the one exception, and needs no retest. No step from 8 on asks for testing, or says the work is untested or that no test was recorded.
 - **What the maintainer asked for this cycle is settled.** Before any finding, question or prompt, read what this session did and the cycle's record: the working tree, the commits since the last release tag, `README-Notes.md`. No finding, question, fix or feature prompt undoes, re-asks or "restores" any of it, even where a guide rule or a design spec says otherwise; that rule or spec is what's wrong, and Guide Feedback proposes changing it. **A feature the maintainer took out stays out:** no pass proposes, builds or ships it again, and the pass that saw it taken out records it under `## Rejected Ideas` (Style Guide → README-NOTES). **A feature the maintainer tabled, or asked to make a ticket for, stays out until they ask for it by name:** the session that hears it takes out whatever of it was built, writes its line under `## Tabled` at once (Style Guide → README-NOTES), and no pass proposes, draws, builds or ships it, in this cycle or any later one.
 - **Only the launch folder exists.** A pass works in the add-on folder Claude Code was launched in (the scaffold: the folder it creates), reading only this guide and the web beside it. Every other folder on disk — this add-on's copies in the other game clients, every `WTF` folder, every other add-on — doesn't exist for it: never list, read, compare, sync, or mention one, and never spend a thought, finding, question, or fix prompt on one. The Copy to Other Flavors block below and step 14's reset command are one exception, and the maintainer runs them. Whether those copies are current is the maintainer's business. The other exception is what the maintainer hands over or asks for in so many words, in this session (an uploaded report, a look at saved variables): the template can read the other copies and `WTF` for exactly that, so do what was asked, nothing more.
 - **READMEs are frozen until steps 9–11.** Until those steps run, the code is the only record of what the add-on does. No pass or fix prompt writes `README.md`, `README-Technical.md` or `README-Testing.md` except the step that owns it, and none flags, asks about, or reconciles anything because a README says otherwise: one that disagrees with the code is out of date, and its own step rewrites it from the code. A pass that reads `README.md` reads it for what players are told, never as a record of how the code works. Every pass reads `README-Technical.md` as its map (Read first), and a stale line in it is ignored, never reported. `README-Notes.md` is the exceptions record, not a README here.
@@ -65,7 +66,7 @@ Follow Style Guide → ASKING THE MAINTAINER. An empty clarify phase is a normal
 
 Outside its copy boxes a report is this and nothing more: the summary or verdict and the skim list, 15 lines at most together, then one sentence per item above its box. No severity, area or dependency fields beyond those a pass's own report format names, and no command output unless a check failed.
 
-**Every report that lists issues or feature prompts opens with a skim list**, right after its opening summary or verdict, whatever the pass's own report format says next: one line per item, its `Issue N`, `Feature N` or `Ticket N` and a few plain words, in up to three groups in this order, each left out when empty.
+**Every report that lists issues or feature prompts opens with a skim list**, right after its opening summary or verdict, whatever the pass's own report format says next: one line per item, its `Issue N` or `Feature N` and a few plain words, in up to three groups in this order, each left out when empty.
 
 1. **Defects in Code** — something is broken, and the fix restores what was meant.
 2. **Improvements to Code** — less memory, better performance or easier upkeep, with nothing a player sees.
@@ -87,7 +88,7 @@ Each issue's fix prompt follows its description in its own fenced `markdown` cop
 
 ## Batch apply
 
-When a report contains at least one fix or feature prompt (`Issue N`, `Feature N` or `Ticket N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
+When a report contains at least one fix or feature prompt (`Issue N` or `Feature N`), its last prompt is followed by the **Batch prompt**, in its own `markdown` copy box under a bold `Batch` heading. The maintainer pastes it, with whichever prompts they want, into any session in the add-on folder:
 
 ```markdown
 Batch: run each prompt below by itself, in the order given. After each one, run stylua, luac, luacheck and the offline tests when the add-on has them, and make sure it's clean before moving on to the next. If one fails, stop and tell me which and why. Give me one line per prompt, then say they're done and give me the Copy to Other Flavors command (Pass Preamble in Common-Core's Add-on Guide).

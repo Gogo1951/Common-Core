@@ -22,7 +22,7 @@ Run this when manual testing is **complete** and the add-on is believed to be wo
 
 ## Presumption of working code
 
-Manual testing is done. Never review feature logic or hunt behavioral defects; no finding may come from it. **Reading code to establish a fact is allowed**, and beats spending a question round on it: ask in Phase 3 only what neither the code nor the record answers. Code is in scope for findings on exactly two things: **load-time integrity** and **ship cleanliness**, as defined in the checklist.
+Manual testing is done, and **from here on the tested code is frozen** (Pass Preamble → Standing scope): only a Blocker may change a file the game loads. Never review feature logic or hunt behavioral defects; no finding may come from it. **Reading code to establish a fact is allowed**, and beats spending a question round on it: ask in Phase 3 only what neither the code nor the record answers. Code is in scope for findings on exactly two things: **load-time integrity** and **ship cleanliness**, as defined in the checklist.
 
 ## Master list refresh
 
@@ -52,7 +52,7 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 **Load-time integrity:**
 - Every file each TOC lists exists; every Lua file in the repo is listed in at least one TOC, **except dev-only files that must not load in-game** (API/type stubs, `Tests/` — see Style Guide → REPOSITORY LAYOUT → Dev-only files) and the data folders of flavors the add-on ships no TOC for yet, which wait for their TOCs. Their absence from the TOCs is correct; adding them is the defect.
 - `Data/Flavor.lua` matches `References/Canonical Files/Flavor.lua` verbatim. Data files follow Style Guide → DATA → Flavor Folders: `Data/Flavor.lua` first and `Data/Default-Settings.lua` last in every TOC's Data block, each TOC listing its own flavor folder and no other (the Vanilla TOC lists `Data/Vanilla/` then `Data/Discovery/`), no game-data file outside the folders, all seven folders holding the same table names, and every file suffixed with its own folder's name (`Data/Mists/Collections-Mists.lua`) — run `ls Data/*/` and quote the output only when it fails.
-- **Data freshness.** Every file in the folders the TOCs list follows Style Guide → DATA → Data File Layout. Run `curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- freshness` and quote the output for those folders only when it fails. A file with no `Last Validated` heading, or one reading `Never.` or `Undated`, or dated more than six months before today, is a finding, **Polish** (step 5 is optional, so stale data never blocks a release): list each file with its date, and its fix is a `Development/05 - Data Review.md` run next cycle, never a step back in this one.
+- **Data freshness.** Every file in the folders the TOCs list follows Style Guide → DATA → Data File Layout. Run `curl -fsSL "https://raw.githubusercontent.com/Gogo1951/Common-Core/main/scripts/addon.sh" | bash -s -- freshness` and quote the output for those folders only when it fails. A file with no `Last Validated` heading, or one reading `Never.` or `Undated`, or dated more than six months before today, is a **Next cycle** line (step 5 is optional, so stale data never blocks a release): list each file with its date, for a `Development/05 - Data Review.md` run next cycle.
 - Load order follows the Style Guide, including the AceConfig sub-library order.
 - Every Lua file parses — no syntax errors. No feature-logic review beyond this.
 - `luacheck .` runs clean (Style Guide → LINTING); a warning here is a finding like any other.
@@ -85,16 +85,16 @@ Before tagging, reconcile this add-on's entry in `References/Gogo Add-ons Comple
 
 **Never offer to create a PR, branch, or commit.** That is `Development/12 - Create Release Notes & PR.md`'s job, prompted only as Pass Preamble → Next Pass says. Fix prompts edit the working copy, which step 12 commits; a Packaging file read from `main` gets its complete corrected contents in its own fenced code block instead, for the maintainer to paste into GitHub.
 
-Open with the verdict — 🟢 **Ready to Tag** or 🔴 **Not Ready: N Blocker(s)** — and a summary. A Not Ready verdict is never a dead end: once the chosen fixes run, this session checks again and gives its new verdict (Pass Preamble → Next Pass). Then list issues grouped by checklist area, Blockers first. Include a short **Master list** line stating whether the master-list row was already current or what updates are proposed (when there are updates, the exact edits ride in Guide Feedback as routine data items). Keep prose lean.
+Open with the verdict — 🟢 **Ready to Tag** or 🔴 **Not Ready: N Blocker(s)** — and a summary. A Not Ready verdict is never a dead end: once the chosen fixes run, this session checks again and gives its new verdict (Pass Preamble → Next Pass). Then list issues grouped by checklist area, Blockers first, and the Next cycle lines last. Include a short **Master list** line stating whether the master-list row was already current or what updates are proposed (when there are updates, the exact edits ride in Guide Feedback as routine data items). Keep prose lean.
 
 Severity scale:
-- **Blocker** — do not tag a release until fixed.
-- **Fix before release** — the release would function, but fix it first.
-- **Polish** — can ship; worth noting.
+- **Blocker** — it breaks for players, or stops the release or its checks. The only finding that may change a file the game loads; its prompt ends with the one thing to retest.
+- **Fix before release** — in a file the game never loads (the license, packaging, GitHub files), so there is nothing to retest.
+- **Next cycle** — everything else. One line each at the end of the report, with no prompt, question or ticket; the next cycle's reviews pick it up.
 
 Fix-prompt block rules and the non-developer description rule are in the preamble.
 
-Use this block per issue:
+Use this block per Blocker or Fix before release issue:
 
 ### Issue N: short title
 One plain sentence for a non-developer, led by **Blocker** or **Fix before release** where it applies; a prompt that must run after another says so in that sentence.

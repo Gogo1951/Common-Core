@@ -25,6 +25,8 @@ If your judgment conflicts with the guide on a style matter, follow the guide bu
 
 **Reference check — required before any finding that changes what players see** (Style Guide, opening rules). A Live reference that does the opposite of its rule is a Phase 2 question, never a finding.
 
+Always run one explicit **asked-for sweep**. This is the last review before final testing, so anything the maintainer asked for this cycle that isn't in the code yet is a finding, with the prompt that finishes it. Read it from the cycle's sessions (`Development/12 - Create Release Notes & PR.md` → The cycle's sessions). Only what they asked for in their own words or picked counts: never a review's suggestion, and never anything turned down or tabled.
+
 Always run one explicit sweep: search every reviewed file (including TOCs) for `MIGRATION` tags. A migration past its tagged remove-after date is deleted on sight: tag, migration branch, and legacy TOC entry. A migration still inside its 30-day window stays (Style Guide → SAVED VARIABLES → Migration Windows); one missing its remove-after tag gets the tag added, never deleted.
 
 Always run one explicit **other-client character sweep**. Find the database setup with:

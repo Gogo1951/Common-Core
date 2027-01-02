@@ -9,7 +9,7 @@ Fold Guide Feedback from completed passes back into the guide. Input: one or mor
 For everything else, drop what fails:
 
 - **Look for the simpler version.** Before approving an item, check whether the same item is better handled by rewriting a closed list as a principle, deleting a rule that keeps getting misread, or fixing the one add-on. Propose that version instead. An addition may grow the docs; never move or trim other text just to offset it.
-- **More than two doc-feedback items from one pass** (in step 13's list, counted per pass it gathered from) means the pass ignored its own cap. Rank them, take the top two, and drop the rest.
+- **More than two doc-feedback items from one pass** means the pass ignored its own cap. Rank them, take the top two, and drop the rest.
 - **A recurring item is a signal about the doc, not the add-on.** When the same shape of item arrives from three passes, change the rule that generates it instead of landing another patch.
 
 **Four things never go into these docs, no matter how an item is worded.** Drop any item proposing one, and say so in one line:
