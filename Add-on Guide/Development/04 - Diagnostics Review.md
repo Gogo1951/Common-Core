@@ -39,4 +39,4 @@ Add what's missing, and drop any row for something the add-on no longer uses.
 
 **Event Log** — the dispatcher's one guarded call, the buffer and argument caps, and firehose events handled per Build Reference → Event Log Noise, with its three tests where the add-on has offline tests. An add-on that registers any `CHAT_MSG_*` event carries the privacy hint.
 
-**Hard rules** — read-only and side-effect free, nothing on load or on panel open, the enable gate runtime-only and off by default, off means off, strings plain English in `ns.DiagnosticsStrings`, and every report opening on the full Report Header.
+**Hard rules** — read-only and side-effect free, nothing on load or on panel open, the enable gate runtime-only and off by default, off means off, strings plain English in `ns.DiagnosticsStrings`, in the house wording (Style Guide → TONE AND COPY → English), and every report opening on the full Report Header.
