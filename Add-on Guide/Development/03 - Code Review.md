@@ -25,7 +25,7 @@ If your judgment conflicts with the guide on a style matter, follow the guide bu
 
 **Reference check — required before any finding that changes what players see** (Style Guide, opening rules). A Live reference that does the opposite of its rule is a Phase 2 question, never a finding.
 
-Always run one explicit **leftover sweep**. Every leftover the cycle has so far is a finding here, with the prompt that finishes it, so it is built before the Diagnostics, Copy and Localization Reviews cover it and before final testing: `Development/12 - Create Release Notes & PR.md` → phase 1 says what a leftover is, and → The cycle's sessions how to read them.
+Always run one explicit **leftover sweep**. Every leftover the cycle has so far is a finding here, with the prompt that finishes it, or a Phase 2 question when it is waiting on the maintainer, so it is built before the Diagnostics, Copy and Localization Reviews cover it and before final testing: `Development/12 - Create Release Notes & PR.md` → phase 1 says what a leftover is, and → The cycle's sessions how to read them.
 
 Always run one explicit sweep: search every reviewed file (including TOCs) for `MIGRATION` tags. A migration past its tagged remove-after date is deleted on sight: tag, migration branch, and legacy TOC entry. A migration still inside its 30-day window stays (Style Guide → SAVED VARIABLES → Migration Windows); one missing its remove-after tag gets the tag added, never deleted.
 
